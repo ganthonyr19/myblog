@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",
       "/casos/itt-vs-protocolo/index.html",
@@ -40,6 +41,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",
       "/casos/itt-vs-protocolo/index.html",
@@ -70,6 +72,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",
       "/casos/itt-vs-protocolo/index.html",

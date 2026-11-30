@@ -10,7 +10,256 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 27 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Importa quién evalúa al paciente?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/cegamiento/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 11</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: ensayo canadiense en esclerosis múltiple, análisis publicado en 1994.</em></p>
+<p>Un ensayo con asignación aleatoria comparó tres esquemas en pacientes con esclerosis múltiple progresiva:</p>
+<ul>
+<li><strong>Grupo I:</strong> ciclofosfamida endovenosa y prednisona.</li>
+<li><strong>Grupo II:</strong> recambio plasmático semanal, ciclofosfamida oral y prednisona.</li>
+<li><strong>Grupo III:</strong> recambio plasmático simulado y medicamentos placebo.</li>
+</ul>
+<p>El desenlace era la evolución de la discapacidad neurológica. Los investigadores hicieron algo inusual: en cada visita, cada paciente era examinado por <strong>dos neurólogos</strong>. Uno no sabía qué tratamiento recibía el paciente (cegado). El otro sí lo sabía.</p>
+<p>El análisis principal, con las evaluaciones del neurólogo cegado, no mostró que ningún tratamiento fuera mejor que el placebo. Con las evaluaciones del neurólogo no cegado, en cambio, el grupo II parecía beneficiarse a los 6, 12 y 24 meses, con diferencias estadísticamente significativas.</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>El beneficio aparente del grupo II se explica mejor por un sesgo del evaluador que por un efecto real del tratamiento.</p></li>
+<li><p>Si el desenlace hubiera sido la mortalidad, la falta de cegamiento del evaluador habría tenido mucho menos impacto.</p></li>
+<li><p>En un ensayo quirúrgico, aunque el cirujano no pueda estar cegado, todavía es posible cegar a quien evalúa el desenlace.</p></li>
+<li><p>El cegamiento y el ocultamiento de la secuencia de asignación son lo mismo.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) El beneficio aparente del grupo II se explica mejor por un sesgo del evaluador que por un efecto real del tratamiento.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Los mismos pacientes, en las mismas visitas, fueron evaluados por dos neurólogos: lo único que cambiaba era si el evaluador conocía el tratamiento. La escala de discapacidad requiere juicio clínico, y quien espera un beneficio tiende a verlo, aun sin proponérselo. Los propios autores concluyeron que el cegamiento evitó un falso positivo, es decir, un error tipo I.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) Si el desenlace hubiera sido la mortalidad, la falta de cegamiento del evaluador habría tenido mucho menos impacto.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> El sesgo del evaluador es mayor cuanto más subjetivo es el desenlace: escalas de síntomas, dolor, mejoría percibida o una escala de discapacidad. Un desenlace duro, como la muerte, deja poco espacio a la interpretación. Aun así, la falta de cegamiento puede influir por otras vías, como cambios en la atención que reciben los pacientes.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) En un ensayo quirúrgico, aunque el cirujano no pueda estar cegado, todavía es posible cegar a quien evalúa el desenlace.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#cegamiento" class="dic">cegamiento</a> no es «todo o nada»: puede aplicarse al paciente, a quien da el tratamiento, a quien evalúa el desenlace y a quien analiza los datos. Cuando no se puede cegar a uno, se ciega a los demás. Un evaluador independiente que no participó en la cirugía y no sabe qué técnica se usó es una solución frecuente.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) El cegamiento y el ocultamiento de la secuencia de asignación son lo mismo.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El ocultamiento de la secuencia protege la asignación: impide que quien recluta sepa qué tratamiento le tocará al siguiente paciente y lo elija o lo excluya por eso. Ocurre antes de asignar y siempre es posible. El cegamiento protege lo que pasa después de asignar: cómo se trata, se sigue y se evalúa a cada paciente, y no siempre es posible.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>Si tu desenlace depende del juicio de alguien, esa persona no debe saber qué recibió cada paciente.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>«Doble ciego».</strong> Es un término ambiguo: no dice quiénes fueron cegados. Reporta por separado si lo estaban los pacientes, los tratantes, los evaluadores y los analistas.</li>
+<li><strong>Efecto placebo.</strong> Es lo que se busca controlar al cegar al paciente; el sesgo del evaluador se controla cegando a quien mide.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<p>Una simulación de un tratamiento <strong>sin ningún efecto</strong>, evaluado por un neurólogo cegado y por otro que, sin proponérselo, puntúa algo mejor a los pacientes tratados:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1994</span>)</span>
+<span id="cb1-2">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span></span>
+<span id="cb1-3">grupo  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"tratamiento"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"placebo"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> n)</span>
+<span id="cb1-4">cambio <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># cambio real de discapacidad (igual en ambos)</span></span>
+<span id="cb1-5"></span>
+<span id="cb1-6">cegado    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> cambio <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>)     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># error de medición, sin sesgo</span></span>
+<span id="cb1-7">no_cegado <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> cambio <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span></span>
+<span id="cb1-8">             <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (grupo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"tratamiento"</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ve menos deterioro en los tratados</span></span>
+<span id="cb1-9"></span>
+<span id="cb1-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(cegado <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> grupo)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># sin diferencia</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5131878</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(no_cegado <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> grupo)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># diferencia «significativa» creada por el sesgo</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.166647e-05</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>0.5131878</code> Es el valor p con el evaluador cegado: p = 0,51. No hay diferencia, como corresponde a un tratamiento sin efecto. <code>$p.value</code> extrae solo el valor p de toda la salida de <code>t.test()</code>.</li>
+<li><code>8.166647e-05</code> Es el valor p con el evaluador no cegado, en notación científica (<code>e-05</code> es «× 10⁻⁵»): 0,00008, es decir, p &lt; 0,001. Es una diferencia «significativa» creada solo por el sesgo de medición.</li>
+</ol>
+<p><strong>En una frase:</strong> con los mismos pacientes, el evaluador no cegado convierte un tratamiento sin efecto en uno «significativo» (p &lt; 0,001 frente a p = 0,51).</p>
+</div>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li>Caso n.º 7: <a href="../../casos/error-tipo-i-y-ii/index.html">¿La aspirina no sirve si eres Géminis?</a>, sobre el error tipo I.</li>
+<li>Caso n.º 8: <a href="../../casos/itt-vs-protocolo/index.html">¿Funciona el fármaco si el placebo también funciona?</a>, sobre otro sesgo dentro de un ensayo.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Noseworthy JH, Ebers GC, Vandervoort MK, Farquhar RE, Yetisir E, Roberts R. The impact of blinding on the results of a randomized, placebo-controlled multiple sclerosis clinical trial. <em>Neurology</em>. 1994;44(1):16-20.</li>
+<li>Schulz KF, Grimes DA. Blinding in randomised trials: hiding who got what. <em>Lancet</em>. 2002;359(9307):696-700.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Diseños de estudio</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/casos/cegamiento/</guid>
+  <pubDate>Mon, 30 Nov 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/cegamiento/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Qué punto de corte elijo para el PSA?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
