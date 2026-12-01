@@ -215,6 +215,10 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Decisiones de Anthony: el símbolo % va pegado al número ("15%", "IC 95%"), nunca "15 %"; comillas rectas "", nunca «». Decimales con coma.
 - Aplica a toda entrada, recuadro, portada o texto nuevo, y a las publicaciones de redes. El contenido ya publicado no se reescribe salvo que Anthony lo pida.
 
+## Correcciones del 1 dic 2026
+
+- **Error de JavaScript en el inicio** (`list.min.js`, "reading 'childNodes'"): el listado "Lo más reciente" usa `max-items: 3`; con eso Quarto no genera la lista de paginación, pero sus opciones de list.js sí la piden. `index.qmd` agrega, justo después del listado, una `<ul class="pagination">` vacía y oculta antes de que el listado se inicie. Verificado sin errores a 390 y 1280 px.
+- **Triaje, receta de Wilcoxon** (`blog/que-prueba-estadistica/triaje.js`): el ejemplo de reporte ya no dice "la mediana bajó de 7 a 4" (eso compara medianas de cada medición, que no es lo que evalúa la prueba), sino la mediana y el RIC de las diferencias, como la ficha n.º 6. El código agrega `summary(dif)`.
 ## Calculadora de muestra: opción «Ensayo clínico» (1 dic 2026)
 
 - Pedido de Anthony. En "Comparar dos grupos: un desenlace sí/no" hay un cuarto diseño, `ec` ("Ensayo clínico (riesgo relativo)"): misma fórmula de Fleiss que cohortes ($p_1 = RR \times p_0$), con etiquetas propias (riesgo en el grupo control, asignación grupo control por cada uno del grupo de intervención), párrafo para el proyecto, código R con nombres `intervencion` y `control`, y avisos (superioridad con asignación individual; no sirve para no inferioridad, equivalencia ni conglomerados; pérdidas por abandono). Enlace directo: `herramientas/muestra/index.html#mod=dprop&dis=ec`.
