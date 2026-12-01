@@ -1,0 +1,223 @@
+---
+title: "Estudios de pruebas diagnósticas"
+description: "El estudio de precisión diagnóstica explicado con diagramas y ejemplos: patrón de referencia, sensibilidad, especificidad, valores predictivos y prevalencia, sesgos de espectro y de verificación, análisis en R, tamaño de muestra y STARD."
+date: 2026-12-30
+draft: true
+image: portada.png
+categories: [Diseños de estudio, Epidemiología, Tesis]
+---
+
+[![](../../images/marcas/disenos.svg)<span><b>Diseños de estudio</b><em>Diseño n.º 5</em></span>](../index.qmd){.sello}
+
+::: {.en-una-frase}
+Un estudio de pruebas diagnósticas aplica la prueba nueva y un **patrón de referencia** a las mismas personas, y cuenta en cuántas coinciden.
+:::
+
+Su pregunta no es si una exposición causa una enfermedad, sino si una prueba **acierta**: si detecta a quienes tienen la enfermedad y deja tranquilos a quienes no la tienen. La sensibilidad y la especificidad son como el prospecto de la prueba: dicen cómo funciona en general. Pero lo que el paciente quiere saber, "si salí positivo, ¿estoy enfermo?", depende también de a quién se le aplica.
+
+## Cómo se ve
+
+```{=html}
+<div class="diagrama">
+<svg viewBox="0 0 760 280" role="img" aria-label="Esquema del estudio de precisión diagnóstica">
+  <defs><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="80" width="170" height="80" rx="14" fill="#0B1F3A"/>
+    <text x="105" y="110" text-anchor="middle" fill="#fff" font-weight="700">Pacientes con</text>
+    <text x="105" y="128" text-anchor="middle" fill="#fff" font-weight="700">sospecha clínica</text>
+    <text x="105" y="148" text-anchor="middle" fill="#A9B8CC" font-size="12">consecutivos</text>
+    <path d="M190 105 L250 65" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"/>
+    <path d="M190 135 L250 175" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"/>
+    <rect x="255" y="35" width="200" height="56" rx="12" fill="#E5636F"/>
+    <text x="355" y="60" text-anchor="middle" fill="#fff" font-weight="700">Prueba índice</text>
+    <text x="355" y="78" text-anchor="middle" fill="#fff" font-size="12">la que se evalúa</text>
+    <rect x="255" y="150" width="200" height="56" rx="12" fill="#2A9DA3"/>
+    <text x="355" y="175" text-anchor="middle" fill="#fff" font-weight="700">Patrón de referencia</text>
+    <text x="355" y="193" text-anchor="middle" fill="#fff" font-size="12">el mejor método disponible</text>
+    <line x1="355" y1="95" x2="355" y2="146" class="dg-l" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="365" y="118" class="dg-s" font-size="12">cada lectura sin conocer</text>
+    <text x="365" y="134" class="dg-s" font-size="12">el otro resultado</text>
+    <path d="M460 63 L560 105" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"/>
+    <path d="M460 178 L560 140" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"/>
+    <rect x="565" y="70" width="175" height="100" rx="14" fill="none" stroke="#E5636F" stroke-width="2"/>
+    <text x="652" y="100" text-anchor="middle" class="dg-t" font-weight="700">Tabla 2 × 2</text>
+    <text x="652" y="124" text-anchor="middle" class="dg-s" font-size="12">sensibilidad, especificidad,</text>
+    <text x="652" y="142" text-anchor="middle" class="dg-s" font-size="12">valores predictivos</text>
+    <line x1="20" y1="240" x2="740" y2="240" class="dg-l" stroke-width="1.5"/>
+    <line x1="355" y1="228" x2="355" y2="252" stroke="#E5636F" stroke-width="3"/>
+    <text x="355" y="272" text-anchor="middle" fill="#E5636F" font-weight="700">Ambas pruebas, en el mismo momento clínico</text>
+  </g>
+</svg>
+<p class="cap">Todos reciben las dos pruebas. Por su estructura temporal, el estudio de precisión diagnóstica clásico es un estudio transversal.</p>
+</div>
+```
+
+## Cuándo elegirlo
+
+- Quieres saber **cuánto acierta una prueba** frente al método aceptado: una prueba rápida frente al cultivo, una escala de tamizaje frente a la entrevista del especialista, una ecografía frente a la anatomía patológica.
+- Quieres **comparar dos pruebas** aplicadas a las mismas personas y con el mismo patrón de referencia.
+- Quieres elegir un **punto de corte** para una prueba con resultado numérico; eso se ve en el caso clínico [¿Qué punto de corte elijo para el PSA?](../../casos/curva-roc/index.qmd), con la [curva ROC](../../prospecto/diccionario.qmd#curva-roc){.dic}.
+
+La pieza que sostiene todo es el **patrón de referencia**: el mejor método disponible para saber quién tiene la enfermedad. Si es imperfecto, la prueba nueva se mide contra una regla torcida. Dilo en tu tesis y justifica por qué es el mejor disponible.
+
+## Dos formas de reclutar
+
+- **Una sola puerta (transversal):** se incluye a pacientes consecutivos con la sospecha clínica, tal como llegan a la consulta, y a todos se les hacen ambas pruebas. Es el diseño de elección: la mezcla de casos leves, graves y dudosos se parece a la de la práctica real.
+- **Dos puertas ("caso-control diagnóstico"):** se reclutan por separado enfermos ya confirmados y personas sanas. Es más rápido, pero suele comparar enfermos evidentes con sanos evidentes, y la prueba parece mejor de lo que es (sesgo de espectro). Además, la proporción de enfermos la fija el investigador, así que **no permite calcular valores predictivos** (como en el [estudio de casos y controles](../casos-y-controles/index.qmd)).
+
+## Cómo se analiza
+
+Se cruza el resultado de la prueba con el del patrón de referencia en una [tabla 2 × 2](../../prospecto/diccionario.qmd#tabla-2x2){.dic}. Aquí la prueba va en las filas y la enfermedad, según el patrón de referencia, en las columnas. Datos ilustrativos de 400 pacientes consecutivos con sospecha clínica:
+
+```{=html}
+<div style="overflow-x:auto">
+<table class="mapa" style="max-width:600px">
+<thead><tr><th></th><th>Con enfermedad</th><th>Sin enfermedad</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Prueba positiva</th><td><b>a</b> = 90</td><td><b>b</b> = 60</td><td>150</td></tr>
+<tr><th>Prueba negativa</th><td><b>c</b> = 10</td><td><b>d</b> = 240</td><td>250</td></tr>
+<tr><th>Total</th><td>100</td><td>300</td><td>400</td></tr>
+</tbody></table>
+</div>
+```
+
+La [sensibilidad](../../prospecto/diccionario.qmd#sensibilidad){.dic} se calcula entre los enfermos (columna izquierda) y la [especificidad](../../prospecto/diccionario.qmd#especificidad){.dic} entre los sanos (columna derecha):
+
+$$Se = \frac{a}{a+c} = \frac{90}{100} = 0{,}90 \qquad Sp = \frac{d}{b+d} = \frac{240}{300} = 0{,}80$$
+
+Los **valores predictivos** se leen por filas y responden a la pregunta del paciente: el valor predictivo positivo (VPP) es 90/150 = 60% y el negativo (VPN), 240/250 = 96%. Reporta cada estimación con su [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic}: con el método exacto, la sensibilidad es de 90% (IC 95%: 82,4 a 95,1) y la especificidad, de 80% (IC 95%: 75,0 a 84,4).
+
+### La prevalencia cambia los valores predictivos
+
+La sensibilidad y la especificidad son propiedades de la prueba en un espectro de pacientes dado; los valores predictivos dependen además de la [prevalencia](../../prospecto/diccionario.qmd#prevalencia){.dic}. Con la misma prueba, por cada 1000 personas:
+
+```{=html}
+<div style="overflow-x:auto">
+<table class="mapa" style="max-width:600px">
+<thead><tr><th>Dónde se usa</th><th>Prevalencia</th><th>Verdaderos +</th><th>Falsos +</th><th>VPP</th><th>VPN</th></tr></thead>
+<tbody>
+<tr><th>Consulta con sospecha clínica</th><td>25%</td><td>225</td><td>150</td><td>60,0%</td><td>96,0%</td></tr>
+<tr><th>Tamizaje en la comunidad</th><td>5%</td><td>45</td><td>190</td><td>19,1%</td><td>99,3%</td></tr>
+</tbody></table>
+<p class="cap">Datos ilustrativos, con sensibilidad de 90% y especificidad de 80%.</p>
+</div>
+```
+
+En el tamizaje, 4 de cada 5 positivos serían falsos positivos. Por eso el VPP de tu muestra no se puede trasladar a otra población con distinta prevalencia. Las **razones de verosimilitud** no dependen de la prevalencia y permiten pasar de la probabilidad antes de la prueba a la probabilidad después de ella (Grimes y Schulz, 2005): aquí, RV+ = 0,90/0,20 = 4,5 y RV− = 0,10/0,80 = 0,125.
+
+```r
+# Tabla: filas = prueba (+/-), columnas = patrón de referencia (+/-)
+tab <- as.table(matrix(c(90, 10, 60, 240), nrow = 2,
+         dimnames = list(prueba = c("+", "-"), referencia = c("+", "-"))))
+
+# Sensibilidad, especificidad, valores predictivos y RV con su IC 95%
+epiR::epi.tests(tab, method = "exact", digits = 3, conf.level = 0.95)
+
+# IC 95% exacto de la sensibilidad, sin paquetes
+binom.test(90, 100)$conf.int
+
+# Prueba con resultado numérico: curva ROC y AUC con su IC 95%
+pROC::roc(referencia ~ valor, data = datos, ci = TRUE)
+```
+
+¿Comparas dos pruebas en los mismos pacientes? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).
+
+## Fortalezas y límites
+
+::: {.pros-contras}
+<div>
+
+**Fortalezas**
+
+- Responde una pregunta directa y útil para la práctica clínica.
+- Con reclutamiento consecutivo, refleja a los pacientes reales.
+- Se puede hacer en un solo momento, sin seguimiento.
+- Permite comparar varias pruebas en las mismas personas.
+
+</div>
+<div>
+
+**Límites**
+
+- Depende de la calidad del patrón de referencia.
+- El patrón de referencia puede ser invasivo o costoso para aplicarlo a todos.
+- Los valores predictivos solo valen para poblaciones con prevalencia parecida.
+- Medir la precisión no demuestra que usar la prueba mejore la salud del paciente.
+
+</div>
+:::
+
+## Los sesgos que más se observan
+
+- **Sesgo de espectro.** Incluir enfermos graves y sanos evidentes, como en el diseño de dos puertas, infla la precisión. En una revisión de 184 estudios, los que reclutaron enfermos y un grupo control separado sobrestimaron el rendimiento de la prueba: su odds ratio diagnóstica fue, en promedio, unas 3 veces mayor (Lijmer et al., 1999). El problema se conoce desde hace décadas (Ransohoff y Feinstein, 1978), y QUADAS-2 lo evalúa en el dominio de selección de pacientes.
+- **Sesgo de verificación parcial.** Solo a una parte de los pacientes, casi siempre a los positivos, se les aplica el patrón de referencia. Los falsos negativos quedan sin descubrir: la sensibilidad sale inflada y la especificidad, subestimada.
+- **Sesgo de verificación diferencial.** A los positivos se les confirma con un patrón (la biopsia) y a los negativos con otro (el seguimiento clínico). En la misma revisión, usar patrones distintos también sobrestimó el rendimiento (Lijmer et al., 1999).
+- **Sesgo de incorporación.** La prueba índice forma parte del patrón de referencia: si el diagnóstico final se apoya en la misma prueba que se evalúa, la coincidencia está garantizada de antemano.
+- **Lectura no ciega.** Quien interpreta la prueba conociendo el resultado del patrón de referencia, o al revés, tiende a hacerlos coincidir. Lo ideal es que cada lectura se haga sin conocer la otra, sobre todo si es subjetiva (una imagen, una escala).
+
+## Errores frecuentes en las tesis
+
+1. **Reclutar enfermos confirmados y sanos voluntarios** y presentar la sensibilidad y la especificidad como si fueran las de la práctica clínica.
+2. **Calcular valores predictivos en un diseño de dos puertas,** donde la proporción de enfermos la decidió el investigador.
+3. **Aplicar el patrón de referencia solo a los positivos** o usar uno distinto según el resultado de la prueba.
+4. **Reportar la sensibilidad y la especificidad sin intervalo de confianza,** o excluir sin decirlo los resultados indeterminados.
+5. **Elegir el punto de corte en la misma muestra** y reportar su rendimiento como definitivo: el resultado suele ser optimista y conviene confirmarlo en otra muestra.
+
+## Tu tamaño de muestra
+
+Necesitas la sensibilidad y la especificidad esperadas, la precisión con la que quieres estimarlas y la prevalencia de la enfermedad en tu población: la sensibilidad solo se estima en los enfermos, así que, si la enfermedad es poco frecuente, tendrás que reclutar a muchas personas para tener suficientes enfermos (Buderer, 1996).
+
+::: {.usa-calc}
+![](../../images/marcas/muestra.svg)
+
+Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: [tamaño de muestra para sensibilidad y especificidad](../../herramientas/muestra/index.qmd#mod=dx).
+:::
+
+## Cómo reportarlo
+
+Sigue la guía **STARD 2015** para estudios de precisión diagnóstica (Bossuyt et al., 2015), con sus 30 ítems: describe cómo se reclutó a los participantes, la prueba índice y el patrón de referencia, si las lecturas fueron ciegas, e incluye un diagrama de flujo con cuántos recibieron cada prueba y cuántos resultados fueron indeterminados. Para evaluar el riesgo de sesgo de los estudios que citas en tu marco teórico, o en una revisión sistemática, se usa **QUADAS-2**, con cuatro dominios: selección de pacientes, prueba índice, patrón de referencia, y flujo y tiempos (Whiting et al., 2011).
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Para evaluar una prueba rápida, incluyes 100 pacientes con la enfermedad confirmada en un hospital de referencia y 100 donantes de sangre sanos. La sensibilidad sale de 98%. ¿Qué problema tiene?
+
+<details><summary>Ver respuesta</summary>
+Es un diseño de dos puertas con sesgo de espectro: compara enfermos evidentes con sanos evidentes, y la prueba parece mejor de lo que será en pacientes con sospecha clínica. Además, no permite calcular valores predictivos, porque la proporción de enfermos (50%) la fijaste tú.
+</details>
+:::
+
+::: {.pregunta}
+La prueba de la tabla anterior (sensibilidad 90%, especificidad 80%) se usará para tamizaje en una comunidad donde la prevalencia es de 5%. ¿Su VPP seguirá siendo 60%?
+
+<details><summary>Ver respuesta</summary>
+No. Con una prevalencia de 5%, el VPP baja a 19,1%: de cada 235 positivos, solo 45 tendrían la enfermedad. La sensibilidad y la especificidad no cambiaron; cambió la población.
+</details>
+:::
+
+::: {.pregunta}
+En tu estudio, solo a quienes tuvieron la ecografía positiva se les hizo la biopsia. ¿Qué sesgo hay y hacia dónde empuja?
+
+<details><summary>Ver respuesta</summary>
+Sesgo de verificación parcial. Los negativos que en realidad tenían la enfermedad nunca se identifican como falsos negativos, así que la sensibilidad se sobrestima y la especificidad se subestima.
+</details>
+:::
+:::
+
+## Referencias
+
+- Bossuyt PM, Reitsma JB, Bruns DE, Gatsonis CA, Glasziou PP, Irwig L, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. *BMJ*. 2015;351:h5527.
+- Whiting PF, Rutjes AWS, Westwood ME, Mallett S, Deeks JJ, Reitsma JB, et al. QUADAS-2: a revised tool for the quality assessment of diagnostic accuracy studies. *Ann Intern Med*. 2011;155(8):529-36.
+- Lijmer JG, Mol BW, Heisterkamp S, Bonsel GJ, Prins MH, van der Meulen JH, et al. Empirical evidence of design-related bias in studies of diagnostic tests. *JAMA*. 1999;282(11):1061-6.
+- Ransohoff DF, Feinstein AR. Problems of spectrum and bias in evaluating the efficacy of diagnostic tests. *N Engl J Med*. 1978;299(17):926-30.
+- Grimes DA, Schulz KF. Refining clinical diagnosis with likelihood ratios. *Lancet*. 2005;365(9469):1500-5.
+- Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. *Acad Emerg Med*. 1996;3(9):895-900.
+
+::: {.cta}
+**¿Tu tesis evalúa una prueba diagnóstica?**
+
+Te ayudo a definir el patrón de referencia, calcular la muestra y analizar la precisión de la prueba.
+
+[Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20estudios%20de%20pruebas%20diagn%C3%B3sticas%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis)
+:::
