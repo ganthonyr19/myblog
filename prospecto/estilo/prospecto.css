@@ -126,3 +126,8 @@ a.dic:hover{color:var(--pr-turquesa);text-decoration-style:solid}
 .cta a{display:inline-block;margin-top:.8rem;padding:.5rem 1.1rem;border-radius:999px;background:var(--pr-acento);color:#fff;
   font-weight:600;text-decoration:none}
 .cta a:hover{filter:brightness(1.08)}
+
+/* Tablas de texto en celulares: se deslizan dentro de su recuadro en vez de ensanchar la página (1/12/2026) */
+@media (max-width: 576px) {
+  main table.caption-top.table { display: block; max-width: 100%; overflow-x: auto; }
+}

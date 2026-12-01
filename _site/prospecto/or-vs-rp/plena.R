@@ -4,7 +4,7 @@
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), "\u00a0%")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 
 # ---- fig-teoria ----
 library(ggplot2)
@@ -15,7 +15,7 @@ ggplot(teoria, aes(p0, or, colour = factor(rp))) +
   geom_hline(aes(yintercept = rp, colour = factor(rp)), linetype = "dashed") +
   geom_line(linewidth = 1) +
   scale_x_continuous("Prevalencia en no expuestos (P0)",
-                     labels = scales::label_percent(decimal.mark = ",", suffix = "\u00a0%")) +
+                     labels = scales::label_percent(decimal.mark = ",", suffix = "%")) +
   scale_y_continuous("Odds ratio", labels = scales::label_number(decimal.mark = ",")) +
   scale_colour_manual("Razón de prevalencias", values = c("#4FC3C8", "#7FB2F0", "#E5636F")) +
   theme_minimal(base_size = 13) +
@@ -94,8 +94,8 @@ p_m / p_h
 (p_m / (1 - p_m)) / (p_h / (1 - p_h))
 
 # ---- resultado-texto (cifras auxiliares para el texto) ----
-rp_txt <- sprintf("%s (IC 95\u00a0%%: %s a %s)", fmt(rp[1]), fmt(rp[2]), fmt(rp[3]))
-or_txt <- sprintf("%s (IC 95\u00a0%%: %s a %s)", fmt(or[1]), fmt(or[2]), fmt(or[3]))
+rp_txt <- sprintf("%s (IC 95%%: %s a %s)", fmt(rp[1]), fmt(rp[2]), fmt(rp[3]))
+or_txt <- sprintf("%s (IC 95%%: %s a %s)", fmt(or[1]), fmt(or[2]), fmt(or[3]))
 
 # ---- ajuste ----
 m_rp_aj <- svyglm(obes_abd ~ mujer + edad + area, design = dis_cint,
@@ -106,7 +106,7 @@ ajustados <- rbind(
   RP = exp(c(coef(m_rp_aj)["mujerMujer"], confint(m_rp_aj)["mujerMujer", ])),
   OR = exp(c(coef(m_or_aj)["mujerMujer"], confint(m_or_aj)["mujerMujer", ]))
 )
-colnames(ajustados) <- c("Estimación", "IC 2,5 %", "IC 97,5 %")
+colnames(ajustados) <- c("Estimación", "IC 2,5%", "IC 97,5%")
 round(ajustados, 2)
 
 # ---- sin-diseno ----

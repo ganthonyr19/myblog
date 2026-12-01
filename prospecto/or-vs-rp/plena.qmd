@@ -26,7 +26,7 @@ execute:
 #| include: false
 options(OutDec = ",")
 knitr::opts_chunk$set(comment = "#>", fig.align = "center", results = "hold")
-# cada resultado de R va en un bloque plegable «Mira el resultado»
+# cada resultado de R va en un bloque plegable "Mira el resultado"
 knitr::knit_hooks$set(output = local({
   salida <- knitr::knit_hooks$get("output")
   function(x, options) paste0(
@@ -36,7 +36,7 @@ knitr::knit_hooks$set(output = local({
 }))
 # formato de números para el texto: siempre con coma decimal
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), "\u00a0%")  # espacio que no se separa
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
 ![](receta_plena.png){fig-alt="Receta del Prospecto R n.º 1, dosis plena, con la indicación, la posología, el hallazgo y la precaución" width="440" fig-align="center"}
@@ -54,7 +54,7 @@ Cada tema de Prospecto R viene en dos niveles. La **dosis inicial** tiene lo ind
 2. ¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?
 3. ¿Unes dos bases de datos en R sin ayuda?
 
-Si respondiste «sí» a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue «no», empieza por la [dosis inicial](inicial.qmd).
+Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue "no", empieza por la [dosis inicial](inicial.qmd).
 :::
 
 ::: {.callout-important appearance="simple" icon=false}
@@ -76,7 +76,7 @@ Si respondiste «sí» a las tres, sigue con la [dosis plena](plena.qmd). Si alg
 
 ## Indicación
 
-Estás analizando un [estudio transversal](../diccionario.qmd#estudio-transversal){.dic} con un desenlace **binario** (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10&nbsp;%), la medida que responde directamente a tu pregunta es la **[razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP)**, no el [odds ratio](../diccionario.qmd#odds-ratio){.dic} (OR).
+Estás analizando un [estudio transversal](../diccionario.qmd#estudio-transversal){.dic} con un desenlace **binario** (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10%), la medida que responde directamente a tu pregunta es la **[razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP)**, no el [odds ratio](../diccionario.qmd#odds-ratio){.dic} (OR).
 
 ## Composición
 
@@ -118,14 +118,14 @@ ggplot(teoria, aes(p0, or, colour = factor(rp))) +
   geom_hline(aes(yintercept = rp, colour = factor(rp)), linetype = "dashed") +
   geom_line(linewidth = 1) +
   scale_x_continuous("Prevalencia en no expuestos (P0)",
-                     labels = scales::label_percent(decimal.mark = ",", suffix = "\u00a0%")) +
+                     labels = scales::label_percent(decimal.mark = ",", suffix = "%")) +
   scale_y_continuous("Odds ratio", labels = scales::label_number(decimal.mark = ",")) +
   scale_colour_manual("Razón de prevalencias", values = c("#4FC3C8", "#7FB2F0", "#E5636F")) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")
 ```
 
-Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20&nbsp;% en no expuestos, el OR ya es `r fmt(with(subset(teoria, rp == 3 & abs(p0 - 0.20) < 1e-9), or), 1)`.
+Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20% en no expuestos, el OR ya es `r fmt(with(subset(teoria, rp == 3 & abs(p0 - 0.20) < 1e-9), or), 1)`.
 
 ## Posología
 
@@ -229,7 +229,7 @@ prev
 
 ::: {.leer}
 - **`obes_abd`** es la prevalencia como proporción: el promedio de una variable 0/1 es la proporción de unos. `r fmt(p_m_tmp <- coef(prev)[["Mujer"]], 4)` equivale a `r pct(p_m_tmp)`.
-- **`se`** es su error estándar, calculado con el diseño. Multiplicado por 1,96 da el margen del intervalo de confianza del 95&nbsp;%.
+- **`se`** es su error estándar, calculado con el diseño. Multiplicado por 1,96 da el margen del intervalo de confianza del 95%.
 :::
 
 ```{r}
@@ -253,7 +253,7 @@ rp
 ```
 
 ::: {.leer}
-- **`RP`** es la razón de prevalencias: `r fmt(rp[1])`. Los otros dos números son los límites del intervalo de confianza del 95&nbsp;%.
+- **`RP`** es la razón de prevalencias: `r fmt(rp[1])`. Los otros dos números son los límites del intervalo de confianza del 95%.
 - Se toma la fila `mujerMujer`: el efecto de ser mujer frente a la categoría de referencia, que es el primer nivel del factor (`Hombre`).
 - Los coeficientes del modelo están en escala logarítmica; `exp()` los convierte en razones.
 - El intervalo no incluye el 1, así que los datos no son compatibles con la ausencia de asociación.
@@ -289,8 +289,8 @@ El primer número debe coincidir con la RP del paso 6 y el segundo con el OR del
 ```{r}
 #| label: resultado-texto
 #| include: false
-rp_txt <- sprintf("%s (IC 95\u00a0%%: %s a %s)", fmt(rp[1]), fmt(rp[2]), fmt(rp[3]))
-or_txt <- sprintf("%s (IC 95\u00a0%%: %s a %s)", fmt(or[1]), fmt(or[2]), fmt(or[3]))
+rp_txt <- sprintf("%s (IC 95%%: %s a %s)", fmt(rp[1]), fmt(rp[2]), fmt(rp[3]))
+or_txt <- sprintf("%s (IC 95%%: %s a %s)", fmt(or[1]), fmt(or[2]), fmt(or[3]))
 ```
 
 | Medida | Estimación |
@@ -316,12 +316,12 @@ ajustados <- rbind(
   RP = exp(c(coef(m_rp_aj)["mujerMujer"], confint(m_rp_aj)["mujerMujer", ])),
   OR = exp(c(coef(m_or_aj)["mujerMujer"], confint(m_or_aj)["mujerMujer", ]))
 )
-colnames(ajustados) <- c("Estimación", "IC 2,5 %", "IC 97,5 %")
+colnames(ajustados) <- c("Estimación", "IC 2,5%", "IC 97,5%")
 round(ajustados, 2)
 ```
 
 ::: {.leer}
-Cada fila es la medida ajustada por edad y área, con su intervalo de confianza. Compárala con la cruda: la RP pasa de `r fmt(rp[1])` a `r fmt(ajustados["RP", 1])` y el OR de `r fmt(or[1])` a `r fmt(ajustados["OR", 1])`. `r if (abs(ajustados['RP', 1] / rp[1] - 1) < 0.10) 'La RP cambió menos de 10 %: la edad y el área casi no confunden esta asociación.' else 'La RP cambió más de 10 %: la edad y el área confunden esta asociación.'`
+Cada fila es la medida ajustada por edad y área, con su intervalo de confianza. Compárala con la cruda: la RP pasa de `r fmt(rp[1])` a `r fmt(ajustados["RP", 1])` y el OR de `r fmt(or[1])` a `r fmt(ajustados["OR", 1])`. `r if (abs(ajustados['RP', 1] / rp[1] - 1) < 0.10) 'La RP cambió menos de 10%: la edad y el área casi no confunden esta asociación.' else 'La RP cambió más de 10%: la edad y el área confunden esta asociación.'`
 :::
 
 La brecha no desaparece con el ajuste (RP ajustada `r fmt(ajustados["RP", 1])`; OR ajustado `r fmt(ajustados["OR", 1])`): depende de que el desenlace sea frecuente, no de la confusión.
@@ -382,7 +382,7 @@ as.data.frame(rp_std)[, c("contrast", "estimate", "conf.low", "conf.high")]
 ```
 
 ::: {.leer}
-`contrast` indica qué se divide entre qué (`mean(Mujer) / mean(Hombre)`), `estimate` es la RP y `conf.low` y `conf.high` son los límites del intervalo de confianza del 95&nbsp;%.
+`contrast` indica qué se divide entre qué (`mean(Mujer) / mean(Hombre)`), `estimate` es la RP y `conf.low` y `conf.high` son los límites del intervalo de confianza del 95%.
 :::
 
 ```{r}
@@ -391,7 +391,7 @@ as.data.frame(rp_std)[, c("contrast", "estimate", "conf.low", "conf.high")]
 rp_mal <- avg_comparisons(m_or_aj, variables = "mujer", comparison = "ratio", wts = "(weights)")$estimate
 ```
 
-La RP estandarizada, `r fmt(rp_std$estimate)` (IC 95&nbsp;%: `r fmt(rp_std$conf.low)` a `r fmt(rp_std$conf.high)`), coincide con la del modelo de Poisson ajustado (`r fmt(ajustados["RP", 1])`). El modelo es logístico, pero la medida que se reporta es una razón de prevalencias.
+La RP estandarizada, `r fmt(rp_std$estimate)` (IC 95%: `r fmt(rp_std$conf.low)` a `r fmt(rp_std$conf.high)`), coincide con la del modelo de Poisson ajustado (`r fmt(ajustados["RP", 1])`). El modelo es logístico, pero la medida que se reporta es una razón de prevalencias.
 
 ::: {.callout-warning}
 ## `"ratioavg"`, no `"ratio"`
@@ -425,7 +425,7 @@ El enlace logarítmico no impide que una probabilidad predicha supere 1, y el al
 - **Reportar el OR de la logística como si fuera RP.** Si usas un modelo logístico, convierte el resultado con estandarización marginal.
 - **Ignorar el diseño de la ENDES.** Sin pesos, las prevalencias describen la muestra y no la población; sin conglomerados ni estratos, los intervalos de confianza son incorrectos.
 - **Filtrar la base antes de declarar el diseño.** Usa `subset()` sobre el objeto `svydesign`.
-- **Desenlace raro.** Si la prevalencia es baja (menos de 10&nbsp;%), el OR y la RP casi coinciden y la logística es aceptable.
+- **Desenlace raro.** Si la prevalencia es baja (menos de 10%), el OR y la RP casi coinciden y la logística es aceptable.
 
 ::: {.callout-warning}
 ## Precaución propia de la ENDES
@@ -436,7 +436,7 @@ En el módulo de salud (`CSALUD01`), el peso y la talla de casi todas las mujere
 ## Cómo reportarlo
 
 ::: {.reporte}
-> En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue `r pct(p_m)` en mujeres y `r pct(p_h)` en hombres; la razón de prevalencias fue `r fmt(rp[1])` (IC 95&nbsp;%: `r fmt(rp[2])` a `r fmt(rp[3])`). Las estimaciones consideraron el diseño muestral complejo de la encuesta.
+> En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue `r pct(p_m)` en mujeres y `r pct(p_h)` en hombres; la razón de prevalencias fue `r fmt(rp[1])` (IC 95%: `r fmt(rp[2])` a `r fmt(rp[3])`). Las estimaciones consideraron el diseño muestral complejo de la encuesta.
 :::
 
 En métodos, indica el modelo ("regresión de Poisson con enlace logarítmico y varianza basada en el diseño muestral") y la definición de cada variable.
@@ -477,7 +477,7 @@ Con estandarización marginal: `avg_comparisons(modelo, variables = "mujer", com
 
 ## Control de calidad
 
-Antes de confiar en un flujo de análisis con la ENDES, conviene reproducir una cifra oficial. El INEI reporta que en 2024 el 14,2&nbsp;% de las personas de 15 y más años tenía presión arterial alta según medición, excluyendo a las gestantes (*Perú: Enfermedades No Transmisibles y Transmisibles, 2024*, cuadro 1.1).
+Antes de confiar en un flujo de análisis con la ENDES, conviene reproducir una cifra oficial. El INEI reporta que en 2024 el 14,2% de las personas de 15 y más años tenía presión arterial alta según medición, excluyendo a las gestantes (*Perú: Enfermedades No Transmisibles y Transmisibles, 2024*, cuadro 1.1).
 
 ```{r}
 #| label: control
@@ -501,7 +501,7 @@ El primer bloque es la prevalencia de presión arterial alta en toda la poblaci�
 ctrl <- coef(svymean(~pa_alta, dis_pa)); ctrl_s <- coef(svyby(~pa_alta, ~mujer, dis_pa, svymean))
 ```
 
-El INEI publica 14,2&nbsp;% en total, 18,3&nbsp;% en hombres y 10,3&nbsp;% en mujeres. Nuestro flujo obtiene `r pct(ctrl)`, `r pct(ctrl_s[["Hombre"]])` y `r pct(ctrl_s[["Mujer"]])`. El total y los hombres coinciden; en mujeres hay una décima de diferencia. El cuadro oficial reporta 17 787 mujeres con medición y nuestra base tiene `r fmt(sum(!is.na(d$pa_alta) & !d$gestante & d$mujer == "Mujer"), 0)`, así que el INEI aplica algún criterio de exclusión adicional que no pudimos identificar en el informe.
+El INEI publica 14,2% en total, 18,3% en hombres y 10,3% en mujeres. Nuestro flujo obtiene `r pct(ctrl)`, `r pct(ctrl_s[["Hombre"]])` y `r pct(ctrl_s[["Mujer"]])`. El total y los hombres coinciden; en mujeres hay una décima de diferencia. El cuadro oficial reporta 17 787 mujeres con medición y nuestra base tiene `r fmt(sum(!is.na(d$pa_alta) & !d$gestante & d$mujer == "Mujer"), 0)`, así que el INEI aplica algún criterio de exclusión adicional que no pudimos identificar en el informe.
 
 ::: {.cta}
 **¿Tu tesis usa la ENDES u otra encuesta nacional?**
@@ -536,14 +536,14 @@ for (p in c("data.table", "survey", "ggplot2", "marginaleffects")) cat(p, as.cha
 # cifras que usa la imagen de la receta (se generan aquí para que coincidan con el texto)
 jsonlite::write_json(list(
   nivel = "plena", n = "1", t1 = "¿OR o razón de", t2 = "prevalencias?",
-  ind = "Estudio transversal con un desenlace frecuente (más del 10\u00a0%).",
+  ind = "Estudio transversal con un desenlace frecuente (más del 10%).",
   pos = "svyglm(..., family = quasipoisson)",
   hal = "Obesidad abdominal, mujeres vs. hombres",
   hal2 = "ENDES 2024, con el diseño muestral",
   rp = fmt(rp[1]), or = fmt(or[1]), or0 = fmt(or[1], 0), p_m = pct(p_m), p_h = pct(p_h),
-  pre = sprintf("Un OR de %s no significa «%s veces más frecuente».", fmt(or[1]), fmt(or[1], 0)),
+  pre = sprintf("Un OR de %s no significa \"%s veces más frecuente\".", fmt(or[1]), fmt(or[1], 0)),
   ficha = list(
-    usar = c("Estudio transversal con desenlace binario frecuente (más del 10\u00a0%).",
+    usar = c("Estudio transversal con desenlace binario frecuente (más del 10%).",
              "Encuesta con diseño muestral complejo: pesos, conglomerados y estratos (ENDES, ENAHO).",
              "Protocolo con regresión logística: reporta la RP por estandarización marginal."),
     codigo = paste(c(
@@ -559,10 +559,10 @@ jsonlite::write_json(list(
       '  comparison = "ratioavg", wts = "(weights)")'), collapse = "\n"),
     leer = c("svyby(): la columna del desenlace es la prevalencia en proporción; se, su error estándar con el diseño.",
              "svyglm(): exp(coef) es la RP; el IC usa la varianza del diseño.",
-             "avg_comparisons(): estimate es la RP estandarizada; conf.low y conf.high, su IC 95\u00a0%."),
-    hallazgo = sprintf("Obesidad abdominal, mujeres vs. hombres (ENDES 2024, con diseño): RP %s (IC 95\u00a0%%: %s a %s); OR %s. RP estandarizada desde la logística ajustada: %s.",
+             "avg_comparisons(): estimate es la RP estandarizada; conf.low y conf.high, su IC 95%."),
+    hallazgo = sprintf("Obesidad abdominal, mujeres vs. hombres (ENDES 2024, con diseño): RP %s (IC 95%%: %s a %s); OR %s. RP estandarizada desde la logística ajustada: %s.",
                        fmt(rp[1]), fmt(rp[2]), fmt(rp[3]), fmt(or[1]), fmt(rp_std$estimate)),
-    reporte = sprintf("En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue %s en mujeres y %s en hombres; la razón de prevalencias fue %s (IC 95\u00a0%%: %s a %s). Las estimaciones consideraron el diseño muestral complejo de la encuesta.",
+    reporte = sprintf("En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue %s en mujeres y %s en hombres; la razón de prevalencias fue %s (IC 95%%: %s a %s). Las estimaciones consideraron el diseño muestral complejo de la encuesta.",
                       pct(p_m), pct(p_h), fmt(rp[1]), fmt(rp[2]), fmt(rp[3])),
     evitar = c("Filtrar la base antes de svydesign(): usa subset() sobre el diseño.",
                "comparison = \"ratio\" en marginaleffects: promedia cocientes individuales.",
@@ -585,7 +585,7 @@ escribir_script <- function(qmd, salida, titulo) {
            "",
            "options(OutDec = \",\")",
            "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
-           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"\\u00a0%\")")
+           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"%\")")
   inicios <- grep("^```\\{r", x)
   for (i in inicios) {
     fin <- i + which(x[(i + 1):length(x)] == "```")[1]

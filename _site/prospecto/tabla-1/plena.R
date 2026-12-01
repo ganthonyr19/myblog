@@ -4,7 +4,7 @@
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), "\u00a0%")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 
 # ---- preparacion ----
 library(data.table)
@@ -98,7 +98,7 @@ tabla_1 <- tbl_svysummary(
   include = all_of(variables),
   label = etiquetas,
   statistic = list(all_continuous() ~ "{median} ({p25} – {p75})",
-                   all_categorical() ~ "{n_unweighted} ({p} %)"),
+                   all_categorical() ~ "{n_unweighted} ({p}%)"),
   digits = list(all_categorical() ~ c(0, 1)),
   missing_text = "Sin dato"
 ) |>
@@ -149,7 +149,7 @@ tabla_2$Característica <- vapply(tabla_2$Característica, function(v) {
   if (any(i)) as.character(etiquetas[[which(i)]][[3]]) else v
 }, character(1))
 tabla_2$Característica[duplicated(tabla_2$Característica)] <- ""
-names(tabla_2)[3:4] <- c("n sin ponderar", "Prevalencia (IC 95 %)")
+names(tabla_2)[3:4] <- c("n sin ponderar", "Prevalencia (IC 95%)")
 gt::gt(tabla_2)
 
 # ---- word ----

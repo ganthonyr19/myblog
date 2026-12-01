@@ -432,7 +432,7 @@ window.Quarto = {
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -568,7 +568,7 @@ window.Quarto = {
 <li>¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?</li>
 <li>¿Unes dos bases de datos en R sin ayuda?</li>
 </ol>
-<p>Si respondiste «sí» a las tres, sigue con la <a href="../../prospecto/or-vs-rp/plena.html">dosis plena</a>. Si alguna fue «no», empieza por la <a href="../../prospecto/or-vs-rp/inicial.html">dosis inicial</a>.</p>
+<p>Si respondiste “sí” a las tres, sigue con la <a href="../../prospecto/or-vs-rp/plena.html">dosis plena</a>. Si alguna fue “no”, empieza por la <a href="../../prospecto/or-vs-rp/inicial.html">dosis inicial</a>.</p>
 </div>
 </div>
 <div class="callout callout-style-simple callout-important no-icon">
@@ -614,7 +614,7 @@ window.Quarto = {
 </div>
 <section id="indicación" class="level2">
 <h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
-<p>Estás analizando un <a href="../../prospecto/diccionario.html#estudio-transversal" class="dic">estudio transversal</a> con un desenlace <strong>binario</strong> (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10&nbsp;%), la medida que responde directamente a tu pregunta es la <strong><a href="../../prospecto/diccionario.html#razon-de-prevalencias" class="dic">razón de prevalencias</a> (RP)</strong>, no el <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> (OR).</p>
+<p>Estás analizando un <a href="../../prospecto/diccionario.html#estudio-transversal" class="dic">estudio transversal</a> con un desenlace <strong>binario</strong> (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10%), la medida que responde directamente a tu pregunta es la <strong><a href="../../prospecto/diccionario.html#razon-de-prevalencias" class="dic">razón de prevalencias</a> (RP)</strong>, no el <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> (OR).</p>
 </section>
 <section id="composición" class="level2">
 <h2 class="anchored" data-anchor-id="composición">Composición</h2>
@@ -662,7 +662,7 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="fu">aes</span>(<span class="at">yintercept =</span> rp, <span class="at">colour =</span> <span class="fu">factor</span>(rp)), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"Prevalencia en no expuestos (P0)"</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">suffix =</span> <span class="st">"\u00a0%"</span>)) <span class="sc">+</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">suffix =</span> <span class="st">"%"</span>)) <span class="sc">+</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Odds ratio"</span>, <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="st">"Razón de prevalencias"</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#4FC3C8"</span>, <span class="st">"#7FB2F0"</span>, <span class="st">"#E5636F"</span>)) <span class="sc">+</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
@@ -681,7 +681,7 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 </div>
 </div>
 </div>
-<p>Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20&nbsp;% en no expuestos, el OR ya es 6,0.</p>
+<p>Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20% en no expuestos, el OR ya es 6,0.</p>
 </section>
 <section id="posología" class="level2">
 <h2 class="anchored" data-anchor-id="posología">Posología</h2>
@@ -831,11 +831,11 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 </div>
 <div class="leer">
 <ul>
-<li><strong><code>obes_abd</code></strong> es la prevalencia como proporción: el promedio de una variable 0/1 es la proporción de unos. 0,6195 equivale a 62,0&nbsp;%.</li>
-<li><strong><code>se</code></strong> es su error estándar, calculado con el diseño. Multiplicado por 1,96 da el margen del intervalo de confianza del 95&nbsp;%.</li>
+<li><strong><code>obes_abd</code></strong> es la prevalencia como proporción: el promedio de una variable 0/1 es la proporción de unos. 0,6195 equivale a 62,0%.</li>
+<li><strong><code>se</code></strong> es su error estándar, calculado con el diseño. Multiplicado por 1,96 da el margen del intervalo de confianza del 95%.</li>
 </ul>
 </div>
-<p>La prevalencia de obesidad abdominal es 62,0&nbsp;% en mujeres y 20,3&nbsp;% en hombres (n = 30&nbsp;493).</p>
+<p>La prevalencia de obesidad abdominal es 62,0% en mujeres y 20,3% en hombres (n = 30&nbsp;493).</p>
 </section>
 <section id="paso-6.-estima-la-razón-de-prevalencias" class="level3">
 <h3 class="anchored" data-anchor-id="paso-6.-estima-la-razón-de-prevalencias">Paso 6. Estima la razón de prevalencias</h3>
@@ -856,7 +856,7 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 </div>
 <div class="leer">
 <ul>
-<li><strong><code>RP</code></strong> es la razón de prevalencias: 3,05. Los otros dos números son los límites del intervalo de confianza del 95&nbsp;%.</li>
+<li><strong><code>RP</code></strong> es la razón de prevalencias: 3,05. Los otros dos números son los límites del intervalo de confianza del 95%.</li>
 <li>Se toma la fila <code>mujerMujer</code>: el efecto de ser mujer frente a la categoría de referencia, que es el primer nivel del factor (<code>Hombre</code>).</li>
 <li>Los coeficientes del modelo están en escala logarítmica; <code>exp()</code> los convierte en razones.</li>
 <li>El intervalo no incluye el 1, así que los datos no son compatibles con la ausencia de asociación.</li>
@@ -913,19 +913,19 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <tbody>
 <tr class="odd">
 <td>Prevalencia en mujeres</td>
-<td>62,0&nbsp;%</td>
+<td>62,0%</td>
 </tr>
 <tr class="even">
 <td>Prevalencia en hombres</td>
-<td>20,3&nbsp;%</td>
+<td>20,3%</td>
 </tr>
 <tr class="odd">
 <td><strong>Razón de prevalencias</strong></td>
-<td><strong>3,05 (IC 95&nbsp;%: 2,86 a 3,24)</strong></td>
+<td><strong>3,05 (IC 95%: 2,86 a 3,24)</strong></td>
 </tr>
 <tr class="even">
 <td>Odds ratio</td>
-<td>6,38 (IC 95&nbsp;%: 5,83 a 6,98)</td>
+<td>6,38 (IC 95%: 5,83 a 6,98)</td>
 </tr>
 </tbody>
 </table>
@@ -945,19 +945,19 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">RP =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>, ])),</span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">OR =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_or_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_or_aj)[<span class="st">"mujerMujer"</span>, ]))</span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(ajustados) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Estimación"</span>, <span class="st">"IC 2,5 %"</span>, <span class="st">"IC 97,5 %"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(ajustados) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Estimación"</span>, <span class="st">"IC 2,5%"</span>, <span class="st">"IC 97,5%"</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ajustados, <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;    Estimación IC 2,5 % IC 97,5 %
-#&gt; RP       2,98     2,81      3,17
-#&gt; OR       7,61     6,91      8,38</code></pre>
+<pre><code>#&gt;    Estimación IC 2,5% IC 97,5%
+#&gt; RP       2,98    2,81     3,17
+#&gt; OR       7,61    6,91     8,38</code></pre>
 </div>
 </details>
 </div>
 <div class="leer">
-<p>Cada fila es la medida ajustada por edad y área, con su intervalo de confianza. Compárala con la cruda: la RP pasa de 3,05 a 2,98 y el OR de 6,38 a 7,61. La RP cambió menos de 10&nbsp;%: la edad y el área casi no confunden esta asociación.</p>
+<p>Cada fila es la medida ajustada por edad y área, con su intervalo de confianza. Compárala con la cruda: la RP pasa de 3,05 a 2,98 y el OR de 6,38 a 7,61. La RP cambió menos de 10%: la edad y el área casi no confunden esta asociación.</p>
 </div>
 <p>La brecha no desaparece con el ajuste (RP ajustada 2,98; OR ajustado 7,61): depende de que el desenlace sea frecuente, no de la confusión.</p>
 <p><strong>Con el diseño muestral.</strong> Los pesos cambian la estimación puntual; los conglomerados y estratos, su precisión:</p>
@@ -989,7 +989,7 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="leer">
 <p>Son tres resultados seguidos. La tabla muestra la prevalencia <strong>sin pesos</strong> en cada sexo; el número que le sigue es la RP sin pesos; el último par compara el error estándar del coeficiente con el diseño completo y solo con pesos.</p>
 </div>
-<p>Sin pesos, las prevalencias bajan a 58,7&nbsp;% en mujeres y 17,0&nbsp;% en hombres, y la RP sube a 3,44 (es la cifra que obtiene la <a href="../../prospecto/or-vs-rp/inicial.html">dosis inicial</a>), porque la muestra no reproduce la composición de la población. En este desenlace, ignorar los conglomerados y estratos cambia poco el error estándar (0,0318 frente a 0,0313). En desenlaces más agrupados geográficamente la diferencia puede ser mucho mayor, y no se sabe de antemano: por eso se declara siempre el diseño completo.</p>
+<p>Sin pesos, las prevalencias bajan a 58,7% en mujeres y 17,0% en hombres, y la RP sube a 3,44 (es la cifra que obtiene la <a href="../../prospecto/or-vs-rp/inicial.html">dosis inicial</a>), porque la muestra no reproduce la composición de la población. En este desenlace, ignorar los conglomerados y estratos cambia poco el error estándar (0,0318 frente a 0,0313). En desenlaces más agrupados geográficamente la diferencia puede ser mucho mayor, y no se sabe de antemano: por eso se declara siempre el diseño completo.</p>
 <p><strong>Con la regresión logística.</strong> Si tu protocolo exige un modelo logístico, igual puedes reportar una RP ajustada: predice la probabilidad del desenlace para toda la población como si todos fueran mujeres y luego como si todos fueran hombres, y divide los promedios ponderados. Es la <strong><a href="../../prospecto/diccionario.html#estandarizacion-marginal" class="dic">estandarización marginal</a></strong>. A mano:</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
@@ -1028,9 +1028,9 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 </details>
 </div>
 <div class="leer">
-<p><code>contrast</code> indica qué se divide entre qué (<code>mean(Mujer) / mean(Hombre)</code>), <code>estimate</code> es la RP y <code>conf.low</code> y <code>conf.high</code> son los límites del intervalo de confianza del 95&nbsp;%.</p>
+<p><code>contrast</code> indica qué se divide entre qué (<code>mean(Mujer) / mean(Hombre)</code>), <code>estimate</code> es la RP y <code>conf.low</code> y <code>conf.high</code> son los límites del intervalo de confianza del 95%.</p>
 </div>
-<p>La RP estandarizada, 2,97 (IC 95&nbsp;%: 2,80 a 3,15), coincide con la del modelo de Poisson ajustado (2,98). El modelo es logístico, pero la medida que se reporta es una razón de prevalencias.</p>
+<p>La RP estandarizada, 2,97 (IC 95%: 2,80 a 3,15), coincide con la del modelo de Poisson ajustado (2,98). El modelo es logístico, pero la medida que se reporta es una razón de prevalencias.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1075,7 +1075,7 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <li><strong>Reportar el OR de la logística como si fuera RP.</strong> Si usas un modelo logístico, convierte el resultado con estandarización marginal.</li>
 <li><strong>Ignorar el diseño de la ENDES.</strong> Sin pesos, las prevalencias describen la muestra y no la población; sin conglomerados ni estratos, los intervalos de confianza son incorrectos.</li>
 <li><strong>Filtrar la base antes de declarar el diseño.</strong> Usa <code>subset()</code> sobre el objeto <code>svydesign</code>.</li>
-<li><strong>Desenlace raro.</strong> Si la prevalencia es baja (menos de 10&nbsp;%), el OR y la RP casi coinciden y la logística es aceptable.</li>
+<li><strong>Desenlace raro.</strong> Si la prevalencia es baja (menos de 10%), el OR y la RP casi coinciden y la logística es aceptable.</li>
 </ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1095,7 +1095,7 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue 62,0&nbsp;% en mujeres y 20,3&nbsp;% en hombres; la razón de prevalencias fue 3,05 (IC 95&nbsp;%: 2,86 a 3,24). Las estimaciones consideraron el diseño muestral complejo de la encuesta.</p>
+<p>En la población peruana de 15 y más años (ENDES 2024), la prevalencia de obesidad abdominal fue 62,0% en mujeres y 20,3% en hombres; la razón de prevalencias fue 3,05 (IC 95%: 2,86 a 3,24). Las estimaciones consideraron el diseño muestral complejo de la encuesta.</p>
 </blockquote>
 </div>
 <p>En métodos, indica el modelo (“regresión de Poisson con enlace logarítmico y varianza basada en el diseño muestral”) y la definición de cada variable.</p>
@@ -1134,7 +1134,7 @@ Ver respuesta
 </section>
 <section id="control-de-calidad" class="level2">
 <h2 class="anchored" data-anchor-id="control-de-calidad">Control de calidad</h2>
-<p>Antes de confiar en un flujo de análisis con la ENDES, conviene reproducir una cifra oficial. El INEI reporta que en 2024 el 14,2&nbsp;% de las personas de 15 y más años tenía presión arterial alta según medición, excluyendo a las gestantes (<em>Perú: Enfermedades No Transmisibles y Transmisibles, 2024</em>, cuadro 1.1).</p>
+<p>Antes de confiar en un flujo de análisis con la ENDES, conviene reproducir una cifra oficial. El INEI reporta que en 2024 el 14,2% de las personas de 15 y más años tenía presión arterial alta según medición, excluyendo a las gestantes (<em>Perú: Enfermedades No Transmisibles y Transmisibles, 2024</em>, cuadro 1.1).</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -1160,7 +1160,7 @@ Ver respuesta
 <div class="leer">
 <p>El primer bloque es la prevalencia de presión arterial alta en toda la población (columna <code>mean</code>) y el segundo, por sexo (columna <code>pa_alta</code>). Las dos están en proporciones: multiplica por 100 para compararlas con el informe del INEI.</p>
 </div>
-<p>El INEI publica 14,2&nbsp;% en total, 18,3&nbsp;% en hombres y 10,3&nbsp;% en mujeres. Nuestro flujo obtiene 14,2&nbsp;%, 18,3&nbsp;% y 10,2&nbsp;%. El total y los hombres coinciden; en mujeres hay una décima de diferencia. El cuadro oficial reporta 17 787 mujeres con medición y nuestra base tiene 17&nbsp;799, así que el INEI aplica algún criterio de exclusión adicional que no pudimos identificar en el informe.</p>
+<p>El INEI publica 14,2% en total, 18,3% en hombres y 10,3% en mujeres. Nuestro flujo obtiene 14,2%, 18,3% y 10,2%. El total y los hombres coinciden; en mujeres hay una décima de diferencia. El cuadro oficial reporta 17 787 mujeres con medición y nuestra base tiene 17&nbsp;799, así que el INEI aplica algún criterio de exclusión adicional que no pudimos identificar en el informe.</p>
 <div class="cta">
 <p><strong>¿Tu tesis usa la ENDES u otra encuesta nacional?</strong></p>
 <p>Te ayudo a declarar el diseño muestral, correr el análisis en R y redactar los resultados.</p>
@@ -1198,7 +1198,7 @@ Ver respuesta
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -1282,7 +1282,7 @@ Ver respuesta
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -1298,7 +1298,60 @@ Ver respuesta
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+})();
+</script>
+<script>
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1788,17 +1841,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 <script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

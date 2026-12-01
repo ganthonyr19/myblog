@@ -230,6 +230,8 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 ## Estilo: % pegado y comillas rectas (1/12/2026)
 
 - Se pasó todo el sitio a "15%" (sin espacio) y a comillas "" (sin «»): entradas publicadas y borradores de casos, vademécum, diseños, blog, diccionario, calculadora, triaje y el PDF del mapa.
-- Pendiente aparte: Prospecto R (tabla-1 y or-vs-rp, con sus recetas, fichas PDF y scripts .R). Sus páginas usan freeze: cualquier cambio obliga a volver a ejecutar con los datos de la ENDES 2024.
+- Prospecto R (tabla-1 y or-vs-rp) también, el mismo día: se volvió a ejecutar con los CSV de la ENDES 2024 de la carpeta de Anthony (enlazados en `prospecto/*/ENDES/2024`, que está en .gitignore). Las cifras salieron idénticas. Recetas PNG y fichas PDF regeneradas con `render.js`.
+- Para volver a ejecutar Prospecto R aquí hacen falta las versiones con que se hizo: gtsummary 2.6.1, gt 1.3.0, flextable 0.10.1, epiR 2.0.99 (desde el archivo de CRAN; cloud.r-project.org está permitido en la configuración de Anthony), además de broom ≥ 1.0.8 (sin él, `add_p()` deja los valores p vacíos sin dar error) y survey 4.5.
+- Las tablas de texto de Prospecto R se deslizan dentro de su recuadro en celulares (antes ensanchaban la página unos píxeles).
 - No se tocó `about.qmd` (se renderiza en la computadora de Anthony) ni `colaboraciones/sia/` (reportes externos).
 - En la web, Pandoc muestra las comillas "" como comillas tipográficas “ ”, igual que en las entradas anteriores.

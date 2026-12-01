@@ -26,7 +26,7 @@ execute:
 #| include: false
 options(OutDec = ",")
 knitr::opts_chunk$set(comment = "#>", fig.align = "center", results = "hold")
-# cada resultado de R va en un bloque plegable «Mira el resultado»
+# cada resultado de R va en un bloque plegable "Mira el resultado"
 knitr::knit_hooks$set(output = local({
   salida <- knitr::knit_hooks$get("output")
   function(x, options) paste0(
@@ -36,7 +36,7 @@ knitr::knit_hooks$set(output = local({
 }))
 # formato de números para el texto: siempre con coma decimal
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), " %")  # espacio que no se separa
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
 ![](receta_inicial.png){fig-alt="Receta del Prospecto R n.º 1, dosis inicial, con la indicación, la posología, el hallazgo y la precaución" width="440" fig-align="center"}
@@ -54,7 +54,7 @@ Cada tema de Prospecto R viene en dos niveles. La **dosis inicial** tiene lo ind
 2. ¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?
 3. ¿Unes dos bases de datos en R sin ayuda?
 
-Si respondiste «sí» a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue «no», empieza por la [dosis inicial](inicial.qmd).
+Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue "no", empieza por la [dosis inicial](inicial.qmd).
 :::
 
 ::: {.callout-important appearance="simple" icon=false}
@@ -76,7 +76,7 @@ Si respondiste «sí» a las tres, sigue con la [dosis plena](plena.qmd). Si alg
 
 ## Indicación
 
-Estás analizando un [estudio transversal](../diccionario.qmd#estudio-transversal){.dic} con un desenlace **binario** (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10&nbsp;%), la medida que responde directamente a tu pregunta es la **[razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP)**, no el [odds ratio](../diccionario.qmd#odds-ratio){.dic} (OR).
+Estás analizando un [estudio transversal](../diccionario.qmd#estudio-transversal){.dic} con un desenlace **binario** (sí/no) y quieres cuantificar su asociación con una exposición. Si el desenlace es frecuente (como regla práctica, más del 10%), la medida que responde directamente a tu pregunta es la **[razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP)**, no el [odds ratio](../diccionario.qmd#odds-ratio){.dic} (OR).
 
 ## Composición
 
@@ -112,14 +112,14 @@ ggplot(teoria, aes(p0, or, colour = factor(rp))) +
   geom_hline(aes(yintercept = rp, colour = factor(rp)), linetype = "dashed") +
   geom_line(linewidth = 1) +
   scale_x_continuous("Prevalencia en no expuestos (P0)",
-                     labels = scales::label_percent(decimal.mark = ",", suffix = " %")) +
+                     labels = scales::label_percent(decimal.mark = ",", suffix = "%")) +
   scale_y_continuous("Odds ratio", labels = scales::label_number(decimal.mark = ",")) +
   scale_colour_manual("Razón de prevalencias", values = c("#4FC3C8", "#7FB2F0", "#E5636F")) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")
 ```
 
-Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20&nbsp;% en no expuestos, el OR ya es `r fmt(with(subset(teoria, rp == 3 & abs(p0 - 0.20) < 1e-9), or), 1)`.
+Las líneas punteadas marcan la RP real. Con una RP de 3 y una prevalencia de 20% en no expuestos, el OR ya es `r fmt(with(subset(teoria, rp == 3 & abs(p0 - 0.20) < 1e-9), or), 1)`.
 
 ## Posología
 
@@ -234,7 +234,7 @@ or <- unlist(res$massoc.summary[res$massoc.summary$var == "Prev odds ratio", c("
 
 ::: {.leer}
 - **`var`** dice qué medida es: con `method = "cross.sectional"`, `epiR` llama *Prev risk ratio* a la RP y *Prev odds ratio* al OR.
-- **`est`** es la estimación; **`lower`** y **`upper`**, los límites del intervalo de confianza del 95&nbsp;%.
+- **`est`** es la estimación; **`lower`** y **`upper`**, los límites del intervalo de confianza del 95%.
 - Si el intervalo no incluye el 1, los datos no son compatibles con la ausencia de asociación. Aquí la RP va de `r fmt(rp[2])` a `r fmt(rp[3])`.
 :::
 
@@ -254,7 +254,7 @@ exp(cbind(RP = coef(m_rp), ic_rp))["sexoMujer", ]
 ```
 
 ::: {.leer}
-- **`RP`** es la razón de prevalencias y los otros dos números, su intervalo de confianza del 95&nbsp;%.
+- **`RP`** es la razón de prevalencias y los otros dos números, su intervalo de confianza del 95%.
 - Se toma la fila `sexoMujer`: el efecto de ser mujer frente a la categoría de referencia, el primer nivel del factor (`Hombre`).
 - `exp()` convierte los coeficientes del modelo, que están en escala logarítmica, en razones.
 :::
@@ -270,7 +270,7 @@ rp_aj
 ```
 
 ::: {.leer}
-Se lee igual que el anterior, pero ahora la RP compara mujeres y hombres **de la misma edad**. Pasó de `r fmt(rp[1])` a `r fmt(rp_aj[1])`. `r if (abs(rp_aj[1] / rp[1] - 1) < 0.10) 'Cambió menos de 10 %, un criterio práctico habitual: la edad casi no confunde esta asociación.' else 'Cambió más de 10 %, un criterio práctico habitual: la edad confunde esta asociación y conviene reportar la RP ajustada.'`
+Se lee igual que el anterior, pero ahora la RP compara mujeres y hombres **de la misma edad**. Pasó de `r fmt(rp[1])` a `r fmt(rp_aj[1])`. `r if (abs(rp_aj[1] / rp[1] - 1) < 0.10) 'Cambió menos de 10%, un criterio práctico habitual: la edad casi no confunde esta asociación.' else 'Cambió más de 10%, un criterio práctico habitual: la edad confunde esta asociación y conviene reportar la RP ajustada.'`
 :::
 
 Si en cambio usaras la [regresión logística](../diccionario.qmd#regresion-logistica){.dic}, obtendrías el OR:
@@ -290,7 +290,7 @@ El mismo formato, pero el primer número es un OR: `r fmt(or[1])`, igual al de `
 ```{r}
 #| label: resultado-texto
 #| include: false
-ic <- function(x) sprintf("%s (IC 95 %%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+ic <- function(x) sprintf("%s (IC 95%%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))
 ```
 
 | Medida | Estimación |
@@ -308,7 +308,7 @@ La RP dice que, en la muestra, la obesidad abdominal es `r fmt(rp[1])` veces má
 - **Leer el OR como una razón de prevalencias.** Es el error más frecuente. Un OR de `r fmt(or[1])` no significa "`r fmt(or[1], 0)` veces más frecuente".
 - **Usar la regresión logística por costumbre.** En un estudio transversal con desenlace frecuente, usa la regresión de Poisson con varianza robusta.
 - **Olvidar la varianza robusta.** Sin `vcovHC()`, el modelo de Poisson da la misma RP pero con intervalos demasiado anchos.
-- **Desenlace raro.** Si la prevalencia es baja (menos de 10&nbsp;%), el OR y la RP casi coinciden y la logística es aceptable.
+- **Desenlace raro.** Si la prevalencia es baja (menos de 10%), el OR y la RP casi coinciden y la logística es aceptable.
 
 ## Cómo reportarlo
 
@@ -322,7 +322,7 @@ Si tus datos vienen de un hospital o de una muestra simple, este análisis es el
 
 ::: {.autoeval}
 ::: {.pregunta}
-**1.** En un estudio transversal, la anemia está presente en el 40&nbsp;% de los expuestos y en el 20&nbsp;% de los no expuestos. ¿Cuánto valen la RP y el OR?
+**1.** En un estudio transversal, la anemia está presente en el 40% de los expuestos y en el 20% de los no expuestos. ¿Cuánto valen la RP y el OR?
 
 <details><summary>Ver respuesta</summary>
 
@@ -332,7 +332,7 @@ RP = 0,40 / 0,20 = `r fmt(0.40 / 0.20, 1)`. OR = (0,40 / 0,60) / (0,20 / 0,80) =
 :::
 
 ::: {.pregunta}
-**2.** Tu regresión logística da un OR de 2,5 para un desenlace con una prevalencia del 35&nbsp;%. ¿Puedes escribir "es 2,5 veces más frecuente"?
+**2.** Tu regresión logística da un OR de 2,5 para un desenlace con una prevalencia del 35%. ¿Puedes escribir "es 2,5 veces más frecuente"?
 
 <details><summary>Ver respuesta</summary>
 
@@ -405,30 +405,30 @@ for (p in c("data.table", "epiR", "sandwich", "lmtest", "ggplot2")) cat(p, as.ch
 #| include: false
 jsonlite::write_json(list(
   nivel = "inicial", n = "1", t1 = "¿OR o razón de", t2 = "prevalencias?",
-  ind = "Estudio transversal con un desenlace frecuente (más del 10 %).",
+  ind = "Estudio transversal con un desenlace frecuente (más del 10%).",
   pos = "glm(..., family = poisson) + vcovHC()",
   hal = "Obesidad abdominal, mujeres vs. hombres",
   hal2 = "Muestra de la ENDES 2024, sin diseño muestral",
   rp = fmt(rp[1]), or = fmt(or[1]), or0 = fmt(or[1], 0), p_m = pct(p1), p_h = pct(p0),
-  pre = sprintf("Un OR de %s no significa «%s veces más frecuente».", fmt(or[1]), fmt(or[1], 0)),
+  pre = sprintf("Un OR de %s no significa \"%s veces más frecuente\".", fmt(or[1]), fmt(or[1], 0)),
   ficha = list(
-    usar = c("Estudio transversal.", "Desenlace binario (sí/no) y frecuente: más del 10\u00a0%.",
+    usar = c("Estudio transversal.", "Desenlace binario (sí/no) y frecuente: más del 10%.",
              "Datos sin diseño muestral complejo (hospital, muestra simple)."),
     codigo = paste(c(
       'library(epiR); library(sandwich); library(lmtest)',
-      'epi.2by2(tab, method = "cross.sectional")   # RP y OR con IC 95 %',
+      'epi.2by2(tab, method = "cross.sectional")   # RP y OR con IC 95%',
       'm <- glm(desenlace ~ exposicion + edad, data = d,',
       '         family = poisson(link = "log"))',
       'exp(cbind(RP = coef(m),',
       '          coefci(m, vcov. = vcovHC(m, type = "HC0"))))'), collapse = "\n"),
     leer = c("RP: cuántas veces más frecuente es el desenlace en los expuestos.",
-             "Si el IC 95\u00a0% no incluye el 1, los datos no son compatibles con la ausencia de asociación.",
-             "El OR se parece a la RP solo si el desenlace es raro (menos del 10\u00a0%)."),
+             "Si el IC 95% no incluye el 1, los datos no son compatibles con la ausencia de asociación.",
+             "El OR se parece a la RP solo si el desenlace es raro (menos del 10%)."),
     hallazgo = sprintf("Obesidad abdominal, mujeres vs. hombres (muestra de la ENDES 2024, n = %s): RP %s; OR %s.",
                        fmt(nrow(dc), 0), ic(rp), fmt(or[1])),
     reporte = sprintf("En la muestra de la ENDES 2024 (n = %s personas de 15 y más años), la prevalencia de obesidad abdominal fue %s en mujeres y %s en hombres; la razón de prevalencias fue %s, estimada con regresión de Poisson con varianza robusta.",
                       fmt(nrow(dc), 0), pct(p1), pct(p0), ic(rp)),
-    evitar = c("Leer el OR como «veces más frecuente».",
+    evitar = c("Leer el OR como \"veces más frecuente\".",
                "Usar Poisson sin varianza robusta: los intervalos salen demasiado anchos.",
                "Analizar una encuesta compleja sin su diseño: ver la dosis plena.")
   )
@@ -448,7 +448,7 @@ escribir_script <- function(qmd, salida, titulo) {
            "",
            "options(OutDec = \",\")",
            "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
-           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"\\u00a0%\")")
+           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"%\")")
   inicios <- grep("^```\\{r", x)
   for (i in inicios) {
     fin <- i + which(x[(i + 1):length(x)] == "```")[1]

@@ -4,7 +4,7 @@
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), "\u00a0%")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 
 # ---- preparacion ----
 library(data.table)
@@ -86,7 +86,7 @@ tabla_1 <- tbl_summary(
     fuma ~ "Fuma actualmente", alcohol ~ "Consumió alcohol en los últimos 30 días",
     diabetes ~ "Diabetes diagnosticada"
   ),
-  statistic = list(all_categorical() ~ "{n} ({p} %)"),
+  statistic = list(all_categorical() ~ "{n} ({p}%)"),
   digits = list(all_categorical() ~ c(0, 1)),
   missing_text = "Sin dato"
 ) |>

@@ -1,7 +1,7 @@
 // Uso: node render.js ../<entrega>/receta_<nivel>.json [--solo-ficha]
 // Crea junto al JSON: receta_<nivel>.png (1080 × 1350), receta_<nivel>_web.png (1200 × 630)
 // y ficha_<nivel>.pdf (A4, una página). Con --solo-ficha, solo rehace el PDF.
-// Se detiene si el JSON trae texto dañado tipo «<U+00E9>»: eso pasa cuando R escribió el JSON
+// Se detiene si el JSON trae texto dañado tipo "<U+00E9>": eso pasa cuando R escribió el JSON
 // sin una configuración regional UTF-8 (p. ej., LANG=C). Compila con LANG=C.UTF-8 y vuelve a intentar.
 const { chromium } = require('playwright');
 const path = require('path');
