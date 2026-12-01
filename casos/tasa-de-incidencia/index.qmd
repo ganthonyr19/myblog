@@ -17,17 +17,17 @@ El iPrEx evaluó si tomar a diario una combinación de antirretrovirales (emtric
 
 Los participantes no ingresaron todos el mismo día ni fueron seguidos el mismo tiempo: la mediana de seguimiento fue de 1,2 años, con un máximo de 2,8 años. En total se acumularon **3324 persona-años** de seguimiento.
 
-En el análisis principal hubo **100 infecciones**: 36 en el grupo tratado y 64 en el grupo placebo. Los autores reportaron una **reducción de la incidencia del 44 %** (IC 95 %: 15 a 63; p = 0,005).
+En el análisis principal hubo **100 infecciones**: 36 en el grupo tratado y 64 en el grupo placebo. Los autores reportaron una **reducción de la incidencia del 44%** (IC 95%: 15 a 63; p = 0,005).
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
 a) La tasa de incidencia global de VIH en el estudio fue de unas 3,0 infecciones por cada 100 persona-años.
 
-b) Como se infectaron 100 de 2499 participantes, el riesgo de infección fue del 4 % para todos, sin importar cuánto tiempo fue seguido cada uno.
+b) Como se infectaron 100 de 2499 participantes, el riesgo de infección fue del 4% para todos, sin importar cuánto tiempo fue seguido cada uno.
 
 c) Un persona-año corresponde siempre a una sola persona seguida durante un año completo.
 
-d) Una reducción del 44 % equivale a un cociente de 0,56 entre la tasa del grupo tratado y la del grupo placebo.
+d) Una reducción del 44% equivale a un cociente de 0,56 entre la tasa del grupo tratado y la del grupo placebo.
 
 ## Pase de visita
 
@@ -41,10 +41,10 @@ d) Una reducción del 44 % equivale a un cociente de 0,56 entre la tasa del grup
 :::
 
 ::: {.pregunta}
-**b) Como se infectaron 100 de 2499 participantes, el riesgo de infección fue del 4 % para todos, sin importar cuánto tiempo fue seguido cada uno.**
+**b) Como se infectaron 100 de 2499 participantes, el riesgo de infección fue del 4% para todos, sin importar cuánto tiempo fue seguido cada uno.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** El 4 % mezcla a participantes seguidos pocos meses con otros seguidos casi tres años. Un riesgo (incidencia acumulada) solo tiene sentido referido a un periodo concreto, igual para todos: «riesgo a 1 año», por ejemplo. Cuando el seguimiento varía entre participantes, la tasa por [persona-tiempo](../../prospecto/diccionario.qmd#persona-tiempo){.dic} o los métodos de supervivencia aprovechan el tiempo que aportó cada uno.
+**Falsa.** El 4% mezcla a participantes seguidos pocos meses con otros seguidos casi tres años. Un riesgo (incidencia acumulada) solo tiene sentido referido a un periodo concreto, igual para todos: "riesgo a 1 año", por ejemplo. Cuando el seguimiento varía entre participantes, la tasa por [persona-tiempo](../../prospecto/diccionario.qmd#persona-tiempo){.dic} o los métodos de supervivencia aprovechan el tiempo que aportó cada uno.
 </details>
 :::
 
@@ -57,7 +57,7 @@ d) Una reducción del 44 % equivale a un cociente de 0,56 entre la tasa del grup
 :::
 
 ::: {.pregunta}
-**d) Una reducción del 44 % equivale a un cociente de 0,56 entre la tasa del grupo tratado y la del grupo placebo.**
+**d) Una reducción del 44% equivale a un cociente de 0,56 entre la tasa del grupo tratado y la del grupo placebo.**
 
 <details><summary>Ver respuesta</summary>
 **Verdadera.** La eficacia es 1 menos el cociente de tasas (o de *hazards*): 1 − 0,56 = 0,44. Como los dos grupos tenían casi el mismo tamaño y un seguimiento parecido, el cociente se aproxima al de las infecciones, 36 / 64 = 0,56. Con datos individuales, el cálculo correcto usa el persona-tiempo exacto de cada grupo, mediante [regresión de Poisson](../../prospecto/diccionario.qmd#regresion-de-poisson){.dic} o de Cox.
@@ -80,7 +80,7 @@ Si tus participantes no fueron seguidos el mismo tiempo, no reportes un porcenta
 
 ```{r}
 #| echo: true
-# Tasa global con IC 95 % exacto (distribución de Poisson)
+# Tasa global con IC 95% exacto (distribución de Poisson)
 prueba <- poisson.test(x = 100, T = 3324)
 round(c(tasa_x100 = prueba$estimate * 100, prueba$conf.int * 100), 2)
 
@@ -89,13 +89,13 @@ round(c(cociente = 36 / 64, eficacia = 1 - 36 / 64), 2)
 ```
 
 ::: {.lee-salida}
-1. `tasa_x100.event rate` Es solo una etiqueta: R junta el nombre que le pusimos con el que trae el resultado. Las otras dos columnas, sin nombre, son los límites del IC 95 %.
+1. `tasa_x100.event rate` Es solo una etiqueta: R junta el nombre que le pusimos con el que trae el resultado. Las otras dos columnas, sin nombre, son los límites del IC 95%.
 2. `3.01` Es la tasa global: 3,01 infecciones por 100 persona-años.
-3. `2.45` Con `3.66`, forma el IC 95 % exacto de la tasa: de 2,45 a 3,66 por 100 persona-años.
+3. `2.45` Con `3.66`, forma el IC 95% exacto de la tasa: de 2,45 a 3,66 por 100 persona-años.
 4. `0.56` Es el cociente aproximado de tasas (36 ÷ 64), suponiendo que ambos grupos acumularon un persona-tiempo similar.
-5. `0.44` Es la reducción: 1 − 0,56 = 44 %, la misma que reportaron los autores.
+5. `0.44` Es la reducción: 1 − 0,56 = 44%, la misma que reportaron los autores.
 
-**En una frase:** la incidencia global fue de 3,01 por 100 persona-años (IC 95 %: 2,45 a 3,66), y la reducción aproximada de 44 % coincide con la reportada.
+**En una frase:** la incidencia global fue de 3,01 por 100 persona-años (IC 95%: 2,45 a 3,66), y la reducción aproximada de 44% coincide con la reportada.
 :::
 
 Con los datos individuales, la razón de tasas se estimaría con `glm(infeccion ~ grupo + offset(log(tiempo)), family = poisson)`.

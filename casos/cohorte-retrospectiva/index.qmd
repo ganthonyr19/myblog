@@ -17,7 +17,7 @@ Dinamarca registra, para cada persona, un número único que vincula sus vacunas
 
 Incluyó a **657 461 niños** nacidos en Dinamarca entre 1999 y 2010. Obtuvo el estado de vacunación del registro nacional de vacunas y los diagnósticos de autismo del registro psiquiátrico, y siguió a los niños hasta agosto de 2013. Se acumularon más de 5 millones de persona-años.
 
-Durante el seguimiento se diagnosticó autismo en **6517 niños**: 129,7 por cada 100 000 persona-años. Comparando a los vacunados con los no vacunados, el **HR ajustado fue de 0,93**, con un IC 95 % que incluía el 1.
+Durante el seguimiento se diagnosticó autismo en **6517 niños**: 129,7 por cada 100 000 persona-años. Comparando a los vacunados con los no vacunados, el **HR ajustado fue de 0,93**, con un IC 95% que incluía el 1.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -27,7 +27,7 @@ b) Como los datos vienen de registros que no se diseñaron para este estudio, su
 
 c) Como la vacunación se registró al aplicarse, independientemente de un diagnóstico posterior, se evita el sesgo de recuerdo que tendría un estudio que preguntara a los padres después del diagnóstico.
 
-d) Con un HR de 0,93 y un IC 95 % estrecho que incluye el 1, el estudio es compatible con la ausencia de efecto y hace muy improbable un aumento importante del riesgo.
+d) Con un HR de 0,93 y un IC 95% estrecho que incluye el 1, el estudio es compatible con la ausencia de efecto y hace muy improbable un aumento importante del riesgo.
 
 ## Pase de visita
 
@@ -57,10 +57,10 @@ d) Con un HR de 0,93 y un IC 95 % estrecho que incluye el 1, el estudio es compa
 :::
 
 ::: {.pregunta}
-**d) Con un HR de 0,93 y un IC 95 % estrecho que incluye el 1, el estudio es compatible con la ausencia de efecto y hace muy improbable un aumento importante del riesgo.**
+**d) Con un HR de 0,93 y un IC 95% estrecho que incluye el 1, el estudio es compatible con la ausencia de efecto y hace muy improbable un aumento importante del riesgo.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Que el IC incluya el 1 no basta para decir «no hay efecto» (caso n.º 2). Lo que permite concluirlo con confianza es que el intervalo es estrecho y su límite superior queda muy cerca de 1: descarta cualquier aumento importante del riesgo. Ese tipo de precisión solo se logra con muestras enormes, como las que permiten los registros.
+**Verdadera.** Que el IC incluya el 1 no basta para decir "no hay efecto" (caso n.º 2). Lo que permite concluirlo con confianza es que el intervalo es estrecho y su límite superior queda muy cerca de 1: descarta cualquier aumento importante del riesgo. Ese tipo de precisión solo se logra con muestras enormes, como las que permiten los registros.
 </details>
 :::
 :::
@@ -86,17 +86,17 @@ tasa  <- 129.7 / 100000          # por persona-año
 # Persona-años implícitos en la tasa reportada
 round(casos / tasa)
 
-# Tasa con IC 95 % exacto, por 100 000 persona-años
+# Tasa con IC 95% exacto, por 100 000 persona-años
 pt <- casos / tasa
 round(poisson.test(casos, pt)$conf.int * 100000, 1)
 ```
 
 ::: {.lee-salida}
 1. `5024672` Son los persona-años que implica la tasa reportada: 6517 casos ÷ 0,001297 casos por persona-año ≈ 5,02 millones de persona-años.
-2. `126.6 132.9` Es el IC 95 % exacto de la tasa, por 100 000 persona-años: de 126,6 a 132,9.
-3. `attr(,"conf.level")` No es un resultado: R recuerda que el intervalo es al 95 % (el `0.95` de la línea siguiente).
+2. `126.6 132.9` Es el IC 95% exacto de la tasa, por 100 000 persona-años: de 126,6 a 132,9.
+3. `attr(,"conf.level")` No es un resultado: R recuerda que el intervalo es al 95% (el `0.95` de la línea siguiente).
 
-**En una frase:** la tasa fue de 129,7 por 100 000 persona-años (IC 95 %: 126,6 a 132,9); con más de cinco millones de persona-años, la estimación es muy precisa.
+**En una frase:** la tasa fue de 129,7 por 100 000 persona-años (IC 95%: 126,6 a 132,9); con más de cinco millones de persona-años, la estimación es muy precisa.
 :::
 
 ## Para profundizar

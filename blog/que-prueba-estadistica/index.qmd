@@ -24,7 +24,7 @@ resources:
 
 [![](../../images/marcas/triaje.svg)<span><b>Consultorio estadístico</b><em>Módulo Triaje</em></span>](../../herramientas/index.qmd){.sello}
 
-En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta «¿qué prueba uso?» casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.
+En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta "¿qué prueba uso?" casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.
 
 ::: {.en-una-frase}
 La prueba no se elige por el tipo de variable: se elige por **lo que quieres responder**, y luego por cómo son tus datos.
@@ -65,7 +65,7 @@ Si hay [confusores](../../prospecto/diccionario.qmd#confusion){.dic}, una prueba
 
 ## Haz tu triaje
 
-Responde las preguntas. Al final obtienes una «receta» con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.
+Responde las preguntas. Al final obtienes una "receta" con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.
 
 ```{=html}
 <div id="triaje" class="triaje" aria-live="polite"><noscript>Activa JavaScript para usar el triaje. El mapa completo está en la siguiente sección.</noscript></div>
@@ -82,7 +82,7 @@ Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La colu
 <table class="mapa">
 <thead><tr><th>Quiero…</th><th>Desenlace</th><th>Grupos</th><th>Prueba</th><th>Alternativa</th></tr></thead>
 <tbody>
-<tr><th rowspan="2">Describir</th><td>Categórico</td><td>—</td><td>Frecuencias, % e IC 95 %</td><td>—</td></tr>
+<tr><th rowspan="2">Describir</th><td>Categórico</td><td>—</td><td>Frecuencias, % e IC 95%</td><td>—</td></tr>
 <tr><td>Numérico</td><td>—</td><td>Media (DE)</td><td>Mediana (RIC)</td></tr>
 <tr><th rowspan="9">Comparar</th><td rowspan="3">Categórico</td><td>Independientes</td><td>Chi cuadrado</td><td>Exacta de Fisher <small>(esperadas &lt; 5)</small></td></tr>
 <tr><td>Mismas personas, 2 veces</td><td>McNemar</td><td>—</td></tr>
@@ -109,7 +109,7 @@ Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La colu
 ::: {.mitos}
 <div class="mito"><div>
 <p class="et">Mito 1</p>
-<p>«Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables».</p>
+<p>"Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables".</p>
 </div><div>
 <p class="et">Realidad</p>
 <p>Con muestras grandes, Shapiro-Wilk rechaza la normalidad por desviaciones mínimas, y con muestras pequeñas casi nunca la rechaza. La prueba t es robusta con tamaños moderados (Lumley et al., 2002). Decide mirando el histograma, la presencia de valores extremos y el tamaño de cada grupo.</p>
@@ -117,15 +117,15 @@ Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La colu
 
 <div class="mito"><div>
 <p class="et">Mito 2</p>
-<p>«Si una celda de la tabla tiene menos de 5 personas, uso Fisher».</p>
+<p>"Si una celda de la tabla tiene menos de 5 personas, uso Fisher".</p>
 </div><div>
 <p class="et">Realidad</p>
-<p>El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20 % es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.</p>
+<p>El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20% es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.</p>
 </div></div>
 
 <div class="mito"><div>
 <p class="et">Mito 3</p>
-<p>«Si tengo tres grupos, hago tres pruebas t».</p>
+<p>"Si tengo tres grupos, hago tres pruebas t".</p>
 </div><div>
 <p class="et">Realidad</p>
 <p>Cada prueba adicional aumenta la probabilidad de un falso positivo. Con tres o más grupos se usa ANOVA o Kruskal-Wallis y, solo si resultan significativos, comparaciones múltiples con ajuste.</p>
@@ -133,18 +133,18 @@ Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La colu
 
 <div class="mito"><div>
 <p class="et">Mito 4</p>
-<p>«Un chi cuadrado por cada variable y ya tengo los factores asociados».</p>
+<p>"Un chi cuadrado por cada variable y ya tengo los factores asociados".</p>
 </div><div>
 <p class="et">Realidad</p>
-<p>El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de «factores asociados», necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.</p>
+<p>El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de "factores asociados", necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.</p>
 </div></div>
 
 <div class="mito"><div>
 <p class="et">Mito 5</p>
-<p>«p &lt; 0,05 significa que el efecto es importante».</p>
+<p>"p &lt; 0,05 significa que el efecto es importante".</p>
 </div><div>
 <p class="et">Realidad</p>
-<p>El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95 %.</p>
+<p>El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95%.</p>
 </div></div>
 :::
 
@@ -153,7 +153,7 @@ Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La colu
 En la sección de análisis de datos, cada prueba debe estar ligada a un objetivo. Por ejemplo:
 
 ::: {.reporte}
-> Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20 % de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95 %. El análisis se realizará en R.
+> Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20% de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95%. El análisis se realizará en R.
 :::
 
 Ajusta el párrafo a tus objetivos: si no vas a ajustar por confusores, retira la última parte; si tu estudio es de casos y controles, cambia la regresión de Poisson por la logística y la RP por el OR.
@@ -182,7 +182,7 @@ Chi cuadrado. El criterio de Cochran se basa en las frecuencias esperadas, no en
 :::
 
 ::: {.pregunta}
-Tu objetivo es «determinar los factores asociados a la anemia» en un estudio transversal con la ENDES, y la anemia es frecuente (30 %). ¿Qué análisis corresponde?
+Tu objetivo es "determinar los factores asociados a la anemia" en un estudio transversal con la ENDES, y la anemia es frecuente (30%). ¿Qué análisis corresponde?
 
 <details><summary>Ver respuesta</summary>
 Una regresión de Poisson con varianza robusta para estimar razones de prevalencias ajustadas, con el diseño muestral de la encuesta. Un chi cuadrado por variable no controla la confusión, y el OR de una regresión logística exageraría la asociación porque el desenlace es frecuente. Lo explica el [Prospecto R n.º 1](../../prospecto/or-vs-rp/inicial.qmd).

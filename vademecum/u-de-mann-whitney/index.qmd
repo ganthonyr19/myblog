@@ -30,7 +30,7 @@ Como trabaja con rangos, los valores extremos pesan menos que en la prueba t.
 
 ## Posología
 
-No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15 %.
+No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15%.
 
 ::: {.usa-calc}
 ![](../../images/marcas/muestra.svg)
@@ -41,12 +41,12 @@ Calcúlalo en el Consultorio estadístico: [tamaño de muestra para comparar dos
 ## Interacciones
 
 - **Prueba de normalidad como filtro automático.** Elegir Mann-Whitney solo porque Shapiro-Wilk dio p < 0,05 no es un buen criterio. Con muestras grandes, la prueba t de Welch suele funcionar bien aunque la variable no sea normal (Ruxton, 2006); la decisión depende también de qué quieres comparar.
-- **Medida del efecto.** El valor p no dice cuánto difieren los grupos. Con `wilcox.test(conf.int = TRUE)`, R estima la diferencia de Hodges-Lehmann con su IC 95 %: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.
+- **Medida del efecto.** El valor p no dice cuánto difieren los grupos. Con `wilcox.test(conf.int = TRUE)`, R estima la diferencia de Hodges-Lehmann con su IC 95%: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.
 - **Descripción coherente.** Si usas una prueba de rangos, describe a los grupos con [mediana y RIC](../../prospecto/diccionario.qmd#mediana-y-ric){.dic}, no con media y desviación estándar.
 
 ## Reacciones adversas frecuentes en las tesis
 
-- **Escribir «se compararon las medianas».** Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.
+- **Escribir "se compararon las medianas".** Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.
 - **Reportar media y desviación estándar junto a un p de Mann-Whitney.** La descripción y la prueba deben ir en el mismo lenguaje.
 - **Usarla con datos pareados.** Un diseño antes y después necesita la prueba de rangos con signo.
 
@@ -74,24 +74,24 @@ aggregate(bili ~ grupo, data = d, FUN = function(x) quantile(x, c(0.25, 0.5, 0.7
 
 ```{r}
 #| echo: true
-# Prueba y diferencia de Hodges-Lehmann con su IC 95 %
+# Prueba y diferencia de Hodges-Lehmann con su IC 95%
 wilcox.test(bili ~ grupo, data = d, exact = FALSE, conf.int = TRUE)
 ```
 
 ::: {.lee-salida}
-1. `Wilcoxon rank sum test with continuity correction` Es la prueba U de Mann-Whitney: R la llama «prueba de suma de rangos de Wilcoxon» (son la misma). Usa una aproximación con corrección de continuidad porque pedimos `exact = FALSE`, necesario cuando hay valores repetidos.
+1. `Wilcoxon rank sum test with continuity correction` Es la prueba U de Mann-Whitney: R la llama "prueba de suma de rangos de Wilcoxon" (son la misma). Usa una aproximación con corrección de continuidad porque pedimos `exact = FALSE`, necesario cuando hay valores repetidos.
 2. `W = 12007` Es el estadístico de la prueba (equivale a la U del primer grupo). Por sí solo no se interpreta y no suele reportarse.
 3. `p-value = 0.8422` p = 0,84: no hay evidencia de que la bilirrubina difiera entre los grupos.
-4. `-0.2000024  0.2000073` Es el IC 95 % de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.
-5. `-5.294983e-05` Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: `e-05` significa «× 10⁻⁵», es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.
+4. `-0.2000024  0.2000073` Es el IC 95% de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.
+5. `-5.294983e-05` Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: `e-05` significa "× 10⁻⁵", es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.
 
-**En una frase:** la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95 %: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).
+**En una frase:** la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95%: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).
 :::
 
 ## Cómo reportarlo
 
 ::: {.reporte}
-> La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95 %: −0,20 a 0,20).
+> La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95%: −0,20 a 0,20).
 :::
 
 ## Diagnóstico diferencial

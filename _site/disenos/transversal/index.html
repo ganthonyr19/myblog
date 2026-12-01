@@ -430,7 +430,7 @@ window.Quarto = {
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -600,9 +600,9 @@ window.Quarto = {
 </table>
 
 </div>
-<p>Con estos datos ilustrativos, la prevalencia es 90/300 = 30 % en los expuestos y 105/700 = 15 % en los no expuestos:</p>
+<p>Con estos datos ilustrativos, la prevalencia es 90/300 = 30% en los expuestos y 105/700 = 15% en los no expuestos:</p>
 <p><span class="math display">RP = \frac{a/(a+b)}{c/(c+d)} = \frac{0{,}30}{0{,}15} = 2{,}0 \qquad OR = \frac{a \times d}{b \times c} = \frac{90 \times 595}{210 \times 105} = 2{,}43</span></p>
-<p>El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> da 2,43 cuando el desenlace es «solo» el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0 % en mujeres y de 20,3 % en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10 %), se recomienda reportar la RP, estimada con <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">regresión de Poisson</a> con <a href="../../prospecto/diccionario.html#varianza-robusta" class="dic">varianza robusta</a> cuando hay que ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a> (Barros y Hirakata, 2003).</p>
+<p>El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> da 2,43 cuando el desenlace es “solo” el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0% en mujeres y de 20,3% en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10%), se recomienda reportar la RP, estimada con <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">regresión de Poisson</a> con <a href="../../prospecto/diccionario.html#varianza-robusta" class="dic">varianza robusta</a> cuando hay que ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a> (Barros y Hirakata, 2003).</p>
 <div class="usa-calc">
 <p><img src="../../images/marcas/prospecto.svg" class="img-fluid"></p>
 <p>El análisis completo, paso a paso en R y con datos reales de la ENDES, está en el <strong>Prospecto R n.º 1</strong>: <a href="../../prospecto/or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a></p>
@@ -647,10 +647,10 @@ window.Quarto = {
 <section id="errores-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
 <ol type="1">
-<li><strong>Llamarlo «casos y controles»</strong> porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.</li>
-<li><strong>Llamarlo «cohorte retrospectiva»</strong> cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.</li>
-<li><strong>Reportar el OR con un desenlace frecuente</strong> y leerlo como si fuera una RP: «los expuestos tienen 6 veces más obesidad».</li>
-<li><strong>Concluir causalidad.</strong> Escribe «se asoció con», no «causa» ni «es un factor de riesgo».</li>
+<li><strong>Llamarlo “casos y controles”</strong> porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.</li>
+<li><strong>Llamarlo “cohorte retrospectiva”</strong> cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.</li>
+<li><strong>Reportar el OR con un desenlace frecuente</strong> y leerlo como si fuera una RP: “los expuestos tienen 6 veces más obesidad”.</li>
+<li><strong>Concluir causalidad.</strong> Escribe “se asoció con”, no “causa” ni “es un factor de riesgo”.</li>
 <li><strong>Olvidar el diseño muestral</strong> cuando los datos son de una encuesta nacional.</li>
 </ol>
 </section>
@@ -664,7 +664,7 @@ window.Quarto = {
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95 %.</p>
+<p>Sigue la guía <strong>STROBE</strong> para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.</p>
 </section>
 <section id="autoevaluación" class="level2">
 <h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
@@ -679,7 +679,7 @@ Transversal analítico. Ambas variables corresponden al mismo periodo y no hay s
 </details>
 </div>
 <div class="pregunta">
-<p>La prevalencia de anemia es 40 % en un grupo y 20 % en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?</p>
+<p>La prevalencia de anemia es 40% en un grupo y 20% en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?</p>
 <details>
 <summary>
 Ver respuesta
@@ -717,7 +717,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -801,7 +801,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -817,7 +817,60 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+})();
+</script>
+<script>
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1306,17 +1359,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

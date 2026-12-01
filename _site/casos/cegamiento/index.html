@@ -526,7 +526,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#cegamiento" class="dic">cegamiento</a> no es «todo o nada»: puede aplicarse al paciente, a quien da el tratamiento, a quien evalúa el desenlace y a quien analiza los datos. Cuando no se puede cegar a uno, se ciega a los demás. Un evaluador independiente que no participó en la cirugía y no sabe qué técnica se usó es una solución frecuente.
+<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#cegamiento" class="dic">cegamiento</a> no es “todo o nada”: puede aplicarse al paciente, a quien da el tratamiento, a quien evalúa el desenlace y a quien analiza los datos. Cuando no se puede cegar a uno, se ciega a los demás. Un evaluador independiente que no participó en la cirugía y no sabe qué técnica se usó es una solución frecuente.
 </details>
 </div>
 <div class="pregunta">
@@ -549,7 +549,7 @@ Ver respuesta
 <section id="diagnóstico-diferencial" class="level2">
 <h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
 <ul>
-<li><strong>«Doble ciego».</strong> Es un término ambiguo: no dice quiénes fueron cegados. Reporta por separado si lo estaban los pacientes, los tratantes, los evaluadores y los analistas.</li>
+<li><strong>“Doble ciego”.</strong> Es un término ambiguo: no dice quiénes fueron cegados. Reporta por separado si lo estaban los pacientes, los tratantes, los evaluadores y los analistas.</li>
 <li><strong>Efecto placebo.</strong> Es lo que se busca controlar al cegar al paciente; el sesgo del evaluador se controla cegando a quien mide.</li>
 </ul>
 </section>
@@ -575,7 +575,7 @@ Ver respuesta
 </div>
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(no_cegado <span class="sc">~</span> grupo)<span class="sc">$</span>p.value   <span class="co"># diferencia «significativa» creada por el sesgo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(no_cegado <span class="sc">~</span> grupo)<span class="sc">$</span>p.value   <span class="co"># diferencia "significativa" creada por el sesgo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8.166647e-05</code></pre>
@@ -584,9 +584,9 @@ Ver respuesta
 <div class="lee-salida">
 <ol type="1">
 <li><code>0.5131878</code> Es el valor p con el evaluador cegado: p = 0,51. No hay diferencia, como corresponde a un tratamiento sin efecto. <code>$p.value</code> extrae solo el valor p de toda la salida de <code>t.test()</code>.</li>
-<li><code>8.166647e-05</code> Es el valor p con el evaluador no cegado, en notación científica (<code>e-05</code> es «× 10⁻⁵»): 0,00008, es decir, p &lt; 0,001. Es una diferencia «significativa» creada solo por el sesgo de medición.</li>
+<li><code>8.166647e-05</code> Es el valor p con el evaluador no cegado, en notación científica (<code>e-05</code> es “× 10⁻⁵”): 0,00008, es decir, p &lt; 0,001. Es una diferencia “significativa” creada solo por el sesgo de medición.</li>
 </ol>
-<p><strong>En una frase:</strong> con los mismos pacientes, el evaluador no cegado convierte un tratamiento sin efecto en uno «significativo» (p &lt; 0,001 frente a p = 0,51).</p>
+<p><strong>En una frase:</strong> con los mismos pacientes, el evaluador no cegado convierte un tratamiento sin efecto en uno “significativo” (p &lt; 0,001 frente a p = 0,51).</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -613,7 +613,7 @@ Ver respuesta
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -697,7 +697,7 @@ Ver respuesta
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -726,7 +726,7 @@ Ver respuesta
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {
@@ -766,7 +766,7 @@ Ver respuesta
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario

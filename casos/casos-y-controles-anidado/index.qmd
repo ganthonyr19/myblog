@@ -17,7 +17,7 @@ Varios reportes sugerían que las fluoroquinolonas, por su efecto sobre el colá
 
 Dentro de esa cohorte identificaron a **1477 casos** hospitalizados por aneurisma o disección aórtica. Para cada caso eligieron **100 controles** de la misma cohorte, emparejados por edad y sexo: **147 700 controles** en total.
 
-Luego revisaron en los registros de farmacia si cada persona había recibido fluoroquinolonas orales antes de la fecha del evento. El uso actual (en los 60 días previos) se asoció con un riesgo mayor: **RR ajustado = 2,43** (IC 95 %: 1,83 a 3,22). El uso pasado (entre 61 y 365 días antes) tuvo una asociación menor: RR = 1,48 (IC 95 %: 1,18 a 1,86).
+Luego revisaron en los registros de farmacia si cada persona había recibido fluoroquinolonas orales antes de la fecha del evento. El uso actual (en los 60 días previos) se asoció con un riesgo mayor: **RR ajustado = 2,43** (IC 95%: 1,83 a 3,22). El uso pasado (entre 61 y 365 días antes) tuvo una asociación menor: RR = 1,48 (IC 95%: 1,18 a 1,86).
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -44,7 +44,7 @@ d) Con 100 controles por caso, el estudio tiene unas 100 veces más potencia que
 **b) Si los controles se eligen entre quienes seguían en riesgo en el momento en que ocurrió cada caso, el OR estima la razón de tasas sin necesidad de suponer que la enfermedad es rara.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Es el **muestreo por densidad de incidencia**: cada vez que aparece un caso, se eligen controles entre quienes en ese momento seguían en riesgo. Con ese muestreo, el [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} estima directamente la razón de tasas de incidencia, sin el supuesto de enfermedad rara del caso n.º 1. Por eso muchos estudios anidados reportan su resultado como «RR».
+**Verdadera.** Es el **muestreo por densidad de incidencia**: cada vez que aparece un caso, se eligen controles entre quienes en ese momento seguían en riesgo. Con ese muestreo, el [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} estima directamente la razón de tasas de incidencia, sin el supuesto de enfermedad rara del caso n.º 1. Por eso muchos estudios anidados reportan su resultado como "RR".
 </details>
 :::
 
@@ -60,7 +60,7 @@ d) Con 100 controles por caso, el estudio tiene unas 100 veces más potencia que
 **d) Con 100 controles por caso, el estudio tiene unas 100 veces más potencia que con 1 control por caso.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Aumentar los controles por caso tiene rendimientos decrecientes. La eficiencia relativa frente a tener infinitos controles es c / (c + 1): 50 % con 1 control, 80 % con 4 y 99 % con 100. Más allá de 4 o 5 controles por caso se gana poco. Aquí, como los datos ya estaban en la base, tomar 100 controles no costaba nada; en tu tesis, cada control adicional sí cuesta.
+**Falsa.** Aumentar los controles por caso tiene rendimientos decrecientes. La eficiencia relativa frente a tener infinitos controles es c / (c + 1): 50% con 1 control, 80% con 4 y 99% con 100. Más allá de 4 o 5 controles por caso se gana poco. Aquí, como los datos ya estaban en la base, tomar 100 controles no costaba nada; en tu tesis, cada control adicional sí cuesta.
 </details>
 :::
 :::
@@ -84,18 +84,18 @@ Si ya tienes una cohorte con registros, anidar un estudio de casos y controles t
 controles <- c(1, 2, 4, 10, 100)
 round(controles / (controles + 1), 2)
 
-# Error estándar del log(RR) y valor p a partir del IC 95 % reportado
+# Error estándar del log(RR) y valor p a partir del IC 95% reportado
 ee <- (log(3.22) - log(1.83)) / (2 * 1.96)
 z  <- log(2.43) / ee
 c(EE = ee, p = 2 * pnorm(-abs(z)))
 ```
 
 ::: {.lee-salida}
-1. `0.50 0.67 0.80 0.91 0.99` Es la eficiencia relativa con 1, 2, 4, 10 y 100 controles por caso, comparada con tener controles ilimitados. Con 1 control se logra el 50 % de la precisión máxima; con 4, el 80 %. Pasar de 4 a 10 controles solo suma 11 puntos: por eso rara vez se usan más de 4.
-2. `1.441493e-01` Es el error estándar del log(RR), en notación científica: `e-01` significa «× 10⁻¹», o sea 0,144. Se obtuvo del ancho del IC 95 % reportado: (log 3,22 − log 1,83) ÷ (2 × 1,96).
+1. `0.50 0.67 0.80 0.91 0.99` Es la eficiencia relativa con 1, 2, 4, 10 y 100 controles por caso, comparada con tener controles ilimitados. Con 1 control se logra el 50% de la precisión máxima; con 4, el 80%. Pasar de 4 a 10 controles solo suma 11 puntos: por eso rara vez se usan más de 4.
+2. `1.441493e-01` Es el error estándar del log(RR), en notación científica: `e-01` significa "× 10⁻¹", o sea 0,144. Se obtuvo del ancho del IC 95% reportado: (log 3,22 − log 1,83) ÷ (2 × 1,96).
 3. `7.296402e-10` Es el valor p: 0,0000000007. Se reporta como p < 0,001.
 
-**En una frase:** con 4 controles por caso se alcanza el 80 % de la eficiencia máxima, y un RR de 2,43 con IC 95 % de 1,83 a 3,22 corresponde a p < 0,001.
+**En una frase:** con 4 controles por caso se alcanza el 80% de la eficiencia máxima, y un RR de 2,43 con IC 95% de 1,83 a 3,22 corresponde a p < 0,001.
 :::
 
 Con datos individuales emparejados, el análisis se hace con regresión logística condicional: `survival::clogit(caso ~ exposicion + strata(grupo))`.

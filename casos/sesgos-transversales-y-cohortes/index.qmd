@@ -18,15 +18,15 @@ Muchos estudios de cohortes han encontrado una curva en forma de J: quienes bebe
 Un metaanálisis reunió **87 estudios de cohortes** con **3 998 626 participantes** y comparó la mortalidad por cualquier causa entre los bebedores de bajo volumen y quienes nunca habían bebido:
 
 - **Sin ajustar:** RR = 0,86.
-- **Ajustado por características de los participantes y por posibles sesgos de los estudios:** RR = 0,97 (IC 95 %: 0,88 a 1,07).
+- **Ajustado por características de los participantes y por posibles sesgos de los estudios:** RR = 0,97 (IC 95%: 0,88 a 1,07).
 
-Entre los sesgos considerados estaba cómo cada estudio definía al grupo de «abstemios»: en muchos, ese grupo incluía a exbebedores y a bebedores ocasionales.
+Entre los sesgos considerados estaba cómo cada estudio definía al grupo de "abstemios": en muchos, ese grupo incluía a exbebedores y a bebedores ocasionales.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
 a) En una cohorte, medir el consumo de alcohol una sola vez al inicio garantiza que la exposición quede bien clasificada durante todo el seguimiento.
 
-b) Si el grupo de «abstemios» incluye a personas que dejaron de beber porque enfermaron, ese grupo tendrá más mortalidad y beber poco parecerá protector.
+b) Si el grupo de "abstemios" incluye a personas que dejaron de beber porque enfermaron, ese grupo tendrá más mortalidad y beber poco parecerá protector.
 
 c) En un estudio transversal, los casos de corta duración (que se curan o mueren pronto) están tan representados como los de larga duración.
 
@@ -44,7 +44,7 @@ d) Si un estudio transversal encuentra que las personas con depresión beben má
 :::
 
 ::: {.pregunta}
-**b) Si el grupo de «abstemios» incluye a personas que dejaron de beber porque enfermaron, ese grupo tendrá más mortalidad y beber poco parecerá protector.**
+**b) Si el grupo de "abstemios" incluye a personas que dejaron de beber porque enfermaron, ese grupo tendrá más mortalidad y beber poco parecerá protector.**
 
 <details><summary>Ver respuesta</summary>
 **Verdadera.** Es el sesgo del **exbebedor enfermo**: quien deja el alcohol por una enfermedad pasa al grupo de comparación y le aporta su mayor riesgo de morir. Es un problema de clasificación de la exposición que también funciona como causalidad inversa: la enfermedad cambia la exposición, y no al revés. Al comparar con quienes nunca bebieron y ajustar por estos sesgos, la protección desaparece (RR 0,97).
@@ -55,7 +55,7 @@ d) Si un estudio transversal encuentra que las personas con depresión beben má
 **c) En un estudio transversal, los casos de corta duración (que se curan o mueren pronto) están tan representados como los de larga duración.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Un estudio transversal toma una fotografía: encuentra con más facilidad los casos que duran mucho, porque llevan más tiempo «disponibles». Los que se curan o mueren rápido quedan subrepresentados. Es el **sesgo de prevalencia-incidencia** (o de Neyman). Si un factor se asocia con sobrevivir más tiempo con la enfermedad, puede parecer un factor de riesgo de tenerla.
+**Falsa.** Un estudio transversal toma una fotografía: encuentra con más facilidad los casos que duran mucho, porque llevan más tiempo "disponibles". Los que se curan o mueren rápido quedan subrepresentados. Es el **sesgo de prevalencia-incidencia** (o de Neyman). Si un factor se asocia con sobrevivir más tiempo con la enfermedad, puede parecer un factor de riesgo de tenerla.
 </details>
 :::
 
@@ -63,7 +63,7 @@ d) Si un estudio transversal encuentra que las personas con depresión beben má
 **d) Si un estudio transversal encuentra que las personas con depresión beben más, no puede saber si la depresión lleva a beber o si el alcohol contribuye a la depresión.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** En un [estudio transversal](../../disenos/transversal/index.qmd), exposición y desenlace se miden al mismo tiempo, así que no se establece cuál ocurrió primero. Es la principal limitación del diseño para hablar de causas. Por eso, en una tesis transversal se habla de «asociación» y se reporta una [razón de prevalencias](../../prospecto/diccionario.qmd#razon-de-prevalencias){.dic}, no un riesgo.
+**Verdadera.** En un [estudio transversal](../../disenos/transversal/index.qmd), exposición y desenlace se miden al mismo tiempo, así que no se establece cuál ocurrió primero. Es la principal limitación del diseño para hablar de causas. Por eso, en una tesis transversal se habla de "asociación" y se reporta una [razón de prevalencias](../../prospecto/diccionario.qmd#razon-de-prevalencias){.dic}, no un riesgo.
 </details>
 :::
 :::
@@ -95,7 +95,7 @@ muerte    <- rbinom(n, 1, ifelse(enfermo == 1, 0.20, 0.05))      # el alcohol no
 
 rr <- function(expuesto, referencia) mean(muerte[expuesto]) / mean(muerte[referencia])
 
-# Comparación sesgada: «abstemios» incluye a exbebedores
+# Comparación sesgada: "abstemios" incluye a exbebedores
 round(rr(bebe_hoy, !bebe_hoy), 2)
 
 # Comparación correcta: exposición clasificada antes de enfermar (alguna vez bebió frente a nunca)
@@ -103,7 +103,7 @@ round(rr(bebedor == 1, bebedor == 0), 2)
 ```
 
 ::: {.lee-salida}
-1. `0.72` Es el RR de los bebedores actuales frente a los «abstemios», un grupo que incluye a exbebedores que dejaron de beber al enfermar. El alcohol parece proteger, aunque en la simulación no tiene efecto.
+1. `0.72` Es el RR de los bebedores actuales frente a los "abstemios", un grupo que incluye a exbebedores que dejaron de beber al enfermar. El alcohol parece proteger, aunque en la simulación no tiene efecto.
 2. `[1] 1` Es el RR de la comparación correcta, alguna vez bebió frente a nunca: 1. R escribe `1` y no `1.00` porque omite los ceros finales.
 
 **En una frase:** el aparente efecto protector del alcohol (RR 0,72) se debía a que los enfermos dejaron de beber; al clasificar la exposición antes de enfermar, el RR es 1.

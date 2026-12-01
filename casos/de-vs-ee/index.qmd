@@ -14,18 +14,18 @@ categories: [Caso clínico estadístico, estadística descriptiva, estudios tran
 
 Un tesista realiza un estudio transversal en 225 niños de 6 a 35 meses atendidos en los establecimientos de salud de un distrito altoandino. Mide la hemoglobina capilar con un hemoglobinómetro portátil.
 
-En la Tabla 1 de su tesis escribe: «Hemoglobina: 11,2 ± 0,1 g/dL». En la sustentación, un jurado comenta que una dispersión tan pequeña es poco creíble en niños de esa edad. El tesista revisa su salida de R y descubre lo que pasó: reportó el error estándar de la media (EE), no la desviación estándar (DE).
+En la Tabla 1 de su tesis escribe: "Hemoglobina: 11,2 ± 0,1 g/dL". En la sustentación, un jurado comenta que una dispersión tan pequeña es poco creíble en niños de esa edad. El tesista revisa su salida de R y descubre lo que pasó: reportó el error estándar de la media (EE), no la desviación estándar (DE).
 
 Con los datos correctos:
 
 - **Media:** 11,2 g/dL
 - **DE:** 1,5 g/dL
 - **EE:** 1,5 / √225 = 0,1 g/dL
-- **IC 95 % de la media:** 11,0 a 11,4 g/dL
+- **IC 95% de la media:** 11,0 a 11,4 g/dL
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
-a) El valor «± 0,1» indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.
+a) El valor "± 0,1" indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.
 
 b) Si 0,1 es el EE, la DE de la muestra es 0,1 × √225 = 1,5 g/dL.
 
@@ -37,10 +37,10 @@ d) Si la muestra se cuadruplicara, el EE se reduciría a la mitad, pero la DE se
 
 ::: {.autoeval}
 ::: {.pregunta}
-**a) El valor «± 0,1» indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.**
+**a) El valor "± 0,1" indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Ese rango es el IC 95 % de la **media**, no el de los valores individuales. La variabilidad entre niños la da la [desviación estándar](../../prospecto/diccionario.qmd#desviacion-estandar){.dic}: si la hemoglobina tuviera una distribución aproximadamente normal, alrededor del 95 % de los niños estaría entre 11,2 ± 1,96 × 1,5, es decir, entre 8,3 y 14,1 g/dL. Es un rango casi 15 veces más amplio que el que sugería la Tabla 1.
+**Falsa.** Ese rango es el IC 95% de la **media**, no el de los valores individuales. La variabilidad entre niños la da la [desviación estándar](../../prospecto/diccionario.qmd#desviacion-estandar){.dic}: si la hemoglobina tuviera una distribución aproximadamente normal, alrededor del 95% de los niños estaría entre 11,2 ± 1,96 × 1,5, es decir, entre 8,3 y 14,1 g/dL. Es un rango casi 15 veces más amplio que el que sugería la Tabla 1.
 </details>
 :::
 
@@ -56,7 +56,7 @@ d) Si la muestra se cuadruplicara, el EE se reduciría a la mitad, pero la DE se
 **c) Para describir a los participantes en la Tabla 1, corresponde reportar la DE.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** La Tabla 1 describe la muestra, y para eso se usa la DE (o la [mediana y el RIC](../../prospecto/diccionario.qmd#mediana-y-ric){.dic} si la distribución es asimétrica). El EE mide la [precisión](../../prospecto/diccionario.qmd#precision){.dic} con que se estima la media y corresponde a la inferencia, normalmente expresada como un IC 95 %. Reportar «media ± EE» en una tabla descriptiva hace que los datos parezcan más homogéneos de lo que son.
+**Verdadera.** La Tabla 1 describe la muestra, y para eso se usa la DE (o la [mediana y el RIC](../../prospecto/diccionario.qmd#mediana-y-ric){.dic} si la distribución es asimétrica). El EE mide la [precisión](../../prospecto/diccionario.qmd#precision){.dic} con que se estima la media y corresponde a la inferencia, normalmente expresada como un IC 95%. Reportar "media ± EE" en una tabla descriptiva hace que los datos parezcan más homogéneos de lo que son.
 </details>
 :::
 
@@ -92,7 +92,7 @@ de <- sd(hb)
 ee <- de / sqrt(length(hb))
 round(c(media = mean(hb), DE = de, EE = ee), 2)
 
-# IC 95 % de la media
+# IC 95% de la media
 round(t.test(hb)$conf.int, 1)
 
 # El EE con una muestra cuatro veces mayor (la DE no cambia)
@@ -102,10 +102,10 @@ round(de / sqrt(4 * 225), 2)
 ::: {.lee-salida}
 1. `DE` La desviación estándar (1,5 g/dL) describe cuánto varía la hemoglobina de una persona a otra.
 2. `EE` El error estándar (0,1 g/dL) describe la precisión de la media: es la DE dividida entre la raíz de n (1,5 ÷ 15).
-3. `11.0 11.4` Es el IC 95 % de la media: de 11,0 a 11,4 g/dL. Se construye con el EE, no con la DE.
+3. `11.0 11.4` Es el IC 95% de la media: de 11,0 a 11,4 g/dL. Se construye con el EE, no con la DE.
 4. `0.05` Con una muestra cuatro veces mayor, el EE se reduce a la mitad (0,05 g/dL). La DE no cambia, porque la variabilidad entre personas es la misma.
 
-**En una frase:** la hemoglobina media fue de 11,2 g/dL (DE: 1,5); la DE describe a las personas, y el EE (0,1) y el IC 95 % (11,0 a 11,4), la precisión de la media.
+**En una frase:** la hemoglobina media fue de 11,2 g/dL (DE: 1,5); la DE describe a las personas, y el EE (0,1) y el IC 95% (11,0 a 11,4), la precisión de la media.
 :::
 
 ## Para profundizar

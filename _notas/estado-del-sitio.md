@@ -226,3 +226,10 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Pruebas (`herramientas/muestra/pruebas/ensayo-clinico.R`): 4 escenarios (RR < 1 y > 1, asignación 1:1, 2:1 y 1:2, con y sin corrección de continuidad, potencia 80% y 90%). La calculadora coincide con la fórmula en R en los 4; con `power.prop.test()` en el caso sin corrección; y en 20 000 ensayos simulados por escenario la potencia obtenida fue 0,802, 0,803, 0,904 y 0,799 (objetivos 0,80, 0,80, 0,90 y 0,80). El código R que entrega la página reproduce los mismos números.
 - De paso: los selectores ya no desbordan en celular y la casilla "Aplicar corrección de continuidad" ya no se parte en columnas.
 - Cuando se publique "El ensayo clínico" (Diseños n.º 4, 9/12), agregar su enlace en `LEE.dprop_ec` de `app.js`.
+
+## Estilo: % pegado y comillas rectas (1/12/2026)
+
+- Se pasó todo el sitio a "15%" (sin espacio) y a comillas "" (sin «»): entradas publicadas y borradores de casos, vademécum, diseños, blog, diccionario, calculadora, triaje y el PDF del mapa.
+- Pendiente aparte: Prospecto R (tabla-1 y or-vs-rp, con sus recetas, fichas PDF y scripts .R). Sus páginas usan freeze: cualquier cambio obliga a volver a ejecutar con los datos de la ENDES 2024.
+- No se tocó `about.qmd` (se renderiza en la computadora de Anthony) ni `colaboraciones/sia/` (reportes externos).
+- En la web, Pandoc muestra las comillas "" como comillas tipográficas “ ”, igual que en las entradas anteriores.

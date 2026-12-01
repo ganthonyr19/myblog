@@ -59,7 +59,7 @@ d) La prueba de Wilcoxon (Mann-Whitney) no compara medias, sino si los valores d
 **b) La media de 3,26 mg/dL describe bien al paciente típico de este estudio.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Los valores extremos arrastran la media hacia arriba: en esta base, el 72 % de los pacientes tiene una bilirrubina por debajo de la media. La mediana, 1,35 mg/dL, deja a la mitad de los pacientes a cada lado y no se ve afectada por los extremos. En una distribución asimétrica, la mediana representa mejor al paciente típico.
+**Falsa.** Los valores extremos arrastran la media hacia arriba: en esta base, el 72% de los pacientes tiene una bilirrubina por debajo de la media. La mediana, 1,35 mg/dL, deja a la mitad de los pacientes a cada lado y no se ve afectada por los extremos. En una distribución asimétrica, la mediana representa mejor al paciente típico.
 </details>
 :::
 
@@ -75,7 +75,7 @@ d) La prueba de Wilcoxon (Mann-Whitney) no compara medias, sino si los valores d
 **d) La prueba de Wilcoxon (Mann-Whitney) no compara medias, sino si los valores de un grupo tienden a ser mayores que los del otro.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** La prueba ordena todos los valores y compara los rangos de ambos grupos. Aquí lo que pasa es ilustrativo: las medias difieren en 0,78 mg/dL, pero las medianas casi coinciden. La diferencia de medias se debe a unos pocos valores extremos del grupo placebo. Por eso, la prueba t da p = 0,13 y la de Wilcoxon, p = 0,84: miden cosas distintas. Lo que no es correcto es decir que Wilcoxon «compara medianas» sin más; solo lo hace bajo supuestos adicionales.
+**Verdadera.** La prueba ordena todos los valores y compara los rangos de ambos grupos. Aquí lo que pasa es ilustrativo: las medias difieren en 0,78 mg/dL, pero las medianas casi coinciden. La diferencia de medias se debe a unos pocos valores extremos del grupo placebo. Por eso, la prueba t da p = 0,13 y la de Wilcoxon, p = 0,84: miden cosas distintas. Lo que no es correcto es decir que Wilcoxon "compara medianas" sin más; solo lo hace bajo supuestos adicionales.
 </details>
 :::
 :::
@@ -113,7 +113,7 @@ wilcox.test(bili ~ trt, data = d, exact = FALSE)$p.value
 ::: {.lee-salida}
 1. `3.26` Es la media de bilirrubina: 3,26 mg/dL, más del doble de la mediana (1,35 mg/dL). Unos pocos valores muy altos la arrastran hacia arriba.
 2. `4.53` La DE es mayor que la media. En una variable que no puede ser negativa, eso indica una distribución muy asimétrica: la media menos dos DE daría un valor imposible.
-3. `0.724359` El 72 % de los pacientes tiene una bilirrubina menor que la media: la media no representa al paciente típico.
+3. `0.724359` El 72% de los pacientes tiene una bilirrubina menor que la media: la media no representa al paciente típico.
 4. `0.1328642` Es el valor p de la t, que compara medias: p = 0,13.
 5. `0.8421759` Es el valor p de la U de Mann-Whitney, que evalúa si un grupo tiende a tener valores más altos que el otro: p = 0,84. Son preguntas distintas, por eso los valores p difieren.
 

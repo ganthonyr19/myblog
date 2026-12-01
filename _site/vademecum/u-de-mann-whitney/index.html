@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -502,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="posología" class="level2">
 <h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15 %.</p>
+<p>No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15%.</p>
 <div class="usa-calc">
 <p><img src="../../images/marcas/muestra.svg" class="img-fluid"></p>
 <p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
@@ -512,14 +512,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
 <li><strong>Prueba de normalidad como filtro automático.</strong> Elegir Mann-Whitney solo porque Shapiro-Wilk dio p &lt; 0,05 no es un buen criterio. Con muestras grandes, la prueba t de Welch suele funcionar bien aunque la variable no sea normal (Ruxton, 2006); la decisión depende también de qué quieres comparar.</li>
-<li><strong>Medida del efecto.</strong> El valor p no dice cuánto difieren los grupos. Con <code>wilcox.test(conf.int = TRUE)</code>, R estima la diferencia de Hodges-Lehmann con su IC 95 %: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.</li>
+<li><strong>Medida del efecto.</strong> El valor p no dice cuánto difieren los grupos. Con <code>wilcox.test(conf.int = TRUE)</code>, R estima la diferencia de Hodges-Lehmann con su IC 95%: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.</li>
 <li><strong>Descripción coherente.</strong> Si usas una prueba de rangos, describe a los grupos con <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y RIC</a>, no con media y desviación estándar.</li>
 </ul>
 </section>
 <section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
-<li><strong>Escribir «se compararon las medianas».</strong> Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.</li>
+<li><strong>Escribir “se compararon las medianas”.</strong> Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.</li>
 <li><strong>Reportar media y desviación estándar junto a un p de Mann-Whitney.</strong> La descripción y la prueba deben ir en el mismo lenguaje.</li>
 <li><strong>Usarla con datos pareados.</strong> Un diseño antes y después necesita la prueba de rangos con signo.</li>
 </ul>
@@ -554,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prueba y diferencia de Hodges-Lehmann con su IC 95 %</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prueba y diferencia de Hodges-Lehmann con su IC 95%</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(bili <span class="sc">~</span> grupo, <span class="at">data =</span> d, <span class="at">exact =</span> <span class="cn">FALSE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
@@ -573,20 +573,20 @@ difference in location
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>Wilcoxon rank sum test with continuity correction</code> Es la prueba U de Mann-Whitney: R la llama «prueba de suma de rangos de Wilcoxon» (son la misma). Usa una aproximación con corrección de continuidad porque pedimos <code>exact = FALSE</code>, necesario cuando hay valores repetidos.</li>
+<li><code>Wilcoxon rank sum test with continuity correction</code> Es la prueba U de Mann-Whitney: R la llama “prueba de suma de rangos de Wilcoxon” (son la misma). Usa una aproximación con corrección de continuidad porque pedimos <code>exact = FALSE</code>, necesario cuando hay valores repetidos.</li>
 <li><code>W = 12007</code> Es el estadístico de la prueba (equivale a la U del primer grupo). Por sí solo no se interpreta y no suele reportarse.</li>
 <li><code>p-value = 0.8422</code> p = 0,84: no hay evidencia de que la bilirrubina difiera entre los grupos.</li>
-<li><code>-0.2000024  0.2000073</code> Es el IC 95 % de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.</li>
-<li><code>-5.294983e-05</code> Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: <code>e-05</code> significa «× 10⁻⁵», es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.</li>
+<li><code>-0.2000024  0.2000073</code> Es el IC 95% de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.</li>
+<li><code>-5.294983e-05</code> Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: <code>e-05</code> significa “× 10⁻⁵”, es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.</li>
 </ol>
-<p><strong>En una frase:</strong> la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95 %: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).</p>
+<p><strong>En una frase:</strong> la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95%: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95 %: −0,20 a 0,20).</p>
+<p>La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95%: −0,20 a 0,20).</p>
 </blockquote>
 </div>
 </section>
@@ -618,7 +618,7 @@ difference in location
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -702,7 +702,7 @@ difference in location
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -718,7 +718,20 @@ difference in location
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {
@@ -758,7 +771,7 @@ difference in location
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1247,17 +1260,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

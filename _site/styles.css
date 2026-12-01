@@ -516,7 +516,7 @@
 .colab-nota{font-size:.8rem;color:#5B6B80;text-align:left !important}
 @media (max-width:576px){ .colab-rep{width:calc(50% - .5rem)} .colab-rep img{width:100%;height:auto;aspect-ratio:500/650} }
 
-/* «Cómo leer esta salida» (regla de Anthony, 11/11/2026): debajo de cada salida de R que se interpreta.
+/* "Cómo leer esta salida" (regla de Anthony, 11/11/2026): debajo de cada salida de R que se interpreta.
    Marcado en _includes/lee-salida.html. */
 .lee-salida{margin:.6rem 0 1.4rem;padding:.8rem 1rem .9rem;border:1px solid #DDE2E9;border-left:4px solid #E5636F;border-radius:0 10px 10px 0;background:#FAFBFC}
 .lee-salida::before{content:"Cómo leer esta salida";display:block;font-weight:700;color:#0B1F3A;margin-bottom:.4rem;font-size:.98rem}

@@ -1,5 +1,5 @@
 # Cheatsheets originales de Anthony. Para agregar el enlace a la página de Posit,
-# escribe la URL en «posit:»; si queda vacío, el botón no aparece.
+# escribe la URL en "posit:"; si queda vacío, el botón no aparece.
 - title: "Epidemiología con epiR"
   tipo: "Original"
   descripcion: "Medidas de frecuencia y de asociación, pruebas diagnósticas y tamaño de muestra a partir de conteos."

@@ -43,7 +43,7 @@ format:
             });
             var h = document.querySelector("h1.title");
             var d = document.querySelector(".quarto-title .description, .description");
-            if (h) h.textContent = t ? "Entradas sobre «" + t + "»" : "Entradas por tema";
+            if (h) h.textContent = t ? "Entradas sobre \"" + t + "\"" : "Entradas por tema";
             if (d) d.innerHTML = t ? n + (n === 1 ? " entrada" : " entradas") + ' con esta palabra clave. <a href="temas.html" style="color:inherit;text-decoration:underline">Ver todas</a>' : "Todas las entradas del sitio.";
           }
           window.addEventListener("hashchange", filtrar);

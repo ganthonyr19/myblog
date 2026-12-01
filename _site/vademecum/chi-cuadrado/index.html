@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -496,7 +496,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
 <ul>
 <li><strong>Observaciones pareadas.</strong> Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la prueba de McNemar.</li>
-<li><strong>Frecuencias esperadas pequeñas.</strong> El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.</li>
+<li><strong>Frecuencias esperadas pequeñas.</strong> El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.</li>
 <li><strong>Variables ordinales con una tendencia de interés.</strong> Si quieres saber si el riesgo aumenta a lo largo de categorías ordenadas, una prueba de tendencia responde mejor que el chi cuadrado general.</li>
 </ul>
 </section>
@@ -511,7 +511,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="interacciones" class="level2">
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
-<li><strong>Corrección de continuidad.</strong> En tablas de 2 × 2, <code>chisq.test()</code> aplica por defecto la <a href="../../prospecto/diccionario.html#correccion-de-continuidad" class="dic">corrección de Yates</a>, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado «N − 1», que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.</li>
+<li><strong>Corrección de continuidad.</strong> En tablas de 2 × 2, <code>chisq.test()</code> aplica por defecto la <a href="../../prospecto/diccionario.html#correccion-de-continuidad" class="dic">corrección de Yates</a>, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado “N − 1”, que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.</li>
 <li><strong>Encuestas con diseño complejo.</strong> Con datos de la ENDES o la ENAHO, el chi cuadrado clásico no es válido: usa la versión de Rao-Scott, que considera el <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral</a>.</li>
 <li><strong>Variables de confusión.</strong> El chi cuadrado no ajusta por otras variables. Para eso necesitas un modelo de regresión.</li>
 </ul>
@@ -520,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
 <li><strong>Cambiar a Fisher porque una celda observada tiene menos de 5.</strong> El criterio se aplica a las frecuencias esperadas, no a las observadas.</li>
-<li><strong>Reportar solo el valor p.</strong> El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95 %.</li>
+<li><strong>Reportar solo el valor p.</strong> El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95%.</li>
 <li><strong>Confundir porcentajes por fila y por columna.</strong> El <a href="../../prospecto/diccionario.html#porcentaje-por-columna" class="dic">porcentaje</a> debe calcularse dentro de los grupos que comparas.</li>
 <li><strong>Leer la asociación como causa.</strong> Un p pequeño indica que las proporciones difieren, no que una variable cause la otra.</li>
 </ul>
@@ -549,11 +549,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0    1</code> Son las columnas: el código de <code>spiders</code>, donde 0 es «sin arañas vasculares» y 1 es «con arañas vasculares». Las filas son los grupos de tratamiento.</li>
-<li><code>28.5</code> El 28,5 % de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100 % porque <code>prop.table(tabla, 1)</code> calcula los porcentajes por fila (el <code>1</code> indica filas; un <code>2</code> los daría por columna).</li>
-<li><code>29.2</code> Con placebo, el 29,2 %.</li>
+<li><code>0    1</code> Son las columnas: el código de <code>spiders</code>, donde 0 es “sin arañas vasculares” y 1 es “con arañas vasculares”. Las filas son los grupos de tratamiento.</li>
+<li><code>28.5</code> El 28,5% de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100% porque <code>prop.table(tabla, 1)</code> calcula los porcentajes por fila (el <code>1</code> indica filas; un <code>2</code> los daría por columna).</li>
+<li><code>29.2</code> Con placebo, el 29,2%.</li>
 </ol>
-<p><strong>En una frase:</strong> la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5 % y 29,2 %).</p>
+<p><strong>En una frase:</strong> la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5% y 29,2%).</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -570,7 +570,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="lee-salida">
 <ol type="1">
 <li><code>112.4231</code> Son frecuencias esperadas: cuántas personas habría en cada celda si el tratamiento y las arañas vasculares no estuvieran asociados (total de la fila × total de la columna ÷ total general). Por eso tienen decimales.</li>
-<li><code>44.42308</code> Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Aquí todas superan 44.</li>
+<li><code>44.42308</code> Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Aquí todas superan 44.</li>
 </ol>
 <p><strong>En una frase:</strong> todas las frecuencias esperadas son mayores que 5, así que corresponde el chi cuadrado.</p>
 </div>
@@ -594,7 +594,7 @@ X-squared = 0.00036966, df = 1, p-value = 0.9847</code></pre>
 <li><code>df = 1</code> Son los grados de libertad: (filas − 1) × (columnas − 1). En una tabla de 2 × 2 siempre es 1.</li>
 <li><code>p-value = 0.9847</code> Se lee p = 0,98 (R usa punto decimal). Si no hubiera asociación, una diferencia como esta o mayor sería muy frecuente, así que no hay evidencia de diferencia entre los grupos. Ojo: no demuestra que los grupos sean iguales.</li>
 </ol>
-<p><strong>En una frase:</strong> la presencia de arañas vasculares fue similar con D-penicilamina (28,5 %) y con placebo (29,2 %) (p = 0,98; chi cuadrado con corrección de Yates).</p>
+<p><strong>En una frase:</strong> la presencia de arañas vasculares fue similar con D-penicilamina (28,5%) y con placebo (29,2%) (p = 0,98; chi cuadrado con corrección de Yates).</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -616,7 +616,7 @@ X-squared = 0.00036966, df = 1, p-value = 0.9847</code></pre>
 <div class="lee-salida">
 <ol type="1">
 <li><code>Chi-squared approximation may be incorrect</code> Es un aviso, no un error. R advierte que alguna frecuencia esperada es baja y que la aproximación del chi cuadrado puede no ser confiable. Aparece aunque solo pedimos las esperadas, porque <code>chisq.test()</code> calcula la prueba de todos modos.</li>
-<li><code>2.8</code> Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25 %), más del 20 % que permite el criterio de Cochran.</li>
+<li><code>2.8</code> Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25%), más del 20% que permite el criterio de Cochran.</li>
 </ol>
 <p><strong>En una frase:</strong> con una frecuencia esperada menor que 5 en una tabla de 2 × 2, corresponde la prueba exacta de Fisher.</p>
 </div>
@@ -644,17 +644,17 @@ odds ratio
 <li><code>Fisher's Exact Test for Count Data</code> Es la prueba exacta de Fisher: calcula la probabilidad directamente, sin la aproximación del chi cuadrado. Por eso no tiene estadístico ni grados de libertad.</li>
 <li><code>p-value = 0.7474</code> p = 0,75: no hay evidencia de asociación entre el sexo y la ascitis.</li>
 <li><code>true odds ratio is not equal to 1</code> No es un resultado: es la hipótesis alternativa que se contrasta (bilateral, el OR podría ser mayor o menor que 1).</li>
-<li><code>0.2496388 4.9989515</code> Es el IC 95 % del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.</li>
+<li><code>0.2496388 4.9989515</code> Es el IC 95% del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.</li>
 <li><code>0.9061537</code> OR = 0,91: la odds de ascitis en las mujeres (segunda fila) es 0,91 veces la de los hombres (primera fila). Es una estimación condicional, por eso puede diferir un poco del OR calculado a mano con la tabla.</li>
 </ol>
-<p><strong>En una frase:</strong> la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95 %: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).</p>
+<p><strong>En una frase:</strong> la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95%: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5 %) y en los que recibieron placebo (29,2 %) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).</p>
+<p>La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5%) y en los que recibieron placebo (29,2%) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).</p>
 </blockquote>
 </div>
 </section>
@@ -686,7 +686,7 @@ odds ratio
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -770,7 +770,7 @@ odds ratio
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -786,7 +786,20 @@ odds ratio
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {
@@ -826,7 +839,7 @@ odds ratio
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1315,17 +1328,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>
