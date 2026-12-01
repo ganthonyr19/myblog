@@ -1,0 +1,223 @@
+---
+title: "Prueba t pareada y Wilcoxon de rangos con signo"
+description: "Vademécum estadístico: indicación, contraindicaciones, posología, interacciones y reacciones adversas de la prueba t pareada y de la prueba de rangos con signo de Wilcoxon, con su código en R."
+date: 2026-12-16
+draft: true
+image: portada.png
+categories: [Vademécum estadístico, Pruebas estadísticas, Tesis]
+---
+
+[![](../../images/marcas/vademecum.svg)<span><b>Vademécum estadístico</b><em>Ficha n.º 6</em></span>](../index.qmd){.sello}
+
+::: {.en-una-frase}
+Comparan una variable numérica medida **dos veces en las mismas personas**. No analizan cada medición por separado, sino la **diferencia** de cada persona: la t pareada estima la media de esas diferencias; Wilcoxon, si tienden a ser positivas o negativas.
+:::
+
+## Indicación
+
+Comparar dos mediciones de una variable numérica cuando cada valor de una tiene su pareja en la otra: la presión arterial antes y después de una intervención, la hemoglobina al ingreso y al alta, el puntaje de dolor con dos analgésicos en un [ensayo cruzado](../../prospecto/diccionario.qmd#ensayo-cruzado){.dic} o el ojo derecho frente al izquierdo de cada paciente. También sirven para pares emparejados por diseño, como gemelos.
+
+Usa la t pareada si las diferencias son razonablemente simétricas o hay muchos pares, y Wilcoxon de rangos con signo si la variable es ordinal o las diferencias tienen valores extremos con pocos pares.
+
+## Mecanismo de acción
+
+Ambas pruebas empiezan igual: restan, para cada persona, la segunda medición menos la primera. Desde ese momento, los datos ya no son dos columnas, sino **una sola columna de diferencias**, y la pregunta es si esas diferencias se centran en 0.
+
+La t pareada divide la media de las diferencias entre su [error estándar](../../prospecto/diccionario.qmd#error-estandar){.dic}. Lo que importa reportar es esa media con su [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic}.
+
+Por qué gana precisión: cada persona es su propio control. Lo que hace a una persona distinta de otra (su edad, su peso, su fisiología) está en ambas mediciones y se cancela al restar. Por eso la [desviación estándar](../../prospecto/diccionario.qmd#desviacion-estandar){.dic} de las diferencias suele ser menor que la de cada medición, siempre que las dos mediciones estén correlacionadas positivamente.
+
+Wilcoxon (1945) ordena las diferencias según su valor absoluto, les asigna rangos y suma los rangos de las diferencias positivas. Su hipótesis nula es que las diferencias se distribuyen de forma simétrica alrededor de 0. Es la versión pareada de la [U de Mann-Whitney](../u-de-mann-whitney/index.qmd), que sirve para grupos independientes.
+
+## Contraindicaciones
+
+- **Grupos de personas distintas.** Si cada persona se mide una sola vez, corresponden la [prueba t de Welch](../t-de-welch/index.qmd) o la U de Mann-Whitney.
+- **Tres o más mediciones.** Corresponden el ANOVA de medidas repetidas o la prueba de Friedman, no varias pruebas pareadas.
+- **t pareada con diferencias muy asimétricas y pocos pares.** El supuesto es que las **diferencias** tienen una distribución aproximadamente normal, no cada medición por separado. Con muchos pares, la prueba es robusta a desviaciones moderadas.
+- **Leer Wilcoxon como comparación de medianas sin revisar la simetría.** La prueba se refiere a la pseudomediana de las diferencias (ver más abajo). Solo si las diferencias son simétricas coincide con su mediana. Y nunca es la diferencia entre la mediana del antes y la del después.
+
+## Posología
+
+Necesitas la diferencia media que sería clínicamente importante y la desviación estándar **de las diferencias**, no la de cada medición. Búscala en un estudio previo con el mismo diseño o en un piloto. En R, `power.t.test(type = "paired")` calcula el número de pares con esos dos datos.
+
+La calculadora del Consultorio es para grupos independientes. Si le das la desviación estándar de una sola medición, el número "por grupo" que entrega se acerca al número de pares que necesitarías si las dos mediciones no estuvieran correlacionadas. Como en la práctica suelen estarlo positivamente, es una estimación prudente, por exceso:
+
+::: {.usa-calc}
+![](../../images/marcas/muestra.svg)
+
+Calcúlalo en el Consultorio estadístico: [tamaño de muestra para comparar dos medias](../../herramientas/muestra/index.qmd#mod=med).
+:::
+
+Para Wilcoxon vale la misma regla prudente que para la U de Mann-Whitney: calcula el tamaño de la t pareada y auméntalo alrededor de un 15%.
+
+## Interacciones
+
+- **Antes y después sin grupo control.** La prueba dice si la variable cambió, no por qué. Sin un grupo de comparación, el cambio puede deberse a la evolución natural, al [efecto placebo](../../prospecto/diccionario.qmd#efecto-placebo){.dic} o a la [regresión a la media](../../prospecto/diccionario.qmd#regresion-a-la-media){.dic}, sobre todo si elegiste a los participantes por tener valores extremos al inicio.
+- **Empates y ceros en Wilcoxon.** Si dos diferencias son iguales (empate), reciben el rango promedio. Si una diferencia es 0, R la descarta y la prueba trabaja con los pares restantes; Pratt (1959) propuso otra forma de tratarlos. Con empates o ceros, R no puede calcular el valor p exacto y usa una aproximación.
+- **Tamaño del efecto.** En la t pareada, el [tamaño del efecto](../../prospecto/diccionario.qmd#tamano-del-efecto){.dic} principal es la diferencia media en las unidades de la variable, con su IC 95%. Si además reportas una diferencia estandarizada (la media de las diferencias dividida entre su desviación estándar), aclara cómo se calculó: no es comparable con la d de Cohen de dos grupos independientes, porque depende de la correlación entre las mediciones.
+- **Pérdidas.** Si una persona no tiene la segunda medición, sale del análisis pareado. Reporta cuántos pares completos analizaste y por qué faltan los demás.
+
+## Reacciones adversas frecuentes en las tesis
+
+- **Analizar el antes y el después como dos grupos independientes.** Se desperdicia el emparejamiento: el IC se ensancha y el valor p sube. En el ejemplo de abajo, la misma diferencia pasa de p = 0,003 a p = 0,08.
+- **Evaluar la normalidad de cada medición.** Lo que debe ser aproximadamente normal es la columna de diferencias. Mira su gráfico.
+- **Reportar solo el valor p.** Falta la diferencia media (o la pseudomediana) con su IC 95%.
+- **Describir con medias y comparar con Wilcoxon.** Si usas Wilcoxon, describe las diferencias con [mediana y RIC](../../prospecto/diccionario.qmd#mediana-y-ric){.dic}.
+
+## Presentación en R
+
+Usamos la base `sleep`, que viene con R: los datos con los que Student (1908) ilustró su prueba t, tomados de un estudio de Cushny y Peebles (1905). Para cada uno de 10 pacientes registra cuántas horas de sueño ganó, respecto de un control, con cada uno de dos somníferos. La ayuda de R (`?sleep`) advierte que la variable `group` no son grupos: son 10 personas medidas dos veces.
+
+```{r}
+#| echo: true
+# Una fila por paciente: horas de sueño ganadas con cada droga
+s <- reshape(sleep, idvar = "ID", timevar = "group", direction = "wide")
+names(s) <- c("paciente", "droga1", "droga2")
+s$dif <- s$droga2 - s$droga1                   # diferencia de cada paciente
+s
+```
+
+::: {.lee-salida}
+1. `droga1 droga2 dif` Cada fila es un paciente con sus dos mediciones (horas de sueño ganadas con cada droga) y la diferencia: droga 2 menos droga 1. Las pruebas pareadas analizan solo esta última columna.
+2. `1.3` Los pacientes 3 y 4 tienen la misma diferencia (1,3 h): es un empate. Wilcoxon les dará el mismo rango.
+3. `0.0` El paciente 5 ganó lo mismo con ambas drogas: su diferencia es 0. Wilcoxon lo descartará.
+4. `4.6` El paciente 9 ganó 4,6 h más con la droga 2: es la diferencia más grande, muy alejada de las demás.
+
+**En una frase:** los 10 pacientes recibieron ambas drogas; 9 ganaron más horas de sueño con la droga 2 y 1 ganó lo mismo con las dos.
+:::
+
+```{r}
+#| echo: true
+# Media y desviación estándar de cada medición y de las diferencias
+round(sapply(s[, c("droga1", "droga2", "dif")],
+             function(x) c(media = mean(x), de = sd(x))), 2)
+```
+
+::: {.lee-salida}
+1. `0.75` Con la droga 1, los pacientes ganaron en promedio 0,75 h de sueño; con la droga 2, 2,33 h.
+2. `1.58` Es la media de las diferencias: 1,58 h. Coincide con la diferencia de las medias (2,33 − 0,75): lo que cambia entre la prueba pareada y la independiente no es la estimación, sino su precisión.
+3. `1.79` Es la desviación estándar de la droga 1 (1,79 h); la de la droga 2 es 2,00 h. Reflejan cuánto difieren los pacientes entre sí.
+4. `1.23` Es la desviación estándar de las diferencias: 1,23 h, menor que la de cada medición. Al restar se cancela buena parte de lo que hace distinto a cada paciente.
+
+**En una frase:** los pacientes ganaron en promedio 0,75 h de sueño (DE 1,79) con la droga 1 y 2,33 h (DE 2,00) con la droga 2; la diferencia media fue de 1,58 h (DE 1,23).
+:::
+
+```{r}
+#| echo: true
+cor(s$droga1, s$droga2)                        # ¿se parecen las dos mediciones?
+```
+
+::: {.lee-salida}
+1. `0.7951702` Es la correlación entre las dos mediciones: r = 0,80. Los pacientes que ganaron más sueño con una droga también tendieron a ganar más con la otra. Esa correlación positiva es la que hace más precisa la prueba pareada.
+
+**En una frase:** las horas ganadas con ambas drogas estuvieron muy correlacionadas (r = 0,80), por lo que el análisis debe respetar el emparejamiento.
+:::
+
+```{r}
+#| echo: true
+# Las diferencias: ¿razonablemente simétricas?
+stripchart(s$dif, method = "stack", pch = 19, xlab = "Droga 2 − droga 1 (horas)")
+```
+
+```{r}
+#| echo: true
+quantile(s$dif, c(0.25, 0.5, 0.75))            # mediana y RIC de las diferencias
+```
+
+::: {.lee-salida}
+1. `25%  50%  75%` Son los percentiles 25, 50 (la mediana) y 75 de las diferencias.
+2. `1.05` El percentil 25 es 1,05 h.
+3. `1.30` La mediana de las diferencias es 1,30 h, menor que su media (1,58 h): el paciente 9, con 4,6 h, alarga la cola derecha.
+4. `1.70` El percentil 75 es 1,70 h. El RIC va de 1,05 a 1,70 h.
+
+**En una frase:** la mediana de las diferencias fue de 1,30 h (RIC: 1,05 a 1,70).
+:::
+
+```{r}
+#| echo: true
+t.test(s$droga2, s$droga1, paired = TRUE)      # t pareada: droga 2 − droga 1
+```
+
+::: {.lee-salida}
+1. `Paired t-test` Es la prueba t pareada. Equivale a aplicar una prueba t de una muestra a la columna de diferencias.
+2. `t = 4.0621, df = 9` Es el estadístico t y sus grados de libertad: número de pares menos 1 (10 − 1). No hace falta reportarlos.
+3. `p-value = 0.002833` p = 0,003: si la diferencia media real fuera 0, una diferencia como esta o mayor sería muy rara.
+4. `0.7001142 2.4598858` Es el IC 95% de la diferencia media: de 0,70 a 2,46 h. No incluye el 0.
+5. `1.58` Es la diferencia media (droga 2 menos droga 1): 1,58 h. El orden de la resta lo da el orden de los argumentos de `t.test()`.
+
+**En una frase:** con la droga 2, los pacientes ganaron en promedio 1,58 h más de sueño que con la droga 1 (IC 95%: 0,70 a 2,46; p = 0,003; prueba t pareada).
+:::
+
+```{r}
+#| echo: true
+# El error frecuente: tratar las dos mediciones como grupos independientes
+t.test(s$droga2, s$droga1)
+```
+
+::: {.lee-salida}
+1. `Welch Two Sample t-test` Sin `paired = TRUE`, R hace una t de Welch para grupos independientes: trata a los 10 pacientes como si fueran 20 personas distintas.
+2. `p-value = 0.07939` p = 0,08, frente a 0,003 de la prueba pareada.
+3. `-0.2054832  3.3654832` El IC 95% va de −0,21 a 3,37 h: es mucho más ancho que el pareado (0,70 a 2,46) e incluye el 0. La diferencia estimada es la misma (2,33 − 0,75 = 1,58 h); lo que cambia es que ahora se mezcla con la variabilidad entre pacientes.
+
+**En una frase:** este análisis es incorrecto para datos pareados; ignora el emparejamiento y pierde precisión.
+:::
+
+```{r}
+#| echo: true
+round(mean(s$dif) / sd(s$dif), 2)              # diferencia estandarizada (pareada)
+```
+
+::: {.lee-salida}
+1. `1.28` Es la diferencia media dividida entre la desviación estándar de las diferencias: 1,28. Como depende de la correlación entre las mediciones, no se compara con la d de Cohen de grupos independientes. Para la tesis, la medida principal sigue siendo la diferencia en horas.
+
+**En una frase:** la diferencia media equivalió a 1,28 desviaciones estándar de las diferencias.
+:::
+
+```{r}
+#| echo: true
+# Rangos con signo de Wilcoxon, con la pseudomediana y su IC 95%
+wilcox.test(s$droga2, s$droga1, paired = TRUE, exact = FALSE, conf.int = TRUE)
+```
+
+::: {.lee-salida}
+1. `Wilcoxon signed rank test with continuity correction` Es la prueba de rangos con signo de Wilcoxon. Pedimos `exact = FALSE` porque, con un empate y un cero, R no puede calcular el valor p exacto (si no lo pides, te lo avisa); usa una aproximación con corrección de continuidad.
+2. `V = 45` Es la suma de los rangos de las diferencias positivas. R descartó el cero y quedaron 9 pares; como las 9 diferencias son positivas, V alcanza el máximo posible: 9 × 10 ÷ 2 = 45.
+3. `p-value = 0.009091` p = 0,009: las diferencias tienden a ser positivas.
+4. `1.050018 2.949921` Es el IC 95% de la pseudomediana: de 1,05 a 2,95 h.
+5. `1.400021` Es la pseudomediana estimada de las diferencias: 1,40 h. Se calcula a partir de los promedios de todos los pares posibles de diferencias y coincide con la mediana solo si las diferencias son simétricas. No es la mediana de las diferencias (1,30 h) ni la resta de las medianas de cada droga.
+
+**En una frase:** el aumento de horas de sueño con la droga 2 frente a la droga 1 se confirmó con la prueba de rangos con signo de Wilcoxon (pseudomediana: 1,40 h; IC 95%: 1,05 a 2,95; p = 0,009).
+:::
+
+Las dos pruebas llevan a la misma conclusión. Con solo 10 pares y una diferencia alejada de las demás, mostrar ambas es una forma transparente de decirle al jurado que el resultado no depende de un solo paciente ni del supuesto de normalidad.
+
+## Cómo reportarlo
+
+::: {.reporte}
+> Los 10 pacientes recibieron ambos fármacos. Con la droga 2 ganaron en promedio 1,58 h más de sueño que con la droga 1 (IC 95%: 0,70 a 2,46; p = 0,003; prueba t pareada); 9 de los 10 ganaron más con la droga 2 y 1 ganó lo mismo con ambas. La mediana de las diferencias fue de 1,30 h (RIC: 1,05 a 1,70), y el resultado se mantuvo con la prueba de rangos con signo de Wilcoxon (p = 0,009).
+:::
+
+## Diagnóstico diferencial
+
+- **Prueba t de Welch y U de Mann-Whitney.** Para dos grupos de personas distintas (ver las fichas [n.º 2](../t-de-welch/index.qmd) y [n.º 3](../u-de-mann-whitney/index.qmd)). La pregunta que distingue: ¿cada valor de un grupo tiene una pareja en el otro?
+- **ANOVA de medidas repetidas y prueba de Friedman.** Para tres o más mediciones en las mismas personas. Con grupos independientes, el [ANOVA y Kruskal-Wallis](../anova-y-kruskal-wallis/index.qmd).
+- **Prueba de McNemar.** Para un desenlace categórico (sí o no) medido dos veces en las mismas personas.
+- **Regresión lineal del valor final ajustada por el valor inicial.** Si comparas el cambio entre dos grupos (intervención y control), no basta una t pareada en cada grupo: compara los grupos directamente.
+
+En el [caso n.º 14](../../casos/ensayo-cruzado/index.qmd) puedes ver un ensayo cruzado real analizado de forma pareada. Revisa también la receta corta de estas pruebas en el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).
+
+## Referencias
+
+1. Kirkwood BR, Sterne JAC. *Essential Medical Statistics*. 2.ª ed. Oxford: Blackwell Science; 2003.
+2. Student. The probable error of a mean. *Biometrika*. 1908;6(1):1-25. doi:10.2307/2331554
+3. Cushny AR, Peebles AR. The action of optical isomers. II. Hyoscines. *J Physiol*. 1905;32:501-10.
+4. Wilcoxon F. Individual comparisons by ranking methods. *Biometrics Bulletin*. 1945;1(6):80-3. doi:10.2307/3001968
+5. Pratt JW. Remarks on zeros and ties in the Wilcoxon signed rank procedures. *J Am Stat Assoc*. 1959;54(287):655-67. doi:10.1080/01621459.1959.10501526
+
+::: {.cta}
+**¿Mediste a las mismas personas dos veces?**
+
+Te ayudo a elegir, ejecutar y reportar la prueba pareada correcta para tu tesis.
+
+[Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis)
+:::
