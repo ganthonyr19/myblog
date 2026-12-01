@@ -4,7 +4,7 @@
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), "\u00a0%")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 
 # ---- fig-teoria ----
 library(ggplot2)
@@ -15,7 +15,7 @@ ggplot(teoria, aes(p0, or, colour = factor(rp))) +
   geom_hline(aes(yintercept = rp, colour = factor(rp)), linetype = "dashed") +
   geom_line(linewidth = 1) +
   scale_x_continuous("Prevalencia en no expuestos (P0)",
-                     labels = scales::label_percent(decimal.mark = ",", suffix = " %")) +
+                     labels = scales::label_percent(decimal.mark = ",", suffix = "%")) +
   scale_y_continuous("Odds ratio", labels = scales::label_number(decimal.mark = ",")) +
   scale_colour_manual("Razón de prevalencias", values = c("#4FC3C8", "#7FB2F0", "#E5636F")) +
   theme_minimal(base_size = 13) +
@@ -93,4 +93,4 @@ m_or <- glm(obes_abd ~ sexo, data = dc, family = binomial)
 exp(cbind(OR = coef(m_or), confint.default(m_or)))["sexoMujer", ]
 
 # ---- resultado-texto (cifras auxiliares para el texto) ----
-ic <- function(x) sprintf("%s (IC 95 %%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+ic <- function(x) sprintf("%s (IC 95%%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))

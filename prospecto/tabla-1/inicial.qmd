@@ -27,7 +27,7 @@ execute:
 #| include: false
 options(OutDec = ",")
 knitr::opts_chunk$set(comment = "#>", fig.align = "center", results = "hold")
-# cada resultado de R va en un bloque plegable «Mira el resultado»
+# cada resultado de R va en un bloque plegable "Mira el resultado"
 knitr::knit_hooks$set(output = local({
   salida <- knitr::knit_hooks$get("output")
   function(x, options) paste0(
@@ -37,7 +37,7 @@ knitr::knit_hooks$set(output = local({
 }))
 # formato de números para el texto: siempre con coma decimal
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
-pct <- function(x, d = 1) paste0(fmt(100 * x, d), " %")  # espacio que no se separa
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
 ![](receta_inicial.png){fig-alt="Receta del Prospecto R n.º 2, dosis inicial, con la indicación, la posología, el hallazgo y la precaución" width="440" fig-align="center"}
@@ -55,7 +55,7 @@ Cada tema de Prospecto R viene en dos niveles. La **dosis inicial** tiene lo ind
 2. ¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?
 3. ¿Sabes qué prueba estadística corresponde a cada tipo de variable?
 
-Si respondiste «sí» a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue «no», empieza por la [dosis inicial](inicial.qmd).
+Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue "no", empieza por la [dosis inicial](inicial.qmd).
 :::
 
 ::: {.callout-important appearance="simple" icon=false}
@@ -89,7 +89,7 @@ En una Tabla 1, cada **fila** es una variable y cada **columna**, un grupo, con 
 | Numérica con distribución simétrica | presión arterial sistólica | media (desviación estándar) |
 | Numérica asimétrica | edad, días de hospitalización | [mediana](../diccionario.qmd#mediana-y-ric){.dic} (rango intercuartílico) |
 | Categórica | región, nivel educativo | n ([%](../diccionario.qmd#porcentaje-por-columna){.dic}) de cada categoría |
-| Dicotómica (sí/no) | fuma | n (%) de los que responden «sí» |
+| Dicotómica (sí/no) | fuma | n (%) de los que responden "sí" |
 
 Los porcentajes son **por columna**: dentro de cada grupo, qué parte tiene cada característica. Si la tabla compara grupos, suele llevar una columna con el [valor p](../diccionario.qmd#valor-p){.dic} de una prueba que contrasta la distribución de cada variable entre grupos.
 
@@ -112,7 +112,7 @@ Descomprime los cuatro archivos dentro de una carpeta `ENDES/2024/`, junto a tu 
 
 ### Paso 2. Prepara la base
 
-Este bloque une los módulos y crea una variable por cada fila de la tabla. Las respuestas «no sabe» (código 8) se tratan como dato faltante.
+Este bloque une los módulos y crea una variable por cada fila de la tabla. Las respuestas "no sabe" (código 8) se tratan como dato faltante.
 
 ```{r}
 #| label: preparacion
@@ -198,7 +198,7 @@ tbl_summary(tabla, by = pa_alta)
 ::: {.leer}
 - Cada **fila** es una variable; las de varias categorías se abren en subfilas.
 - La **edad** sale como mediana (Q1 – Q3): gtsummary la detecta como numérica.
-- Las variables sí/no (**fuma**, **alcohol**, **diabetes**) muestran una sola fila: n (%) de quienes responden «sí».
+- Las variables sí/no (**fuma**, **alcohol**, **diabetes**) muestran una sola fila: n (%) de quienes responden "sí".
 - **Desconocido** cuenta los datos faltantes de esa variable; no entran al denominador del porcentaje.
 - Las filas llevan el nombre de la columna en R (`grupo_edad`, `area`…): falta darle formato.
 :::
@@ -217,7 +217,7 @@ tabla_1 <- tbl_summary(
     fuma ~ "Fuma actualmente", alcohol ~ "Consumió alcohol en los últimos 30 días",
     diabetes ~ "Diabetes diagnosticada"
   ),
-  statistic = list(all_categorical() ~ "{n} ({p} %)"),
+  statistic = list(all_categorical() ~ "{n} ({p}%)"),
   digits = list(all_categorical() ~ c(0, 1)),
   missing_text = "Sin dato"
 ) |>
@@ -285,7 +285,7 @@ Frente a quienes no la tienen, las personas con presión arterial alta de la mue
 > Se analizaron `r fmt(nrow(participantes), 0)` personas de 15 y más años de la ENDES 2024 con medición de presión arterial, de las cuales `r fmt(nrow(con), 0)` (`r pct(nrow(con) / nrow(participantes))`) tenían presión arterial alta. Frente a quienes no la tenían, eran mayores (mediana de edad de `r med(con$edad)` frente a `r med(sin$edad)` años) y con más frecuencia hombres (`r prop(con$sexo == "Hombre")` frente a `r prop(sin$sexo == "Hombre")`) (Tabla 1).
 :::
 
-En métodos, describe cómo resumiste cada tipo de variable y qué pruebas usaste: «Las variables numéricas se resumieron con mediana y rango intercuartílico y se compararon con la prueba de suma de rangos de Wilcoxon; las categóricas, con frecuencias y porcentajes, y la prueba de chi cuadrado de Pearson».
+En métodos, describe cómo resumiste cada tipo de variable y qué pruebas usaste: "Las variables numéricas se resumieron con mediana y rango intercuartílico y se compararon con la prueba de suma de rangos de Wilcoxon; las categóricas, con frecuencias y porcentajes, y la prueba de chi cuadrado de Pearson".
 
 ## Autoevaluación
 
@@ -311,7 +311,7 @@ No. Con asignación al azar, cualquier diferencia basal es azar por definición 
 :::
 
 ::: {.pregunta}
-**3.** Una celda dice «`r celda_hombres`» en la columna *Con presión arterial alta*, fila *Hombre*. ¿Qué significa ese 59,3 %?
+**3.** Una celda dice "`r celda_hombres`" en la columna *Con presión arterial alta*, fila *Hombre*. ¿Qué significa ese 59,3%?
 
 <details><summary>Ver respuesta</summary>
 
@@ -391,7 +391,7 @@ jsonlite::write_json(list(
       '  add_overall() |> add_p() |> bold_labels()',
       'as_flex_table(tabla_1) |> flextable::save_as_docx(path = "tabla1.docx")'), collapse = "\n"),
     leer = c("Numéricas: mediana (Q1 – Q3); categóricas: n (%) dentro de cada columna.",
-             "Variables sí/no: una sola fila con quienes responden «sí».",
+             "Variables sí/no: una sola fila con quienes responden \"sí\".",
              "La nota al pie dice qué prueba dio cada valor p: cópiala en métodos."),
     hallazgo = sprintf("ENDES 2024 (muestra, n = %s): con presión arterial alta, mediana de edad %s frente a %s años; hombres %s frente a %s.",
                        fmt(nrow(participantes), 0), med(con$edad), med(sin$edad),
@@ -419,7 +419,7 @@ escribir_script <- function(qmd, salida, titulo) {
            "",
            "options(OutDec = \",\")",
            "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
-           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"\\u00a0%\")")
+           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"%\")")
   inicios <- grep("^```\\{r", x)
   for (i in inicios) {
     fin <- i + which(x[(i + 1):length(x)] == "```")[1]
