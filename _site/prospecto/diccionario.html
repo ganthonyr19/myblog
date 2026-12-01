@@ -411,6 +411,11 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="fuente">Fuentes: <a href="#fuente-kirkwood">Kirkwood y Sterne, 2003</a>; <a href="#fuente-hulley">Hulley et al., 2013</a>.</span></p>
 </section>
 </div>
+<section id="colisionador" class="level3 entrada">
+<h3 class="anchored" data-anchor-id="colisionador">Colisionador</h3>
+<p>Variable que es efecto común de dos variables: en un DAG, las dos flechas “chocan” en ella (exposición → K ← desenlace). Por sí sola no crea asociación entre ellas, pero ajustarla, estratificarla o seleccionar la muestra según ella abre un camino falso y produce una asociación que no existe. Por eso no se ajusta.</p>
+<p><span class="fuente">Fuentes: <a href="#fuente-greenland-dag">Greenland et al., 1999</a>; <a href="#fuente-hernan">Hernán y Robins, 2020</a>.</span></p>
+</section>
 <div id="confusion" class="entrada">
 <section id="confusión" class="level3">
 <h3 class="anchored" data-anchor-id="confusión">Confusión</h3>
@@ -538,6 +543,13 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="fuente">Fuentes: <a href="#fuente-morgenstern">Morgenstern, 1995</a>; <a href="#fuente-porta">Porta, 2014</a>.</span></p>
 </section>
 </div>
+<div id="grafo-aciclico-dirigido" class="entrada">
+<section id="grafo-acíclico-dirigido-dag" class="level3">
+<h3 class="anchored" data-anchor-id="grafo-acíclico-dirigido-dag">Grafo acíclico dirigido (DAG)</h3>
+<p>Dibujo de las relaciones causales que se suponen entre las variables de un estudio: cada flecha va de una causa a su efecto y ningún camino vuelve a su punto de partida. Se dibuja con el conocimiento del tema, antes de analizar los datos, y sirve para decidir qué variables ajustar: los confusores sí, los mediadores y colisionadores no. En R se trabaja con el paquete <code>dagitty</code>.</p>
+<p><span class="fuente">Fuentes: <a href="#fuente-greenland-dag">Greenland et al., 1999</a>; <a href="#fuente-textor">Textor et al., 2016</a>; <a href="#fuente-hernan">Hernán y Robins, 2020</a>.</span></p>
+</section>
+</div>
 <section id="hazard-ratio" class="level3 entrada">
 <h3 class="anchored" data-anchor-id="hazard-ratio">Hazard ratio</h3>
 <p>Cociente entre las tasas instantáneas del evento (<em>hazards</em>) de dos grupos, estimado habitualmente con la regresión de Cox. Un HR de 0,70 indica que, en cada momento del seguimiento, la tasa del evento es un 30% menor en un grupo que en el otro. Supone que ese cociente es constante en el tiempo (riesgos proporcionales) y, como toda medida relativa, conviene acompañarlo de los riesgos absolutos.</p>
@@ -567,6 +579,11 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="fuente">Fuentes: <a href="#fuente-riley">Riley et al., 2011</a>.</span></p>
 </section>
 </div>
+<section id="mediador" class="level3 entrada">
+<h3 class="anchored" data-anchor-id="mediador">Mediador</h3>
+<p>Variable que está en el camino causal entre la exposición y el desenlace: la exposición la modifica y ella, a su vez, influye en el desenlace (exposición → M → desenlace). Si se busca el efecto total de la exposición, no se ajusta: ajustarla quita la parte del efecto que pasa por ella.</p>
+<p><span class="fuente">Fuentes: <a href="#fuente-schisterman">Schisterman et al., 2009</a>; <a href="#fuente-hernan">Hernán y Robins, 2020</a>.</span></p>
+</section>
 <div id="mediana-y-ric" class="entrada">
 <section id="mediana-y-rango-intercuartílico-ric" class="level3">
 <h3 class="anchored" data-anchor-id="mediana-y-rango-intercuartílico-ric">Mediana y rango intercuartílico (RIC)</h3>
@@ -731,6 +748,11 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="fuente">Fuentes: <a href="#fuente-delgado">Delgado-Rodríguez y Llorca, 2004</a>; <a href="#fuente-rothman">Rothman et al., 2008</a>.</span></p>
 </section>
 </div>
+<section id="sobreajuste" class="level3 entrada">
+<h3 class="anchored" data-anchor-id="sobreajuste">Sobreajuste</h3>
+<p>Sesgo que aparece al ajustar por una variable que no debía ajustarse: un mediador (se pierde parte del efecto que se quería medir) o un colisionador (se crea una asociación falsa). Ajustar “por si acaso” no es más prudente: puede alejar el resultado de la verdad.</p>
+<p><span class="fuente">Fuentes: <a href="#fuente-schisterman">Schisterman et al., 2009</a>.</span></p>
+</section>
 <div id="tabla-2x2" class="entrada">
 <section id="tabla-22" class="level3">
 <h3 class="anchored" data-anchor-id="tabla-22">Tabla 2×2</h3>
@@ -797,6 +819,10 @@ ul.task-list li input[type="checkbox"] {
 <p><span id="fuente-schulz-cegamiento">Schulz KF, Grimes DA. Blinding in randomised trials: hiding who got what. <em>Lancet</em>. 2002;359(9307):696-700.</span></p>
 <p><span id="fuente-sterne">Sterne JA, Sutton AJ, Ioannidis JP, Terrin N, Jones DR, Lau J, et al.&nbsp;Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. <em>BMJ</em>. 2011;343:d4002.</span></p>
 <p><span id="fuente-turner">Turner EH, Matthews AM, Linardatos E, Tell RA, Rosenthal R. Selective publication of antidepressant trials and its influence on apparent efficacy. <em>N Engl J Med</em>. 2008;358(3):252-60.</span></p>
+<p><span id="fuente-greenland-dag">Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. <em>Epidemiology</em>. 1999;10(1):37-48.</span></p>
+<p><span id="fuente-textor">Textor J, van der Zander B, Gilthorpe MS, Liśkiewicz M, Ellison GTH. Robust causal inference using directed acyclic graphs: the R package ‘dagitty’. <em>Int J Epidemiol</em>. 2016;45(6):1887-94.</span></p>
+<p><span id="fuente-hernan">Hernán MA, Robins JM. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC; 2020.</span></p>
+<p><span id="fuente-schisterman">Schisterman EF, Cole SR, Platt RW. Overadjustment bias and unnecessary adjustment in epidemiologic studies. <em>Epidemiology</em>. 2009;20(4):488-95.</span></p>
 
 
 </section>

@@ -24,6 +24,14 @@ Número entre −1 y 1 que mide qué tan fuerte es la relación lineal entre dos
 [Fuentes: [Kirkwood y Sterne, 2003](#fuente-kirkwood); [Hulley et al., 2013](#fuente-hulley).]{.fuente}
 :::
 
+::: {#colisionador .entrada}
+### Colisionador
+
+Variable que es efecto común de dos variables: en un DAG, las dos flechas "chocan" en ella (exposición → K ← desenlace). Por sí sola no crea asociación entre ellas, pero ajustarla, estratificarla o seleccionar la muestra según ella abre un camino falso y produce una asociación que no existe. Por eso no se ajusta.
+
+[Fuentes: [Greenland et al., 1999](#fuente-greenland-dag); [Hernán y Robins, 2020](#fuente-hernan).]{.fuente}
+:::
+
 ::: {#confusion .entrada}
 ### Confusión
 
@@ -192,6 +200,14 @@ Error de atribuir a las personas una asociación observada entre grupos, como pa
 [Fuentes: [Morgenstern, 1995](#fuente-morgenstern); [Porta, 2014](#fuente-porta).]{.fuente}
 :::
 
+::: {#grafo-aciclico-dirigido .entrada}
+### Grafo acíclico dirigido (DAG)
+
+Dibujo de las relaciones causales que se suponen entre las variables de un estudio: cada flecha va de una causa a su efecto y ningún camino vuelve a su punto de partida. Se dibuja con el conocimiento del tema, antes de analizar los datos, y sirve para decidir qué variables ajustar: los confusores sí, los mediadores y colisionadores no. En R se trabaja con el paquete `dagitty`.
+
+[Fuentes: [Greenland et al., 1999](#fuente-greenland-dag); [Textor et al., 2016](#fuente-textor); [Hernán y Robins, 2020](#fuente-hernan).]{.fuente}
+:::
+
 ::: {#hazard-ratio .entrada}
 ### Hazard ratio
 
@@ -230,6 +246,14 @@ Rango de valores compatibles con los datos para el parámetro estimado. Un inter
 En un metaanálisis de efectos aleatorios, rango en el que se espera que esté el efecto verdadero de un nuevo estudio o de un nuevo lugar. A diferencia del intervalo de confianza, que describe la precisión del efecto promedio, refleja también la heterogeneidad entre estudios, por lo que suele ser mucho más ancho.
 
 [Fuentes: [Riley et al., 2011](#fuente-riley).]{.fuente}
+:::
+
+::: {#mediador .entrada}
+### Mediador
+
+Variable que está en el camino causal entre la exposición y el desenlace: la exposición la modifica y ella, a su vez, influye en el desenlace (exposición → M → desenlace). Si se busca el efecto total de la exposición, no se ajusta: ajustarla quita la parte del efecto que pasa por ella.
+
+[Fuentes: [Schisterman et al., 2009](#fuente-schisterman); [Hernán y Robins, 2020](#fuente-hernan).]{.fuente}
 :::
 
 ::: {#mediana-y-ric .entrada}
@@ -440,6 +464,14 @@ Error sistemático que se produce por la forma en que los participantes entran o
 [Fuentes: [Delgado-Rodríguez y Llorca, 2004](#fuente-delgado); [Rothman et al., 2008](#fuente-rothman).]{.fuente}
 :::
 
+::: {#sobreajuste .entrada}
+### Sobreajuste
+
+Sesgo que aparece al ajustar por una variable que no debía ajustarse: un mediador (se pierde parte del efecto que se quería medir) o un colisionador (se crea una asociación falsa). Ajustar "por si acaso" no es más prudente: puede alejar el resultado de la verdad.
+
+[Fuentes: [Schisterman et al., 2009](#fuente-schisterman).]{.fuente}
+:::
+
 ::: {#tabla-2x2 .entrada}
 ### Tabla 2×2
 
@@ -551,3 +583,11 @@ Forma de calcular los errores estándar de un modelo que no depende de que la di
 [Sterne JA, Sutton AJ, Ioannidis JP, Terrin N, Jones DR, Lau J, et al. Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. *BMJ*. 2011;343:d4002.]{#fuente-sterne}
 
 [Turner EH, Matthews AM, Linardatos E, Tell RA, Rosenthal R. Selective publication of antidepressant trials and its influence on apparent efficacy. *N Engl J Med*. 2008;358(3):252-60.]{#fuente-turner}
+
+[Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. *Epidemiology*. 1999;10(1):37-48.]{#fuente-greenland-dag}
+
+[Textor J, van der Zander B, Gilthorpe MS, Liśkiewicz M, Ellison GTH. Robust causal inference using directed acyclic graphs: the R package 'dagitty'. *Int J Epidemiol*. 2016;45(6):1887-94.]{#fuente-textor}
+
+[Hernán MA, Robins JM. *Causal Inference: What If*. Boca Raton: Chapman & Hall/CRC; 2020.]{#fuente-hernan}
+
+[Schisterman EF, Cole SR, Platt RW. Overadjustment bias and unnecessary adjustment in epidemiologic studies. *Epidemiology*. 2009;20(4):488-95.]{#fuente-schisterman}

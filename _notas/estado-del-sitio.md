@@ -235,3 +235,13 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Las tablas de texto de Prospecto R se deslizan dentro de su recuadro en celulares (antes ensanchaban la página unos píxeles).
 - No se tocó `about.qmd` (se renderiza en la computadora de Anthony) ni `colaboraciones/sia/` (reportes externos).
 - En la web, Pandoc muestra las comillas "" como comillas tipográficas “ ”, igual que en las entradas anteriores.
+
+## Prospecto R n.º 3: regresión logística con DAG (borrador para el 23/12/2026)
+
+- Carpeta `prospecto/regresion-logistica/` (inicial y plena), fecha 2026-12-23. Plan en `_notas/prospecto-r-03-plan.md`. Nivel educativo con `HV106` (como en el n.º 2), no `QS25N`.
+- Borrador nuevo para Prospecto R: `draft: true` va en `prospecto/<tema>/_metadata.yml`, no en los .qmd, para no cambiar el hash del freeze. `publicar-por-fecha.py` lo pone o lo cambia a `draft: false` según la fecha de `inicial.qmd` (un `_metadata.yml` solo con comentarios no es válido).
+- Al publicar: `quarto render prospecto/<tema>/plena.qmd --use-freezer`, luego `inicial.qmd --use-freezer` y `prospecto/index.qmd`. Sin `--use-freezer`, Quarto vuelve a ejecutar R al renderizar un archivo suelto y pide los datos de la ENDES. Probado el 01/12/2026 sin datos: funciona.
+- `_freeze/prospecto/regresion-logistica/` se generó con los datos y va en el repositorio. Si se edita un .qmd de esta carpeta, hay que volver a ejecutarlo con los datos.
+- dagitty guarda las coordenadas como texto: con `options(OutDec = ",")` los decimales se pierden. Usar coordenadas enteras.
+- Diccionario: + colisionador, grafo acíclico dirigido, mediador, sobreajuste (fuentes: Greenland 1999, Textor 2016, Hernán y Robins 2020, Schisterman 2009).
+- Tarea "Web: PR de publicación" actualizada para Prospecto R (comandos con `--use-freezer`).

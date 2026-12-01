@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publicación escalonada de las series Caso clínico estadístico y Vademécum.
+"""Publicación escalonada de las series (casos, vademécum, diseños, blog) y de Prospecto R.
 
 Cada entrada (casos/<slug>/index.qmd y vademecum/<slug>/index.qmd) tiene su
 fecha en el YAML. Este script compara esa fecha con la de hoy (o la que se
@@ -29,7 +29,7 @@ MESES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.",
 
 
 def leer_fecha(texto):
-    m = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})\s*$", texto, re.M)
+    m = re.search(r"^date:\s*\"?(\d{4}-\d{2}-\d{2})\"?\s*$", texto, re.M)
     return dt.date.fromisoformat(m.group(1)) if m else None
 
 
@@ -98,6 +98,37 @@ def main():
             if not a.simular:
                 portada.write_text(nuevo, encoding="utf-8")
 
+    # Prospecto R: cada tema vive en prospecto/<slug>/ con inicial.qmd y plena.qmd.
+    # El borrador se marca en prospecto/<slug>/_metadata.yml y NO en los .qmd:
+    # así no cambia el hash del freeze y, al publicar, Quarto reutiliza los
+    # resultados guardados en _freeze/ sin volver a ejecutar R (no hacen falta
+    # los datos de la ENDES).
+    prospecto_render = []
+    for ini in sorted((RAIZ / "prospecto").glob("*/inicial.qmd")):
+        tema = ini.parent
+        fecha = leer_fecha(ini.read_text(encoding="utf-8"))
+        if fecha is None:
+            continue
+        borrador = fecha > a.hoy
+        meta = tema / "_metadata.yml"
+        texto = meta.read_text(encoding="utf-8") if meta.exists() else ""
+        tiene = re.search(r"^draft:\s*true\s*$", texto, re.M) is not None
+        if borrador == tiene:
+            continue
+        if borrador:
+            if re.search(r"^draft:", texto, re.M):
+                nuevo = re.sub(r"^draft:.*$", "draft: true", texto, flags=re.M)
+            else:
+                nuevo = (texto.rstrip("\n") + "\n" if texto else
+                         "# Publicación escalonada: _notas/publicar-por-fecha.py pone o quita draft según la fecha de inicial.qmd\n") + "draft: true\n"
+        else:
+            # un _metadata.yml solo con comentarios no es válido: se deja "draft: false"
+            nuevo = re.sub(r"^draft:\s*true\s*$", "draft: false", texto, flags=re.M)
+            prospecto_render += [f"prospecto/{tema.name}/plena.qmd", f"prospecto/{tema.name}/inicial.qmd"]
+        cambiados.append(meta)
+        if not a.simular:
+            meta.write_text(nuevo, encoding="utf-8")
+
     # Enlaces entre entradas. Quarto (draft-mode: gone) deja como texto sin
     # enlace cualquier enlace hacia un borrador; al publicarse el destino, la
     # página que enlaza debe volver a renderizarse para recuperar el enlace.
@@ -127,6 +158,11 @@ def main():
     print("Archivos modificados:" if cambiados else "Sin cambios: todo estaba al día.")
     for c in cambiados:
         print("  " + str(c.relative_to(RAIZ)))
+    if prospecto_render:
+        print("\nProspecto R publicado: renderiza en este orden con --use-freezer (reutiliza _freeze; sin esa opción Quarto vuelve a ejecutar R y pide los datos de la ENDES):")
+        for x in prospecto_render:
+            print(f"  quarto render {x} --use-freezer")
+        print("  quarto render prospecto/index.qmd")
     if rerender:
         print("\nRenderiza también (enlazan a lo que se acaba de publicar):")
         for s, d in sorted(rerender):
