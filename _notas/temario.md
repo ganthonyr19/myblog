@@ -64,7 +64,9 @@ Lo verificado es el título de cada capítulo, que se cita traducido y con su n�
 | B16 | Teoría del muestreo: aleatorio simple, estratificado, por conglomerados, sistemático | Pagano 21 | Parcial: diseño muestral en Prospecto R; caso `muestreo-por-conveniencia` | Blog o Diseños: "Tipos de muestreo" |
 | B17 | Tamaño de muestra y potencia | Pagano 9 a 11; Rosner 7 y 8 | Cubierto: calculadora `herramientas/muestra`, caso `tamano-de-muestra` | — |
 
-## Prioridades propuestas (pendientes de aprobación de Anthony)
+## Prioridades
+
+Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.
 
 Por utilidad para una tesis de ciencias de la salud:
 
