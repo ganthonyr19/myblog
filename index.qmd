@@ -57,3 +57,20 @@ format:
 
 ::: {#recientes}
 :::
+
+```{=html}
+<script>
+/* Quarto omite la lista de paginación cuando el listado tiene max-items, pero list.js la busca
+   y lanza "Cannot read properties of undefined (reading 'childNodes')". Se agrega una vacía y oculta
+   antes de que el listado se inicie (este script corre al leer la página; el listado, después). */
+(function () {
+  var l = document.getElementById("listing-recientes");
+  if (l && !l.querySelector(".pagination")) {
+    var u = document.createElement("ul");
+    u.className = "pagination";
+    u.hidden = true;
+    l.appendChild(u);
+  }
+})();
+</script>
+```
