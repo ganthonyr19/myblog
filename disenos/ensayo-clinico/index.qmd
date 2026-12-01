@@ -1,0 +1,221 @@
+---
+title: "El ensayo clínico"
+description: "El ensayo clínico aleatorizado explicado con diagramas y ejemplos: aleatorización, ocultamiento de la asignación, cegamiento, intención de tratar, RR, NNT, CONSORT, registro y tamaño de muestra."
+date: 2026-12-09
+draft: true
+image: portada.png
+categories: [Diseños de estudio, Epidemiología, Tesis]
+---
+
+[![](../../images/marcas/disenos.svg)<span><b>Diseños de estudio</b><em>Diseño n.º 4</em></span>](../index.qmd){.sello}
+
+::: {.en-una-frase}
+En un ensayo clínico, **el investigador asigna la intervención**; si lo hace al azar, los grupos solo difieren en el tratamiento recibido y en el azar.
+:::
+
+Es el único diseño de esta serie en el que la exposición no se observa, sino que se decide. Esa diferencia es su mayor fortaleza: la asignación aleatoria reparte por igual, en promedio, los factores pronósticos conocidos y los desconocidos, de modo que el grupo control muestra lo que habría pasado sin la intervención. Buena parte de lo que dice el prospecto de un medicamento (indicaciones, dosis, efectos adversos frecuentes) proviene de ensayos clínicos. Uno de los primeros con asignación aleatoria fue el del Medical Research Council británico sobre estreptomicina en tuberculosis pulmonar (Medical Research Council, 1948).
+
+## Cómo se ve
+
+```{=html}
+<div class="diagrama">
+<svg viewBox="0 0 760 300" role="img" aria-label="Esquema del ensayo clínico aleatorizado">
+  <defs><marker id="fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="100" width="140" height="70" rx="14" fill="#0B1F3A"/>
+    <text x="90" y="130" text-anchor="middle" fill="#fff" font-weight="700">Participantes</text>
+    <text x="90" y="148" text-anchor="middle" fill="#fff" font-weight="700">elegibles</text>
+    <text x="90" y="192" text-anchor="middle" class="dg-s" font-size="12">con consentimiento</text>
+    <path d="M160 135 L200 135" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"/>
+    <rect x="205" y="105" width="130" height="60" rx="30" fill="none" class="dg-l" stroke-width="2"/>
+    <text x="270" y="132" text-anchor="middle" class="dg-t" font-weight="700">Aleatorización</text>
+    <text x="270" y="150" text-anchor="middle" class="dg-s" font-size="12">secuencia oculta</text>
+    <path d="M335 125 L395 75" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"/>
+    <path d="M335 145 L395 195" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"/>
+    <rect x="400" y="40" width="140" height="56" rx="12" fill="#E5636F"/>
+    <text x="470" y="73" text-anchor="middle" fill="#fff" font-weight="700">Intervención</text>
+    <rect x="400" y="170" width="140" height="56" rx="12" fill="#2A9DA3"/>
+    <text x="470" y="193" text-anchor="middle" fill="#fff" font-weight="700">Control</text>
+    <text x="470" y="212" text-anchor="middle" fill="#fff" font-size="12">placebo o estándar</text>
+    <path d="M545 68 L598 68" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fe)"/>
+    <path d="M545 198 L598 198" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fe)"/>
+    <rect x="605" y="40" width="135" height="56" rx="12" fill="none" stroke="#E5636F" stroke-width="2"/>
+    <text x="672" y="64" text-anchor="middle" class="dg-t" font-weight="700">Evento: 15%</text>
+    <text x="672" y="83" text-anchor="middle" class="dg-s" font-size="12">75 de 500</text>
+    <rect x="605" y="170" width="135" height="56" rx="12" fill="none" stroke="#2A9DA3" stroke-width="2"/>
+    <text x="672" y="194" text-anchor="middle" class="dg-t" font-weight="700">Evento: 20%</text>
+    <text x="672" y="213" text-anchor="middle" class="dg-s" font-size="12">100 de 500</text>
+    <line x1="20" y1="255" x2="740" y2="255" class="dg-l" stroke-width="1.5" marker-end="url(#fe)"/>
+    <text x="20" y="280" class="dg-s" font-size="12">Inicio: el azar decide el grupo</text>
+    <text x="740" y="280" text-anchor="end" class="dg-s" font-size="12">Final: se compara el desenlace</text>
+  </g>
+</svg>
+<p class="cap">Datos ilustrativos. Como en una cohorte, se sigue a los grupos hacia adelante; la diferencia es que el grupo lo decidió el azar, no el paciente ni su médico.</p>
+</div>
+```
+
+## Las tres piezas que lo protegen
+
+- **Aleatorización.** La secuencia se genera con números aleatorios (en R, en una tabla o con un programa), no por alternancia, día de la semana ni número de historia par o impar. Esos métodos son predecibles (Schulz y Grimes, 2002a).
+- **Ocultamiento de la asignación.** Quien incluye al paciente no debe poder saber qué grupo le tocará antes de incluirlo: sobres opacos, sellados y numerados, o asignación centralizada por teléfono o en línea. Sin ocultamiento, alguien puede dirigir a ciertos pacientes a un grupo, y la aleatorización se pierde aunque la secuencia sea perfecta. Siempre es posible ocultar la asignación (Schulz y Grimes, 2002b).
+- **[Cegamiento](../../prospecto/diccionario.qmd#cegamiento){.dic}.** Ocurre después de asignar: que el paciente, quien lo trata o quien evalúa el desenlace no sepan qué recibió. No siempre es posible (una cirugía frente a un fármaco), pero casi siempre se puede cegar a quien mide el desenlace. "Doble ciego" no dice a quiénes se cegó: escríbelo con nombre propio (Schulz y Grimes, 2002c). El caso [¿Importa quién evalúa al paciente?](../../casos/cegamiento/index.qmd) muestra lo que cambia un resultado cuando el evaluador conoce el tratamiento.
+
+## Cuándo elegirlo
+
+- Quieres saber si una **intervención funciona**: un fármaco, una técnica quirúrgica, una intervención educativa.
+- Existe una **duda genuina** sobre cuál alternativa es mejor; si ya se sabe, no es ético asignar al azar.
+- La intervención es **asignable** y el desenlace ocurre en un plazo que puedes seguir.
+
+Los ensayos de medicamentos avanzan por **fases**: la fase 1 estudia la seguridad y la dosis en pocos participantes; la fase 2, la actividad y la dosis en un grupo mayor de pacientes; la fase 3 compara la eficacia con el tratamiento estándar o con placebo en muchos pacientes; y la fase 4 vigila al medicamento ya comercializado.
+
+No es el diseño adecuado para estudiar factores de riesgo (nadie puede asignar el tabaco) ni efectos adversos raros o tardíos, que necesitan muestras y seguimientos que un ensayo no alcanza.
+
+## Cómo se analiza
+
+El análisis principal es por **[intención de tratar](../../prospecto/diccionario.qmd#intencion-de-tratar){.dic}**: cada participante se analiza en el grupo al que fue asignado, haya recibido o no el tratamiento. Así se conserva lo que logró el azar. El análisis **por protocolo**, solo con quienes cumplieron, es un complemento; el caso [¿Funciona el fármaco si el placebo también funciona?](../../casos/itt-vs-protocolo/index.qmd) muestra por qué no lo reemplaza.
+
+Si el desenlace es sí/no, se compara el riesgo de cada grupo:
+
+```{=html}
+<div style="overflow-x:auto">
+<table class="mapa" style="max-width:600px">
+<thead><tr><th></th><th>Con evento</th><th>Sin evento</th><th>Total</th><th>Riesgo</th></tr></thead>
+<tbody>
+<tr><th>Intervención</th><td><b>a</b> = 75</td><td><b>b</b> = 425</td><td>500</td><td>15%</td></tr>
+<tr><th>Control</th><td><b>c</b> = 100</td><td><b>d</b> = 400</td><td>500</td><td>20%</td></tr>
+</tbody></table>
+</div>
+```
+
+$$RR = \frac{0{,}15}{0{,}20} = 0{,}75 \qquad RAR = 0{,}20 - 0{,}15 = 0{,}05 \qquad NNT = \frac{1}{0{,}05} = 20$$
+
+Con estos datos ilustrativos, el [riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} es 0,75 (el riesgo baja un 25% en términos relativos), la [reducción absoluta del riesgo](../../prospecto/diccionario.qmd#reduccion-absoluta-del-riesgo){.dic} es de 5 puntos porcentuales y el [número necesario a tratar](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} es 20: hay que tratar a 20 pacientes, durante el periodo del estudio, para evitar un evento. Reporta siempre la medida absoluta junto a la relativa; lo explica el caso [¿A cuántos hay que tratar para que uno se beneficie?](../../casos/nnt-y-nnh/index.qmd). Si el desenlace es el tiempo hasta un evento, se usan curvas de [Kaplan-Meier](../../prospecto/diccionario.qmd#metodo-de-kaplan-meier){.dic} y la [regresión de Cox](../../prospecto/diccionario.qmd#regresion-de-cox){.dic}, que da el [hazard ratio](../../prospecto/diccionario.qmd#hazard-ratio){.dic}. Si es numérico (hemoglobina, presión arterial), se comparan las medias al final, de preferencia ajustando por el valor basal.
+
+```r
+# Diferencia de riesgos (RAR) con su IC 95%
+prop.test(x = c(75, 100), n = c(500, 500))
+
+# RR con modelo log-binomial (grupo: control como referencia)
+m <- glm(evento ~ grupo, family = binomial(link = "log"), data = datos)
+exp(cbind(RR = coef(m), confint.default(m)))
+
+# Desenlace numérico: valor final ajustado por el valor basal
+lm(final ~ grupo + basal, data = datos)
+
+# Tiempo hasta el evento
+library(survival)
+coxph(Surv(tiempo, evento) ~ grupo, data = datos)
+```
+
+El RR también puede estimarse con un [modelo log-binomial](../../prospecto/diccionario.qmd#modelo-log-binomial){.dic} o con Poisson y varianza robusta, como en las [cohortes](../cohortes/index.qmd). ¿Dudas sobre qué prueba corresponde a tu objetivo? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd).
+
+## Fortalezas y límites
+
+::: {.pros-contras}
+<div>
+
+**Fortalezas**
+
+- La aleatorización controla la [confusión](../../prospecto/diccionario.qmd#confusion){.dic}, incluso por factores que nadie midió.
+- La intervención precede al desenlace y se aplica de forma estandarizada.
+- Permite cegar y medir el desenlace de la misma forma en ambos grupos.
+- Es la evidencia más sólida sobre la eficacia de una intervención.
+
+</div>
+<div>
+
+**Límites**
+
+- Costoso, lento y con exigencias éticas y regulatorias altas.
+- Los participantes seleccionados pueden no parecerse a los pacientes de la práctica diaria.
+- Poco útil para efectos adversos raros o tardíos.
+- No sirve para exposiciones que no se pueden o no se deben asignar.
+
+</div>
+:::
+
+## Los sesgos que más se observan
+
+- **Sesgo de selección en la asignación.** Sin ocultamiento, quien recluta puede elegir a quién incluir según el grupo que sigue. Los ensayos con ocultamiento inadecuado tienden a mostrar efectos mayores (Schulz y Grimes, 2002b).
+- **Sesgo de realización y de detección.** Si se sabe quién recibió qué, cambian los cuidados, el reporte de síntomas y la medición del desenlace. Se reduce con cegamiento, y pesa más cuanto más subjetivo es el desenlace.
+- **[Pérdidas](../../prospecto/diccionario.qmd#perdidas){.dic} y exclusiones después de aleatorizar.** Si abandonan más los que empeoran, o se excluye a quienes no cumplieron, los grupos dejan de ser los que formó el azar.
+- **Reporte selectivo de desenlaces.** Cambiar el desenlace principal al ver los resultados. Por eso el ensayo se registra antes de empezar.
+
+## Por qué casi nunca es la tesis de pregrado
+
+Un ensayo exige una duda genuina sobre qué alternativa es mejor, la aprobación de un comité de ética, el consentimiento informado, un seguimiento que puede durar meses y, a menudo, más participantes de los que una tesis consigue. En el Perú, un ensayo clínico con un producto en investigación requiere además la autorización previa del Instituto Nacional de Salud (Reglamento de Ensayos Clínicos, DS 021-2017-SA), que publica la información de los ensayos autorizados en el Registro Peruano de Ensayos Clínicos (REPEC).
+
+Lo que sí aparece en las tesis, y conviene nombrar bien:
+
+- **Estudio cuasiexperimental con grupo control.** Se aplica una intervención (por ejemplo, educativa) a un grupo y se compara con otro que no la recibe, pero sin asignación aleatoria. Hay que medir y ajustar las diferencias basales.
+- **Estudio antes-después sin grupo control.** Se mide, se interviene y se vuelve a medir. La mejoría puede deberse a la [regresión a la media](../../prospecto/diccionario.qmd#regresion-a-la-media){.dic}, a la evolución natural, a lo que cambió en ese tiempo o al [efecto Hawthorne](../../prospecto/diccionario.qmd#efecto-hawthorne){.dic}: describe el cambio, pero no lo atribuyas por completo a la intervención.
+
+## Errores frecuentes en las tesis
+
+1. **Llamar "aleatorio" a asignar por alternancia,** día de atención o número de historia. Es asignación sistemática: predecible y, por eso, vulnerable.
+2. **Comparar las características basales con valores p.** Si la aleatorización fue correcta, toda diferencia basal se debe al azar; lo que importa es si es de magnitud clínica relevante.
+3. **Analizar solo a quienes completaron el tratamiento** y presentarlo como resultado principal.
+4. **Comparar cada grupo consigo mismo** ("mejoró en la intervención, p < 0,05; no cambió en el control") en lugar de comparar los grupos entre sí.
+5. **Reportar solo el efecto relativo** ("redujo el riesgo en 25%") sin los riesgos de cada grupo, la diferencia absoluta ni el NNT.
+
+## Tu tamaño de muestra
+
+Necesitas el porcentaje de eventos esperado en el grupo control (de un antecedente), el efecto mínimo con importancia clínica, la [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} y las pérdidas esperadas. Para un desenlace sí/no, la fórmula es la misma de comparar dos proporciones de una cohorte: el control hace de "no expuestos", la intervención de "expuestos" y, si la intervención protege, el RR mínimo es menor que 1. El párrafo que genera la calculadora dirá "cohortes": cámbialo por "ensayo clínico".
+
+::: {.usa-calc}
+![](../../images/marcas/muestra.svg)
+
+Calcúlalo en el Consultorio estadístico: [desenlace sí/no](../../herramientas/muestra/index.qmd#mod=dprop&dis=co) o [desenlace numérico](../../herramientas/muestra/index.qmd#mod=med).
+:::
+
+## Cómo reportarlo
+
+Sigue la guía **CONSORT**, actualizada en 2025 (Hopewell et al., 2025), que reemplaza a la de 2010 (Schulz et al., 2010): una lista de 30 ítems y un diagrama de flujo con cuántos participantes se evaluaron, aleatorizaron, recibieron la intervención, se perdieron y se analizaron en cada grupo. Describe cómo se generó la secuencia, cómo se ocultó, a quiénes se cegó y cuál era el desenlace principal. Registra el ensayo antes de incluir al primer participante: las revistas del ICMJE lo exigen como condición para publicar (De Angelis et al., 2004). Reporta el efecto con su intervalo de confianza al 95%.
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+En tu estudio, los pacientes con número de historia par reciben la intervención y los impares, el cuidado habitual. ¿Es un ensayo aleatorizado?
+
+<details><summary>Ver respuesta</summary>
+No. Es una asignación sistemática: quien recluta puede saber de antemano qué grupo le toca a cada paciente y, sin quererlo, influir en a quién incluye. Hay que generar una secuencia aleatoria y ocultarla.
+</details>
+:::
+
+::: {.pregunta}
+El desenlace ocurrió en el 10% del grupo control y en el 6% del grupo intervención. ¿Cuál es el NNT?
+
+<details><summary>Ver respuesta</summary>
+La reducción absoluta del riesgo es 10% − 6% = 4 puntos porcentuales (0,04), y el NNT es 1 / 0,04 = 25: hay que tratar a 25 pacientes durante el periodo del estudio para evitar un evento. El RR es 0,60.
+</details>
+:::
+
+::: {.pregunta}
+De 120 participantes aleatorizados a la intervención, 30 la abandonaron. ¿Los excluyes del análisis principal?
+
+<details><summary>Ver respuesta</summary>
+No. El análisis principal es por intención de tratar: se analizan en el grupo al que fueron asignados. Si se excluyen, los grupos dejan de ser comparables, porque quienes abandonan suelen ser distintos de quienes continúan. Reporta las pérdidas de cada grupo en el diagrama de flujo.
+</details>
+:::
+:::
+
+## Referencias
+
+- Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. *Br Med J*. 1948;2(4582):769-82.
+- Grimes DA, Schulz KF. An overview of clinical research: the lay of the land. *Lancet*. 2002;359(9300):57-61.
+- Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. *Lancet*. 2002a;359(9305):515-9.
+- Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. *Lancet*. 2002b;359(9306):614-8.
+- Schulz KF, Grimes DA. Blinding in randomised trials: hiding who got what. *Lancet*. 2002c;359(9307):696-700.
+- Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. *BMJ*. 2010;340:c332.
+- Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *BMJ*. 2025;389:e081123.
+- De Angelis C, Drazen JM, Frizelle FA, Haug C, Hoey J, Horton R, et al. Clinical trial registration: a statement from the International Committee of Medical Journal Editors. *N Engl J Med*. 2004;351(12):1250-1.
+- Ministerio de Salud del Perú. Decreto Supremo N.º 021-2017-SA, que aprueba el Reglamento de Ensayos Clínicos. Lima: MINSA; 2017.
+
+::: {.cta}
+**¿Tu tesis evalúa una intervención?**
+
+Te ayudo a decidir si es un ensayo o un cuasiexperimento, a calcular la muestra y a plantear el análisis.
+
+[Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20ensayos%20cl%C3%ADnicos%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis)
+:::
