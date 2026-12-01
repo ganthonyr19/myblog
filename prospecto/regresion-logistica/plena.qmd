@@ -1,0 +1,622 @@
+---
+title: "¿Qué ajusto en mi regresión logística?"
+subtitle: "Dosis plena: un DAG en dagitty y una regresión logística con el diseño muestral de la ENDES"
+description: "Prospecto R n.º 3, dosis plena. Con la ENDES 2024: cómo elegir las variables de ajuste con un DAG en dagitty, ajustar una regresión logística con el diseño muestral, por qué no se ajusta por un mediador y cuándo el odds ratio se puede leer como una razón de prevalencias."
+author: "Anthony Romero-Cerdán, MD"
+date: "2026-12-23"
+categories: [Dosis plena, regresión logística, confusión, DAG, encuestas complejas, ENDES]
+image: receta_plena.png
+open-graph:
+  image: receta_plena_web.png
+twitter-card:
+  image: receta_plena_web.png
+image-alt: "Receta del Prospecto R n.º 3, dosis plena: en la ENDES 2024, el odds ratio de diabetes por obesidad abdominal baja al ajustar por las variables que señala el DAG."
+lang: es
+resources:
+  - plena.R
+  - ficha_plena.pdf
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: configuracion
+#| include: false
+options(OutDec = ",")
+knitr::opts_chunk$set(comment = "#>", fig.align = "center", results = "hold")
+# cada resultado de R va en un bloque plegable "Mira el resultado"
+knitr::knit_hooks$set(output = local({
+  salida <- knitr::knit_hooks$get("output")
+  function(x, options) paste0(
+    '\n\n```{=html}\n<details class="salida" open><summary>Mira el resultado</summary>\n```\n\n',
+    salida(x, options),
+    '\n\n```{=html}\n</details>\n```\n\n')
+}))
+# formato de números para el texto: siempre con coma decimal
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
+ic  <- function(x) sprintf("%s (IC 95%%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+ic2 <- function(x) sprintf("%s; IC 95%%: %s a %s", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+```
+
+![](receta_plena.png){fig-alt="Receta del Prospecto R n.º 3, dosis plena, con la indicación, la posología, el hallazgo y la precaución" width="440" fig-align="center"}
+
+::: {.callout-note appearance="minimal"}
+**Prospecto R** es una serie de minitutoriales de análisis de datos de salud en R. Cada entrega responde una pregunta concreta con datos reales del Perú, explica la teoría mínima necesaria y muestra el código completo con sus resultados. Las cifras de este texto se calculan al compilar el documento: no se escriben a mano.
+:::
+
+::: {.callout-tip}
+## ¿Qué dosis te toca?
+
+Cada tema de Prospecto R viene en dos niveles. La **dosis inicial** tiene lo indispensable para hacer el análisis e interpretarlo bien. La **dosis plena** tiene todo, incluido lo complejo. Responde:
+
+1. ¿Has ajustado una regresión logística en R y sabes leer un odds ratio?
+2. ¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?
+3. ¿Unes varias bases de datos en R sin ayuda?
+
+Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue "no", empieza por la [dosis inicial](inicial.qmd).
+:::
+
+::: {.callout-important appearance="simple" icon=false}
+**Estás en la dosis plena.** Aquí va todo: el DAG con `dagitty`, el diseño muestral de la encuesta, el error de ajustar por un mediador, la lectura de los demás coeficientes y el control de calidad con una cifra oficial. Si es tu primer contacto con el tema, empieza por la [dosis inicial](inicial.qmd).
+:::
+
+| | |
+|---|---|
+| **Nivel** | Dosis plena |
+| **Pregunta** | ¿Qué variables ajusto en una regresión logística y cómo leo el odds ratio? |
+| **Datos** | ENDES 2024, Cuestionario de Salud y Cuestionario del Hogar (INEI) |
+| **Paquetes** | `data.table`, `dagitty`, `ggdag`, `ggplot2`, `survey` |
+| **Requisitos** | Haber ajustado una regresión en R y conocer los pesos, conglomerados y estratos de una encuesta |
+
+::: {.descargas}
+[Script .R de esta dosis](plena.R){download="prospecto-r-03-plena.R"}
+[Ficha de una página (PDF)](ficha_plena.pdf){download="prospecto-r-03-plena.pdf"}
+:::
+
+## Indicación
+
+Tienes un desenlace **binario** (sí/no), una exposición principal y quieres saber si se asocian **después de tener en cuenta** otras variables. La [regresión logística](../diccionario.qmd#regresion-logistica){.dic} da un [odds ratio](../diccionario.qmd#odds-ratio){.dic} (OR) ajustado. Antes de escribir el modelo hay que decidir qué variables entran, y esa decisión no la toman los valores p: la toma un **[DAG](../diccionario.qmd#grafo-aciclico-dirigido){.dic}** que dibuja lo que sabes sobre cómo se relacionan las variables.
+
+## Composición
+
+**El modelo.** La regresión logística relaciona las covariables con el logaritmo de la [odds](../diccionario.qmd#odds){.dic} del desenlace:
+
+$$
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1\,\text{exposición} + \beta_2\,\text{edad} + \dots
+$$
+
+$e^{\beta_1}$ es el OR de la exposición, con las demás variables del modelo fijas. Si el desenlace es raro (como regla práctica, menos de 10%), el OR se parece a la [razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP) y puede leerse casi como "veces más frecuente". Si es frecuente, no: ese fue el tema del [Prospecto R n.º 1](../or-vs-rp/plena.qmd).
+
+**El DAG.** Es un dibujo de flechas causales entre variables, sin ciclos. Con él se distinguen tres papeles:
+
+| Papel | Forma en el DAG | ¿Se ajusta? |
+|---|---|---|
+| [Confusor](../diccionario.qmd#confusion){.dic} | Causa común: exposición ← C → desenlace | **Sí**: abre un camino no causal |
+| [Mediador](../diccionario.qmd#mediador){.dic} | En el camino: exposición → M → desenlace | **No**, si buscas el efecto total |
+| [Colisionador](../diccionario.qmd#colisionador){.dic} | Efecto común: exposición → K ← desenlace | **No**: ajustarlo crea una asociación falsa |
+
+La regla: ajusta lo que bloquea todos los caminos no causales entre exposición y desenlace, sin bloquear los causales ni abrir caminos nuevos. `dagitty` busca ese conjunto por ti.
+
+## Posología
+
+La pregunta del ejemplo, con datos de la [ENDES](../diccionario.qmd#endes){.dic} 2024: **¿la [obesidad abdominal](../diccionario.qmd#obesidad-abdominal){.dic} se asocia con la diabetes diagnosticada en la población peruana de 15 y más años?**
+
+### Paso 1. Descarga los datos
+
+En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>), elige *Consulta por encuestas*, luego ENDES y el año 2024, y descarga en formato CSV estos módulos:
+
+| Módulo | Archivo | Contenido |
+|---|---|---|
+| 1640 | `CSALUD01_2024.csv` | Cuestionario de salud: diabetes, hipertensión, perímetro de cintura y factor de expansión |
+| 1629 | `RECH0_2024.csv`, `RECH1_2024.csv` | Hogar (conglomerado, estrato, área) y sus miembros (nivel educativo) |
+| 1630 | `RECH23_2024.csv` | Vivienda: índice de riqueza |
+| 1632 | `RE223132_2024.csv` | Cuestionario de mujeres: embarazo actual |
+
+Descomprime los cuatro archivos dentro de una carpeta `ENDES/2024/`, junto a tu archivo `.qmd`. Cada uno crea su propia subcarpeta (en 2024: `968-Modulo1629`, `968-Modulo1630`, `968-Modulo1632` y `968-Modulo1640`). Si tus datos están en otro lugar, cambia `ruta` en el siguiente bloque de código.
+
+### Paso 2. Lee y une los módulos
+
+```{r}
+#| label: lectura
+library(data.table)
+
+ruta <- "ENDES/2024"   # carpeta con los módulos descomprimidos
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "'. Revisa el Paso 1 o cambia `ruta`.")
+
+salud <- fread(file.path(ruta, "968-Modulo1640/CSALUD01_2024.csv"), encoding = "UTF-8",
+               select = c("HHID", "QS20C", "QSSEXO", "QS23", "QS102", "QS109",
+                          "QS907", "QS908", "PESO15_AMAS"))
+hogar <- fread(file.path(ruta, "968-Modulo1629/RECH0_2024.csv"),
+               select = c("HHID", "HV001", "HV022", "HV025"))
+miembros <- fread(file.path(ruta, "968-Modulo1629/RECH1_2024.csv"),
+                  select = c("HHID", "HVIDX", "HV106"))
+vivienda <- fread(file.path(ruta, "968-Modulo1630/RECH23_2024.csv"),
+                  select = c("HHID", "HV270"))
+mujer <- fread(file.path(ruta, "968-Modulo1632/RE223132_2024.csv"), encoding = "UTF-8",
+               select = c("CASEID", "V213"))
+
+# la llave del hogar trae espacios a la izquierda: hay que limpiarla
+for (x in list(salud, hogar, miembros, vivienda)) x[, HHID := trimws(HHID)]
+# CASEID = hogar + número de línea de la mujer
+mujer[, `:=`(HHID  = trimws(substr(CASEID, 1, nchar(CASEID) - 3)),
+             QS20C = as.integer(substr(CASEID, nchar(CASEID) - 1, nchar(CASEID))))]
+
+d <- merge(salud, hogar, by = "HHID")
+d <- merge(d, vivienda, by = "HHID", all.x = TRUE)
+d <- merge(d, miembros, by.x = c("HHID", "QS20C"), by.y = c("HHID", "HVIDX"), all.x = TRUE)
+d <- merge(d, mujer[, .(HHID, QS20C, V213)], by = c("HHID", "QS20C"), all.x = TRUE)
+d <- d[!is.na(PESO15_AMAS)]                     # personas con entrevista de salud
+nrow(d)
+```
+
+::: {.leer}
+Es el número de personas con entrevista de salud que encontraron su hogar: `r fmt(nrow(d), 0)`. Si te sale 0 o una cifra muy baja, la llave `HHID` no coincidió entre módulos; casi siempre es por los espacios que limpia `trimws()`.
+:::
+
+`QS20C` es el número de línea de la persona en el hogar: con él se encuentra su nivel educativo en el registro de miembros (`HVIDX`) y, si es mujer, su embarazo en el cuestionario individual.
+
+### Paso 3. Construye las variables
+
+```{r}
+#| label: variables
+d[, peso      := PESO15_AMAS / 1e6]             # el factor viene con 6 decimales implícitos
+d[, gestante  := !is.na(V213) & V213 == 1]
+
+# desenlace: diabetes diagnosticada por un médico (8 = no sabe: queda fuera)
+d[, diabetes  := fcase(QS109 == 1, 1L, QS109 == 2, 0L, default = NA_integer_)]
+
+# exposición: obesidad abdominal (ATP III), sin gestantes
+d[, cintura   := fifelse(QS908 == 1 & QS907 >= 55 & QS907 <= 170, as.numeric(QS907), NA_real_)]
+d[gestante == TRUE, cintura := NA]
+d[, obesidad  := factor(fifelse(QSSEXO == 2, cintura > 88, cintura > 102),
+                        c(FALSE, TRUE), c("No", "Sí"))]
+
+# confusores que señala el DAG
+d[, edad      := cut(QS23, c(15, 30, 45, 60, Inf), right = FALSE,
+                     labels = c("15-29", "30-44", "45-59", "60+"))]
+d[, sexo      := factor(QSSEXO, 1:2, c("Hombre", "Mujer"))]
+d[, area      := factor(HV025, 1:2, c("Urbana", "Rural"))]
+d[, riqueza   := factor(HV270, 1:5, c("Q1 (más pobre)", "Q2", "Q3", "Q4", "Q5 (más rico)"))]
+d[, educacion := factor(fcase(HV106 %in% 0:1, "Primaria o menos", HV106 == 2, "Secundaria",
+                              HV106 == 3, "Superior", default = NA_character_),
+                        c("Primaria o menos", "Secundaria", "Superior"))]
+
+# mediador (no se ajusta): hipertensión diagnosticada por un médico
+d[, hipertension := fcase(QS102 == 1, "Sí", QS102 == 2, "No", default = NA_character_)]
+
+d[, analisis := !is.na(diabetes) & !is.na(obesidad) & !is.na(educacion)]
+d[, .N, by = analisis]
+```
+
+::: {.leer}
+`analisis = TRUE` cuenta a quienes tienen todo lo necesario para el modelo: `r fmt(d[analisis == TRUE, .N], 0)` personas. Los `FALSE` son quienes no tienen una cintura válida, están gestando, no saben si tienen diabetes o no tienen el nivel educativo registrado. Si fueran muchos en un solo grupo, sería una alerta de [sesgo de selección](../diccionario.qmd#sesgo-de-seleccion){.dic}.
+:::
+
+`HV106` agrupa el nivel educativo en "sin nivel", primaria, secundaria y superior; aquí se juntan las dos primeras porque "sin nivel" tiene pocas personas. No se usa el índice de masa corporal: en `CSALUD01` el peso y la talla de casi todas las mujeres de 15 a 49 años están en otro módulo (ver la precaución al final).
+
+### Paso 4. Dibuja el DAG y pide el conjunto de ajuste
+
+El DAG resume lo que se sabe del tema, no lo que dicen los datos: se dibuja **antes** de ver los resultados. Aquí, la edad, el sexo, el área, la riqueza y la educación influyen en la obesidad abdominal y también en la diabetes o en la probabilidad de que se diagnostique. Para que el dibujo se lea, se omiten las flechas entre esas cinco variables (por ejemplo, de la educación a la riqueza): no cambian el conjunto de ajuste, porque cada una tiene su propio camino hacia la exposición y hacia el desenlace. La obesidad puede elevar la presión arterial, y quien tiene hipertensión va más al médico y le miden la glucosa: la hipertensión está **en el camino** entre la exposición y el desenlace.
+
+```{r}
+#| label: dag
+library(dagitty)
+dag <- dagitty("dag {
+  obesidad [exposure]
+  diabetes [outcome]
+  edad -> obesidad;      edad -> diabetes
+  sexo -> obesidad;      sexo -> diabetes
+  area -> obesidad;      area -> diabetes
+  riqueza -> obesidad;   riqueza -> diabetes
+  educacion -> obesidad; educacion -> diabetes
+  obesidad -> hipertension -> diabetes
+  obesidad -> diabetes
+}")
+adjustmentSets(dag)                    # efecto total de la obesidad
+adjustmentSets(dag, effect = "direct") # efecto que no pasa por la hipertensión
+```
+
+::: {.leer}
+- **La primera línea** es el conjunto mínimo de ajuste para el **efecto total**: las cinco variables entre llaves. No incluye `hipertension`.
+- **La segunda** es para el **efecto directo** (el que no pasa por la hipertensión). Ahí sí aparece, pero responde otra pregunta. Este tutorial busca el efecto total.
+- Si una variable que pensabas ajustar no aparece en la primera línea, el DAG dice que no hace falta o que no debe ajustarse.
+:::
+
+```{r}
+#| label: fig-dag
+#| fig-cap: "DAG de la pregunta. La hipertensión es un mediador: está en el camino entre la obesidad abdominal y el diagnóstico de diabetes."
+#| fig-width: 7
+#| fig-height: 4.6
+#| code-fold: true
+#| code-summary: "Código de la figura"
+library(ggdag)
+library(ggplot2)
+# coordenadas enteras: dagitty las guarda como texto y, con options(OutDec = ","),
+# un decimal como 0.4 se convierte en "0,4" y se pierde
+coordinates(dag) <- list(
+  x = c(obesidad = 0, diabetes = 20, hipertension = 10,
+        edad = 2, sexo = 6, area = 10, riqueza = 14, educacion = 18),
+  y = c(obesidad = 0, diabetes = 0, hipertension = -6,
+        edad = 8, sexo = 8, area = 8, riqueza = 8, educacion = 8))
+etiquetas <- c(obesidad = "Obesidad\nabdominal", diabetes = "Diabetes", hipertension = "Hipertensión",
+               edad = "Edad", sexo = "Sexo", area = "Área", riqueza = "Riqueza", educacion = "Educación")
+papeles <- c(obesidad = "Exposición", diabetes = "Desenlace", hipertension = "Mediador (no se ajusta)",
+             edad = "Confusor (se ajusta)", sexo = "Confusor (se ajusta)", area = "Confusor (se ajusta)",
+             riqueza = "Confusor (se ajusta)", educacion = "Confusor (se ajusta)")
+td <- tidy_dagitty(dag)
+nodos <- unique(as.data.frame(td$data)[, c("name", "x", "y")])
+nodos$name <- as.character(nodos$name)
+nodos$etiqueta <- etiquetas[nodos$name]
+nodos$papel <- papeles[nodos$name]
+ggplot(td, aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_dag_edges(edge_colour = "grey60", edge_width = 0.5,
+                 arrow_directed = grid::arrow(length = grid::unit(7, "pt"), type = "closed")) +
+  geom_label(data = nodos, aes(x = x, y = y, label = etiqueta, fill = papel), inherit.aes = FALSE,
+             colour = "white", fontface = "bold", size = 3.6, lineheight = 0.9,
+             label.padding = unit(0.45, "lines"), label.r = unit(0.4, "lines"), linewidth = 0) +
+  scale_fill_manual(NULL, values = c("Exposición" = "#E5636F", "Desenlace" = "#0E2A47",
+                                     "Mediador (no se ajusta)" = "#8A96A3",
+                                     "Confusor (se ajusta)" = "#3D8F94")) +
+  guides(fill = guide_legend(override.aes = list(label = "  ", size = 4), nrow = 2)) +
+  coord_cartesian(xlim = c(-2.5, 22.5), ylim = c(-8, 10)) +
+  theme_dag() + theme(legend.position = "bottom", legend.text = element_text(size = 11))
+```
+
+### Paso 5. Declara el diseño muestral
+
+```{r}
+#| label: diseno
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+diseno  <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso, data = d, nest = TRUE)
+dis_mod <- subset(diseno, analisis)
+```
+
+`HV001` es el conglomerado, `HV022` el estrato y `peso` el factor de expansión del Cuestionario de Salud. El diseño se declara con **toda** la base y luego se usa `subset()`: si filtras antes, pierdes conglomerados y los errores estándar salen mal.
+
+### Paso 6. Estima las prevalencias
+
+```{r}
+#| label: prevalencias
+prev <- svyby(~diabetes, ~obesidad, dis_mod, svymean)
+prev
+```
+
+::: {.leer}
+- **`diabetes`** es la prevalencia como proporción en cada grupo: `r fmt(p_si_tmp <- coef(prev)[["Sí"]], 4)` equivale a `r pct(p_si_tmp)` en las personas con obesidad abdominal.
+- **`se`** es su error estándar, calculado con el diseño.
+:::
+
+```{r}
+#| label: prev-texto
+#| include: false
+p_si <- coef(prev)[["Sí"]]; p_no <- coef(prev)[["No"]]
+p_tot <- coef(svymean(~diabetes, dis_mod))[[1]]
+n_mod <- nrow(dis_mod); n_dm <- sum(dis_mod$variables$diabetes)
+```
+
+La diabetes diagnosticada afecta al `r pct(p_tot)` de la población analizada: es un desenlace **raro**, por debajo del 10%. Es `r pct(p_si)` con obesidad abdominal y `r pct(p_no)` sin ella (n = `r fmt(n_mod, 0)`; `r fmt(n_dm, 0)` personas con diabetes).
+
+### Paso 7. Ajusta el modelo crudo y el ajustado
+
+En una encuesta, el modelo se ajusta con `svyglm()`. La familia `quasibinomial` da los mismos coeficientes que `binomial` y evita el aviso por pesos no enteros.
+
+```{r}
+#| label: modelos
+m_crudo <- svyglm(diabetes ~ obesidad, design = dis_mod, family = quasibinomial())
+m_aj    <- svyglm(diabetes ~ obesidad + edad + sexo + area + riqueza + educacion,
+                  design = dis_mod, family = quasibinomial())
+or_c  <- exp(c(coef(m_crudo)["obesidadSí"], confint(m_crudo)["obesidadSí", ]))
+or_aj <- exp(c(coef(m_aj)["obesidadSí"],    confint(m_aj)["obesidadSí", ]))
+tabla_or <- rbind(Crudo = or_c, Ajustado = or_aj)
+colnames(tabla_or) <- c("OR", "IC 2,5%", "IC 97,5%")
+round(tabla_or, 2)
+```
+
+::: {.leer}
+- **Cada fila** es un modelo: `Crudo` solo tiene la obesidad abdominal; `Ajustado` agrega las cinco variables del DAG.
+- **`OR`** es el odds ratio de la fila `obesidadSí` (con obesidad frente a sin ella, la categoría de referencia); las otras dos columnas son su intervalo de confianza del 95%.
+- El OR baja de `r fmt(or_c[1])` a `r fmt(or_aj[1])`: una parte de la asociación cruda se debía a los confusores. Los dos intervalos excluyen el 1.
+:::
+
+```{r}
+#| label: confusor-principal
+#| include: false
+cambio <- sapply(c("edad", "sexo", "area", "riqueza", "educacion"), function(v) {
+  m <- svyglm(as.formula(paste("diabetes ~ obesidad +", v)), design = dis_mod, family = quasibinomial())
+  exp(coef(m)[["obesidadSí"]])
+})
+principal <- names(which.min(cambio))
+```
+
+Si se agrega un confusor a la vez, el que más mueve el OR es `r principal` (de `r fmt(or_c[1])` a `r fmt(cambio[[principal]])`): la diabetes y la obesidad abdominal son más frecuentes con la edad, y ese camino común inflaba la asociación cruda.
+
+## Resultado
+
+| Medida | Estimación |
+|---|---|
+| Prevalencia de diabetes con obesidad abdominal | `r pct(p_si)` |
+| Prevalencia de diabetes sin obesidad abdominal | `r pct(p_no)` |
+| OR crudo | `r ic(or_c)` |
+| **OR ajustado por edad, sexo, área, riqueza y educación** | **`r ic(or_aj)`** |
+
+Después de ajustar por los confusores del DAG, la odds de diabetes diagnosticada es `r fmt(or_aj[1])` veces mayor en las personas con obesidad abdominal. Como la diabetes es rara, ese OR se parece a la razón de prevalencias (se comprueba abajo).
+
+## Interacciones
+
+**Con un mediador.** ¿Qué pasa si se agrega la hipertensión "por si acaso", como se hace a menudo?
+
+```{r}
+#| label: sobreajuste
+dis_hta <- subset(dis_mod, !is.na(hipertension))
+m_hta <- svyglm(diabetes ~ obesidad + edad + sexo + area + riqueza + educacion + hipertension,
+                design = dis_hta, family = quasibinomial())
+m_sin <- svyglm(diabetes ~ obesidad + edad + sexo + area + riqueza + educacion,
+                design = dis_hta, family = quasibinomial())
+round(exp(c(sin_hipertension = coef(m_sin)[["obesidadSí"]],
+            con_hipertension = coef(m_hta)[["obesidadSí"]])), 2)
+```
+
+::: {.leer}
+Son dos OR de la obesidad abdominal con las mismas personas: el primero con el ajuste del DAG y el segundo agregando la hipertensión. La diferencia es lo que la hipertensión "se lleva" del efecto.
+:::
+
+```{r}
+#| label: sobreajuste-texto
+#| include: false
+or_sin <- exp(coef(m_sin)[["obesidadSí"]]); or_hta <- exp(coef(m_hta)[["obesidadSí"]])
+```
+
+El OR baja de `r fmt(or_sin)` a `r fmt(or_hta)`. No es "más ajustado" ni "más correcto": al ajustar por un mediador se bloquea una parte del camino por el que la obesidad actúa (o por el que lleva al diagnóstico), y el resultado ya no es el efecto total. Es el **[sobreajuste](../diccionario.qmd#sobreajuste){.dic}**.
+
+**Con los demás coeficientes.** El modelo ajustado también da un OR para la edad, el sexo o la riqueza. Es tentador comentarlos todos:
+
+```{r}
+#| label: otros-or
+round(exp(cbind(OR = coef(m_aj), confint(m_aj)))[-1, ], 2)
+```
+
+::: {.leer}
+Cada fila es un OR con su intervalo de confianza. La fila `obesidadSí` es la única que responde la pregunta. Las demás se ajustaron para controlar confusión, no para estimar su propio efecto.
+:::
+
+El OR de la riqueza, por ejemplo, no es su "efecto": parte de su influencia pasa por la obesidad abdominal, que está en el modelo. Interpretar cada fila como un efecto causal es la **falacia de la Tabla 2**: si te interesa el efecto de otra variable, necesitas su propio DAG y su propio conjunto de ajuste.
+
+**Con la razón de prevalencias.** En el [Prospecto R n.º 1](../or-vs-rp/plena.qmd) el OR exageraba la RP porque el desenlace era frecuente. Aquí la diabetes es rara:
+
+```{r}
+#| label: or-vs-rp
+m_rp <- svyglm(diabetes ~ obesidad + edad + sexo + area + riqueza + educacion,
+               design = dis_mod, family = quasipoisson(link = "log"))
+rp_aj <- exp(c(coef(m_rp)["obesidadSí"], confint(m_rp)["obesidadSí", ]))
+round(rbind(OR = or_aj, RP = rp_aj), 2)
+```
+
+::: {.leer}
+Las dos filas son la misma asociación ajustada en dos escalas: el OR de la regresión logística y la RP de la regresión de Poisson con el diseño. Con un desenlace raro, deben parecerse.
+:::
+
+El OR ajustado (`r fmt(or_aj[1])`) y la RP ajustada (`r fmt(rp_aj[1])`) están cerca porque la prevalencia de diabetes es baja. Por eso aquí la logística es aceptable; con un desenlace frecuente no lo sería.
+
+**Con el diseño muestral.** Sin pesos, conglomerados ni estratos, el modelo describe la muestra y no la población:
+
+```{r}
+#| label: sin-diseno
+dm <- d[analisis == TRUE]
+m_glm <- glm(diabetes ~ obesidad + edad + sexo + area + riqueza + educacion,
+             data = dm, family = binomial)
+or_glm <- exp(c(coef(m_glm)["obesidadSí"], confint.default(m_glm)["obesidadSí", ]))
+round(rbind(con_diseno = or_aj, sin_diseno = or_glm), 2)
+```
+
+::: {.leer}
+La primera fila es el OR ajustado con el diseño (el de este tutorial) y la segunda, el mismo modelo con `glm()`, que es el de la [dosis inicial](inicial.qmd). Compara la estimación y el ancho del intervalo.
+:::
+
+Con el diseño, el OR es `r fmt(or_aj[1])` y su intervalo va de `r fmt(or_aj[2])` a `r fmt(or_aj[3])`; sin él, `r fmt(or_glm[1])`, de `r fmt(or_glm[2])` a `r fmt(or_glm[3])`. El intervalo con el diseño es más ancho: los conglomerados reducen la información efectiva de la muestra, y `glm()` no lo sabe.
+
+**Con el número de eventos.** Una regla práctica de la regresión logística es tener al menos 10 eventos por cada parámetro del modelo, sin contar el intercepto:
+
+```{r}
+#| label: epv
+eventos    <- sum(dm$diabetes)
+parametros <- length(coef(m_aj)) - 1
+c(eventos = eventos, parametros = parametros, eventos_por_parametro = eventos / parametros)
+```
+
+::: {.leer}
+Hay `r fmt(eventos, 0)` personas con diabetes y `r parametros` parámetros (cada categoría de un factor, menos la de referencia, cuenta como uno): unos `r fmt(eventos / parametros, 0)` eventos por parámetro, muy por encima de 10.
+:::
+
+En una tesis con 80 casos, el mismo modelo tendría unos `r fmt(80 / parametros, 1)` eventos por parámetro: habría que reducir el número de covariables, y el DAG ayuda a elegir cuáles son imprescindibles.
+
+## Contraindicaciones y reacciones adversas
+
+- **Elegir las covariables por su valor p o con selección automática (*stepwise*).** El valor p no dice si una variable es confusora, mediadora o colisionadora. Decide con el DAG, antes de ver los resultados.
+- **Ajustar por un mediador.** La hipertensión "por si acaso" bajó el OR de `r fmt(or_sin)` a `r fmt(or_hta)`: ya no es el efecto total.
+- **Ajustar por un colisionador.** Crea asociaciones que no existen. Por ejemplo, analizar solo a pacientes hospitalizados cuando la exposición y el desenlace aumentan, cada uno, la probabilidad de hospitalización.
+- **Comentar todos los OR del modelo como efectos (falacia de la Tabla 2).** Solo el de la exposición responde tu pregunta.
+- **Leer el OR como "veces más frecuente" con un desenlace frecuente.** Aquí funciona porque la diabetes es rara; con un desenlace de más del 10% usa la RP ([Prospecto R n.º 1](../or-vs-rp/plena.qmd)).
+- **Pocos eventos por parámetro.** Con menos de 10, los OR se inflan y los intervalos no son fiables.
+- **Ignorar el diseño de la ENDES** o **filtrar la base antes de declararlo.** Usa `svyglm()` y `subset()` sobre el diseño.
+
+::: {.callout-warning}
+## Precaución propia de la ENDES
+
+**El desenlace es autorreportado.** `QS109` pregunta si un médico le dijo que tiene diabetes: no cuenta a quienes la tienen sin saberlo, y el diagnóstico depende de haber ido al médico. Por eso la riqueza y el área están en el DAG apuntando a la diabetes (diagnosticada). Además, el estudio es transversal: quien recibió el diagnóstico pudo cambiar de peso después.
+
+**El índice de masa corporal no está completo en `CSALUD01`.** El peso y la talla de casi todas las mujeres de 15 a 49 años figuran como "evaluada en el cuestionario del hogar" (`QS902 = 4`). Por eso aquí la exposición es el perímetro abdominal, que sí se mide a todos.
+:::
+
+## Cómo reportarlo
+
+::: {.reporte}
+> En la población peruana de 15 y más años (ENDES 2024; n = `r fmt(n_mod, 0)`), la prevalencia de diabetes diagnosticada fue `r pct(p_si)` en las personas con obesidad abdominal y `r pct(p_no)` en las personas sin ella. En la regresión logística ajustada por edad, sexo, área de residencia, índice de riqueza y nivel educativo, variables elegidas con un grafo acíclico dirigido, la obesidad abdominal se asoció con la diabetes (OR = `r ic2(or_aj)`). Las estimaciones consideraron el diseño muestral complejo de la encuesta.
+:::
+
+En métodos, describe el DAG (o inclúyelo como figura suplementaria), indica que las covariables se eligieron con él y no por su valor p, y nombra el modelo ("regresión logística con varianza basada en el diseño muestral").
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+**1.** Tu asesor te pide agregar al modelo todas las variables con p < 0,20 en el análisis bivariado. ¿Qué le respondes?
+
+<details><summary>Ver respuesta</summary>
+
+Que el valor p no distingue un confusor de un mediador o de un colisionador. Una variable muy asociada puede ser un mediador (como la hipertensión aquí) y ajustarla sesga el resultado. Propón un DAG y ajusta el conjunto que indique `adjustmentSets()`.
+
+</details>
+:::
+
+::: {.pregunta}
+**2.** El modelo ajustado da un OR de `r fmt(exp(coef(m_aj))[["riquezaQ5 (más rico)"]])` para el quintil más rico. ¿Puedes escribir que "ser del quintil más rico duplica la odds de diabetes"?
+
+<details><summary>Ver respuesta</summary>
+
+No. La riqueza entró al modelo para controlar confusión; su OR está ajustado por la obesidad abdominal, que es parte de su camino hacia la diabetes. Es la falacia de la Tabla 2. Para estimar el efecto de la riqueza necesitas su propio conjunto de ajuste.
+
+</details>
+:::
+
+::: {.pregunta}
+**3.** Con estos mismos datos, el desenlace fuera "presión arterial alta" (prevalencia de 14%). ¿Leerías el OR como razón de prevalencias?
+
+<details><summary>Ver respuesta</summary>
+
+No: con una prevalencia mayor de 10%, el OR se aleja de la RP. Estima la RP con `svyglm(..., family = quasipoisson(link = "log"))`, como en el [Prospecto R n.º 1](../or-vs-rp/plena.qmd).
+
+</details>
+:::
+:::
+
+## Control de calidad
+
+Antes de confiar en el flujo, conviene reproducir una cifra oficial. El INEI reporta que en 2024 el 5,3% de las personas de 15 y más años tenía diagnóstico de diabetes mellitus (*Perú: Enfermedades No Transmisibles y Transmisibles, 2024*, Principales indicadores 2014-2024, indicador 1.5).
+
+```{r}
+#| label: control
+dis_dm <- subset(diseno, !is.na(diabetes))
+svymean(~diabetes, dis_dm)
+```
+
+::: {.leer}
+`mean` es la prevalencia de diabetes diagnosticada en toda la población de 15 y más años, como proporción; `SE`, su error estándar. Multiplica por 100 para compararla con el informe del INEI.
+:::
+
+```{r}
+#| label: control-texto
+#| include: false
+ctrl <- coef(svymean(~diabetes, dis_dm))[[1]]
+d[, diabetes8 := as.integer(QS109 == 1)]
+ctrl8 <- coef(svymean(~diabetes8, subset(svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso, data = d, nest = TRUE), !is.na(QS109))))[[1]]
+```
+
+Nuestro flujo obtiene `r pct(ctrl)` frente al 5,3% del INEI. Contar como "no" a quienes respondieron "no sabe" (`QS109 = 8`) da `r pct(ctrl8)`, así que la diferencia no viene de ahí: el INEI aplica algún criterio que el informe no detalla. Una diferencia de este tamaño no cambia las conclusiones.
+
+::: {.cta}
+**¿Tu asesor te pide "ajustar por todo"?**
+
+Te ayudo a dibujar el DAG de tu tesis, elegir las covariables, correr el modelo en R y redactar los resultados.
+
+[Escríbeme]({{< meta contacto >}})
+:::
+
+## Referencias
+
+1. Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. *Epidemiology*. 1999;10(1):37-48.
+2. Textor J, van der Zander B, Gilthorpe MS, Liśkiewicz M, Ellison GTH. Robust causal inference using directed acyclic graphs: the R package 'dagitty'. *Int J Epidemiol*. 2016;45(6):1887-94.
+3. Hernán MA, Robins JM. *Causal Inference: What If*. Boca Raton: Chapman & Hall/CRC; 2020.
+4. Schisterman EF, Cole SR, Platt RW. Overadjustment bias and unnecessary adjustment in epidemiologic studies. *Epidemiology*. 2009;20(4):488-95.
+5. Westreich D, Greenland S. The table 2 fallacy: presenting and interpreting confounder and modifier coefficients. *Am J Epidemiol*. 2013;177(4):292-8.
+6. Hosmer DW, Lemeshow S, Sturdivant RX. *Applied Logistic Regression*. 3.ª ed. Hoboken: Wiley; 2013.
+7. Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *J Clin Epidemiol*. 1996;49(12):1373-9.
+8. Lumley T. Analysis of complex survey samples. *J Stat Softw*. 2004;9(8):1-19.
+9. Instituto Nacional de Estadística e Informática. *Perú: Enfermedades No Transmisibles y Transmisibles, 2024*. Lima: INEI; 2025.
+
+## Reproducibilidad
+
+```{r}
+#| label: sesion
+#| echo: false
+cat(R.version.string, "\n")
+for (p in c("data.table", "dagitty", "ggdag", "survey")) cat(p, as.character(packageVersion(p)), "\n")
+```
+
+```{r}
+#| label: receta-datos
+#| include: false
+# cifras que usa la imagen de la receta (se generan aquí para que coincidan con el texto)
+jsonlite::write_json(list(
+  nivel = "plena", n = "3", t1 = "¿Qué ajusto en mi", t2 = "regresión logística?",
+  ind = "Desenlace binario raro (menos del 10%) y variables de confusión.",
+  pos = "adjustmentSets(dag) + svyglm()",
+  hal = "Diabetes y obesidad abdominal: OR crudo → ajustado",
+  big = sprintf("<b>%s</b> → <b>%s</b>", fmt(or_c[1]), fmt(or_aj[1])),
+  hal2 = "ENDES 2024, con el diseño muestral",
+  pre = "Ajustar por un mediador no es ajustar mejor.",
+  or_c = fmt(or_c[1]), or_aj = fmt(or_aj[1]), rp_aj = fmt(rp_aj[1]), p_si = pct(p_si), p_no = pct(p_no),
+  or_aj_ic = ic(or_aj), or_sin = fmt(or_sin), or_hta = fmt(or_hta),
+  ficha = list(
+    usar = c("Desenlace binario y una exposición principal.",
+             "Variables de ajuste elegidas con un DAG, no por su valor p.",
+             "Encuesta con diseño complejo (ENDES, ENAHO): svyglm() con el diseño."),
+    codigo = paste(c(
+      'library(dagitty); library(survey)',
+      'dag <- dagitty("dag { X [exposure]; Y [outcome]',
+      '  C -> X; C -> Y; X -> M -> Y; X -> Y }")',
+      'adjustmentSets(dag)                 # { C }: M no se ajusta',
+      'dis <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso,',
+      '                 data = d, nest = TRUE)',
+      'm <- svyglm(Y ~ X + C, design = subset(dis, analisis),',
+      '            family = quasibinomial())',
+      'exp(cbind(OR = coef(m), confint(m)))["X", ]'), collapse = "\n"),
+    leer = c("adjustmentSets(): el conjunto mínimo de variables que hay que ajustar.",
+             "exp(coef): OR de la exposición con las demás variables fijas; solo esa fila responde la pregunta.",
+             "Si el desenlace es raro (menos del 10%), el OR se parece a la RP."),
+    hallazgo = sprintf("Diabetes diagnosticada y obesidad abdominal (ENDES 2024, con diseño, n = %s): OR crudo %s; OR ajustado %s. Al agregar la hipertensión (mediador), el OR baja a %s.",
+                       fmt(n_mod, 0), fmt(or_c[1]), ic(or_aj), fmt(or_hta)),
+    reporte = sprintf("En la población peruana de 15 y más años (ENDES 2024), la prevalencia de diabetes diagnosticada fue %s con obesidad abdominal y %s sin ella. Ajustando por edad, sexo, área, riqueza y educación (elegidas con un DAG), el OR fue %s. Se consideró el diseño muestral complejo.",
+                      pct(p_si), pct(p_no), ic(or_aj)),
+    evitar = c("Elegir covariables por su valor p o con stepwise.",
+               "Ajustar por un mediador (aquí, la hipertensión).",
+               "Comentar los OR de las covariables como efectos (falacia de la Tabla 2).",
+               "Leer el OR como \"veces más frecuente\" si el desenlace pasa del 10%.")
+  )
+), "receta_plena.json", auto_unbox = TRUE)
+```
+
+```{r}
+#| label: script-r
+#| include: false
+# script .R descargable: todo el código de la página, en orden, listo para correr
+escribir_script <- function(qmd, salida, titulo) {
+  x <- readLines(qmd, encoding = "UTF-8")
+  omitir <- c("configuracion", "receta-datos", "script-r", "sesion", "plena")
+  out <- c(paste("#", titulo),
+           "# Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto",
+           "# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial.",
+           "",
+           "options(OutDec = \",\")",
+           "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
+           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"%\")",
+           "ic  <- function(x) sprintf(\"%s (IC 95%%: %s a %s)\", fmt(x[1]), fmt(x[2]), fmt(x[3]))",
+           "ic2 <- function(x) sprintf(\"%s; IC 95%%: %s a %s\", fmt(x[1]), fmt(x[2]), fmt(x[3]))")
+  inicios <- grep("^```\\{r", x)
+  for (i in inicios) {
+    fin <- i + which(x[(i + 1):length(x)] == "```")[1]
+    cuerpo <- x[(i + 1):(fin - 1)]
+    opciones <- grep("^#\\|", cuerpo, value = TRUE)
+    etiqueta <- sub("^#\\| label: *", "", grep("^#\\| label:", opciones, value = TRUE))
+    if (length(etiqueta) && etiqueta %in% omitir) next
+    nota <- if (any(grepl("include: false", opciones))) " (cifras auxiliares para el texto)" else ""
+    out <- c(out, "", paste0("# ---- ", etiqueta, nota, " ----"), cuerpo[!grepl("^#\\|", cuerpo)])
+  }
+  writeLines(enc2utf8(out), salida, useBytes = TRUE)
+}
+escribir_script(knitr::current_input(), "plena.R", "¿Qué ajusto en mi regresión logística? · Prospecto R n.º 3 · dosis plena")
+```
