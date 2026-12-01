@@ -1,0 +1,82 @@
+# Temario de la web: epidemiología y bioestadística
+
+Creado el 01/12/2026 a pedido de Anthony. Sirve de mapa para decidir qué temas faltan y alimentar el banco de temas del calendario (`_notas/calendario-editorial.md`). Se actualiza cada vez que se publica o se programa una entrada.
+
+## Libros de referencia (índices verificados el 01/12/2026)
+
+- **Gordis** = Celentano DD, Szklo M, Farag Y. *Gordis Epidemiology*. 7.ª ed. Elsevier; 2023. 20 capítulos en tres secciones.
+- **Szklo** = Szklo M, Nieto FJ. *Epidemiology: Beyond the Basics*. 4.ª ed. Jones & Bartlett; 2019. 10 capítulos.
+- **Pagano** = Pagano M, Gauvreau K, Mattie H. *Principles of Biostatistics*. 3.ª ed. CRC Press; 2022. 22 capítulos (Variabilidad, Probabilidad, Inferencia).
+- **Rosner** = Rosner B. *Fundamentals of Biostatistics*. 14 capítulos, según el índice de la edición con ISBN 9780538733496. El índice de la 8.ª edición (2016) no se verificó capítulo por capítulo.
+
+Lo verificado es el título de cada capítulo, que se cita traducido y con su número en la edición indicada. Los subtemas de cada fila son una síntesis propia de lo que suele cubrir ese capítulo, no una copia del índice: antes de escribir una entrada, revisar el capítulo correspondiente.
+
+## Estado
+
+- **Cubierto**: hay una entrada publicada.
+- **Programado**: tiene fecha en el calendario o es un borrador con fecha.
+- **Parcial**: se menciona dentro de otra entrada, pero no tiene una propia.
+- **Pendiente**: no está en la web.
+
+## A. Epidemiología
+
+| # | Tema | Libros | Estado en la web | Propuesta |
+|---|---|---|---|---|
+| A1 | Transmisión de enfermedades: cadena epidemiológica, tasa de ataque, número reproductivo básico (R0), brotes | Gordis 2 | Pendiente | Caso clínico (un brote real documentado) |
+| A2 | Medidas de frecuencia: prevalencia, incidencia acumulada, tasa de incidencia, relación entre prevalencia, incidencia y duración; vigilancia | Gordis 3; Szklo 2 | Parcial: caso `tasa-de-incidencia` (04/01) | Blog o Diseños: "Prevalencia, incidencia y tasa" |
+| A3 | Mortalidad y carga: tasas específicas, letalidad, años de vida potencialmente perdidos; estandarización directa e indirecta (razón de mortalidad estandarizada) | Gordis 4; Pagano 3 y 4 | Pendiente | Prospecto R (estandarización con datos peruanos) |
+| A4 | Validez de pruebas diagnósticas: sensibilidad, especificidad, valores predictivos, curva ROC | Gordis 5; Pagano 6 | Cubierto: caso `curva-roc`; programado: Diseños `pruebas-diagnosticas` (30/12) | — |
+| A5 | Confiabilidad de una medición: kappa, coeficiente de correlación intraclase, Bland-Altman | Gordis 5; Szklo 8 | Pendiente (solo mencionado en el triaje) | Vademécum: "Kappa y CCI" |
+| A6 | Historia natural y pronóstico: letalidad, supervivencia observada y relativa, Kaplan-Meier | Gordis 6; Pagano 20 | Cubierto: casos `kaplan-meier`, `hazard-ratio` | Ver B13 |
+| A7 | Diseños observacionales: ecológico, transversal, casos y controles, cohortes | Gordis 7 a 9; Szklo 1; Pagano 22 | Cubierto: Diseños 1 a 3; casos `casos-y-controles-anidado`, `cohorte-retrospectiva`, `falacia-ecologica`; programado: Diseños `ecologico` (13/01), `reporte-y-serie-de-casos` (03/02) | — |
+| A8 | Ensayos clínicos: aleatorización, cegamiento, ITT, cruzados, pragmáticos, fases | Gordis 10 y 11 | Cubierto: casos `itt-vs-protocolo`, `cegamiento`, `ensayo-cruzado`, `ensayos-pragmaticos`, `fases-del-ensayo`, `efecto-placebo`; programado: Diseños `ensayo-clinico` (09/12) | Pendiente menor: no inferioridad y ensayos por conglomerados |
+| A9 | Medidas de asociación: RR, OR, RP, razón de tasas | Gordis 12; Szklo 3 | Cubierto: Prospecto R n.º 1, caso `rr-vs-or` | — |
+| A10 | Medidas de impacto: riesgo atribuible, RA%, fracción atribuible poblacional, NNT | Gordis 13; Szklo 3 | Parcial: caso `nnt-y-nnh`; programado: Prospecto R n.º 5 (17/02) | — |
+| A11 | De la asociación a la causalidad: criterios de Bradford Hill, causa suficiente y componente | Gordis 14 | Pendiente | Blog: "¿Asociación o causa?" |
+| A12 | Sesgos de selección e información; clasificación errónea diferencial y no diferencial | Gordis 15; Szklo 4 | Parcial: casos `sesgos-por-diseno`, `sesgo-de-respuesta`, `muestreo-por-conveniencia`, `efecto-hawthorne`, `sesgos-transversales-y-cohortes` | Caso: clasificación errónea no diferencial (sesgo hacia el nulo) |
+| A13 | Confusión | Gordis 15; Szklo 5 | Cubierto: caso `confusion` (21/12); programado: DAG en tres piezas (Prospecto R n.º 3, caso del colisionador 08/02, Blog 10/02) | — |
+| A14 | Interacción y modificación de efecto | Gordis 15; Szklo 6 | Programado: Prospecto R n.º 6 (17/03) | — |
+| A15 | Estratificación y ajuste multivariado: Mantel-Haenszel, regresión, estandarización, puntajes de propensión | Szklo 7 | Parcial: Prospecto R n.º 3 (logística); programado: Prospecto R n.º 4 (Poisson), n.º 6 (Mantel-Haenszel) | Pendiente avanzado: puntaje de propensión |
+| A16 | Control de calidad de los datos | Szklo 8 | Parcial: control de calidad en cada Prospecto R | Ver A5 |
+| A17 | Comunicación de resultados: tablas, figuras, redacción, guías STROBE y CONSORT | Szklo 9 | Parcial: sección "Cómo reportarlo"; respaldo: Blog "Cómo redactar la sección de resultados"; banco: STROBE/CONSORT | Blog |
+| A18 | Tamizaje: sesgos de adelanto diagnóstico, de duración y de sobrediagnóstico | Gordis 18 | Pendiente | Caso clínico |
+| A19 | Genética y ambiente; evaluación de servicios de salud; política pública; ética | Gordis 16, 17, 19 y 20; Szklo 10 | Pendiente | Baja prioridad para tesistas |
+
+## B. Bioestadística
+
+| # | Tema | Libros | Estado en la web | Propuesta |
+|---|---|---|---|---|
+| B1 | Estadística descriptiva: tipos de variables, media, mediana, DE, gráficos | Pagano 2; Rosner 2 | Cubierto: casos `de-vs-ee`, `distribuciones-sesgadas`; Prospecto R n.º 2 (Tabla 1) | — |
+| B2 | Probabilidad y distribuciones: binomial, Poisson, normal | Pagano 5 y 7; Rosner 3 a 5 | Pendiente | Blog: "La distribución normal: qué es y para qué la necesitas" |
+| B3 | Distribución muestral, error estándar, teorema central del límite | Pagano 8; Rosner 6 | Parcial: caso `de-vs-ee` | Blog con simulación |
+| B4 | Intervalos de confianza | Pagano 9; Rosner 6 | Cubierto: caso `ic-vs-valor-p` | — |
+| B5 | Pruebas de hipótesis, valor p, errores tipo I y II, potencia, significancia clínica | Pagano 10; Rosner 7 | Cubierto: casos `ic-vs-valor-p`, `error-tipo-i-y-ii`, `significancia-clinica` | — |
+| B6 | Comparación de dos medias (independientes y pareadas) | Pagano 11; Rosner 8 | Cubierto: Vademécum 2; programado: Vademécum 6 (16/12) | — |
+| B7 | Análisis de varianza y comparaciones múltiples | Pagano 12; Rosner 12 | Programado: Vademécum 5 (02/12) | — |
+| B8 | Métodos no paramétricos | Pagano 13; Rosner 9 | Cubierto: Vademécum 3; programado: Vademécum 5 y 6 | — |
+| B9 | Inferencia sobre proporciones; McNemar | Pagano 14; Rosner 10 | Cubierto: Vademécum 1; programado: Vademécum 7, McNemar (06/01) | — |
+| B10 | Tablas de contingencia: chi cuadrado, Fisher, Mantel-Haenszel | Pagano 15; Rosner 10 y 13 | Cubierto: Vademécum 1; programado: Prospecto R n.º 6 | — |
+| B11 | Correlación | Pagano 16; Rosner 11 | Cubierto: Vademécum 4 | — |
+| B12 | Regresión lineal simple y múltiple: supuestos, diagnóstico, interpretación de coeficientes | Pagano 17 y 18; Rosner 11 | **Pendiente** | Vademécum "Regresión lineal" y luego Prospecto R |
+| B13 | Regresión logística | Pagano 19; Rosner 13 | Cubierto: Prospecto R n.º 3 (23/12); banco: ficha del Vademécum | Vademécum "Regresión logística" |
+| B14 | Supervivencia: Kaplan-Meier, log-rank, regresión de Cox | Pagano 20; Rosner 14 | Parcial: casos `kaplan-meier`, `hazard-ratio`; banco: Cox | Vademécum "Log-rank y regresión de Cox" |
+| B15 | Datos de persona-tiempo: tasas, regresión de Poisson con desplazamiento (offset) | Rosner 14 | Parcial: caso `tasa-de-incidencia`; programado: Vademécum 8 (Poisson robusta, para prevalencias) | Vademécum "Poisson para tasas" |
+| B16 | Teoría del muestreo: aleatorio simple, estratificado, por conglomerados, sistemático | Pagano 21 | Parcial: diseño muestral en Prospecto R; caso `muestreo-por-conveniencia` | Blog o Diseños: "Tipos de muestreo" |
+| B17 | Tamaño de muestra y potencia | Pagano 9 a 11; Rosner 7 y 8 | Cubierto: calculadora `herramientas/muestra`, caso `tamano-de-muestra` | — |
+
+## Prioridades
+
+Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.
+
+Por utilidad para una tesis de ciencias de la salud:
+
+1. B12 Regresión lineal (Vademécum): es el vacío más grande de la parte de bioestadística.
+2. A5 Kappa y CCI (Vademécum): validación de instrumentos y concordancia entre evaluadores, frecuente en tesis.
+3. A11 ¿Asociación o causa?, criterios de Bradford Hill (Blog).
+4. B14 Log-rank y Cox (Vademécum).
+5. A3 Estandarización de tasas (Prospecto R).
+6. A12 Clasificación errónea no diferencial (caso clínico).
+7. A18 Sesgos del tamizaje (caso clínico).
+8. B16 Tipos de muestreo (Blog o Diseños).
+9. B2 y B3 Distribución normal y teorema central del límite (Blog).
+10. A1 Brotes y R0 (caso clínico).
