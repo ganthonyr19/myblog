@@ -49,7 +49,7 @@ la página en app.js. verificacion.R compara el motor con R.
       <span class="d-s">«¿Qué porcentaje de gestantes tiene anemia?»</span></label>
     <label class="diseno"><input type="radio" name="mod" value="dprop">
       <span class="d-t">Comparar dos grupos: un desenlace sí/no</span>
-      <span class="d-s">Casos y controles, cohortes o transversal analítico</span></label>
+      <span class="d-s">Casos y controles, cohortes, transversal analítico o ensayo clínico</span></label>
     <label class="diseno"><input type="radio" name="mod" value="med">
       <span class="d-t">Comparar dos promedios</span>
       <span class="d-s">«¿La hemoglobina media difiere entre dos grupos?»</span></label>
@@ -103,6 +103,7 @@ la página en app.js. verificacion.R compara el motor con R.
         <option value="cc">Casos y controles (odds ratio)</option>
         <option value="co">Cohorte (riesgo relativo)</option>
         <option value="tr">Transversal analítico (razón de prevalencias)</option>
+        <option value="ec">Ensayo clínico (riesgo relativo)</option>
       </select>
     </div>
     <div class="campo">
@@ -263,13 +264,13 @@ Con población finita *N*: $n = \dfrac{n_0}{1 + (n_0 - 1)/N}$, que es la misma f
 :::
 
 ::: {.callout-note collapse="true"}
-## Comparar dos proporciones (casos y controles, cohortes, transversal)
+## Comparar dos proporciones (casos y controles, cohortes, transversal, ensayo clínico)
 
 Fórmula de Fleiss, con *r* participantes del grupo de comparación por cada uno del grupo índice y $\bar p = (p_1 + r p_0)/(r+1)$:
 
 $$n_1 = \frac{\left[z_{1-\alpha/2}\sqrt{(r+1)\,\bar p \bar q} + z_{1-\beta}\sqrt{r\,p_1 q_1 + p_0 q_0}\right]^2}{r\,(p_1 - p_0)^2}$$
 
-Con corrección de continuidad: $n_1' = \dfrac{n_1}{4}\left[1 + \sqrt{1 + \dfrac{2(r+1)}{n_1 r \lvert p_1 - p_0\rvert}}\right]^2$. En casos y controles, la proporción de expuestos entre los casos se obtiene del OR: $p_1 = \dfrac{OR\,p_0}{1 + p_0(OR-1)}$; en cohortes y transversales, $p_1 = RR \times p_0$. Fuente: Fleiss, Levin y Paik (2003).
+Con corrección de continuidad: $n_1' = \dfrac{n_1}{4}\left[1 + \sqrt{1 + \dfrac{2(r+1)}{n_1 r \lvert p_1 - p_0\rvert}}\right]^2$. En casos y controles, la proporción de expuestos entre los casos se obtiene del OR: $p_1 = \dfrac{OR\,p_0}{1 + p_0(OR-1)}$; en cohortes, transversales y ensayos clínicos, $p_1 = RR \times p_0$. En un ensayo clínico, $p_0$ es el riesgo del desenlace en el grupo control y $r$, la asignación (participantes del grupo control por cada uno del grupo de intervención). La fórmula es para un ensayo de superioridad con asignación individual. Fuente: Fleiss, Levin y Paik (2003).
 :::
 
 ::: {.callout-note collapse="true"}

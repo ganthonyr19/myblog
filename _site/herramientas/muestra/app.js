@@ -26,8 +26,8 @@
     return { conf: parseFloat($("conf").value), pot: parseFloat($("pot").value), L: (val("perd") || 0) / 100 };
   }
 
-  var NOMBRE_DIS = { cc: "casos y controles", co: "cohortes", tr: "transversal analítico" };
-  var MEDIDA = { cc: "OR", co: "RR", tr: "RP" };
+  var NOMBRE_DIS = { cc: "casos y controles", co: "cohortes", tr: "transversal analítico", ec: "ensayo clínico aleatorizado" };
+  var MEDIDA = { cc: "OR", co: "RR", tr: "RP", ec: "RR" };
 
   // ---------- cálculo por módulo ----------
   function calcular(mod, c) {
@@ -97,10 +97,11 @@
       var od = { p1: p1, p0: p0, r: r, cc: cc, conf: c.conf, pot: c.pot };
       var y = M.dosProporciones(od);
       var g1 = M.porPerdidas(y.n1, L), g0 = M.porPerdidas(y.n0, L);
-      var nom1 = dis === "cc" ? "casos" : "expuestos", nom0 = dis === "cc" ? "controles" : "no expuestos";
+      var nom1 = dis === "cc" ? "casos" : dis === "ec" ? "en el grupo de intervención" : "expuestos",
+          nom0 = dis === "cc" ? "controles" : dis === "ec" ? "en el grupo control" : "no expuestos";
       R.n = g1 + g0;
       R.grupos = [miles(g1) + " " + nom1, miles(g0) + " " + nom0];
-      R.desglose.push((dis === "cc" ? "Expuestos entre los casos" : "Desenlace en los expuestos") + " (derivado del " + MEDIDA[dis] + "): " + pct(p1));
+      R.desglose.push((dis === "cc" ? "Expuestos entre los casos" : dis === "ec" ? "Desenlace en el grupo de intervención" : "Desenlace en los expuestos") + " (derivado del " + MEDIDA[dis] + "): " + pct(p1));
       R.desglose.push("Fórmula de Fleiss" + (cc ? " con corrección de continuidad" : "") + ": " + num(y.crudo1, 1) + " " + nom1 + " y " + num(y.crudo1 * r, 1) + " " + nom0);
       R.desglose.push("Redondeado hacia arriba: " + miles(y.n1) + " + " + miles(y.n0) + " = " + miles(y.total));
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas en cada grupo: " + miles(g1) + " + " + miles(g0) + " = " + miles(g1 + g0));
@@ -109,20 +110,23 @@
       if (ef >= 4 || ef <= 0.25) R.avisos.push("Un " + MEDIDA[dis] + " de " + num(ef) + " es un efecto grande. Si no está respaldado por antecedentes, el jurado puede considerarlo optimista y tu estudio quedaría sin potencia para efectos más pequeños.");
       if (dis === "cc" && r > 4) R.avisos.push("Más de 4 controles por caso casi no aumenta la potencia. Suele ser más eficiente quedarse en 4.");
       if (dis === "cc") R.avisos.push("Recuerda: el " + Math.round(p0 * 100) + " % es la frecuencia de la exposición entre los controles, no la prevalencia de la enfermedad. Es la confusión más frecuente en casos y controles.");
+      if (dis === "ec") R.avisos.push("Este cálculo es para un ensayo de superioridad con asignación individual y análisis por intención de tratar. Si tu ensayo es de no inferioridad, de equivalencia o asigna por conglomerados (por ejemplo, por establecimiento), necesitas otra fórmula.");
+      if (dis === "ec" && L < 0.1) R.avisos.push("En un ensayo, las pérdidas incluyen abandonos y participantes sin la medición final. Si tu seguimiento es largo, un " + pct(L, 0) + " puede quedarse corto: apóyalo en ensayos parecidos.");
       if (dis === "tr") R.avisos.push("Si después ajustarás por confusores con un modelo (Poisson o logístico con varias variables), este tamaño es un mínimo: el análisis multivariado suele necesitar más participantes.");
       if (!cc) R.avisos.push("Sin corrección de continuidad el tamaño es menor, pero la aproximación normal sobreestima la potencia. Es preferible dejarla marcada.");
       if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado suele preguntar por la no respuesta o las historias clínicas incompletas.");
-      var base = { cc: "una frecuencia de exposición de " + pct(p0) + " en los controles", co: "una incidencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos", tr: "una prevalencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos" }[dis];
+      var base = { cc: "una frecuencia de exposición de " + pct(p0) + " en los controles", co: "una incidencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos", ec: "un riesgo de " + marca("desenlace") + " de " + pct(p0) + " en el grupo control", tr: "una prevalencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos" }[dis];
       var relTxt = dis === "cc" ? "una relación de " + num(r) + " control" + (r === 1 ? "" : "es") + " por caso" :
                    dis === "co" ? "una relación de " + num(r) + " no expuesto" + (r === 1 ? "" : "s") + " por expuesto" :
+                   dis === "ec" ? "una asignación de " + num(r) + " participante" + (r === 1 ? "" : "s") + " del grupo control por cada uno del grupo de intervención" :
                    "una frecuencia de exposición de " + pct(e) + " en la población";
-      R.parrafo = "Se calculó el tamaño de muestra para un estudio de " + NOMBRE_DIS[dis] + " con la fórmula de Fleiss para comparar dos proporciones" + (cc ? ", con corrección de continuidad" : "") + " (Fleiss, Levin y Paik, 2003). Se consideró " + base + " según " + marca("autor, año") + ", un " + MEDIDA[dis] + " mínimo a detectar de " + num(ef) + ", un nivel de confianza de " + confTxt + ", una potencia de " + potTxt + " y " + relTxt + ". Se requieren " + miles(y.n1) + " " + nom1 + " y " + miles(y.n0) + " " + nom0 + " (" + miles(y.total) + " en total)" +
+      R.parrafo = "Se calculó el tamaño de muestra para " + (dis === "ec" ? "un " : "un estudio de ") + NOMBRE_DIS[dis] + " con la fórmula de Fleiss para comparar dos proporciones" + (cc ? ", con corrección de continuidad" : "") + " (Fleiss, Levin y Paik, 2003). Se consideró " + base + " según " + marca("autor, año") + ", un " + MEDIDA[dis] + " mínimo a detectar de " + num(ef) + ", un nivel de confianza de " + confTxt + ", una potencia de " + potTxt + " y " + relTxt + ". Se requieren " + miles(y.n1) + " " + nom1 + " y " + miles(y.n0) + " " + nom0 + " (" + miles(y.total) + " en total)" +
         (L > 0 ? perdTxt + ", la muestra final es de " + miles(g1) + " " + nom1 + " y " + miles(g0) + " " + nom0 + " (" + miles(g1 + g0) + " en total)." : ".");
       R.codigo = [
         "# Comparar dos proporciones: fórmula de Fleiss (Fleiss, Levin y Paik, 2003)",
-        "p0   <- " + r4(p0) + (dis === "cc" ? "   # expuestos entre los controles" : "   # desenlace en no expuestos"),
-        dis === "cc" ? "OR   <- " + r4(ef) + "\np1   <- OR * p0 / (1 + p0 * (OR - 1))   # expuestos entre los casos" : MEDIDA[dis] + "   <- " + r4(ef) + "\np1   <- " + MEDIDA[dis] + " * p0                       # desenlace en expuestos",
-        "r    <- " + r4(r) + "   # " + nom0 + " por cada " + nom1.replace(/s$/, ""),
+        "p0   <- " + r4(p0) + (dis === "cc" ? "   # expuestos entre los controles" : dis === "ec" ? "   # desenlace en el grupo control" : "   # desenlace en no expuestos"),
+        dis === "cc" ? "OR   <- " + r4(ef) + "\np1   <- OR * p0 / (1 + p0 * (OR - 1))   # expuestos entre los casos" : MEDIDA[dis] + "   <- " + r4(ef) + "\np1   <- " + MEDIDA[dis] + " * p0                       # desenlace en " + (dis === "ec" ? "el grupo de intervención" : "expuestos"),
+        "r    <- " + r4(r) + "   # " + (dis === "ec" ? "participantes del grupo control por cada uno del grupo de intervención" : nom0 + " por cada " + nom1.replace(/s$/, "")),
         "conf <- " + c.conf + "; potencia <- " + c.pot + "; perdidas <- " + r4(L),
         "",
         "za <- qnorm(1 - (1 - conf) / 2); zb <- qnorm(potencia)",
@@ -130,7 +134,7 @@
         "n1 <- (za * sqrt((r + 1) * pm * (1 - pm)) + zb * sqrt(r * p1 * (1 - p1) + p0 * (1 - p0)))^2 /",
         "      (r * (p1 - p0)^2)",
         cc ? "n1 <- n1 / 4 * (1 + sqrt(1 + 2 * (r + 1) / (n1 * r * abs(p1 - p0))))^2   # corrección de continuidad" : "# (sin corrección de continuidad)",
-        "c(" + nom1.replace(/ /g, "_") + " = ceiling(n1), " + nom0.replace(/ /g, "_") + " = ceiling(r * n1))   # " + y.n1 + " y " + y.n0,
+        "c(" + (dis === "ec" ? "intervencion" : nom1.replace(/ /g, "_")) + " = ceiling(n1), " + (dis === "ec" ? "control" : nom0.replace(/ /g, "_")) + " = ceiling(r * n1))   # " + y.n1 + " y " + y.n0,
         "ceiling(ceiling(c(n1, r * n1)) / (1 - perdidas))       # " + g1 + " y " + g0 + "  (con pérdidas)",
         "",
         "# Comprobación (mismo resultado):",
@@ -340,17 +344,18 @@
 
   function etiquetasDprop() {
     var dis = $("dp-dis").value;
-    var lab = { cc: "% de expuestos entre los controles", co: "% de desenlace en los no expuestos (incidencia)", tr: "% de desenlace en los no expuestos (prevalencia)" };
+    var lab = { cc: "% de expuestos entre los controles", co: "% de desenlace en los no expuestos (incidencia)", tr: "% de desenlace en los no expuestos (prevalencia)", ec: "% de desenlace en el grupo control (riesgo)" };
     var ay = { cc: "En casos y controles es la frecuencia de la exposición en personas sin la enfermedad. Tómala de un antecedente o de una encuesta poblacional. No es la prevalencia de la enfermedad.",
                co: "Es la incidencia del desenlace en el grupo no expuesto durante el seguimiento. Tómala de una cohorte previa parecida a la tuya.",
-               tr: "Es la prevalencia del desenlace entre quienes no tienen la exposición. Puedes obtenerla de un antecedente o de una encuesta nacional como la ENDES." };
-    var med = { cc: ["odds-ratio", "odds ratio"], co: ["riesgo-relativo", "riesgo relativo"], tr: ["razon-de-prevalencias", "razón de prevalencias"] };
+               tr: "Es la prevalencia del desenlace entre quienes no tienen la exposición. Puedes obtenerla de un antecedente o de una encuesta nacional como la ENDES.",
+               ec: "Es el riesgo del desenlace en el grupo control (tratamiento habitual o placebo) durante todo el seguimiento del ensayo. Tómalo de ensayos previos con pacientes parecidos o de una cohorte de tu servicio." };
+    var med = { cc: ["odds-ratio", "odds ratio"], co: ["riesgo-relativo", "riesgo relativo"], tr: ["razon-de-prevalencias", "razón de prevalencias"], ec: ["riesgo-relativo", "riesgo relativo"] };
     $("dp-p0-lab").textContent = lab[dis];
     $("dp-p0-ayuda").textContent = ay[dis];
     var a = $("dp-ef-lab").querySelector("a.dic");
     a.textContent = med[dis][1]; a.setAttribute("href", "../../prospecto/diccionario.html#" + med[dis][0]);
     $("dp-ef-lab").firstChild.textContent = dis === "tr" ? "Mínima " : "Mínimo ";
-    $("dp-r-lab").textContent = dis === "cc" ? "Controles por cada caso" : "No expuestos por cada expuesto";
+    $("dp-r-lab").textContent = dis === "cc" ? "Controles por cada caso" : dis === "ec" ? "Participantes del grupo control por cada uno del grupo de intervención (asignación; 1 = 1:1)" : "No expuestos por cada expuesto";
     $("dp-r-box").hidden = dis === "tr"; $("dp-e-box").hidden = dis !== "tr";
   }
 
@@ -360,6 +365,7 @@
     prop: 'Lee más: <a href="' + D + 'transversal/index.html">el estudio transversal</a> y <a href="' + P + 'tabla-1/inicial.html">La Tabla 1 de tu tesis</a> (Prospecto R).',
     dprop_cc: 'Lee más: <a href="' + D + 'casos-y-controles/index.html">el estudio de casos y controles</a> y por qué ahí solo se estima el OR.',
     dprop_co: 'Lee más: <a href="' + D + 'cohortes/index.html">el estudio de cohortes</a> y cómo se calcula el riesgo relativo.',
+    dprop_ec: 'Lee más: <a href="../../casos/itt-vs-protocolo/index.html">por qué se analiza por intención de tratar</a> y <a href="../../casos/cegamiento/index.html">por qué importa el cegamiento</a> (Caso clínico estadístico).',
     dprop_tr: 'Lee más: <a href="' + D + 'transversal/index.html">el estudio transversal</a> y <a href="' + P + 'or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a> (Prospecto R).',
     med: '¿Qué prueba usarás después? Míralo en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.',
     dx: 'Para analizar tu prueba diagnóstica, revisa la receta de validez en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.',
