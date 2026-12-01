@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -521,9 +521,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
 <li><strong>Aplicar Shapiro-Wilk a todo antes de decidir.</strong> Con muestras grandes rechaza la normalidad por desviaciones mínimas; con muestras pequeñas casi nunca la rechaza. Mira el histograma.</li>
-<li><strong>Reportar «media ± error estándar».</strong> Para describir a los grupos va la desviación estándar (ver el <a href="../../casos/de-vs-ee/index.html">caso n.º 6</a>).</li>
-<li><strong>Reportar solo el valor p.</strong> Falta la diferencia de medias y su IC 95 %.</li>
-<li><strong>Concluir «no hay diferencia» con un p &gt; 0,05.</strong> Revisa qué diferencias siguen siendo compatibles con el IC (ver el <a href="../../casos/ic-vs-valor-p/index.html">caso n.º 2</a>).</li>
+<li><strong>Reportar “media ± error estándar”.</strong> Para describir a los grupos va la desviación estándar (ver el <a href="../../casos/de-vs-ee/index.html">caso n.º 6</a>).</li>
+<li><strong>Reportar solo el valor p.</strong> Falta la diferencia de medias y su IC 95%.</li>
+<li><strong>Concluir “no hay diferencia” con un p &gt; 0,05.</strong> Revisa qué diferencias siguen siendo compatibles con el IC (ver el <a href="../../casos/ic-vs-valor-p/index.html">caso n.º 2</a>).</li>
 </ul>
 </section>
 <section id="presentación-en-r" class="level2">
@@ -594,17 +594,17 @@ mean in group Hombre  mean in group Mujer
 <li><code>df = 43.042</code> Son los grados de libertad de Welch. Tienen decimales porque se ajustan según las varianzas y el tamaño de cada grupo; es normal.</li>
 <li><code>p-value = 0.4051</code> p = 0,41: no hay evidencia de que la albúmina media difiera entre hombres y mujeres.</li>
 <li><code>between group Hombre and group Mujer</code> Indica el orden de la resta: hombres menos mujeres. Un valor positivo significa que los hombres tienen la media más alta.</li>
-<li><code>-0.09351911  0.22728723</code> Es el IC 95 % de esa diferencia: de −0,09 a 0,23 g/dL. Incluye el 0, coherente con p &gt; 0,05, y muestra que cualquier diferencia real sería pequeña.</li>
+<li><code>-0.09351911  0.22728723</code> Es el IC 95% de esa diferencia: de −0,09 a 0,23 g/dL. Incluye el 0, coherente con p &gt; 0,05, y muestra que cualquier diferencia real sería pequeña.</li>
 <li><code>3.579167</code> Son las medias de cada grupo. La diferencia es 3,58 − 3,51 = 0,07 g/dL; R no la imprime, se calcula restando.</li>
 </ol>
-<p><strong>En una frase:</strong> la albúmina media no difirió entre hombres y mujeres (diferencia: 0,07 g/dL; IC 95 %: −0,09 a 0,23; p = 0,41; t de Welch).</p>
+<p><strong>En una frase:</strong> la albúmina media no difirió entre hombres y mujeres (diferencia: 0,07 g/dL; IC 95%: −0,09 a 0,23; p = 0,41; t de Welch).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La albúmina sérica media fue de 3,58 g/dL (DE: 0,45) en los hombres (n = 36) y de 3,51 g/dL (DE: 0,42) en las mujeres (n = 276); diferencia: 0,07 g/dL (IC 95 %: −0,09 a 0,23; p = 0,41; prueba t de Welch).</p>
+<p>La albúmina sérica media fue de 3,58 g/dL (DE: 0,45) en los hombres (n = 36) y de 3,51 g/dL (DE: 0,42) en las mujeres (n = 276); diferencia: 0,07 g/dL (IC 95%: −0,09 a 0,23; p = 0,41; prueba t de Welch).</p>
 </blockquote>
 </div>
 <p>El IC indica que, con estos datos, la diferencia real podría estar entre 0,09 g/dL a favor de las mujeres y 0,23 g/dL a favor de los hombres.</p>
@@ -637,7 +637,7 @@ mean in group Hombre  mean in group Mujer
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -721,7 +721,7 @@ mean in group Hombre  mean in group Mujer
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -737,7 +737,20 @@ mean in group Hombre  mean in group Mujer
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {
@@ -777,7 +790,7 @@ mean in group Hombre  mean in group Mujer
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1266,17 +1279,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

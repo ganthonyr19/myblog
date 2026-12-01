@@ -1,5 +1,5 @@
 # Traducciones al español de cheatsheets de Posit. Para agregar el enlace a la página
-# de Posit, escribe la URL en «posit:»; si queda vacío, el botón no aparece.
+# de Posit, escribe la URL en "posit:"; si queda vacío, el botón no aparece.
 - title: "Tablas analíticas y de resumen con gtsummary"
   tipo: "Traducción"
   descripcion: "Tablas de resumen y de regresión listas para publicar."

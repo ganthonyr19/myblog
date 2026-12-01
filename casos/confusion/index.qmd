@@ -15,9 +15,9 @@ categories: [Caso clínico estadístico, Diseños de estudio, Epidemiología]
 
 Durante años, la terapia hormonal de la posmenopausia se recomendó, entre otras razones, para prevenir la enfermedad coronaria. La base eran estudios observacionales.
 
-En el **Nurses' Health Study**, una cohorte de 59 337 enfermeras seguidas hasta 16 años, las mujeres que usaban estrógenos más progestágeno tuvieron un riesgo de enfermedad coronaria mayor mucho menor que las que no usaban hormonas: **RR ajustado = 0,39** (IC 95 %: 0,19 a 0,78).
+En el **Nurses' Health Study**, una cohorte de 59 337 enfermeras seguidas hasta 16 años, las mujeres que usaban estrógenos más progestágeno tuvieron un riesgo de enfermedad coronaria mayor mucho menor que las que no usaban hormonas: **RR ajustado = 0,39** (IC 95%: 0,19 a 0,78).
 
-Para confirmarlo, el **Women's Health Initiative** (WHI) asignó al azar a 16 608 mujeres posmenopáusicas a recibir estrógenos más progestágeno (8506) o placebo (8102). Tras una media de 5,2 años, el ensayo se detuvo antes de lo previsto. El resultado fue el opuesto: **HR de enfermedad coronaria = 1,29** (IC 95 % nominal: 1,02 a 1,63).
+Para confirmarlo, el **Women's Health Initiative** (WHI) asignó al azar a 16 608 mujeres posmenopáusicas a recibir estrógenos más progestágeno (8506) o placebo (8102). Tras una media de 5,2 años, el ensayo se detuvo antes de lo previsto. El resultado fue el opuesto: **HR de enfermedad coronaria = 1,29** (IC 95% nominal: 1,02 a 1,63).
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -90,7 +90,7 @@ coronaria <- rbinom(n, 1, ifelse(nse_alto == 1, 0.02, 0.05)) # la terapia no inf
 
 rr <- function(e, d) mean(d[e == 1]) / mean(d[e == 0])
 
-# Cohorte sin ajustar: la terapia «protege»
+# Cohorte sin ajustar: la terapia "protege"
 round(rr(terapia, coronaria), 2)
 
 # Estratificando por NSE: el efecto desaparece
@@ -103,9 +103,9 @@ round(rr(asignada, coronaria), 2)
 ```
 
 ::: {.lee-salida}
-1. `0.75` Es el RR crudo: quienes usan la terapia parecen tener 25 % menos riesgo coronario. Pero en esta simulación la terapia no tiene ningún efecto.
+1. `0.75` Es el RR crudo: quienes usan la terapia parecen tener 25% menos riesgo coronario. Pero en esta simulación la terapia no tiene ningún efecto.
 2. `1.03` Es el RR entre las personas de NSE bajo: prácticamente 1.
-3. `0.99` Es el RR entre las de NSE alto: también 1. Al comparar personas del mismo NSE, el «efecto» desaparece: el NSE era un confusor.
+3. `0.99` Es el RR entre las de NSE alto: también 1. Al comparar personas del mismo NSE, el "efecto" desaparece: el NSE era un confusor.
 4. `1.02` Es el RR cuando la terapia se asigna al azar: otra vez 1, porque el azar reparte el NSE por igual entre los grupos.
 
 **En una frase:** el RR crudo de 0,75 se debía a la confusión por el nivel socioeconómico; al estratificar (1,03 y 0,99) o al asignar al azar (1,02), desaparece.

@@ -16,31 +16,31 @@ Una tesista quiere saber si la inducción del trabajo de parto se asocia con ter
 
 La exposición es el inicio del trabajo de parto: inducido (200 gestantes) o espontáneo (300). El desenlace es el parto por cesárea.
 
-Terminaron en cesárea 90 de las 200 gestantes inducidas (45 %) y 75 de las 300 con inicio espontáneo (25 %). En su borrador, la tesista reporta dos cifras:
+Terminaron en cesárea 90 de las 200 gestantes inducidas (45%) y 75 de las 300 con inicio espontáneo (25%). En su borrador, la tesista reporta dos cifras:
 
-- **RR = 1,80** (IC 95 %: 1,40 a 2,31)
-- **OR = 2,45** (IC 95 %: 1,68 a 3,60)
+- **RR = 1,80** (IC 95%: 1,40 a 2,31)
+- **OR = 2,45** (IC 95%: 1,68 a 3,60)
 
-Su conclusión es que «las gestantes inducidas tienen 2,45 veces más riesgo de cesárea».
+Su conclusión es que "las gestantes inducidas tienen 2,45 veces más riesgo de cesárea".
 
 ```{=html}
 <div style="overflow-x:auto">
 <table class="mapa" style="max-width:600px">
 <thead><tr><th></th><th>Cesárea</th><th>Parto vaginal</th><th>Total</th><th>Riesgo</th></tr></thead>
 <tbody>
-<tr><th>Inducido</th><td><b>a</b> = 90</td><td><b>b</b> = 110</td><td>200</td><td>45 %</td></tr>
-<tr><th>Espontáneo</th><td><b>c</b> = 75</td><td><b>d</b> = 225</td><td>300</td><td>25 %</td></tr>
+<tr><th>Inducido</th><td><b>a</b> = 90</td><td><b>b</b> = 110</td><td>200</td><td>45%</td></tr>
+<tr><th>Espontáneo</th><td><b>c</b> = 75</td><td><b>d</b> = 225</td><td>300</td><td>25%</td></tr>
 </tbody></table>
 </div>
 ```
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
-a) El riesgo de cesárea fue 80 % mayor en las gestantes inducidas que en las de inicio espontáneo.
+a) El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.
 
 b) La conclusión de la tesista es correcta: el OR de 2,45 indica que el riesgo de cesárea es 2,45 veces mayor con la inducción.
 
-c) Si la cesárea hubiera sido rara (por ejemplo, 2 % frente a 1 %), el OR y el RR habrían sido casi iguales.
+c) Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.
 
 d) Si la misma pregunta se estudiara con un diseño de casos y controles, el RR podría calcularse directamente de la tabla 2 × 2.
 
@@ -48,10 +48,10 @@ d) Si la misma pregunta se estudiara con un diseño de casos y controles, el RR 
 
 ::: {.autoeval}
 ::: {.pregunta}
-**a) El riesgo de cesárea fue 80 % mayor en las gestantes inducidas que en las de inicio espontáneo.**
+**a) El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** En una cohorte se mide directamente el riesgo (la incidencia acumulada) en cada grupo: 90/200 = 0,45 y 75/300 = 0,25. El [riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} es 0,45/0,25 = 1,80, es decir, un riesgo 80 % mayor. El IC 95 % (1,40 a 2,31) no incluye el 1, así que el resultado es compatible con un aumento real del riesgo.
+**Verdadera.** En una cohorte se mide directamente el riesgo (la incidencia acumulada) en cada grupo: 90/200 = 0,45 y 75/300 = 0,25. El [riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} es 0,45/0,25 = 1,80, es decir, un riesgo 80% mayor. El IC 95% (1,40 a 2,31) no incluye el 1, así que el resultado es compatible con un aumento real del riesgo.
 </details>
 :::
 
@@ -59,15 +59,15 @@ d) Si la misma pregunta se estudiara con un diseño de casos y controles, el RR 
 **b) La conclusión de la tesista es correcta: el OR de 2,45 indica que el riesgo de cesárea es 2,45 veces mayor con la inducción.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** El [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} compara [odds](../../prospecto/diccionario.qmd#odds){.dic}, no riesgos. La odds de cesárea fue 90/110 = 0,82 en las inducidas y 75/225 = 0,33 en las de inicio espontáneo; su cociente es 2,45. Leerlo como «2,45 veces más riesgo» exagera la asociación, porque el riesgo en realidad fue 1,8 veces mayor. Un jurado atento lo va a observar.
+**Falsa.** El [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} compara [odds](../../prospecto/diccionario.qmd#odds){.dic}, no riesgos. La odds de cesárea fue 90/110 = 0,82 en las inducidas y 75/225 = 0,33 en las de inicio espontáneo; su cociente es 2,45. Leerlo como "2,45 veces más riesgo" exagera la asociación, porque el riesgo en realidad fue 1,8 veces mayor. Un jurado atento lo va a observar.
 </details>
 :::
 
 ::: {.pregunta}
-**c) Si la cesárea hubiera sido rara (por ejemplo, 2 % frente a 1 %), el OR y el RR habrían sido casi iguales.**
+**c) Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Cuando el desenlace es raro, casi todas las personas quedan en la columna «sin desenlace», y la odds (a/b) se parece mucho al riesgo (a/[a + b]). Con 4 cesáreas de 200 inducidas y 3 de 300 espontáneas, el RR sería 2,00 y el OR 2,02. Con un desenlace del 25 % al 45 %, como en este caso, la diferencia es grande. El OR siempre queda más lejos de 1 que el RR.
+**Verdadera.** Cuando el desenlace es raro, casi todas las personas quedan en la columna "sin desenlace", y la odds (a/b) se parece mucho al riesgo (a/[a + b]). Con 4 cesáreas de 200 inducidas y 3 de 300 espontáneas, el RR sería 2,00 y el OR 2,02. Con un desenlace del 25% al 45%, como en este caso, la diferencia es grande. El OR siempre queda más lejos de 1 que el RR.
 </details>
 :::
 
@@ -99,11 +99,11 @@ Si tu diseño te permite medir el riesgo, reporta el RR; el OR solo se parece al
 a <- 90; b <- 110   # inducido: cesárea, parto vaginal
 c <- 75; d <- 225   # espontáneo: cesárea, parto vaginal
 
-# Riesgo relativo con IC 95 % (método log)
+# Riesgo relativo con IC 95% (método log)
 rr    <- (a / (a + b)) / (c / (c + d))
 se_rr <- sqrt(1/a - 1/(a + b) + 1/c - 1/(c + d))
 
-# Odds ratio con IC 95 % (método de Woolf)
+# Odds ratio con IC 95% (método de Woolf)
 or    <- (a * d) / (b * c)
 se_or <- sqrt(1/a + 1/b + 1/c + 1/d)
 
@@ -114,11 +114,11 @@ round(rbind(
 ```
 
 ::: {.lee-salida}
-1. `estimado` Es la estimación puntual; `li` y `ls` son los límites inferior y superior del IC 95 %.
-2. `1.80` Es el RR: el riesgo de cesárea fue 1,8 veces mayor (80 % mayor) en las gestantes inducidas, con IC 95 % de 1,40 a 2,31.
-3. `2.45` Es el OR: 2,45 (IC 95 %: 1,68 a 3,60). Está más lejos de 1 que el RR porque la cesárea es frecuente (25 % a 45 %). No se lee como «2,45 veces más riesgo».
+1. `estimado` Es la estimación puntual; `li` y `ls` son los límites inferior y superior del IC 95%.
+2. `1.80` Es el RR: el riesgo de cesárea fue 1,8 veces mayor (80% mayor) en las gestantes inducidas, con IC 95% de 1,40 a 2,31.
+3. `2.45` Es el OR: 2,45 (IC 95%: 1,68 a 3,60). Está más lejos de 1 que el RR porque la cesárea es frecuente (25% a 45%). No se lee como "2,45 veces más riesgo".
 
-**En una frase:** el riesgo de cesárea fue 80 % mayor con la inducción (RR 1,80; IC 95 %: 1,40 a 2,31); el OR de 2,45 exagera la asociación porque el desenlace es frecuente.
+**En una frase:** el riesgo de cesárea fue 80% mayor con la inducción (RR 1,80; IC 95%: 1,40 a 2,31); el OR de 2,45 exagera la asociación porque el desenlace es frecuente.
 :::
 
 ## Para profundizar

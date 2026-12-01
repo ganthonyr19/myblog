@@ -34,8 +34,8 @@ Es el diseño más eficiente para estudiar **enfermedades raras** o con un perio
     <text x="180" y="60" text-anchor="middle" class="dg-t" font-weight="700">¿Estuvieron expuestos?</text>
     <text x="180" y="95" text-anchor="middle" class="dg-s" font-size="12">Entrevista, historia clínica,</text>
     <text x="180" y="112" text-anchor="middle" class="dg-s" font-size="12">registros previos</text>
-    <text x="180" y="150" text-anchor="middle" fill="#E5636F" font-weight="700">Expuestos en casos: 40 %</text>
-    <text x="180" y="172" text-anchor="middle" fill="#2A9DA3" font-weight="700">Expuestos en controles: 25 %</text>
+    <text x="180" y="150" text-anchor="middle" fill="#E5636F" font-weight="700">Expuestos en casos: 40%</text>
+    <text x="180" y="172" text-anchor="middle" fill="#2A9DA3" font-weight="700">Expuestos en controles: 25%</text>
     <line x1="40" y1="232" x2="740" y2="232" class="dg-l" stroke-width="1.5" marker-start="url(#fc)"/>
     <text x="40" y="256" class="dg-s" font-size="12">Pasado: la exposición</text>
     <text x="740" y="256" text-anchor="end" class="dg-s" font-size="12">Presente: el diagnóstico</text>
@@ -126,7 +126,7 @@ survival::clogit(caso ~ exposicion + strata(conjunto), data = datos)
 
 ## Errores frecuentes en las tesis
 
-1. **Llamar «casos y controles» a un transversal.** Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.
+1. **Llamar "casos y controles" a un transversal.** Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.
 2. **Calcular la prevalencia o el riesgo relativo.** En casos y controles solo es válido el OR.
 3. **Elegir los controles por conveniencia,** de otro servicio o de otra población, sin justificar que representan a la población de origen de los casos.
 4. **Emparejar y analizar como si no hubiera emparejamiento.**
@@ -144,13 +144,13 @@ Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: [ta
 
 ## Cómo reportarlo
 
-Sigue la guía **STROBE** (von Elm et al., 2007): explica cómo se definieron y seleccionaron los casos y los controles, la proporción de controles por caso, si hubo emparejamiento y cómo se midió la exposición. Reporta los OR crudos y ajustados con su intervalo de confianza al 95 %.
+Sigue la guía **STROBE** (von Elm et al., 2007): explica cómo se definieron y seleccionaron los casos y los controles, la proporción de controles por caso, si hubo emparejamiento y cómo se midió la exposición. Reporta los OR crudos y ajustados con su intervalo de confianza al 95%.
 
 ## Autoevaluación
 
 ::: {.autoeval}
 ::: {.pregunta}
-En tu estudio incluiste 100 niños con neumonía y 200 sin neumonía del mismo hospital. Escribiste: «la prevalencia de neumonía fue 33,3 %». ¿Qué está mal?
+En tu estudio incluiste 100 niños con neumonía y 200 sin neumonía del mismo hospital. Escribiste: "la prevalencia de neumonía fue 33,3%". ¿Qué está mal?
 
 <details><summary>Ver respuesta</summary>
 Esa cifra la decidiste tú al elegir uno a dos casos por control; no es la prevalencia de neumonía en ninguna población. En casos y controles no se reporta la prevalencia del desenlace.

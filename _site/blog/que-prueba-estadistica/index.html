@@ -352,7 +352,7 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -443,7 +443,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><a href="../../herramientas/index.html" class="sello"><img src="../../images/marcas/triaje.svg" class="img-fluid"><span><b>Consultorio estadístico</b><em>Módulo Triaje</em></span></a></p>
-<p>En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta «¿qué prueba uso?» casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.</p>
+<p>En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta “¿qué prueba uso?” casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.</p>
 <div class="en-una-frase">
 <p>La prueba no se elige por el tipo de variable: se elige por <strong>lo que quieres responder</strong>, y luego por cómo son tus datos.</p>
 </div>
@@ -470,7 +470,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="haz-tu-triaje" class="level2">
 <h2 class="anchored" data-anchor-id="haz-tu-triaje">Haz tu triaje</h2>
-<p>Responde las preguntas. Al final obtienes una «receta» con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.</p>
+<p>Responde las preguntas. Al final obtienes una “receta” con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.</p>
 <div id="triaje" class="triaje" aria-live="polite"><noscript>Activa JavaScript para usar el triaje. El mapa completo está en la siguiente sección.</noscript></div>
 </section>
 <section id="el-mapa-completo" class="level2">
@@ -494,7 +494,7 @@ ul.task-list li input[type="checkbox"] {
 <th rowspan="2" data-quarto-table-cell-role="th">Describir</th>
 <td>Categórico</td>
 <td>—</td>
-<td>Frecuencias, % e IC 95 %</td>
+<td>Frecuencias, % e IC 95%</td>
 <td>—</td>
 </tr>
 <tr class="even">
@@ -610,7 +610,7 @@ ul.task-list li input[type="checkbox"] {
 Mito 1
 </p>
 <p>
-«Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables».
+“Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables”.
 </p>
 </div>
 <div>
@@ -628,7 +628,7 @@ Con muestras grandes, Shapiro-Wilk rechaza la normalidad por desviaciones mínim
 Mito 2
 </p>
 <p>
-«Si una celda de la tabla tiene menos de 5 personas, uso Fisher».
+“Si una celda de la tabla tiene menos de 5 personas, uso Fisher”.
 </p>
 </div>
 <div>
@@ -636,7 +636,7 @@ Mito 2
 Realidad
 </p>
 <p>
-El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20 % es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.
+El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20% es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.
 </p>
 </div>
 </div>
@@ -646,7 +646,7 @@ El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas
 Mito 3
 </p>
 <p>
-«Si tengo tres grupos, hago tres pruebas t».
+“Si tengo tres grupos, hago tres pruebas t”.
 </p>
 </div>
 <div>
@@ -664,7 +664,7 @@ Cada prueba adicional aumenta la probabilidad de un falso positivo. Con tres o m
 Mito 4
 </p>
 <p>
-«Un chi cuadrado por cada variable y ya tengo los factores asociados».
+“Un chi cuadrado por cada variable y ya tengo los factores asociados”.
 </p>
 </div>
 <div>
@@ -672,7 +672,7 @@ Mito 4
 Realidad
 </p>
 <p>
-El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de «factores asociados», necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.
+El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de “factores asociados”, necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.
 </p>
 </div>
 </div>
@@ -682,7 +682,7 @@ El análisis bivariado no controla la <a class="dic" href="../../prospecto/dicci
 Mito 5
 </p>
 <p>
-«p &lt; 0,05 significa que el efecto es importante».
+“p &lt; 0,05 significa que el efecto es importante”.
 </p>
 </div>
 <div>
@@ -690,7 +690,7 @@ Mito 5
 Realidad
 </p>
 <p>
-El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95 %.
+El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95%.
 </p>
 </div>
 </div>
@@ -701,7 +701,7 @@ El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no
 <p>En la sección de análisis de datos, cada prueba debe estar ligada a un objetivo. Por ejemplo:</p>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20 % de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95 %. El análisis se realizará en R.</p>
+<p>Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20% de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95%. El análisis se realizará en R.</p>
 </blockquote>
 </div>
 <p>Ajusta el párrafo a tus objetivos: si no vas a ajustar por confusores, retira la última parte; si tu estudio es de casos y controles, cambia la regresión de Poisson por la logística y la RP por el OR.</p>
@@ -732,7 +732,7 @@ Chi cuadrado. El criterio de Cochran se basa en las frecuencias esperadas, no en
 </details>
 </div>
 <div class="pregunta">
-<p>Tu objetivo es «determinar los factores asociados a la anemia» en un estudio transversal con la ENDES, y la anemia es frecuente (30 %). ¿Qué análisis corresponde?</p>
+<p>Tu objetivo es “determinar los factores asociados a la anemia” en un estudio transversal con la ENDES, y la anemia es frecuente (30%). ¿Qué análisis corresponde?</p>
 <details>
 <summary>
 Ver respuesta
@@ -762,7 +762,7 @@ Una regresión de Poisson con varianza robusta para estimar razones de prevalenc
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -846,7 +846,7 @@ Una regresión de Poisson con varianza robusta para estimar razones de prevalenc
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -862,7 +862,60 @@ Una regresión de Poisson con varianza robusta para estimar razones de prevalenc
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+})();
+</script>
+<script>
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1352,17 +1405,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

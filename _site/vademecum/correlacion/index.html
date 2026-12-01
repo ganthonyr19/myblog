@@ -387,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -511,7 +511,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="interacciones" class="level2">
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
-<li><strong>r y r².</strong> El cuadrado de r es la proporción de la variabilidad que comparten ambas variables: un r de 0,5 equivale a un 25 % (ver el <a href="../../casos/falacia-ecologica/index.html">caso n.º 9</a>).</li>
+<li><strong>r y r².</strong> El cuadrado de r es la proporción de la variabilidad que comparten ambas variables: un r de 0,5 equivale a un 25% (ver el <a href="../../casos/falacia-ecologica/index.html">caso n.º 9</a>).</li>
 <li><strong>Transformaciones.</strong> Si una variable es muy asimétrica, el logaritmo puede volver lineal la relación y acercar Pearson a Spearman.</li>
 <li><strong>Tamaño de muestra.</strong> Con miles de participantes, una correlación muy débil puede ser significativa sin tener importancia práctica.</li>
 </ul>
@@ -521,7 +521,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Usar la correlación para comparar dos métodos de medición.</strong> Dos instrumentos pueden correlacionar casi perfectamente y aun así dar valores muy distintos. Para concordancia se usan el coeficiente de correlación intraclase y el gráfico de Bland-Altman.</li>
 <li><strong>Leer r como pendiente.</strong> Un r de 0,8 no significa que una variable aumente 0,8 unidades por cada unidad de la otra; eso lo da la regresión lineal.</li>
-<li><strong>Clasificar la fuerza con una sola regla rígida.</strong> Los cortes de «débil», «moderada» o «fuerte» varían entre autores; reporta el coeficiente con su IC 95 % e interprétalo en su contexto (Schober et al., 2018).</li>
+<li><strong>Clasificar la fuerza con una sola regla rígida.</strong> Los cortes de “débil”, “moderada” o “fuerte” varían entre autores; reporta el coeficiente con su IC 95% e interprétalo en su contexto (Schober et al., 2018).</li>
 <li><strong>Concluir causalidad.</strong> La correlación no indica qué variable influye en la otra.</li>
 </ul>
 </section>
@@ -567,11 +567,11 @@ sample estimates:
 <ol type="1">
 <li><code>Pearson's product-moment correlation</code> Es la correlación de Pearson, la que usa <code>cor.test()</code> si no se indica otro método.</li>
 <li><code>t = -6.2524, df = 310</code> Son el estadístico y sus grados de libertad (n − 2 = 312 − 2). Sirven para obtener el valor p; no hace falta reportarlos.</li>
-<li><code>p-value = 1.337e-09</code> Está en notación científica: <code>e-09</code> significa «× 10⁻⁹», o sea 0,000000001337. Se reporta como p &lt; 0,001. Indica que la correlación difiere de 0, no que sea fuerte.</li>
-<li><code>-0.4297095 -0.2322283</code> Es el IC 95 % del coeficiente: de −0,43 a −0,23.</li>
+<li><code>p-value = 1.337e-09</code> Está en notación científica: <code>e-09</code> significa “× 10⁻⁹”, o sea 0,000000001337. Se reporta como p &lt; 0,001. Indica que la correlación difiere de 0, no que sea fuerte.</li>
+<li><code>-0.4297095 -0.2322283</code> Es el IC 95% del coeficiente: de −0,43 a −0,23.</li>
 <li><code>-0.3346379</code> Es el coeficiente r = −0,33. El signo negativo indica que a mayor bilirrubina, menor albúmina; el valor, que la relación es débil a moderada. Con una bilirrubina tan asimétrica, Pearson no es el más adecuado.</li>
 </ol>
-<p><strong>En una frase:</strong> el coeficiente de Pearson fue de −0,33 (IC 95 %: −0,43 a −0,23; p &lt; 0,001), pero la asimetría de la bilirrubina obliga a revisar Spearman o una transformación.</p>
+<p><strong>En una frase:</strong> el coeficiente de Pearson fue de −0,33 (IC 95%: −0,43 a −0,23; p &lt; 0,001), pero la asimetría de la bilirrubina obliga a revisar Spearman o una transformación.</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -595,7 +595,7 @@ sample estimates:
 <li><code>Spearman's rank correlation rho</code> Es la correlación de Spearman: usa los rangos (el orden) de los valores, no los valores. Por eso no le afectan la asimetría ni los valores extremos.</li>
 <li><code>S = 6929942</code> Es el estadístico de la prueba, basado en las diferencias de rangos. No se interpreta ni se reporta.</li>
 <li><code>p-value = 1.676e-11</code> p = 0,00000000001676: se reporta como p &lt; 0,001.</li>
-<li><code>-0.369057</code> Es rho = −0,37: relación negativa, débil a moderada. Esta salida no trae IC 95 %, porque <code>cor.test()</code> no lo calcula para Spearman.</li>
+<li><code>-0.369057</code> Es rho = −0,37: relación negativa, débil a moderada. Esta salida no trae IC 95%, porque <code>cor.test()</code> no lo calcula para Spearman.</li>
 </ol>
 <p><strong>En una frase:</strong> la bilirrubina y la albúmina mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312).</p>
 </div>
@@ -621,17 +621,17 @@ sample estimates:
 <div class="lee-salida">
 <ol type="1">
 <li><code>log(d$bili) and d$albumin</code> Confirma que esta vez se usó el logaritmo de la bilirrubina, que corrige buena parte de su asimetría.</li>
-<li><code>-0.4732945 -0.2833405</code> Es el IC 95 % del coeficiente: de −0,47 a −0,28.</li>
+<li><code>-0.4732945 -0.2833405</code> Es el IC 95% del coeficiente: de −0,47 a −0,28.</li>
 <li><code>-0.3823498</code> r = −0,38, muy cercano al rho de Spearman (−0,37): al quitar la asimetría, ambos métodos coinciden.</li>
 </ol>
-<p><strong>En una frase:</strong> con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95 %: −0,47 a −0,28).</p>
+<p><strong>En una frase:</strong> con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La bilirrubina y la albúmina séricas mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312): a mayor bilirrubina, menor albúmina. Con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95 %: −0,47 a −0,28).</p>
+<p>La bilirrubina y la albúmina séricas mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312): a mayor bilirrubina, menor albúmina. Con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
 </blockquote>
 </div>
 </section>
@@ -661,7 +661,7 @@ sample estimates:
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -745,7 +745,7 @@ sample estimates:
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -761,7 +761,20 @@ sample estimates:
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {
@@ -801,7 +814,7 @@ sample estimates:
 })();
 </script>
 <script>
-/* Prospecto R: definiciones emergentes del diccionario y botón «Copiar para mi tesis» */
+/* Prospecto R: definiciones emergentes del diccionario y botón "Copiar para mi tesis" */
 (function () {
   function iniciar() {
     // 1. definiciones al pasar el mouse sobre los términos enlazados al diccionario
@@ -1290,17 +1303,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>

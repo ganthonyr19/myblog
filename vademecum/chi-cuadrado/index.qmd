@@ -25,7 +25,7 @@ La prueba exacta de Fisher no usa esa aproximación: calcula directamente la pro
 ## Contraindicaciones
 
 - **Observaciones pareadas.** Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la prueba de McNemar.
-- **Frecuencias esperadas pequeñas.** El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.
+- **Frecuencias esperadas pequeñas.** El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.
 - **Variables ordinales con una tendencia de interés.** Si quieres saber si el riesgo aumenta a lo largo de categorías ordenadas, una prueba de tendencia responde mejor que el chi cuadrado general.
 
 ## Posología
@@ -40,14 +40,14 @@ Calcúlalo en el Consultorio estadístico: [tamaño de muestra para comparar dos
 
 ## Interacciones
 
-- **Corrección de continuidad.** En tablas de 2 × 2, `chisq.test()` aplica por defecto la [corrección de Yates](../../prospecto/diccionario.qmd#correccion-de-continuidad){.dic}, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado «N − 1», que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.
+- **Corrección de continuidad.** En tablas de 2 × 2, `chisq.test()` aplica por defecto la [corrección de Yates](../../prospecto/diccionario.qmd#correccion-de-continuidad){.dic}, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado "N − 1", que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.
 - **Encuestas con diseño complejo.** Con datos de la ENDES o la ENAHO, el chi cuadrado clásico no es válido: usa la versión de Rao-Scott, que considera el [diseño muestral](../../prospecto/diccionario.qmd#diseno-muestral-complejo){.dic}.
 - **Variables de confusión.** El chi cuadrado no ajusta por otras variables. Para eso necesitas un modelo de regresión.
 
 ## Reacciones adversas frecuentes en las tesis
 
 - **Cambiar a Fisher porque una celda observada tiene menos de 5.** El criterio se aplica a las frecuencias esperadas, no a las observadas.
-- **Reportar solo el valor p.** El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95 %.
+- **Reportar solo el valor p.** El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95%.
 - **Confundir porcentajes por fila y por columna.** El [porcentaje](../../prospecto/diccionario.qmd#porcentaje-por-columna){.dic} debe calcularse dentro de los grupos que comparas.
 - **Leer la asociación como causa.** Un p pequeño indica que las proporciones difieren, no que una variable cause la otra.
 
@@ -68,11 +68,11 @@ round(prop.table(tabla, 1) * 100, 1)           # porcentajes por grupo (fila)
 ```
 
 ::: {.lee-salida}
-1. `0    1` Son las columnas: el código de `spiders`, donde 0 es «sin arañas vasculares» y 1 es «con arañas vasculares». Las filas son los grupos de tratamiento.
-2. `28.5` El 28,5 % de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100 % porque `prop.table(tabla, 1)` calcula los porcentajes por fila (el `1` indica filas; un `2` los daría por columna).
-3. `29.2` Con placebo, el 29,2 %.
+1. `0    1` Son las columnas: el código de `spiders`, donde 0 es "sin arañas vasculares" y 1 es "con arañas vasculares". Las filas son los grupos de tratamiento.
+2. `28.5` El 28,5% de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100% porque `prop.table(tabla, 1)` calcula los porcentajes por fila (el `1` indica filas; un `2` los daría por columna).
+3. `29.2` Con placebo, el 29,2%.
 
-**En una frase:** la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5 % y 29,2 %).
+**En una frase:** la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5% y 29,2%).
 :::
 
 ```{r}
@@ -82,7 +82,7 @@ chisq.test(tabla)$expected                     # frecuencias esperadas
 
 ::: {.lee-salida}
 1. `112.4231` Son frecuencias esperadas: cuántas personas habría en cada celda si el tratamiento y las arañas vasculares no estuvieran asociados (total de la fila × total de la columna ÷ total general). Por eso tienen decimales.
-2. `44.42308` Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Aquí todas superan 44.
+2. `44.42308` Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Aquí todas superan 44.
 
 **En una frase:** todas las frecuencias esperadas son mayores que 5, así que corresponde el chi cuadrado.
 :::
@@ -98,7 +98,7 @@ chisq.test(tabla)                              # con corrección de Yates
 3. `df = 1` Son los grados de libertad: (filas − 1) × (columnas − 1). En una tabla de 2 × 2 siempre es 1.
 4. `p-value = 0.9847` Se lee p = 0,98 (R usa punto decimal). Si no hubiera asociación, una diferencia como esta o mayor sería muy frecuente, así que no hay evidencia de diferencia entre los grupos. Ojo: no demuestra que los grupos sean iguales.
 
-**En una frase:** la presencia de arañas vasculares fue similar con D-penicilamina (28,5 %) y con placebo (29,2 %) (p = 0,98; chi cuadrado con corrección de Yates).
+**En una frase:** la presencia de arañas vasculares fue similar con D-penicilamina (28,5%) y con placebo (29,2%) (p = 0,98; chi cuadrado con corrección de Yates).
 :::
 
 ```{r}
@@ -110,7 +110,7 @@ round(chisq.test(tabla2)$expected, 1)
 
 ::: {.lee-salida}
 1. `Chi-squared approximation may be incorrect` Es un aviso, no un error. R advierte que alguna frecuencia esperada es baja y que la aproximación del chi cuadrado puede no ser confiable. Aparece aunque solo pedimos las esperadas, porque `chisq.test()` calcula la prueba de todos modos.
-2. `2.8` Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25 %), más del 20 % que permite el criterio de Cochran.
+2. `2.8` Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25%), más del 20% que permite el criterio de Cochran.
 
 **En una frase:** con una frecuencia esperada menor que 5 en una tabla de 2 × 2, corresponde la prueba exacta de Fisher.
 :::
@@ -124,16 +124,16 @@ fisher.test(tabla2)
 1. `Fisher's Exact Test for Count Data` Es la prueba exacta de Fisher: calcula la probabilidad directamente, sin la aproximación del chi cuadrado. Por eso no tiene estadístico ni grados de libertad.
 2. `p-value = 0.7474` p = 0,75: no hay evidencia de asociación entre el sexo y la ascitis.
 3. `true odds ratio is not equal to 1` No es un resultado: es la hipótesis alternativa que se contrasta (bilateral, el OR podría ser mayor o menor que 1).
-4. `0.2496388 4.9989515` Es el IC 95 % del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.
+4. `0.2496388 4.9989515` Es el IC 95% del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.
 5. `0.9061537` OR = 0,91: la odds de ascitis en las mujeres (segunda fila) es 0,91 veces la de los hombres (primera fila). Es una estimación condicional, por eso puede diferir un poco del OR calculado a mano con la tabla.
 
-**En una frase:** la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95 %: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).
+**En una frase:** la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95%: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).
 :::
 
 ## Cómo reportarlo
 
 ::: {.reporte}
-> La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5 %) y en los que recibieron placebo (29,2 %) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).
+> La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5%) y en los que recibieron placebo (29,2%) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).
 :::
 
 ## Diagnóstico diferencial

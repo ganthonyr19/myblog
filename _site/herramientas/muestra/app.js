@@ -15,7 +15,7 @@
     return s.replace(".", ",");
   }
   function miles(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
-  function pct(x, dec) { return num(x * 100, dec === undefined ? 1 : dec) + " %"; }
+  function pct(x, dec) { return num(x * 100, dec === undefined ? 1 : dec) + "%"; }
   function r4(x) { return String(Math.round(x * 1e4) / 1e4); }   // número para el código R
   function marca(t) { return "<mark>[" + t + "]</mark>"; }
   function val(id) { var v = parseFloat(String($(id).value).replace(",", ".")); return isNaN(v) ? NaN : v; }
@@ -39,7 +39,7 @@
     if (mod === "prop") {
       var p = val("prop-p") / 100, d = val("prop-d") / 100, N = val("prop-N"), clu = $("prop-clu").checked;
       var deff = clu ? val("prop-deff") : 1;
-      if (!(p > 0 && p < 1) || !(d > 0 && d < 1) || !(deff >= 1)) throw "Revisa los valores: la prevalencia y la precisión deben estar entre 0 y 100 %, y el DEFF ser 1 o más.";
+      if (!(p > 0 && p < 1) || !(d > 0 && d < 1) || !(deff >= 1)) throw "Revisa los valores: la prevalencia y la precisión deben estar entre 0 y 100%, y el DEFF ser 1 o más.";
       var o = { p: p, d: d, conf: c.conf, N: N > 0 ? N : 0, deff: deff };
       var x = M.unaProporcion(o), n = x.n, nf = M.porPerdidas(n, L);
       R.n = nf;
@@ -49,10 +49,10 @@
       R.desglose.push("Redondeado hacia arriba: " + miles(n));
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas: " + miles(n) + " / (1 − " + num(L) + ") = " + miles(nf));
       // avisos
-      if (Math.abs(p - 0.5) < 1e-9) R.avisos.push("Usaste 50 %. Es válido solo si no existe ningún antecedente; si lo hay, usa su prevalencia y cítala. Con 50 % sin justificación el jurado suele observarlo.");
-      if (d >= p || d > (1 - p)) R.avisos.push("La precisión (" + pct(d) + ") es igual o mayor que la prevalencia esperada: el intervalo de confianza podría incluir el 0 % o el 100 %. Reduce la precisión; para prevalencias bajas, muchos autores usan una precisión de la mitad de la prevalencia o menos.");
+      if (Math.abs(p - 0.5) < 1e-9) R.avisos.push("Usaste 50%. Es válido solo si no existe ningún antecedente; si lo hay, usa su prevalencia y cítala. Con 50% sin justificación el jurado suele observarlo.");
+      if (d >= p || d > (1 - p)) R.avisos.push("La precisión (" + pct(d) + ") es igual o mayor que la prevalencia esperada: el intervalo de confianza podría incluir el 0% o el 100%. Reduce la precisión; para prevalencias bajas, muchos autores usan una precisión de la mitad de la prevalencia o menos.");
       else if (d > p / 2 && p < 0.1) R.avisos.push("Con una prevalencia baja (" + pct(p) + "), una precisión de ±" + pct(d) + " es poco informativa. Considera una precisión menor.");
-      if (o.N && x.n0 * deff / o.N < 0.05) R.avisos.push("Tu muestra es menos de 5 % de la población: la corrección por población finita casi no cambia el resultado. Puedes omitirla.");
+      if (o.N && x.n0 * deff / o.N < 0.05) R.avisos.push("Tu muestra es menos de 5% de la población: la corrección por población finita casi no cambia el resultado. Puedes omitirla.");
       if (o.N && n >= o.N * 0.9) R.avisos.push("Necesitarías casi toda la población. En ese caso conviene plantear un censo (incluir a todos) y justificarlo.");
       if (clu && deff === 1) R.avisos.push("Marcaste muestreo por conglomerados pero el DEFF es 1: así se ignora el diseño.");
       if (!clu) R.avisos.push("Si tus datos vienen de la ENDES u otra encuesta con conglomerados, marca la casilla del efecto de diseño: sin él el tamaño queda subestimado.");
@@ -89,11 +89,11 @@
 
     if (mod === "dprop") {
       var dis = $("dp-dis").value, p0 = val("dp-p0") / 100, ef = val("dp-ef"), cc = $("dp-cc").checked, r, e;
-      if (!(p0 > 0 && p0 < 1) || !(ef > 0) || ef === 1) throw "Revisa los valores: la proporción debe estar entre 0 y 100 % y la medida de efecto ser distinta de 1.";
+      if (!(p0 > 0 && p0 < 1) || !(ef > 0) || ef === 1) throw "Revisa los valores: la proporción debe estar entre 0 y 100% y la medida de efecto ser distinta de 1.";
       if (dis === "tr") { e = val("dp-e") / 100; if (!(e > 0 && e < 1)) throw "El % de expuestos debe estar entre 0 y 100."; r = (1 - e) / e; }
       else { r = val("dp-r"); if (!(r > 0)) throw "La relación entre grupos debe ser mayor que 0."; }
       var p1 = dis === "cc" ? M.p1desdeOR(p0, ef) : M.p1desdeRR(p0, ef);
-      if (!(p1 > 0 && p1 < 1)) throw "Con esa proporción y ese " + MEDIDA[dis] + " la proporción en el otro grupo pasaría de 100 %. Revisa los supuestos.";
+      if (!(p1 > 0 && p1 < 1)) throw "Con esa proporción y ese " + MEDIDA[dis] + " la proporción en el otro grupo pasaría de 100%. Revisa los supuestos.";
       var od = { p1: p1, p0: p0, r: r, cc: cc, conf: c.conf, pot: c.pot };
       var y = M.dosProporciones(od);
       var g1 = M.porPerdidas(y.n1, L), g0 = M.porPerdidas(y.n0, L);
@@ -109,7 +109,7 @@
       if (ef > 0.67 && ef < 1.5) R.avisos.push("Un " + MEDIDA[dis] + " tan cercano a 1 exige muestras muy grandes. Verifica que sea el mínimo con importancia clínica y que tenga sustento en antecedentes.");
       if (ef >= 4 || ef <= 0.25) R.avisos.push("Un " + MEDIDA[dis] + " de " + num(ef) + " es un efecto grande. Si no está respaldado por antecedentes, el jurado puede considerarlo optimista y tu estudio quedaría sin potencia para efectos más pequeños.");
       if (dis === "cc" && r > 4) R.avisos.push("Más de 4 controles por caso casi no aumenta la potencia. Suele ser más eficiente quedarse en 4.");
-      if (dis === "cc") R.avisos.push("Recuerda: el " + Math.round(p0 * 100) + " % es la frecuencia de la exposición entre los controles, no la prevalencia de la enfermedad. Es la confusión más frecuente en casos y controles.");
+      if (dis === "cc") R.avisos.push("Recuerda: el " + Math.round(p0 * 100) + "% es la frecuencia de la exposición entre los controles, no la prevalencia de la enfermedad. Es la confusión más frecuente en casos y controles.");
       if (dis === "ec") R.avisos.push("Este cálculo es para un ensayo de superioridad con asignación individual y análisis por intención de tratar. Si tu ensayo es de no inferioridad, de equivalencia o asigna por conglomerados (por ejemplo, por establecimiento), necesitas otra fórmula.");
       if (dis === "ec" && L < 0.1) R.avisos.push("En un ensayo, las pérdidas incluyen abandonos y participantes sin la medición final. Si tu seguimiento es largo, un " + pct(L, 0) + " puede quedarse corto: apóyalo en ensayos parecidos.");
       if (dis === "tr") R.avisos.push("Si después ajustarás por confusores con un modelo (Poisson o logístico con varias variables), este tamaño es un mínimo: el análisis multivariado suele necesitar más participantes.");
@@ -210,7 +210,7 @@
       R.desglose.push("Se usa el mayor (" + q.manda + "): " + miles(q.n));
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas: " + miles(nfq));
       if (prev < 0.1) R.avisos.push("Con una prevalencia de " + pct(prev) + " necesitas reclutar a muchas personas para tener suficientes enfermos. Si eliges a los participantes según su diagnóstico (diseño de casos y controles diagnóstico), calcula por separado " + miles(Math.ceil(q.nSe * prev)) + " enfermos y " + miles(Math.ceil(q.nSp * (1 - prev))) + " no enfermos, y advierte el riesgo de sesgo de espectro.");
-      if (se + dd >= 1 || sp + dd >= 1) R.avisos.push("La precisión es grande para una sensibilidad o especificidad tan alta: el intervalo superaría el 100 %. Reduce la precisión.");
+      if (se + dd >= 1 || sp + dd >= 1) R.avisos.push("La precisión es grande para una sensibilidad o especificidad tan alta: el intervalo superaría el 100%. Reduce la precisión.");
       R.avisos.push("La prevalencia debe ser la de la población donde aplicarás la prueba (por ejemplo, los pacientes que acuden con sospecha), no la prevalencia nacional.");
       if (L === 0) R.avisos.push("No consideraste pérdidas: resultados del estándar de referencia no disponibles, muestras inadecuadas, etc.");
       R.parrafo = "El tamaño de muestra se calculó con la fórmula de Buderer (1996) para estimar la sensibilidad y la especificidad, considerando una sensibilidad esperada de " + pct(se) + " y una especificidad esperada de " + pct(sp) + " según " + marca("autor, año") + ", una prevalencia de " + marca("enfermedad") + " de " + pct(prev) + " en la población de estudio, una precisión absoluta de " + pct(dd) + " y un nivel de confianza de " + confTxt + ". Se requieren " + miles(q.nSe) + " participantes para estimar la sensibilidad y " + miles(q.nSp) + " para la especificidad; se eligió el mayor, " + miles(q.n) + " participantes" +

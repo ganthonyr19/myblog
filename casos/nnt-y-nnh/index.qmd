@@ -1,6 +1,6 @@
 ---
 title: "¿A cuántos hay que tratar para que uno se beneficie?"
-description: "Caso clínico estadístico: un ensayo de profilaxis con una reducción relativa del 50 %, un NNT y un NNH. Decide qué afirmaciones son verdaderas y por qué."
+description: "Caso clínico estadístico: un ensayo de profilaxis con una reducción relativa del 50%, un NNT y un NNH. Decide qué afirmaciones son verdaderas y por qué."
 date: 2026-11-09
 image: portada.png
 categories: [Caso clínico estadístico, medidas de asociación, Epidemiología, Tesis]
@@ -14,17 +14,17 @@ categories: [Caso clínico estadístico, medidas de asociación, Epidemiología,
 
 Un ensayo con asignación aleatoria evalúa un fármaco profiláctico para prevenir la trombosis venosa en adultos hospitalizados por enfermedades médicas agudas. Participan 2000 pacientes: 1000 reciben el fármaco durante la hospitalización y 1000 reciben placebo.
 
-Durante la hospitalización, presentaron trombosis venosa sintomática 30 pacientes del grupo tratado (3 %) y 60 del grupo placebo (6 %). Hubo sangrado mayor en 25 pacientes tratados (2,5 %) y en 10 con placebo (1,0 %).
+Durante la hospitalización, presentaron trombosis venosa sintomática 30 pacientes del grupo tratado (3%) y 60 del grupo placebo (6%). Hubo sangrado mayor en 25 pacientes tratados (2,5%) y en 10 con placebo (1,0%).
 
 Con estos datos, el equipo reporta:
 
-- **Reducción relativa del riesgo (RRR) de trombosis:** 50 %.
-- **[Reducción absoluta del riesgo](../../prospecto/diccionario.qmd#reduccion-absoluta-del-riesgo){.dic} (RAR):** 3,0 puntos porcentuales (IC 95 %: 1,2 a 4,8).
-- **[Número necesario a tratar](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} (NNT):** 34 (IC 95 %: 21 a 85).
-- **Aumento absoluto del riesgo de sangrado:** 1,5 puntos porcentuales (IC 95 %: 0,4 a 2,6).
+- **Reducción relativa del riesgo (RRR) de trombosis:** 50%.
+- **[Reducción absoluta del riesgo](../../prospecto/diccionario.qmd#reduccion-absoluta-del-riesgo){.dic} (RAR):** 3,0 puntos porcentuales (IC 95%: 1,2 a 4,8).
+- **[Número necesario a tratar](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} (NNT):** 34 (IC 95%: 21 a 85).
+- **Aumento absoluto del riesgo de sangrado:** 1,5 puntos porcentuales (IC 95%: 0,4 a 2,6).
 - **Número necesario para dañar (NNH):** 67.
 
-La nota de prensa del hospital titula: «Nuevo fármaco evita la trombosis en la mitad de los pacientes».
+La nota de prensa del hospital titula: "Nuevo fármaco evita la trombosis en la mitad de los pacientes".
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -34,7 +34,7 @@ b) Hay que tratar a unos 34 pacientes durante su hospitalización para evitar un
 
 c) Como el NNH (67) es mayor que el NNT (34), el fármaco siempre conviene.
 
-d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la misma reducción relativa del 50 %, el NNT seguiría siendo 34.
+d) En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.
 
 ## Pase de visita
 
@@ -43,7 +43,7 @@ d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la 
 **a) El titular es correcto: el fármaco evita la trombosis en la mitad de los pacientes tratados.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** La reducción relativa del 50 % se aplica al riesgo, no a los pacientes. Sin el fármaco, 94 de cada 100 pacientes no habrían tenido trombosis de todos modos. Con el fármaco, el riesgo baja de 6 % a 3 %: se evitan 3 trombosis por cada 100 tratados, no 50. Las cifras relativas suenan más impactantes que las absolutas, y por eso conviene reportar ambas.
+**Falsa.** La reducción relativa del 50% se aplica al riesgo, no a los pacientes. Sin el fármaco, 94 de cada 100 pacientes no habrían tenido trombosis de todos modos. Con el fármaco, el riesgo baja de 6% a 3%: se evitan 3 trombosis por cada 100 tratados, no 50. Las cifras relativas suenan más impactantes que las absolutas, y por eso conviene reportar ambas.
 </details>
 :::
 
@@ -51,7 +51,7 @@ d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la 
 **b) Hay que tratar a unos 34 pacientes durante su hospitalización para evitar una trombosis que de otro modo habría ocurrido.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** El NNT es el inverso de la reducción absoluta del riesgo: 1 / 0,03 = 33,3, que se redondea hacia arriba a 34. Siempre se acompaña del periodo de tratamiento o seguimiento, aquí la hospitalización. Su IC 95 % (21 a 85) se obtiene invirtiendo los límites del IC de la RAR, y muestra que el beneficio real podría ser bastante menor que el estimado.
+**Verdadera.** El NNT es el inverso de la reducción absoluta del riesgo: 1 / 0,03 = 33,3, que se redondea hacia arriba a 34. Siempre se acompaña del periodo de tratamiento o seguimiento, aquí la hospitalización. Su IC 95% (21 a 85) se obtiene invirtiendo los límites del IC de la RAR, y muestra que el beneficio real podría ser bastante menor que el estimado.
 </details>
 :::
 
@@ -64,10 +64,10 @@ d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la 
 :::
 
 ::: {.pregunta}
-**d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la misma reducción relativa del 50 %, el NNT seguiría siendo 34.**
+**d) En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Con el mismo efecto relativo, el beneficio absoluto depende del riesgo basal. El riesgo bajaría de 0,6 % a 0,3 %, una RAR de 0,003, y el NNT sería 1 / 0,003 = 334. Habría que tratar a diez veces más pacientes para evitar una trombosis, mientras que el riesgo de sangrado probablemente no cambiaría. Por eso un mismo fármaco puede convenir en pacientes de alto riesgo y no en los de bajo riesgo.
+**Falsa.** Con el mismo efecto relativo, el beneficio absoluto depende del riesgo basal. El riesgo bajaría de 0,6% a 0,3%, una RAR de 0,003, y el NNT sería 1 / 0,003 = 334. Habría que tratar a diez veces más pacientes para evitar una trombosis, mientras que el riesgo de sangrado probablemente no cambiaría. Por eso un mismo fármaco puede convenir en pacientes de alto riesgo y no en los de bajo riesgo.
 </details>
 :::
 :::
@@ -80,7 +80,7 @@ El efecto relativo vende, pero el absoluto decide: reporta la RAR y el NNT, con 
 
 ## Diagnóstico diferencial
 
-- **[Riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} y RRR.** El RR es 0,03 / 0,06 = 0,50 y la RRR es 1 − RR = 50 %. Ambos ignoran el riesgo basal.
+- **[Riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} y RRR.** El RR es 0,03 / 0,06 = 0,50 y la RRR es 1 − RR = 50%. Ambos ignoran el riesgo basal.
 - **NNT de un [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic}.** El NNT se calcula con diferencias de riesgos. Si solo tienes un OR, necesitas además el riesgo basal para estimarlo.
 - **NNT no significativo.** Si el IC de la RAR incluye el 0, el IC del NNT pasa por el infinito y va de un NNT a un NNH. Se reporta así, sin recortar el intervalo.
 
@@ -100,7 +100,7 @@ ic_rar <- rar + c(-1, 1) * 1.96 * se_rar
 c(RRR = 1 - riesgo_trat / riesgo_placebo,
   RAR = rar, li = ic_rar[1], ls = ic_rar[2])
 
-# NNT con IC 95 % (se invierten los límites de la RAR)
+# NNT con IC 95% (se invierten los límites de la RAR)
 c(NNT = ceiling(1 / rar), li = ceiling(1 / ic_rar[2]), ls = ceiling(1 / ic_rar[1]))
 
 # NNH del sangrado mayor
@@ -108,13 +108,13 @@ ceiling(1 / (25 / n - 10 / n))
 ```
 
 ::: {.lee-salida}
-1. `0.50000000` Es la reducción relativa del riesgo (RRR): 50 %. El fármaco reduce a la mitad el riesgo de trombosis (de 6 % a 3 %).
-2. `0.03000000` Es la reducción absoluta del riesgo (RAR): 0,03, es decir, 3 puntos porcentuales. `li` y `ls` son su IC 95 %: de 0,012 a 0,048.
+1. `0.50000000` Es la reducción relativa del riesgo (RRR): 50%. El fármaco reduce a la mitad el riesgo de trombosis (de 6% a 3%).
+2. `0.03000000` Es la reducción absoluta del riesgo (RAR): 0,03, es decir, 3 puntos porcentuales. `li` y `ls` son su IC 95%: de 0,012 a 0,048.
 3. `34` Es el NNT: hay que tratar a 34 pacientes para evitar una trombosis (1 ÷ 0,03 = 33,3, que se redondea hacia arriba).
-4. `85` Con el `21` forma el IC 95 % del NNT: de 21 a 85. Se obtiene invirtiendo los límites de la RAR, por eso el límite inferior del NNT sale del superior de la RAR.
-5. `67` Es el NNH del sangrado mayor: por cada 67 pacientes tratados se produce un sangrado mayor más (2,5 % − 1,0 % = 1,5 puntos).
+4. `85` Con el `21` forma el IC 95% del NNT: de 21 a 85. Se obtiene invirtiendo los límites de la RAR, por eso el límite inferior del NNT sale del superior de la RAR.
+5. `67` Es el NNH del sangrado mayor: por cada 67 pacientes tratados se produce un sangrado mayor más (2,5% − 1,0% = 1,5 puntos).
 
-**En una frase:** tratar a 34 pacientes evita una trombosis (IC 95 %: 21 a 85), y por cada 67 tratados se produce un sangrado mayor.
+**En una frase:** tratar a 34 pacientes evita una trombosis (IC 95%: 21 a 85), y por cada 67 tratados se produce un sangrado mayor.
 :::
 
 ## Para profundizar

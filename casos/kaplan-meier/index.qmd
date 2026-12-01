@@ -20,7 +20,7 @@ Al cierre del estudio:
 - **3 se perdieron en el seguimiento** a los 3, 5 y 8 meses, porque se trasladaron a otra región o dejaron de acudir.
 - **2 seguían vivos** al cerrar el estudio, tras 11 y 12 meses de seguimiento (uno había ingresado un mes más tarde).
 
-En su borrador, la tesista reporta una «mortalidad al año del 50 %» (5 de 10). Su asesor le pide rehacer el análisis con el [método de Kaplan-Meier](../../prospecto/diccionario.qmd#metodo-de-kaplan-meier){.dic}, que da una supervivencia a los 12 meses del 35 % (IC 95 %: 12 % a 98 %) y una mediana de supervivencia de 9 meses.
+En su borrador, la tesista reporta una "mortalidad al año del 50%" (5 de 10). Su asesor le pide rehacer el análisis con el [método de Kaplan-Meier](../../prospecto/diccionario.qmd#metodo-de-kaplan-meier){.dic}, que da una supervivencia a los 12 meses del 35% (IC 95%: 12% a 98%) y una mediana de supervivencia de 9 meses.
 
 ```{=html}
 <div style="overflow-x:auto">
@@ -69,7 +69,7 @@ d) Si los pacientes se perdieron porque estaban más graves, la curva de Kaplan-
 **c) Calcular la mortalidad como 5 de 10 subestima el riesgo de morir durante el primer año.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** El cálculo de 5 de 10 trata a los tres pacientes perdidos como si hubieran llegado vivos a los 12 meses, algo que nunca se observó. Kaplan-Meier estima una supervivencia al año de 0,35, es decir, un riesgo de morir de 1 − 0,35 = 0,65 (65 %), no del 50 %. La diferencia viene de usar en cada momento solo a quienes seguían en observación.
+**Verdadera.** El cálculo de 5 de 10 trata a los tres pacientes perdidos como si hubieran llegado vivos a los 12 meses, algo que nunca se observó. Kaplan-Meier estima una supervivencia al año de 0,35, es decir, un riesgo de morir de 1 − 0,35 = 0,65 (65%), no del 50%. La diferencia viene de usar en cada momento solo a quienes seguían en observación.
 </details>
 :::
 
@@ -105,7 +105,7 @@ tiempo <- c(2, 3, 4, 5, 6, 7, 8, 9, 11, 12)
 evento <- c(1, 0, 1, 0, 1, 1, 0, 1, 0, 0)
 
 km <- survfit(Surv(tiempo, evento) ~ 1)
-summary(km)   # tabla de supervivencia con IC 95 %
+summary(km)   # tabla de supervivencia con IC 95%
 km            # mediana de supervivencia
 ```
 
@@ -113,12 +113,12 @@ km            # mediana de supervivencia
 1. `n.risk` Son los pacientes en riesgo justo antes de cada tiempo: los que siguen vivos y en seguimiento. Baja con cada muerte y con cada censura; por eso en el mes 4 quedan 8 y no 9, porque uno se censuró en el mes 3.
 2. `n.event` Son las muertes en ese tiempo. Solo aparecen los meses con muertes: las censuras no tienen fila propia.
 3. `survival` Es la supervivencia acumulada: la probabilidad de seguir vivo después de ese tiempo.
-4. `0.350` A los 9 meses, la supervivencia es del 35 %, y se mantiene así hasta el mes 12 porque no hubo más muertes.
-5. `0.985` Con `0.124`, forma su IC 95 %: de 12 % a 98 %. Es muy ancho porque hay pocos pacientes.
-6. `median` Es la mediana de supervivencia: 9 meses, el momento en que la curva baja del 50 %.
-7. `NA` Es el límite superior del IC 95 % de la mediana. No es un error: la curva superior del intervalo nunca baja del 50 %, así que ese límite no se alcanza. El inferior es 6 meses.
+4. `0.350` A los 9 meses, la supervivencia es del 35%, y se mantiene así hasta el mes 12 porque no hubo más muertes.
+5. `0.985` Con `0.124`, forma su IC 95%: de 12% a 98%. Es muy ancho porque hay pocos pacientes.
+6. `median` Es la mediana de supervivencia: 9 meses, el momento en que la curva baja del 50%.
+7. `NA` Es el límite superior del IC 95% de la mediana. No es un error: la curva superior del intervalo nunca baja del 50%, así que ese límite no se alcanza. El inferior es 6 meses.
 
-**En una frase:** la supervivencia a los 12 meses fue del 35 % (IC 95 %: 12 % a 98 %) y la mediana, de 9 meses (IC 95 %: 6 a no alcanzado).
+**En una frase:** la supervivencia a los 12 meses fue del 35% (IC 95%: 12% a 98%) y la mediana, de 9 meses (IC 95%: 6 a no alcanzado).
 :::
 
 ```{r}

@@ -14,9 +14,9 @@ categories: [Caso clínico estadístico, Pruebas estadísticas, Tesis]
 
 El ISIS-2 fue un ensayo con asignación aleatoria y diseño factorial que incluyó 17 187 pacientes con sospecha de infarto agudo de miocardio. Entre otras comparaciones, evaluó la aspirina oral frente a placebo.
 
-A las 5 semanas, la mortalidad vascular fue de 804/8587 (9,4 %) con aspirina y de 1016/8600 (11,8 %) con placebo: una reducción de la odds de muerte del 23 % (2p < 0,00001).
+A las 5 semanas, la mortalidad vascular fue de 804/8587 (9,4%) con aspirina y de 1016/8600 (11,8%) con placebo: una reducción de la odds de muerte del 23% (2p < 0,00001).
 
-Los investigadores agregaron, a propósito, un análisis que nadie tomaría en serio: dividieron a los pacientes según su signo zodiacal. En los nacidos bajo **Géminis o Libra**, la aspirina se asoció con un aumento aparente del 9 % en la odds de muerte, no significativo. En los **demás signos**, la reducción fue del 28 % (2p < 0,00001).
+Los investigadores agregaron, a propósito, un análisis que nadie tomaría en serio: dividieron a los pacientes según su signo zodiacal. En los nacidos bajo **Géminis o Libra**, la aspirina se asoció con un aumento aparente del 9% en la odds de muerte, no significativo. En los **demás signos**, la reducción fue del 28% (2p < 0,00001).
 
 Su objetivo era mostrar cuán engañosos pueden ser los análisis por subgrupos.
 
@@ -24,7 +24,7 @@ Su objetivo era mostrar cuán engañosos pueden ser los análisis por subgrupos.
 
 a) El resultado en Géminis y Libra demuestra que la aspirina no beneficia a los pacientes nacidos bajo esos signos.
 
-b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46 %.
+b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46%.
 
 c) Como el subgrupo de Géminis y Libra es mucho más pequeño que el total, tiene menos potencia, y su resultado no significativo puede ser un error tipo II.
 
@@ -42,7 +42,7 @@ d) Un error tipo I consiste en concluir que no hay efecto cuando en realidad sí
 :::
 
 ::: {.pregunta}
-**b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46 %.**
+**b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46%.**
 
 <details><summary>Ver respuesta</summary>
 **Verdadera.** La probabilidad de no cometer ningún error tipo I en 12 pruebas independientes es 0,95¹² = 0,54. La de cometer al menos uno es 1 − 0,54 = 0,46. Cada comparación adicional es un nuevo boleto en la lotería de los falsos positivos. Por eso, los subgrupos se declaran antes de analizar y se evalúan con una prueba de interacción, no con valores p separados por subgrupo.
@@ -90,10 +90,10 @@ round(1 - 0.95^k, 2)
 ```
 
 ::: {.lee-salida}
-1. `0.05 0.23 0.46 0.64` Es la probabilidad de obtener al menos un falso positivo al hacer 1, 5, 12 y 20 pruebas independientes con α = 0,05, si ninguna diferencia es real: 5 %, 23 %, 46 % y 64 %.
+1. `0.05 0.23 0.46 0.64` Es la probabilidad de obtener al menos un falso positivo al hacer 1, 5, 12 y 20 pruebas independientes con α = 0,05, si ninguna diferencia es real: 5%, 23%, 46% y 64%.
 2. `0.004166667` Es el umbral de Bonferroni para 12 pruebas: 0,05 ÷ 12 = 0,0042. Cada prueba solo se considera significativa si su p es menor que ese valor.
 
-**En una frase:** con 12 pruebas, la probabilidad de al menos un falso positivo sube al 46 %; la corrección de Bonferroni exige p < 0,0042 a cada una.
+**En una frase:** con 12 pruebas, la probabilidad de al menos un falso positivo sube al 46%; la corrección de Bonferroni exige p < 0,0042 a cada una.
 :::
 
 ## Para profundizar

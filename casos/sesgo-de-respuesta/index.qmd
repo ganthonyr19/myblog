@@ -1,6 +1,6 @@
 ---
 title: "¿Quién acepta participar?"
-description: "Caso clínico estadístico: medio millón de participantes del UK Biobank con una tasa de respuesta del 5 %, comparados con la población general. Decide qué afirmaciones son verdaderas y por qué."
+description: "Caso clínico estadístico: medio millón de participantes del UK Biobank con una tasa de respuesta del 5%, comparados con la población general. Decide qué afirmaciones son verdaderas y por qué."
 date: 2026-12-14
 draft: true
 image: portada.png
@@ -13,7 +13,7 @@ categories: [Caso clínico estadístico, Epidemiología, Tesis]
 
 *Estudio real: Fry y colaboradores, publicado en 2017.*
 
-El UK Biobank es una de las cohortes más grandes del mundo. Para formarla se invitó por carta a 9,2 millones de personas de 40 a 69 años en el Reino Unido. Aceptaron y acudieron a la evaluación 503 317: una tasa de respuesta del **5,45 %**.
+El UK Biobank es una de las cohortes más grandes del mundo. Para formarla se invitó por carta a 9,2 millones de personas de 40 a 69 años en el Reino Unido. Aceptaron y acudieron a la evaluación 503 317: una tasa de respuesta del **5,45%**.
 
 Años después, los investigadores compararon a los participantes con la población general de la misma edad, usando encuestas y registros nacionales. En el grupo de 45 a 54 años:
 
@@ -22,15 +22,15 @@ Años después, los investigadores compararon a los participantes con la poblaci
 <table class="mapa" style="max-width:600px">
 <thead><tr><th></th><th>UK Biobank</th><th>Población general</th></tr></thead>
 <tbody>
-<tr><th>Obesidad, varones</th><td>25,6 %</td><td>31,5 %</td></tr>
-<tr><th>Obesidad, mujeres</th><td>23,0 %</td><td>32,2 %</td></tr>
-<tr><th>Fumadores actuales, varones</th><td>15 %</td><td>22 %</td></tr>
-<tr><th>Fumadoras actuales, mujeres</th><td>11 %</td><td>20 %</td></tr>
+<tr><th>Obesidad, varones</th><td>25,6%</td><td>31,5%</td></tr>
+<tr><th>Obesidad, mujeres</th><td>23,0%</td><td>32,2%</td></tr>
+<tr><th>Fumadores actuales, varones</th><td>15%</td><td>22%</td></tr>
+<tr><th>Fumadoras actuales, mujeres</th><td>11%</td><td>20%</td></tr>
 </tbody></table>
 </div>
 ```
 
-Además, entre los 70 y 74 años, la mortalidad por todas las causas de los participantes fue un 46,2 % menor que la nacional en los varones y un 55,5 % menor en las mujeres.
+Además, entre los 70 y 74 años, la mortalidad por todas las causas de los participantes fue un 46,2% menor que la nacional en los varones y un 55,5% menor en las mujeres.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -49,7 +49,7 @@ d) La baja tasa de respuesta invalida necesariamente cualquier asociación entre
 **a) Con más de 500 000 participantes, el tamaño de la muestra compensa la baja tasa de respuesta.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** El tamaño de la muestra reduce el error aleatorio, no el error sistemático. Con 500 000 participantes, la prevalencia de obesidad se estima con un IC 95 % estrechísimo, pero alrededor de un valor que no corresponde a la población. Una muestra más grande de las mismas personas que aceptan participar no las vuelve representativas.
+**Falsa.** El tamaño de la muestra reduce el error aleatorio, no el error sistemático. Con 500 000 participantes, la prevalencia de obesidad se estima con un IC 95% estrechísimo, pero alrededor de un valor que no corresponde a la población. Una muestra más grande de las mismas personas que aceptan participar no las vuelve representativas.
 </details>
 :::
 
@@ -65,7 +65,7 @@ d) La baja tasa de respuesta invalida necesariamente cualquier asociación entre
 **c) La prevalencia de obesidad del UK Biobank no debe usarse para estimar la prevalencia de obesidad del Reino Unido.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Cuando el objetivo es describir a la población (una [prevalencia](../../prospecto/diccionario.qmd#prevalencia){.dic}, una media), la muestra debe parecerse a ella. Aquí, la obesidad en mujeres de 45 a 54 años sería 23,0 % según la cohorte y 32,2 % según los datos nacionales. Para estimar prevalencias se necesita un muestreo probabilístico con buena respuesta, como el de la ENDES, y ponderar los resultados con su [factor de expansión](../../prospecto/diccionario.qmd#factor-de-expansion){.dic}.
+**Verdadera.** Cuando el objetivo es describir a la población (una [prevalencia](../../prospecto/diccionario.qmd#prevalencia){.dic}, una media), la muestra debe parecerse a ella. Aquí, la obesidad en mujeres de 45 a 54 años sería 23,0% según la cohorte y 32,2% según los datos nacionales. Para estimar prevalencias se necesita un muestreo probabilístico con buena respuesta, como el de la ENDES, y ponderar los resultados con su [factor de expansión](../../prospecto/diccionario.qmd#factor-de-expansion){.dic}.
 </details>
 :::
 
@@ -104,10 +104,10 @@ p_biobank - p_nacional                      # sesgo absoluto: -9,2 puntos
 ```
 
 ::: {.lee-salida}
-1. `5.45` Es la tasa de respuesta: solo el 5,45 % de los invitados participó.
-2. `-0.092` Es el sesgo absoluto en la obesidad de mujeres de 45 a 54 años: 23,0 % en el UK Biobank frente a 32,2 % en la población nacional, 9,2 puntos porcentuales menos. Con medio millón de participantes la estimación es muy precisa, pero precisa no es lo mismo que correcta.
+1. `5.45` Es la tasa de respuesta: solo el 5,45% de los invitados participó.
+2. `-0.092` Es el sesgo absoluto en la obesidad de mujeres de 45 a 54 años: 23,0% en el UK Biobank frente a 32,2% en la población nacional, 9,2 puntos porcentuales menos. Con medio millón de participantes la estimación es muy precisa, pero precisa no es lo mismo que correcta.
 
-**En una frase:** solo participó el 5,45 % de los invitados y, aunque la muestra es enorme, subestima la obesidad en 9,2 puntos porcentuales.
+**En una frase:** solo participó el 5,45% de los invitados y, aunque la muestra es enorme, subestima la obesidad en 9,2 puntos porcentuales.
 :::
 
 ## Para profundizar

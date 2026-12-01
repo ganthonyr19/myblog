@@ -14,17 +14,17 @@ categories: [Caso clínico estadístico, Diseños de estudio, Tesis]
 
 El Coronary Drug Project fue un ensayo con asignación aleatoria en varones que habían sobrevivido a un infarto de miocardio. Uno de sus brazos comparó el clofibrato, un hipolipemiante, con un placebo.
 
-En el análisis por **[intención de tratar](../../prospecto/diccionario.qmd#intencion-de-tratar){.dic}**, que incluye a todos según el grupo al que fueron asignados, la mortalidad a 5 años fue de 20,0 % con clofibrato (1103 pacientes) y de 20,9 % con placebo (2789 pacientes), sin diferencia significativa.
+En el análisis por **[intención de tratar](../../prospecto/diccionario.qmd#intencion-de-tratar){.dic}**, que incluye a todos según el grupo al que fueron asignados, la mortalidad a 5 años fue de 20,0% con clofibrato (1103 pacientes) y de 20,9% con placebo (2789 pacientes), sin diferencia significativa.
 
-Luego, los investigadores clasificaron a los pacientes según su **adherencia**: buenos adherentes si tomaron al menos el 80 % de las cápsulas indicadas y malos adherentes si tomaron menos.
+Luego, los investigadores clasificaron a los pacientes según su **adherencia**: buenos adherentes si tomaron al menos el 80% de las cápsulas indicadas y malos adherentes si tomaron menos.
 
 ```{=html}
 <div style="overflow-x:auto">
 <table class="mapa" style="max-width:560px">
 <thead><tr><th>Mortalidad a 5 años</th><th>Buenos adherentes</th><th>Malos adherentes</th></tr></thead>
 <tbody>
-<tr><th>Clofibrato</th><td>15 %</td><td>25 %</td></tr>
-<tr><th>Placebo</th><td>15 %</td><td>28 %</td></tr>
+<tr><th>Clofibrato</th><td>15%</td><td>25%</td></tr>
+<tr><th>Placebo</th><td>15%</td><td>28%</td></tr>
 </tbody></table>
 <p class="cap">Cifras redondeadas al entero.</p>
 </div>
@@ -47,7 +47,7 @@ d) Comparar solo a los buenos adherentes de cada grupo conserva las ventajas de 
 **a) En el análisis por intención de tratar, la mortalidad a 5 años fue similar con clofibrato y con placebo.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** La mortalidad fue de 20,0 % frente a 20,9 %, una diferencia de menos de un punto porcentual y no significativa. El análisis por intención de tratar compara los grupos tal como los formó la aleatorización, sin importar si los pacientes tomaron o no el tratamiento. Así conserva la comparabilidad entre grupos y responde una pregunta práctica: qué pasa cuando se indica el fármaco.
+**Verdadera.** La mortalidad fue de 20,0% frente a 20,9%, una diferencia de menos de un punto porcentual y no significativa. El análisis por intención de tratar compara los grupos tal como los formó la aleatorización, sin importar si los pacientes tomaron o no el tratamiento. Así conserva la comparabilidad entre grupos y responde una pregunta práctica: qué pasa cuando se indica el fármaco.
 </details>
 :::
 
@@ -55,7 +55,7 @@ d) Comparar solo a los buenos adherentes de cada grupo conserva las ventajas de 
 **b) Los buenos adherentes al clofibrato murieron menos que los malos adherentes, lo que demuestra que el clofibrato funciona cuando se toma.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Esa comparación ya no es aleatoria: los pacientes eligieron, sin saberlo, en qué grupo de adherencia quedar. El grupo placebo lo desmiente: sus buenos adherentes también murieron mucho menos (15 % frente a 28 %), y el placebo no tiene principio activo. La diferencia se explica por las características de quienes cumplen el tratamiento, no por el clofibrato.
+**Falsa.** Esa comparación ya no es aleatoria: los pacientes eligieron, sin saberlo, en qué grupo de adherencia quedar. El grupo placebo lo desmiente: sus buenos adherentes también murieron mucho menos (15% frente a 28%), y el placebo no tiene principio activo. La diferencia se explica por las características de quienes cumplen el tratamiento, no por el clofibrato.
 </details>
 :::
 
@@ -109,12 +109,12 @@ round(tapply(muerte, list(grupo, adherente = adherente), mean), 3)
 ```
 
 ::: {.lee-salida}
-1. `0.196` Es la mortalidad por intención de tratar: 19,6 % con el fármaco y 19,0 % con placebo. No hay diferencia, como debe ser, porque el fármaco no tiene efecto.
+1. `0.196` Es la mortalidad por intención de tratar: 19,6% con el fármaco y 19,0% con placebo. No hay diferencia, como debe ser, porque el fármaco no tiene efecto.
 2. `adherente` Las columnas separan a los pacientes según su adherencia: 0 = no adherentes, 1 = adherentes.
-3. `0.174` Con el fármaco, los adherentes murieron menos (17,4 %) que los no adherentes (25,0 %). Parece que el fármaco funciona.
-4. `0.150` Pero con placebo pasa lo mismo: 15,0 % frente a 29,5 %. La diferencia se debe a que los adherentes son menos frágiles, no al fármaco.
+3. `0.174` Con el fármaco, los adherentes murieron menos (17,4%) que los no adherentes (25,0%). Parece que el fármaco funciona.
+4. `0.150` Pero con placebo pasa lo mismo: 15,0% frente a 29,5%. La diferencia se debe a que los adherentes son menos frágiles, no al fármaco.
 
-**En una frase:** por intención de tratar no hay diferencia (19,6 % y 19,0 %); comparar según la adherencia crea un «efecto» que aparece incluso con placebo.
+**En una frase:** por intención de tratar no hay diferencia (19,6% y 19,0%); comparar según la adherencia crea un "efecto" que aparece incluso con placebo.
 :::
 
 ## Para profundizar

@@ -12,19 +12,19 @@ categories: [Caso clínico estadístico, Epidemiología, Tesis]
 
 *Estudio real: Prostate Cancer Prevention Trial, análisis publicado en 2005.*
 
-En el grupo placebo de un gran ensayo de prevención del cáncer de próstata, los investigadores analizaron a los varones que tenían un PSA y un tacto rectal en el mismo año y a quienes, además, se les hizo al menos una biopsia. Fueron 5587 hombres, todos con un PSA inicial de 3,0 ng/mL o menos al entrar al ensayo. La biopsia, el patrón de referencia, encontró cáncer en 1225 (21,9 %).
+En el grupo placebo de un gran ensayo de prevención del cáncer de próstata, los investigadores analizaron a los varones que tenían un PSA y un tacto rectal en el mismo año y a quienes, además, se les hizo al menos una biopsia. Fueron 5587 hombres, todos con un PSA inicial de 3,0 ng/mL o menos al entrar al ensayo. La biopsia, el patrón de referencia, encontró cáncer en 1225 (21,9%).
 
-Con esos datos construyeron la [curva ROC](../../prospecto/diccionario.qmd#curva-roc){.dic} del PSA. El área bajo la curva (AUC) fue de **0,678** (IC 95 %: 0,666 a 0,689) para cualquier cáncer y de **0,782** para los cánceres con Gleason 7 o más.
+Con esos datos construyeron la [curva ROC](../../prospecto/diccionario.qmd#curva-roc){.dic} del PSA. El área bajo la curva (AUC) fue de **0,678** (IC 95%: 0,666 a 0,689) para cualquier cáncer y de **0,782** para los cánceres con Gleason 7 o más.
 
 ```{=html}
 <div style="overflow-x:auto">
 <table class="mapa" style="max-width:520px">
 <thead><tr><th>Punto de corte (ng/mL)</th><th>Sensibilidad</th><th>Especificidad</th></tr></thead>
 <tbody>
-<tr><th>1,1</th><td>83,4 %</td><td>38,9 %</td></tr>
-<tr><th>2,1</th><td>52,6 %</td><td>72,5 %</td></tr>
-<tr><th>3,1</th><td>32,2 %</td><td>86,7 %</td></tr>
-<tr><th>4,1</th><td>20,5 %</td><td>93,8 %</td></tr>
+<tr><th>1,1</th><td>83,4%</td><td>38,9%</td></tr>
+<tr><th>2,1</th><td>52,6%</td><td>72,5%</td></tr>
+<tr><th>3,1</th><td>32,2%</td><td>86,7%</td></tr>
+<tr><th>4,1</th><td>20,5%</td><td>93,8%</td></tr>
 </tbody></table>
 <p class="cap">Detección de cualquier cáncer de próstata según el punto de corte del PSA.</p>
 </div>
@@ -36,7 +36,7 @@ a) Con un punto de corte de 4,1 ng/mL, el PSA no habría detectado casi 4 de cad
 
 b) Bajar el punto de corte a 1,1 ng/mL aumenta la sensibilidad sin pérdida de especificidad.
 
-c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8 % de los hombres.
+c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8% de los hombres.
 
 d) El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto de todos los cánceres.
 
@@ -47,7 +47,7 @@ d) El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto d
 **a) Con un punto de corte de 4,1 ng/mL, el PSA no habría detectado casi 4 de cada 5 cánceres.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** La [sensibilidad](../../prospecto/diccionario.qmd#sensibilidad){.dic} con ese corte fue de 20,5 %: de cada 100 hombres con cáncer, solo unos 20 tenían un PSA de 4,1 o más. Los otros 80 habrían sido falsos negativos. La alta [especificidad](../../prospecto/diccionario.qmd#especificidad){.dic} (93,8 %) tiene ese precio.
+**Verdadera.** La [sensibilidad](../../prospecto/diccionario.qmd#sensibilidad){.dic} con ese corte fue de 20,5%: de cada 100 hombres con cáncer, solo unos 20 tenían un PSA de 4,1 o más. Los otros 80 habrían sido falsos negativos. La alta [especificidad](../../prospecto/diccionario.qmd#especificidad){.dic} (93,8%) tiene ese precio.
 </details>
 :::
 
@@ -55,12 +55,12 @@ d) El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto d
 **b) Bajar el punto de corte a 1,1 ng/mL aumenta la sensibilidad sin pérdida de especificidad.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Con una variable continua, mover el punto de corte siempre intercambia una por otra. Al bajar a 1,1, la sensibilidad sube a 83,4 %, pero la especificidad cae a 38,9 %: el 61 % de los hombres sin cáncer daría positivo y se expondría a una biopsia innecesaria. La curva ROC muestra justamente ese intercambio en todos los cortes posibles.
+**Falsa.** Con una variable continua, mover el punto de corte siempre intercambia una por otra. Al bajar a 1,1, la sensibilidad sube a 83,4%, pero la especificidad cae a 38,9%: el 61% de los hombres sin cáncer daría positivo y se expondría a una biopsia innecesaria. La curva ROC muestra justamente ese intercambio en todos los cortes posibles.
 </details>
 :::
 
 ::: {.pregunta}
-**c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8 % de los hombres.**
+**c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8% de los hombres.**
 
 <details><summary>Ver respuesta</summary>
 **Falsa.** El AUC no depende de un punto de corte, así que no puede ser un porcentaje de aciertos. Si se elige al azar un hombre con cáncer y otro sin cáncer, el AUC es la probabilidad de que el primero tenga el PSA más alto. Un AUC de 0,5 equivale a lanzar una moneda y uno de 1,0 es una discriminación perfecta; 0,678 es una capacidad discriminativa modesta.
@@ -71,7 +71,7 @@ d) El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto d
 **d) El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto de todos los cánceres.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** El AUC fue de 0,782 para los cánceres con Gleason 7 o más, frente a 0,678 para cualquier cáncer. La capacidad de una prueba depende de qué desenlace se define como «enfermo». Por eso, en tu tesis, el patrón de referencia y la definición de caso deben quedar explícitos.
+**Verdadera.** El AUC fue de 0,782 para los cánceres con Gleason 7 o más, frente a 0,678 para cualquier cáncer. La capacidad de una prueba depende de qué desenlace se define como "enfermo". Por eso, en tu tesis, el patrón de referencia y la definición de caso deben quedar explícitos.
 </details>
 :::
 :::
@@ -112,10 +112,10 @@ abline(0, 1, lty = 2)   # diagonal: prueba sin capacidad discriminativa
 3. `RV_neg` Es la razón de verosimilitud negativa: cuánto la reduce un resultado negativo. Cuanto más cerca de 0, más útil.
 4. `0.251` Es el mayor índice de Youden, en el punto de corte 2,1. Aun así es bajo, y sus razones de verosimilitud (1,91 y 0,65) apenas cambian la probabilidad de enfermedad.
 
-**En una frase:** el mejor punto de corte según Youden es 2,1 (sensibilidad 52,6 %, especificidad 72,5 %), pero su capacidad para discriminar es modesta.
+**En una frase:** el mejor punto de corte según Youden es 2,1 (sensibilidad 52,6%, especificidad 72,5%), pero su capacidad para discriminar es modesta.
 :::
 
-Con datos individuales, el paquete `pROC` dibuja la curva completa y calcula el AUC con su IC 95 %.
+Con datos individuales, el paquete `pROC` dibuja la curva completa y calcula el AUC con su IC 95%.
 
 ## Para profundizar
 

@@ -35,17 +35,17 @@ Es el diseño observacional que mejor respeta el orden de los hechos: primero la
     <text x="475" y="58" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
     <text x="475" y="183" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
     <rect x="570" y="40" width="170" height="56" rx="12" fill="none" stroke="#E5636F" stroke-width="2"/>
-    <text x="655" y="64" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 6 %</text>
+    <text x="655" y="64" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 6%</text>
     <text x="655" y="83" text-anchor="middle" class="dg-s" font-size="12">60 de 1000</text>
     <rect x="570" y="165" width="170" height="56" rx="12" fill="none" stroke="#2A9DA3" stroke-width="2"/>
-    <text x="655" y="189" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 3 %</text>
+    <text x="655" y="189" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 3%</text>
     <text x="655" y="208" text-anchor="middle" class="dg-s" font-size="12">60 de 2000</text>
     <line x1="20" y1="252" x2="740" y2="252" class="dg-l" stroke-width="1.5" marker-end="url(#fo)"/>
     <text x="20" y="276" class="dg-s" font-size="12">Inicio: se mide la exposición</text>
     <text x="740" y="276" text-anchor="end" class="dg-s" font-size="12">Final: aparecen los desenlaces</text>
   </g>
 </svg>
-<p class="cap">Datos ilustrativos. La comparación de la incidencia entre ambos grupos da el riesgo relativo: 6 % / 3 % = 2,0.</p>
+<p class="cap">Datos ilustrativos. La comparación de la incidencia entre ambos grupos da el riesgo relativo: 6% / 3% = 2,0.</p>
 </div>
 ```
 
@@ -76,8 +76,8 @@ Si todos tienen el mismo tiempo de seguimiento, se compara la **incidencia acumu
 <table class="mapa" style="max-width:600px">
 <thead><tr><th></th><th>Enferman</th><th>No enferman</th><th>Total</th><th>Incidencia</th></tr></thead>
 <tbody>
-<tr><th>Expuestos</th><td><b>a</b> = 60</td><td><b>b</b> = 940</td><td>1000</td><td>6 %</td></tr>
-<tr><th>No expuestos</th><td><b>c</b> = 60</td><td><b>d</b> = 1940</td><td>2000</td><td>3 %</td></tr>
+<tr><th>Expuestos</th><td><b>a</b> = 60</td><td><b>b</b> = 940</td><td>1000</td><td>6%</td></tr>
+<tr><th>No expuestos</th><td><b>c</b> = 60</td><td><b>d</b> = 1940</td><td>2000</td><td>3%</td></tr>
 </tbody></table>
 </div>
 ```
@@ -133,7 +133,7 @@ coxph(Surv(tiempo, evento) ~ exposicion + edad + sexo, data = datos)
 
 ## Errores frecuentes en las tesis
 
-1. **Llamar «cohorte retrospectiva» a una revisión de historias** en la que la exposición y el desenlace se registraron al mismo tiempo. Sin seguimiento desde la exposición, el estudio es transversal.
+1. **Llamar "cohorte retrospectiva" a una revisión de historias** en la que la exposición y el desenlace se registraron al mismo tiempo. Sin seguimiento desde la exposición, el estudio es transversal.
 2. **No verificar que nadie tenía el desenlace al inicio.**
 3. **No reportar el tiempo de seguimiento ni las pérdidas** de cada grupo.
 4. **Usar el RR con seguimientos muy distintos** entre personas, en lugar de tasas o regresión de Cox.
@@ -151,7 +151,7 @@ Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: [ta
 
 ## Cómo reportarlo
 
-Sigue la guía **STROBE** (von Elm et al., 2007): describe cómo se definió la cohorte, cómo y cuándo se midió la exposición, la duración del seguimiento, las pérdidas en cada grupo y cómo se confirmó el desenlace. Reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95 %.
+Sigue la guía **STROBE** (von Elm et al., 2007): describe cómo se definió la cohorte, cómo y cuándo se midió la exposición, la duración del seguimiento, las pérdidas en cada grupo y cómo se confirmó el desenlace. Reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.
 
 ## Autoevaluación
 
@@ -173,7 +173,7 @@ Porque quien fue seguido más tiempo tuvo más oportunidad de presentar el event
 :::
 
 ::: {.pregunta}
-El 25 % de los expuestos y el 5 % de los no expuestos abandonaron el seguimiento. ¿Qué problema puede haber?
+El 25% de los expuestos y el 5% de los no expuestos abandonaron el seguimiento. ¿Qué problema puede haber?
 
 <details><summary>Ver respuesta</summary>
 Un sesgo por pérdidas diferenciales: si quienes se fueron tenían un riesgo distinto, la comparación queda sesgada. Hay que reportarlo y, si es posible, comparar las características de quienes se perdieron.

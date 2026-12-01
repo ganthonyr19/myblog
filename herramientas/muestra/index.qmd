@@ -46,19 +46,19 @@ la página en app.js. verificacion.R compara el motor con R.
   <div class="disenos" role="radiogroup" aria-label="Tipo de estudio">
     <label class="diseno"><input type="radio" name="mod" value="prop" checked>
       <span class="d-t">Estimar una prevalencia</span>
-      <span class="d-s">«¿Qué porcentaje de gestantes tiene anemia?»</span></label>
+      <span class="d-s">"¿Qué porcentaje de gestantes tiene anemia?"</span></label>
     <label class="diseno"><input type="radio" name="mod" value="dprop">
       <span class="d-t">Comparar dos grupos: un desenlace sí/no</span>
       <span class="d-s">Casos y controles, cohortes, transversal analítico o ensayo clínico</span></label>
     <label class="diseno"><input type="radio" name="mod" value="med">
       <span class="d-t">Comparar dos promedios</span>
-      <span class="d-s">«¿La hemoglobina media difiere entre dos grupos?»</span></label>
+      <span class="d-s">"¿La hemoglobina media difiere entre dos grupos?"</span></label>
     <label class="diseno"><input type="radio" name="mod" value="dx">
       <span class="d-t">Validar una prueba diagnóstica</span>
       <span class="d-s">Sensibilidad y especificidad frente a un estándar</span></label>
     <label class="diseno"><input type="radio" name="mod" value="cor">
       <span class="d-t">Correlacionar dos variables numéricas</span>
-      <span class="d-s">«¿Se relaciona la edad con la presión arterial?»</span></label>
+      <span class="d-s">"¿Se relaciona la edad con la presión arterial?"</span></label>
   </div>
 </section>
 
@@ -73,14 +73,14 @@ la página en app.js. verificacion.R compara el motor con R.
       <div class="entrada-doble"><input type="range" id="prop-p-r" min="1" max="99" step="1" value="20" data-par="prop-p">
         <input type="number" id="prop-p" min="0.1" max="99.9" step="0.1" value="20"></div>
       <details class="ayuda"><summary>¿De dónde saco este dato?</summary>
-        <p>Del antecedente más parecido a tu estudio (misma población, lugar y época), o de una encuesta nacional como la ENDES. Si de verdad no existe ningún dato, se usa 50 %, que da el tamaño máximo, pero debes justificarlo en el texto.</p></details>
+        <p>Del antecedente más parecido a tu estudio (misma población, lugar y época), o de una encuesta nacional como la ENDES. Si de verdad no existe ningún dato, se usa 50%, que da el tamaño máximo, pero debes justificarlo en el texto.</p></details>
     </div>
     <div class="campo">
       <label for="prop-d"><a class="dic" href="../../prospecto/diccionario.html#precision">Precisión</a> absoluta (± puntos %)</label>
       <div class="entrada-doble"><input type="range" id="prop-d-r" min="1" max="15" step="0.5" value="5" data-par="prop-d">
         <input type="number" id="prop-d" min="0.1" max="30" step="0.1" value="5"></div>
       <details class="ayuda"><summary>¿Qué valor elijo?</summary>
-        <p>Es la mitad del ancho del intervalo de confianza que aceptas. Con una prevalencia de 20 % y precisión de 5 %, esperas un intervalo de 15 % a 25 %. Para prevalencias bajas (menores de 10 %) la precisión debe ser bastante menor que la prevalencia.</p></details>
+        <p>Es la mitad del ancho del intervalo de confianza que aceptas. Con una prevalencia de 20% y precisión de 5%, esperas un intervalo de 15% a 25%. Para prevalencias bajas (menores de 10%) la precisión debe ser bastante menor que la prevalencia.</p></details>
     </div>
     <div class="campo">
       <label for="prop-N">Tamaño de la población (opcional, aplica la <a class="dic" href="../../prospecto/diccionario.html#correccion-por-poblacion-finita">corrección por población finita</a>)</label>
@@ -190,11 +190,11 @@ la página en app.js. verificacion.R compara el motor con R.
   <div class="ajustes">
     <div class="campo">
       <label for="conf"><a class="dic" href="../../prospecto/diccionario.html#nivel-de-confianza">Nivel de confianza</a></label>
-      <select id="conf"><option value="0.90">90 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+      <select id="conf"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select>
     </div>
     <div class="campo" id="pot-box">
       <label for="pot"><a class="dic" href="../../prospecto/diccionario.html#potencia-estadistica">Potencia</a></label>
-      <select id="pot"><option value="0.80" selected>80 %</option><option value="0.85">85 %</option><option value="0.90">90 %</option><option value="0.95">95 %</option></select>
+      <select id="pot"><option value="0.80" selected>80%</option><option value="0.85">85%</option><option value="0.90">90%</option><option value="0.95">95%</option></select>
     </div>
     <div class="campo">
       <label for="perd"><a class="dic" href="../../prospecto/diccionario.html#perdidas">Pérdidas o no respuesta</a> (%)</label>

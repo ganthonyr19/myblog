@@ -26,7 +26,7 @@ a) En este estudio, la unidad de análisis es el país, no la persona.
 
 b) Con r = 0,79, se puede concluir que las personas que comen más chocolate tienen más probabilidad de ganar un Nobel.
 
-c) Una correlación de 0,79 significa que el 79 % de la variación en el número de premios se explica por el consumo de chocolate.
+c) Una correlación de 0,79 significa que el 79% de la variación en el número de premios se explica por el consumo de chocolate.
 
 d) Una característica de los países, como su riqueza, podría explicar a la vez el mayor consumo de chocolate y el mayor número de premios.
 
@@ -50,10 +50,10 @@ d) Una característica de los países, como su riqueza, podría explicar a la ve
 :::
 
 ::: {.pregunta}
-**c) Una correlación de 0,79 significa que el 79 % de la variación en el número de premios se explica por el consumo de chocolate.**
+**c) Una correlación de 0,79 significa que el 79% de la variación en el número de premios se explica por el consumo de chocolate.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** La proporción de variación compartida es el cuadrado del [coeficiente de correlación](../../prospecto/diccionario.qmd#coeficiente-de-correlacion){.dic}: r² = 0,791² = 0,63, es decir, 63 %. Y aun así, «explicar» se refiere solo a que ambas variables varían juntas, no a que una cause la otra.
+**Falsa.** La proporción de variación compartida es el cuadrado del [coeficiente de correlación](../../prospecto/diccionario.qmd#coeficiente-de-correlacion){.dic}: r² = 0,791² = 0,63, es decir, 63%. Y aun así, "explicar" se refiere solo a que ambas variables varían juntas, no a que una cause la otra.
 </details>
 :::
 
@@ -90,18 +90,18 @@ r^2
 t <- r * sqrt(n - 2) / sqrt(1 - r^2)
 c(t = t, p = 2 * pt(-abs(t), df = n - 2))
 
-# IC 95 % de r con la transformación z de Fisher
+# IC 95% de r con la transformación z de Fisher
 z <- atanh(r) + c(-1, 1) * 1.96 / sqrt(n - 3)
 tanh(z)
 ```
 
 ::: {.lee-salida}
-1. `0.625681` Es r² = 0,63: el 63 % de la variación entre países de una variable se asocia linealmente con la otra.
-2. `5.924684e+00` Es el estadístico t, en notación científica: `e+00` es «× 10⁰», así que vale 5,92.
-3. `7.011815e-06` Es el valor p: 0,000007 (`e-06` es «× 10⁻⁶»). Se reporta como p < 0,001.
-4. `0.5620524 0.9073582` Es el IC 95 % de r: de 0,56 a 0,91. Incluso una correlación tan alta es imprecisa con solo 23 países.
+1. `0.625681` Es r² = 0,63: el 63% de la variación entre países de una variable se asocia linealmente con la otra.
+2. `5.924684e+00` Es el estadístico t, en notación científica: `e+00` es "× 10⁰", así que vale 5,92.
+3. `7.011815e-06` Es el valor p: 0,000007 (`e-06` es "× 10⁻⁶"). Se reporta como p < 0,001.
+4. `0.5620524 0.9073582` Es el IC 95% de r: de 0,56 a 0,91. Incluso una correlación tan alta es imprecisa con solo 23 países.
 
-**En una frase:** la correlación entre países fue alta (r = 0,79; IC 95 %: 0,56 a 0,91; p < 0,001), pero es imprecisa con 23 puntos y no dice nada sobre las personas.
+**En una frase:** la correlación entre países fue alta (r = 0,79; IC 95%: 0,56 a 0,91; p < 0,001), pero es imprecisa con 23 puntos y no dice nada sobre las personas.
 :::
 
 ## Para profundizar

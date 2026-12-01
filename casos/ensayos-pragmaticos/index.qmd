@@ -19,7 +19,7 @@ Identificó a los pacientes en los registros electrónicos de la atención prima
 
 Los asignó al azar a cambiar a un inhalador de fluticasona furoato con vilanterol o a **continuar la atención habitual** indicada por su médico de cabecera. Ni pacientes ni médicos estaban cegados, y el seguimiento se hizo con los registros clínicos de rutina.
 
-La tasa de exacerbaciones moderadas o graves fue de **1,74 por año** con el nuevo inhalador y de **1,90** con la atención habitual: una reducción del 8,4 % (IC 95 %: 1,1 a 15,2; p = 0,02).
+La tasa de exacerbaciones moderadas o graves fue de **1,74 por año** con el nuevo inhalador y de **1,90** con la atención habitual: una reducción del 8,4% (IC 95%: 1,1 a 15,2; p = 0,02).
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -27,7 +27,7 @@ a) Como incluyó pacientes sin restricciones por tabaquismo ni espirometría, su
 
 b) Que no hubiera cegamiento invalida el ensayo.
 
-c) Comparar contra la «atención habitual» responde si conviene cambiar al nuevo inhalador frente a lo que los médicos ya indican, no si el inhalador es mejor que un placebo.
+c) Comparar contra la "atención habitual" responde si conviene cambiar al nuevo inhalador frente a lo que los médicos ya indican, no si el inhalador es mejor que un placebo.
 
 d) Un ensayo explicativo con pacientes muy seleccionados y seguimiento estricto daría, en principio, el mismo tamaño de efecto.
 
@@ -51,7 +51,7 @@ d) Un ensayo explicativo con pacientes muy seleccionados y seguimiento estricto 
 :::
 
 ::: {.pregunta}
-**c) Comparar contra la «atención habitual» responde si conviene cambiar al nuevo inhalador frente a lo que los médicos ya indican, no si el inhalador es mejor que un placebo.**
+**c) Comparar contra la "atención habitual" responde si conviene cambiar al nuevo inhalador frente a lo que los médicos ya indican, no si el inhalador es mejor que un placebo.**
 
 <details><summary>Ver respuesta</summary>
 **Verdadera.** El comparador define la pregunta. Contra placebo, la pregunta es si el fármaco tiene efecto. Contra la atención habitual, que incluía distintos inhaladores según cada paciente, la pregunta es si cambiar de estrategia mejora los resultados. Para quien decide qué recetar o qué comprar, esta segunda pregunta suele ser la más útil.
@@ -93,11 +93,11 @@ round(c(razon_de_tasas = razon, reduccion = 1 - razon), 3)
 ```
 
 ::: {.lee-salida}
-1. `0.916` Es la razón de tasas: con el tratamiento nuevo, la tasa de exacerbaciones es el 91,6 % de la del tratamiento actual.
-2. `0.084` Es la reducción relativa: 1 − 0,916 = 8,4 % menos exacerbaciones.
+1. `0.916` Es la razón de tasas: con el tratamiento nuevo, la tasa de exacerbaciones es el 91,6% de la del tratamiento actual.
+2. `0.084` Es la reducción relativa: 1 − 0,916 = 8,4% menos exacerbaciones.
 3. `16` Son las exacerbaciones evitadas por cada 100 pacientes tratados durante un año: la diferencia de tasas (1,90 − 1,74 = 0,16 por paciente-año) multiplicada por 100.
 
-**En una frase:** el tratamiento nuevo redujo las exacerbaciones en 8,4 % en términos relativos, unas 16 menos por cada 100 pacientes tratados durante un año.
+**En una frase:** el tratamiento nuevo redujo las exacerbaciones en 8,4% en términos relativos, unas 16 menos por cada 100 pacientes tratados durante un año.
 :::
 
 ## Para profundizar

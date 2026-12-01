@@ -16,17 +16,17 @@ Una tesista quiere saber si la infección urinaria en el primer trimestre del em
 
 Los casos son 150 madres de recién nacidos con alguna malformación congénita mayor. Los controles son 300 madres de recién nacidos sin malformaciones, atendidas en el mismo hospital y en el mismo periodo. A todas las entrevista durante el puerperio y les pregunta si tuvieron infección urinaria en el primer trimestre.
 
-Reportaron la infección 45 de las 150 madres de casos (30 %) y 54 de las 300 de controles (18 %): **OR = 1,95** (IC 95 %: 1,24 a 3,08).
+Reportaron la infección 45 de las 150 madres de casos (30%) y 54 de las 300 de controles (18%): **OR = 1,95** (IC 95%: 1,24 a 3,08).
 
-Su asesor le pide revisar también la historia clínica prenatal de cada madre. Con ese registro, hecho antes del parto, la infección consta en 33 casos (22 %) y 52 controles (17 %): **OR = 1,35** (IC 95 %: 0,83 a 2,19).
+Su asesor le pide revisar también la historia clínica prenatal de cada madre. Con ese registro, hecho antes del parto, la infección consta en 33 casos (22%) y 52 controles (17%): **OR = 1,35** (IC 95%: 0,83 a 2,19).
 
 ```{=html}
 <div style="overflow-x:auto">
 <table class="mapa" style="max-width:600px">
-<thead><tr><th>Fuente del dato</th><th>Casos expuestas</th><th>Controles expuestas</th><th>OR (IC 95 %)</th></tr></thead>
+<thead><tr><th>Fuente del dato</th><th>Casos expuestas</th><th>Controles expuestas</th><th>OR (IC 95%)</th></tr></thead>
 <tbody>
-<tr><th>Entrevista en el puerperio</th><td>45/150 (30 %)</td><td>54/300 (18 %)</td><td>1,95 (1,24 a 3,08)</td></tr>
-<tr><th>Historia clínica prenatal</th><td>33/150 (22 %)</td><td>52/300 (17 %)</td><td>1,35 (0,83 a 2,19)</td></tr>
+<tr><th>Entrevista en el puerperio</th><td>45/150 (30%)</td><td>54/300 (18%)</td><td>1,95 (1,24 a 3,08)</td></tr>
+<tr><th>Historia clínica prenatal</th><td>33/150 (22%)</td><td>52/300 (17%)</td><td>1,35 (0,83 a 2,19)</td></tr>
 </tbody></table>
 </div>
 ```
@@ -56,7 +56,7 @@ d) Como los controles salieron del mismo hospital que los casos, el estudio no p
 **b) Usar la historia clínica prenatal, registrada antes de conocer el desenlace, reduce ese sesgo.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Cuando el dato de exposición se registró antes del desenlace y con el mismo procedimiento para casos y controles, el recuerdo de la madre ya no influye. Aquí el OR baja de 1,95 a 1,35 y su IC 95 % pasa a incluir el 1. Eso no prueba que no haya asociación, pero sí que la asociación inicial estaba sobreestimada. La historia clínica tiene sus propios límites: subregistro y datos incompletos.
+**Verdadera.** Cuando el dato de exposición se registró antes del desenlace y con el mismo procedimiento para casos y controles, el recuerdo de la madre ya no influye. Aquí el OR baja de 1,95 a 1,35 y su IC 95% pasa a incluir el 1. Eso no prueba que no haya asociación, pero sí que la asociación inicial estaba sobreestimada. La historia clínica tiene sus propios límites: subregistro y datos incompletos.
 </details>
 :::
 
@@ -92,7 +92,7 @@ En un estudio de casos y controles, mide la exposición igual en casos y control
 
 ```{r}
 #| echo: true
-# OR con IC 95 % (método de Woolf) a partir de la tabla 2 × 2
+# OR con IC 95% (método de Woolf) a partir de la tabla 2 × 2
 or_ic <- function(a, b, c, d) {
   # a: casos expuestas, b: controles expuestas,
   # c: casos no expuestas, d: controles no expuestas
@@ -108,9 +108,9 @@ rbind(
 ```
 
 ::: {.lee-salida}
-1. `li` Con `ls`, son los límites inferior y superior del IC 95 % de cada OR.
-2. `1.95` Es el OR con el dato de la entrevista: 1,95 (IC 95 %: 1,24 a 3,08).
-3. `1.35` Es el OR con la historia clínica prenatal: 1,35 (IC 95 %: 0,83 a 2,19), que incluye el 1. La diferencia entre ambas fuentes sugiere sesgo de memoria: las madres de niños con malformaciones recuerdan o reportan más infecciones.
+1. `li` Con `ls`, son los límites inferior y superior del IC 95% de cada OR.
+2. `1.95` Es el OR con el dato de la entrevista: 1,95 (IC 95%: 1,24 a 3,08).
+3. `1.35` Es el OR con la historia clínica prenatal: 1,35 (IC 95%: 0,83 a 2,19), que incluye el 1. La diferencia entre ambas fuentes sugiere sesgo de memoria: las madres de niños con malformaciones recuerdan o reportan más infecciones.
 
 **En una frase:** el OR bajó de 1,95 con la entrevista a 1,35 con la historia clínica prenatal, un cambio compatible con sesgo de memoria.
 :::

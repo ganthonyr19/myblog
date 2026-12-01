@@ -22,7 +22,7 @@ En la literatura:
 - De los **38 positivos**, se publicaron 37.
 - De los **36 negativos o dudosos**, 22 no se publicaron, 11 se publicaron presentados como si fueran positivos y solo 3 se publicaron como negativos.
 
-Quien leyera la literatura habría visto que el 94 % de los ensayos eran positivos; según la FDA, lo eran el 51 %. El tamaño del efecto en los datos publicados fue, en conjunto, un 32 % mayor que en los datos de la FDA.
+Quien leyera la literatura habría visto que el 94% de los ensayos eran positivos; según la FDA, lo eran el 51%. El tamaño del efecto en los datos publicados fue, en conjunto, un 32% mayor que en los datos de la FDA.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -41,7 +41,7 @@ d) Si el funnel plot de un metaanálisis es simétrico, se puede descartar el se
 **a) Casi un tercio de los ensayos registrados nunca se publicó.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Quedaron sin publicar 23 de los 74 ensayos: 22 negativos o dudosos y 1 positivo. Eso es el 31 %. La publicación no fue al azar: casi todos los positivos se publicaron, y la mayoría de los negativos no, o se publicaron con otro enfoque.
+**Verdadera.** Quedaron sin publicar 23 de los 74 ensayos: 22 negativos o dudosos y 1 positivo. Eso es el 31%. La publicación no fue al azar: casi todos los positivos se publicaron, y la mayoría de los negativos no, o se publicaron con otro enfoque.
 </details>
 :::
 
@@ -49,7 +49,7 @@ d) Si el funnel plot de un metaanálisis es simétrico, se puede descartar el se
 **b) Un metaanálisis basado solo en los ensayos publicados habría sobrestimado la eficacia de estos antidepresivos.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** El metaanálisis combina lo que encuentra. Si faltan los ensayos negativos y algunos negativos aparecen como positivos, el efecto combinado se infla. Aquí, el tamaño del efecto en los datos publicados fue un 32 % mayor que en los datos completos de la FDA. Quien se basara solo en la literatura habría creído que estos fármacos funcionan mejor de lo que funcionan.
+**Verdadera.** El metaanálisis combina lo que encuentra. Si faltan los ensayos negativos y algunos negativos aparecen como positivos, el efecto combinado se infla. Aquí, el tamaño del efecto en los datos publicados fue un 32% mayor que en los datos completos de la FDA. Quien se basara solo en la literatura habría creído que estos fármacos funcionan mejor de lo que funcionan.
 </details>
 :::
 
@@ -101,12 +101,12 @@ c(FDA        = sum(positivos) / total,
 ```
 
 ::: {.lee-salida}
-1. `0.3108108` El 31 % de los ensayos (23 de 74) nunca se publicó.
+1. `0.3108108` El 31% de los ensayos (23 de 74) nunca se publicó.
 2. `literatura.publicados` Es solo una etiqueta: R junta el nombre que le pusimos con el del vector original. Los valores debajo son proporciones.
-3. `0.5135135` Según la FDA, el 51 % de los ensayos fue positivo (38 de 74).
-4. `0.9411765` En la literatura publicada, el 94 % parecía positivo (48 de 51), porque se publicaron casi todos los positivos y varios negativos se presentaron como positivos.
+3. `0.5135135` Según la FDA, el 51% de los ensayos fue positivo (38 de 74).
+4. `0.9411765` En la literatura publicada, el 94% parecía positivo (48 de 51), porque se publicaron casi todos los positivos y varios negativos se presentaron como positivos.
 
-**En una frase:** según la FDA, la mitad de los ensayos fue positiva (51 %), pero en la literatura publicada lo parecía casi todos (94 %).
+**En una frase:** según la FDA, la mitad de los ensayos fue positiva (51%), pero en la literatura publicada lo parecía casi todos (94%).
 :::
 
 ## Para profundizar

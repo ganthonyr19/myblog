@@ -51,7 +51,7 @@ Ajuste que se aplica cuando una distribución continua (la normal) aproxima dato
 ::: {#correccion-por-poblacion-finita .entrada}
 ### Corrección por población finita
 
-Reducción del tamaño de muestra cuando la población es pequeña y conocida (por ejemplo, los 400 internos de un hospital). Con la fórmula clásica, *n* = *N z² p q* / [*d²* (*N* − 1) + *z² p q*]. Solo cambia el resultado de forma apreciable cuando la muestra es más de 5 % de la población.
+Reducción del tamaño de muestra cuando la población es pequeña y conocida (por ejemplo, los 400 internos de un hospital). Con la fórmula clásica, *n* = *N z² p q* / [*d²* (*N* − 1) + *z² p q*]. Solo cambia el resultado de forma apreciable cuando la muestra es más de 5% de la población.
 
 [Fuentes: [Cochran, 1977](#fuente-cochran); [Lwanga y Lemeshow, 1991](#fuente-lwanga).]{.fuente}
 :::
@@ -195,7 +195,7 @@ Error de atribuir a las personas una asociación observada entre grupos, como pa
 ::: {#hazard-ratio .entrada}
 ### Hazard ratio
 
-Cociente entre las tasas instantáneas del evento (*hazards*) de dos grupos, estimado habitualmente con la regresión de Cox. Un HR de 0,70 indica que, en cada momento del seguimiento, la tasa del evento es un 30 % menor en un grupo que en el otro. Supone que ese cociente es constante en el tiempo (riesgos proporcionales) y, como toda medida relativa, conviene acompañarlo de los riesgos absolutos.
+Cociente entre las tasas instantáneas del evento (*hazards*) de dos grupos, estimado habitualmente con la regresión de Cox. Un HR de 0,70 indica que, en cada momento del seguimiento, la tasa del evento es un 30% menor en un grupo que en el otro. Supone que ese cociente es constante en el tiempo (riesgos proporcionales) y, como toda medida relativa, conviene acompañarlo de los riesgos absolutos.
 
 [Fuentes: [Clark et al., 2003](#fuente-clark); [Kirkwood y Sterne, 2003](#fuente-kirkwood).]{.fuente}
 :::
@@ -203,7 +203,7 @@ Cociente entre las tasas instantáneas del evento (*hazards*) de dos grupos, est
 ::: {#heterogeneidad .entrada}
 ### Heterogeneidad
 
-Variación entre los resultados de los estudios de un metaanálisis mayor que la esperable por azar. Se evalúa con la prueba Q y se cuantifica con I², el porcentaje de la variabilidad que se debe a diferencias reales entre estudios; valores cercanos a 25 %, 50 % y 75 % suelen describirse como baja, moderada y alta. Cuando es alta, se busca su explicación y se usa un modelo de efectos aleatorios.
+Variación entre los resultados de los estudios de un metaanálisis mayor que la esperable por azar. Se evalúa con la prueba Q y se cuantifica con I², el porcentaje de la variabilidad que se debe a diferencias reales entre estudios; valores cercanos a 25%, 50% y 75% suelen describirse como baja, moderada y alta. Cuando es alta, se busca su explicación y se usa un modelo de efectos aleatorios.
 
 [Fuentes: [Higgins et al., 2003](#fuente-higgins).]{.fuente}
 :::
@@ -219,7 +219,7 @@ Análisis de un ensayo en el que cada participante se incluye en el grupo al que
 ::: {#intervalo-de-confianza .entrada}
 ### Intervalo de confianza
 
-Rango de valores compatibles con los datos para el parámetro estimado. Un intervalo del 95&nbsp;% se construye con un método que, en repeticiones del estudio, contendría el valor real el 95&nbsp;% de las veces. Su amplitud refleja la precisión de la estimación.
+Rango de valores compatibles con los datos para el parámetro estimado. Un intervalo del 95% se construye con un método que, en repeticiones del estudio, contendría el valor real el 95% de las veces. Su amplitud refleja la precisión de la estimación.
 
 [Fuentes: [Kirkwood y Sterne, 2003](#fuente-kirkwood); [Rothman et al., 2008](#fuente-rothman).]{.fuente}
 :::
@@ -235,7 +235,7 @@ En un metaanálisis de efectos aleatorios, rango en el que se espera que esté e
 ::: {#mediana-y-ric .entrada}
 ### Mediana y rango intercuartílico (RIC)
 
-La mediana es el valor que deja a la mitad de los datos por debajo y a la otra mitad por encima. El rango intercuartílico va del primer cuartil (Q1, el 25&nbsp;% más bajo) al tercero (Q3, el 75&nbsp;% más bajo) y contiene a la mitad central de los datos. Se usan para variables numéricas asimétricas, porque los valores extremos no los arrastran como a la media y la desviación estándar.
+La mediana es el valor que deja a la mitad de los datos por debajo y a la otra mitad por encima. El rango intercuartílico va del primer cuartil (Q1, el 25% más bajo) al tercero (Q3, el 75% más bajo) y contiene a la mitad central de los datos. Se usan para variables numéricas asimétricas, porque los valores extremos no los arrastran como a la media y la desviación estándar.
 
 [Fuentes: [Kirkwood y Sterne, 2003](#fuente-kirkwood).]{.fuente}
 :::
@@ -259,7 +259,7 @@ Modelo lineal generalizado con distribución binomial y enlace logarítmico. Sus
 ::: {#nivel-de-confianza .entrada}
 ### Nivel de confianza
 
-Porcentaje de intervalos de confianza que, si se repitiera el estudio muchas veces, contendrían el valor real. Es 1 − α, donde α es la probabilidad de error tipo I (concluir que hay diferencia cuando no la hay). Lo habitual es 95 % (α = 0,05), que corresponde a *z* = 1,96.
+Porcentaje de intervalos de confianza que, si se repitiera el estudio muchas veces, contendrían el valor real. Es 1 − α, donde α es la probabilidad de error tipo I (concluir que hay diferencia cuando no la hay). Lo habitual es 95% (α = 0,05), que corresponde a *z* = 1,96.
 
 [Fuentes: [Kirkwood y Sterne, 2003](#fuente-kirkwood); [Hulley et al., 2013](#fuente-hulley).]{.fuente}
 :::
@@ -283,7 +283,7 @@ Exceso de grasa en el abdomen, que se estima con el perímetro de cintura. Con l
 ::: {#odds .entrada}
 ### Odds (chance)
 
-Cociente entre la probabilidad de que ocurra un evento y la probabilidad de que no ocurra: p/(1 − p). Una prevalencia de 50&nbsp;% equivale a una odds de 1; una de 80&nbsp;%, a una odds de 4.
+Cociente entre la probabilidad de que ocurra un evento y la probabilidad de que no ocurra: p/(1 − p). Una prevalencia de 50% equivale a una odds de 1; una de 80%, a una odds de 4.
 
 [Fuentes: [Kirkwood y Sterne, 2003](#fuente-kirkwood); [Porta, 2014](#fuente-porta).]{.fuente}
 :::
@@ -323,7 +323,7 @@ En una tabla que cruza dos variables, el porcentaje por columna se calcula dentr
 ::: {#potencia-estadistica .entrada}
 ### Potencia estadística
 
-Probabilidad de que el estudio detecte una diferencia o asociación si realmente existe con el tamaño que se planteó. Es 1 − β, donde β es la probabilidad de error tipo II (no encontrar una diferencia que sí existe). Lo habitual es 80 % o 90 %.
+Probabilidad de que el estudio detecte una diferencia o asociación si realmente existe con el tamaño que se planteó. Es 1 − β, donde β es la probabilidad de error tipo II (no encontrar una diferencia que sí existe). Lo habitual es 80% o 90%.
 
 [Fuentes: [Hulley et al., 2013](#fuente-hulley); [Kirkwood y Sterne, 2003](#fuente-kirkwood).]{.fuente}
 :::
@@ -331,7 +331,7 @@ Probabilidad de que el estudio detecte una diferencia o asociación si realmente
 ::: {#precision .entrada}
 ### Precisión
 
-En el cálculo del tamaño de muestra, la mitad del ancho que se acepta para el intervalo de confianza (también llamada error o margen de error, *d*). Si la prevalencia esperada es 20 % y la precisión 5 %, se busca un intervalo de aproximadamente 15 % a 25 %. Puede ser absoluta (en puntos porcentuales) o relativa (como fracción de la prevalencia).
+En el cálculo del tamaño de muestra, la mitad del ancho que se acepta para el intervalo de confianza (también llamada error o margen de error, *d*). Si la prevalencia esperada es 20% y la precisión 5%, se busca un intervalo de aproximadamente 15% a 25%. Puede ser absoluta (en puntos porcentuales) o relativa (como fracción de la prevalencia).
 
 [Fuentes: [Lwanga y Lemeshow, 1991](#fuente-lwanga).]{.fuente}
 :::
@@ -339,7 +339,7 @@ En el cálculo del tamaño de muestra, la mitad del ancho que se acepta para el 
 ::: {#prevalencia .entrada}
 ### Prevalencia
 
-Proporción de personas de una población que tienen una condición en un momento dado. Se expresa como proporción (0,62) o porcentaje (62&nbsp;%).
+Proporción de personas de una población que tienen una condición en un momento dado. Se expresa como proporción (0,62) o porcentaje (62%).
 
 [Fuentes: [Porta, 2014](#fuente-porta).]{.fuente}
 :::

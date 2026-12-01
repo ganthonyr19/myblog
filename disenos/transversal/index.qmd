@@ -72,11 +72,11 @@ La medida natural del transversal analítico es la [razón de prevalencias](../.
 </div>
 ```
 
-Con estos datos ilustrativos, la prevalencia es 90/300 = 30 % en los expuestos y 105/700 = 15 % en los no expuestos:
+Con estos datos ilustrativos, la prevalencia es 90/300 = 30% en los expuestos y 105/700 = 15% en los no expuestos:
 
 $$RP = \frac{a/(a+b)}{c/(c+d)} = \frac{0{,}30}{0{,}15} = 2{,}0 \qquad OR = \frac{a \times d}{b \times c} = \frac{90 \times 595}{210 \times 105} = 2{,}43$$
 
-El [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} da 2,43 cuando el desenlace es «solo» el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0 % en mujeres y de 20,3 % en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10 %), se recomienda reportar la RP, estimada con [regresión de Poisson](../../prospecto/diccionario.qmd#regresion-de-poisson){.dic} con [varianza robusta](../../prospecto/diccionario.qmd#varianza-robusta){.dic} cuando hay que ajustar por [confusión](../../prospecto/diccionario.qmd#confusion){.dic} (Barros y Hirakata, 2003).
+El [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic} da 2,43 cuando el desenlace es "solo" el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0% en mujeres y de 20,3% en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10%), se recomienda reportar la RP, estimada con [regresión de Poisson](../../prospecto/diccionario.qmd#regresion-de-poisson){.dic} con [varianza robusta](../../prospecto/diccionario.qmd#varianza-robusta){.dic} cuando hay que ajustar por [confusión](../../prospecto/diccionario.qmd#confusion){.dic} (Barros y Hirakata, 2003).
 
 ::: {.usa-calc}
 ![](../../images/marcas/prospecto.svg)
@@ -126,10 +126,10 @@ Si tus datos vienen de una encuesta con conglomerados y estratos, como la ENDES 
 
 ## Errores frecuentes en las tesis
 
-1. **Llamarlo «casos y controles»** porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.
-2. **Llamarlo «cohorte retrospectiva»** cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.
-3. **Reportar el OR con un desenlace frecuente** y leerlo como si fuera una RP: «los expuestos tienen 6 veces más obesidad».
-4. **Concluir causalidad.** Escribe «se asoció con», no «causa» ni «es un factor de riesgo».
+1. **Llamarlo "casos y controles"** porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.
+2. **Llamarlo "cohorte retrospectiva"** cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.
+3. **Reportar el OR con un desenlace frecuente** y leerlo como si fuera una RP: "los expuestos tienen 6 veces más obesidad".
+4. **Concluir causalidad.** Escribe "se asoció con", no "causa" ni "es un factor de riesgo".
 5. **Olvidar el diseño muestral** cuando los datos son de una encuesta nacional.
 
 ## Tu tamaño de muestra
@@ -144,7 +144,7 @@ Calcúlalo en el Consultorio estadístico: [estimar una prevalencia](../../herra
 
 ## Cómo reportarlo
 
-Sigue la guía **STROBE** para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95 %.
+Sigue la guía **STROBE** para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.
 
 ## Autoevaluación
 
@@ -158,7 +158,7 @@ Transversal analítico. Ambas variables corresponden al mismo periodo y no hay s
 :::
 
 ::: {.pregunta}
-La prevalencia de anemia es 40 % en un grupo y 20 % en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?
+La prevalencia de anemia es 40% en un grupo y 20% en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?
 
 <details><summary>Ver respuesta</summary>
 La RP: el desenlace es dos veces más frecuente (RP = 2,0). El OR sería 2,67 y suele leerse, por error, como si fuera una razón de prevalencias.

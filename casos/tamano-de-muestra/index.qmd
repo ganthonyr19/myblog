@@ -13,25 +13,25 @@ categories: [Caso clínico estadístico, Tamaño de muestra, Tesis]
 
 *Caso basado en un estudio real: cifras del ensayo EMPA-REG OUTCOME (2015), usadas para un cálculo hipotético.*
 
-Una investigadora quiere diseñar un ensayo en pacientes con diabetes tipo 2 y enfermedad cardiovascular para un nuevo fármaco. Como referencia toma el EMPA-REG OUTCOME (caso n.º 16): en ese ensayo, el desenlace cardiovascular principal ocurrió en el **12,1 %** del grupo placebo y en el **10,5 %** del grupo tratado, durante una mediana de 3,1 años.
+Una investigadora quiere diseñar un ensayo en pacientes con diabetes tipo 2 y enfermedad cardiovascular para un nuevo fármaco. Como referencia toma el EMPA-REG OUTCOME (caso n.º 16): en ese ensayo, el desenlace cardiovascular principal ocurrió en el **12,1%** del grupo placebo y en el **10,5%** del grupo tratado, durante una mediana de 3,1 años.
 
 Plantea su cálculo así:
 
-- **Riesgo esperado en el grupo control:** 12,1 %.
-- **Riesgo esperado con el nuevo fármaco:** 10,5 %.
+- **Riesgo esperado en el grupo control:** 12,1%.
+- **Riesgo esperado con el nuevo fármaco:** 10,5%.
 - **Nivel de significancia (α):** 0,05, bilateral.
-- **Potencia:** 80 %.
-- **Pérdidas esperadas:** 10 %.
+- **Potencia:** 80%.
+- **Pérdidas esperadas:** 10%.
 
 Con la fórmula para comparar dos proporciones, obtiene unas **6145 personas por grupo** antes de considerar las pérdidas.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
-a) Si esperara una diferencia mayor, por ejemplo 12,1 % frente a 8,0 %, necesitaría más participantes.
+a) Si esperara una diferencia mayor, por ejemplo 12,1% frente a 8,0%, necesitaría más participantes.
 
-b) Para compensar un 10 % de pérdidas, debe dividir el tamaño calculado entre 0,90.
+b) Para compensar un 10% de pérdidas, debe dividir el tamaño calculado entre 0,90.
 
-c) Si quisiera una potencia del 90 % en lugar del 80 %, necesitaría más participantes.
+c) Si quisiera una potencia del 90% en lugar del 80%, necesitaría más participantes.
 
 d) En un ensayo con seguimiento en el tiempo, como este, la potencia depende sobre todo del número de eventos observados, no solo del número de pacientes.
 
@@ -39,26 +39,26 @@ d) En un ensayo con seguimiento en el tiempo, como este, la potencia depende sob
 
 ::: {.autoeval}
 ::: {.pregunta}
-**a) Si esperara una diferencia mayor, por ejemplo 12,1 % frente a 8,0 %, necesitaría más participantes.**
+**a) Si esperara una diferencia mayor, por ejemplo 12,1% frente a 8,0%, necesitaría más participantes.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Es al revés: una diferencia grande es más fácil de detectar. Con 12,1 % frente a 8,0 % bastarían unas 844 personas por grupo, en lugar de 6145. Por eso la tentación en una tesis es suponer una diferencia optimista para reducir la muestra. Si el efecto real es menor, el estudio no tendrá la [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} para detectarlo (caso n.º 2). La diferencia esperada debe justificarse con estudios previos o con la mínima diferencia clínicamente importante.
+**Falsa.** Es al revés: una diferencia grande es más fácil de detectar. Con 12,1% frente a 8,0% bastarían unas 844 personas por grupo, en lugar de 6145. Por eso la tentación en una tesis es suponer una diferencia optimista para reducir la muestra. Si el efecto real es menor, el estudio no tendrá la [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} para detectarlo (caso n.º 2). La diferencia esperada debe justificarse con estudios previos o con la mínima diferencia clínicamente importante.
 </details>
 :::
 
 ::: {.pregunta}
-**b) Para compensar un 10 % de pérdidas, debe dividir el tamaño calculado entre 0,90.**
+**b) Para compensar un 10% de pérdidas, debe dividir el tamaño calculado entre 0,90.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Se necesita que, tras perder el 10 %, queden al menos 6145 por grupo: n / (1 − 0,10) = 6145 / 0,90 = 6828. Multiplicar por 1,10 da 6760, que se queda corto: tras perder el 10 % quedarían 6084. La diferencia parece pequeña, pero crece cuando las [pérdidas](../../prospecto/diccionario.qmd#perdidas){.dic} esperadas son mayores.
+**Verdadera.** Se necesita que, tras perder el 10%, queden al menos 6145 por grupo: n / (1 − 0,10) = 6145 / 0,90 = 6828. Multiplicar por 1,10 da 6760, que se queda corto: tras perder el 10% quedarían 6084. La diferencia parece pequeña, pero crece cuando las [pérdidas](../../prospecto/diccionario.qmd#perdidas){.dic} esperadas son mayores.
 </details>
 :::
 
 ::: {.pregunta}
-**c) Si quisiera una potencia del 90 % en lugar del 80 %, necesitaría más participantes.**
+**c) Si quisiera una potencia del 90% en lugar del 80%, necesitaría más participantes.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** Con una potencia del 90 % necesitaría unas 8226 personas por grupo, un 34 % más. Más potencia significa menos probabilidad de un [error tipo II](../../prospecto/diccionario.qmd#error-tipo-i-y-ii){.dic} (caso n.º 7), y eso se paga con más participantes. Lo mismo ocurre si se exige un α más estricto, como 0,01.
+**Verdadera.** Con una potencia del 90% necesitaría unas 8226 personas por grupo, un 34% más. Más potencia significa menos probabilidad de un [error tipo II](../../prospecto/diccionario.qmd#error-tipo-i-y-ii){.dic} (caso n.º 7), y eso se paga con más participantes. Lo mismo ocurre si se exige un α más estricto, como 0,01.
 </details>
 :::
 
@@ -66,7 +66,7 @@ d) En un ensayo con seguimiento en el tiempo, como este, la potencia depende sob
 **d) En un ensayo con seguimiento en el tiempo, como este, la potencia depende sobre todo del número de eventos observados, no solo del número de pacientes.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** En un análisis de supervivencia, la información la aportan los eventos. Según la fórmula de Schoenfeld, para detectar un HR de 0,86 con 80 % de potencia y α de 0,05 se necesitan unos 1381 eventos en total. Por eso, muchos ensayos fijan el número de eventos que deben ocurrir y siguen a los pacientes hasta alcanzarlo. Con menos eventos de los previstos, por ejemplo porque los pacientes tenían menos riesgo, el ensayo pierde potencia aunque haya reclutado a todos.
+**Verdadera.** En un análisis de supervivencia, la información la aportan los eventos. Según la fórmula de Schoenfeld, para detectar un HR de 0,86 con 80% de potencia y α de 0,05 se necesitan unos 1381 eventos en total. Por eso, muchos ensayos fijan el número de eventos que deben ocurrir y siguen a los pacientes hasta alcanzarlo. Con menos eventos de los previstos, por ejemplo porque los pacientes tenían menos riesgo, el ensayo pierde potencia aunque haya reclutado a todos.
 </details>
 :::
 :::
@@ -80,7 +80,7 @@ El tamaño de muestra depende de la diferencia que quieres detectar, de la poten
 ## Diagnóstico diferencial
 
 - **Tamaño de muestra en una cohorte.** Usa la misma lógica, pero con el riesgo en los no expuestos, el RR mínimo de interés y la razón entre expuestos y no expuestos, que en una cohorte no se fija al azar.
-- **Cálculo de potencia después del estudio.** Calcular la potencia «observada» con el efecto encontrado no aporta información: depende directamente del valor p. Para interpretar un resultado no significativo se usa el IC.
+- **Cálculo de potencia después del estudio.** Calcular la potencia "observada" con el efecto encontrado no aporta información: depende directamente del valor p. Para interpretar un resultado no significativo se usa el IC.
 
 ## En R
 
@@ -92,7 +92,7 @@ n90 <- power.prop.test(p1 = 0.121, p2 = 0.105, power = 0.90)$n
 n_dif_mayor <- power.prop.test(p1 = 0.121, p2 = 0.080, power = 0.80)$n
 ceiling(c(potencia_80 = n80, potencia_90 = n90, diferencia_mayor = n_dif_mayor))
 
-# Ajuste por 10 % de pérdidas: correcto e incorrecto
+# Ajuste por 10% de pérdidas: correcto e incorrecto
 n <- ceiling(n80)
 c(correcto = ceiling(n / 0.90), incorrecto = ceiling(n * 1.10))
 
@@ -101,14 +101,14 @@ ceiling(4 * (qnorm(0.975) + qnorm(0.80))^2 / log(0.86)^2)
 ```
 
 ::: {.lee-salida}
-1. `6145` Son las personas necesarias por grupo con una potencia del 80 %.
-2. `8226` Con una potencia del 90 %: 2081 personas más por grupo.
-3. `844` Si se esperara una diferencia mayor (12,1 % frente a 8,0 %), bastarían 844 por grupo: el tamaño depende sobre todo de la diferencia que se quiere detectar.
-4. `6828` Es el ajuste correcto por 10 % de pérdidas: n ÷ (1 − 0,10).
+1. `6145` Son las personas necesarias por grupo con una potencia del 80%.
+2. `8226` Con una potencia del 90%: 2081 personas más por grupo.
+3. `844` Si se esperara una diferencia mayor (12,1% frente a 8,0%), bastarían 844 por grupo: el tamaño depende sobre todo de la diferencia que se quiere detectar.
+4. `6828` Es el ajuste correcto por 10% de pérdidas: n ÷ (1 − 0,10).
 5. `6760` Es el ajuste incorrecto, n × 1,10: se queda corto por 68 personas por grupo.
-6. `1381` Son los eventos necesarios para detectar un HR de 0,86 con 80 % de potencia (fórmula de Schoenfeld). En un análisis de supervivencia, la potencia depende del número de eventos, no del de personas.
+6. `1381` Son los eventos necesarios para detectar un HR de 0,86 con 80% de potencia (fórmula de Schoenfeld). En un análisis de supervivencia, la potencia depende del número de eventos, no del de personas.
 
-**En una frase:** se necesitan 6145 personas por grupo y 6828 tras prever un 10 % de pérdidas, que se obtiene dividiendo entre 0,90, no multiplicando por 1,10.
+**En una frase:** se necesitan 6145 personas por grupo y 6828 tras prever un 10% de pérdidas, que se obtiene dividiendo entre 0,90, no multiplicando por 1,10.
 :::
 
 ## Para profundizar

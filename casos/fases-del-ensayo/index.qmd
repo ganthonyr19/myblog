@@ -17,7 +17,7 @@ El TGN1412 era un anticuerpo monoclonal diseñado para estimular un tipo de linf
 
 En su primer ensayo en humanos participaron **8 varones sanos**: 6 recibieron el anticuerpo y 2 recibieron placebo, con asignación aleatoria y doble ciego. La dosis fue de 0,1 mg/kg, y las infusiones se administraron **una tras otra, con 10 minutos de diferencia** entre cada voluntario.
 
-En los 90 minutos siguientes, los seis que recibieron el anticuerpo presentaron una respuesta inflamatoria sistémica: una «tormenta de citocinas». Entre las 12 y las 16 horas, los seis estaban en estado crítico en cuidados intensivos, con falla de varios órganos. Todos sobrevivieron, tras estancias en la UCI de entre 4 y 21 días.
+En los 90 minutos siguientes, los seis que recibieron el anticuerpo presentaron una respuesta inflamatoria sistémica: una "tormenta de citocinas". Entre las 12 y las 16 horas, los seis estaban en estado crítico en cuidados intensivos, con falla de varios órganos. Todos sobrevivieron, tras estancias en la UCI de entre 4 y 21 días.
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
@@ -60,7 +60,7 @@ d) Una vez que un fármaco supera la fase 3 y se aprueba, su perfil de seguridad
 **d) Una vez que un fármaco supera la fase 3 y se aprueba, su perfil de seguridad ya se conoce por completo.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** Un efecto adverso que aparece en 1 de cada 10 000 pacientes difícilmente se verá en ensayos de unos pocos miles. Si en un ensayo no aparece ningún caso de un efecto adverso, la «regla del tres» dice que el límite superior del IC 95 % de su frecuencia es aproximadamente 3 / n. Por eso existe la **fase 4**, o farmacovigilancia: la vigilancia del fármaco ya comercializado en poblaciones mucho más grandes y diversas.
+**Falsa.** Un efecto adverso que aparece en 1 de cada 10 000 pacientes difícilmente se verá en ensayos de unos pocos miles. Si en un ensayo no aparece ningún caso de un efecto adverso, la "regla del tres" dice que el límite superior del IC 95% de su frecuencia es aproximadamente 3 / n. Por eso existe la **fase 4**, o farmacovigilancia: la vigilancia del fármaco ya comercializado en poblaciones mucho más grandes y diversas.
 </details>
 :::
 :::
@@ -84,15 +84,15 @@ Cada fase responde una pregunta distinta: la 1, si es seguro; la 2, si parece fu
 n <- c(300, 3000, 30000)
 round(1 - (1 - 1/10000)^n, 3)
 
-# Regla del tres: si no hubo casos en n pacientes, el límite superior del IC 95 % es ~3/n
+# Regla del tres: si no hubo casos en n pacientes, el límite superior del IC 95% es ~3/n
 n_ensayo <- 3000
 c(regla_del_tres = 3 / n_ensayo,
   exacto = binom.test(0, n_ensayo)$conf.int[2])
 ```
 
 ::: {.lee-salida}
-1. `0.030 0.259 0.950` Es la probabilidad de ver al menos un caso de un efecto adverso que ocurre en 1 de cada 10 000 pacientes, con 300, 3000 y 30 000 pacientes: 3 %, 26 % y 95 %.
-2. `0.001000000` Es la regla del tres: si no hubo casos en 3000 pacientes, el límite superior del IC 95 % es aproximadamente 3 ÷ 3000 = 0,001, es decir, 1 en 1000.
+1. `0.030 0.259 0.950` Es la probabilidad de ver al menos un caso de un efecto adverso que ocurre en 1 de cada 10 000 pacientes, con 300, 3000 y 30 000 pacientes: 3%, 26% y 95%.
+2. `0.001000000` Es la regla del tres: si no hubo casos en 3000 pacientes, el límite superior del IC 95% es aproximadamente 3 ÷ 3000 = 0,001, es decir, 1 en 1000.
 3. `0.001228871` Es el límite superior exacto que da `binom.test()`: 0,0012. Es algo mayor porque viene de un IC bilateral; la regla del tres es una buena aproximación.
 
 **En una frase:** un ensayo de 3000 pacientes sin casos solo descarta frecuencias mayores que 1 en 1000; un efecto de 1 en 10 000 pasaría inadvertido en 3 de cada 4 ensayos de ese tamaño.

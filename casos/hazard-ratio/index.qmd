@@ -20,22 +20,22 @@ El desenlace principal combinaba muerte cardiovascular, infarto no fatal y accid
 ```{=html}
 <div style="overflow-x:auto">
 <table class="mapa" style="max-width:620px">
-<thead><tr><th>Desenlace</th><th>Empagliflozina</th><th>Placebo</th><th>HR (IC 95 %)</th></tr></thead>
+<thead><tr><th>Desenlace</th><th>Empagliflozina</th><th>Placebo</th><th>HR (IC 95%)</th></tr></thead>
 <tbody>
-<tr><th>Desenlace principal</th><td>10,5 %</td><td>12,1 %</td><td>0,86 (0,74 a 0,99)</td></tr>
-<tr><th>Muerte cardiovascular</th><td>3,7 %</td><td>5,9 %</td><td>0,62 (0,49 a 0,77)</td></tr>
-<tr><th>Hospitalización por insuficiencia cardiaca</th><td>2,7 %</td><td>4,1 %</td><td>0,65 (0,50 a 0,85)</td></tr>
+<tr><th>Desenlace principal</th><td>10,5%</td><td>12,1%</td><td>0,86 (0,74 a 0,99)</td></tr>
+<tr><th>Muerte cardiovascular</th><td>3,7%</td><td>5,9%</td><td>0,62 (0,49 a 0,77)</td></tr>
+<tr><th>Hospitalización por insuficiencia cardiaca</th><td>2,7%</td><td>4,1%</td><td>0,65 (0,50 a 0,85)</td></tr>
 </tbody></table>
 </div>
 ```
 
 ## ¿Cuáles de estas afirmaciones son verdaderas?
 
-a) Un HR de 0,86 en el desenlace principal significa que el 14 % de los pacientes tratados evitó un evento.
+a) Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes tratados evitó un evento.
 
-b) El IC 95 % del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.
+b) El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.
 
-c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38 % menor con empagliflozina que con placebo.
+c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.
 
 d) La regresión de Cox aprovecha el tiempo hasta el evento y la información de los pacientes censurados.
 
@@ -43,23 +43,23 @@ d) La regresión de Cox aprovecha el tiempo hasta el evento y la información de
 
 ::: {.autoeval}
 ::: {.pregunta}
-**a) Un HR de 0,86 en el desenlace principal significa que el 14 % de los pacientes tratados evitó un evento.**
+**a) Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes tratados evitó un evento.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** El HR es una medida relativa. En términos absolutos, presentaron el desenlace principal el 12,1 % con placebo y el 10,5 % con empagliflozina: una diferencia de 1,6 puntos porcentuales durante el seguimiento. Es la misma trampa de la reducción relativa del riesgo: suena mucho más grande de lo que es para cada paciente.
+**Falsa.** El HR es una medida relativa. En términos absolutos, presentaron el desenlace principal el 12,1% con placebo y el 10,5% con empagliflozina: una diferencia de 1,6 puntos porcentuales durante el seguimiento. Es la misma trampa de la reducción relativa del riesgo: suena mucho más grande de lo que es para cada paciente.
 </details>
 :::
 
 ::: {.pregunta}
-**b) El IC 95 % del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.**
+**b) El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.**
 
 <details><summary>Ver respuesta</summary>
-**Falsa.** El [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic} va desde una reducción del 26 % (HR 0,74) hasta una del 1 % (HR 0,99). Es compatible tanto con un beneficio importante como con uno casi nulo. El resultado es estadísticamente significativo (p = 0,04), pero su límite superior está pegado al 1. En cambio, el IC de la muerte cardiovascular (0,49 a 0,77) se aleja bastante del 1.
+**Falsa.** El [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic} va desde una reducción del 26% (HR 0,74) hasta una del 1% (HR 0,99). Es compatible tanto con un beneficio importante como con uno casi nulo. El resultado es estadísticamente significativo (p = 0,04), pero su límite superior está pegado al 1. En cambio, el IC de la muerte cardiovascular (0,49 a 0,77) se aleja bastante del 1.
 </details>
 :::
 
 ::: {.pregunta}
-**c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38 % menor con empagliflozina que con placebo.**
+**c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.**
 
 <details><summary>Ver respuesta</summary>
 **Verdadera.** El *hazard* es la tasa instantánea del evento en quienes siguen en riesgo, y el [*hazard ratio*](../../prospecto/diccionario.qmd#hazard-ratio){.dic} compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales). Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
@@ -90,7 +90,7 @@ El hazard ratio compara tasas instantáneas y es relativo: acompáñalo de los r
 
 ```{r}
 #| echo: true
-# Recuperar el error estándar y el valor p a partir del HR y su IC 95 %
+# Recuperar el error estándar y el valor p a partir del HR y su IC 95%
 hr_desde_ic <- function(hr, li, ls) {
   se <- (log(ls) - log(li)) / (2 * 1.96)
   z  <- log(hr) / se
@@ -105,13 +105,13 @@ rbind(principal = hr_desde_ic(0.86, 0.74, 0.99),
 ```
 
 ::: {.lee-salida}
-1. `EE_logHR` Es el error estándar del log(HR), recuperado del ancho del IC 95 %: (log ls − log li) ÷ (2 × 1,96).
+1. `EE_logHR` Es el error estándar del log(HR), recuperado del ancho del IC 95%: (log ls − log li) ÷ (2 × 1,96).
 2. `-2.031` Es el estadístico z: log(HR) ÷ EE. Sirve para obtener el valor p.
 3. `0.042` Es el valor p del desenlace principal: p ≈ 0,04. Es significativo, pero cerca del límite, como muestra un IC que llega a 0,99.
 4. `0.000` Es el valor p de la muerte cardiovascular. No es cero: es menor que 0,0005 y se ve así por el redondeo a tres decimales. Se reporta como p < 0,001.
-5. `1.6` Es la diferencia absoluta en el desenlace principal: 12,1 % − 10,5 % = 1,6 puntos porcentuales en una mediana de 3,1 años.
+5. `1.6` Es la diferencia absoluta en el desenlace principal: 12,1% − 10,5% = 1,6 puntos porcentuales en una mediana de 3,1 años.
 
-**En una frase:** la empagliflozina redujo el desenlace principal en 14 % (HR 0,86; IC 95 %: 0,74 a 0,99; p ≈ 0,04), es decir, 1,6 puntos porcentuales en 3,1 años.
+**En una frase:** la empagliflozina redujo el desenlace principal en 14% (HR 0,86; IC 95%: 0,74 a 0,99; p ≈ 0,04), es decir, 1,6 puntos porcentuales en 3,1 años.
 :::
 
 Con datos individuales, el modelo se ajusta con `survival::coxph(Surv(tiempo, evento) ~ grupo)` y el supuesto de riesgos proporcionales se revisa con `cox.zph()`.
