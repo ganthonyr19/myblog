@@ -4,7 +4,9 @@ Estilo para todo lo nuevo (decisiones de Anthony): decimales con coma; el símbo
 
 Decisión de Anthony (24/11/2026): equilibrar las series según su complejidad para tener variedad.
 
-Decisión de Anthony (01/12/2026): DAGs en dos partes (versión corta dentro del Prospecto R n.º 3 y entrada propia en febrero); medidas de impacto como Prospecto R con datos de la ENDES.
+Decisión de Anthony (01/12/2026): DAGs en tres piezas (versión aplicada en el Prospecto R n.º 3, caso clínico del sesgo de colisionador el 08/02 y entrada completa en el Blog el 10/02); medidas de impacto como Prospecto R n.º 5; la tercera variable (confusor, mediador, modificador de efecto, colisionador) como Prospecto R n.º 6. Los miércoles 24/02, 03/03 y 10/03 se llenan desde el banco de temas.
+
+Pendiente de escribir (no lo hace ninguna tarea programada): caso n.º 29 "sesgo de colisionador" para el lunes 08/02/2027, con la paradoja del peso al nacer (Hernández-Díaz S, Schisterman EF, Hernán MA. The birth weight "paradox" uncovered? Am J Epidemiol. 2006;164(11):1115-20; verificar el artículo y sus cifras antes de escribir). Al escribirlo, el caso de `sesgos-transversales-y-cohortes` pasa a ser el n.º 30 (y su copia en ig_asesorias/web/casos de p29 a p30).
 
 ## Ritmo semanal
 
@@ -14,7 +16,7 @@ Decisión de Anthony (01/12/2026): DAGs en dos partes (versión corta dentro del
 | Miércoles | Una entrada de otra serie, según la rotación de abajo | Tarea "Web: entrada del miércoles" la redacta el jueves anterior y abre una PR para que Anthony la revise; el miércoles la publica la tarea de publicación |
 | Martes | Publicación en LinkedIn (borrador el lunes) | Tarea "LinkedIn: publicación semanal" |
 
-- Casos: 2 por semana, del 27/11/2026 al 08/02/2027 (sin publicar el 25/12 ni el 01/01).
+- Casos: 2 por semana, del 27/11/2026 al 12/02/2027 (sin publicar el 25/12 ni el 01/01). El lunes 08/02/2027 queda para el caso nuevo sobre el sesgo de colisionador ("paradoja del peso al nacer"); `sesgos-transversales-y-cohortes` pasó del 08/02 al viernes 12/02 (decisión de Anthony, 01/12/2026).
 - Rotación de los miércoles, por complejidad: Vademécum (media) y Diseños de estudio (media) se alternan; Prospecto R (alta: datos reales de la ENDES, dos niveles) una vez al mes.
 - Prospecto R no se puede preparar en la nube sin datos: los datos de la ENDES no se suben al repositorio y el contenedor no llega al sitio del INEI. Ocho días antes, la tarea del miércoles le propone el tema a Anthony y le pide los datos; se trabaja con él en el chat de la web. Si a la fecha no hay PR de Prospecto R lista, ese miércoles se publica la entrada de Blog de respaldo indicada.
 
@@ -34,7 +36,8 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 | 2027-01-20 | Prospecto R, n.º 4 | Poisson robusta paso a paso (ENDES). Respaldo: Blog "Cómo redactar la sección de resultados" | pendiente |
 | 2027-01-27 | Vademécum, ficha n.º 8 | Regresión de Poisson con varianza robusta | pendiente |
 | 2027-02-03 | Diseños, n.º 7 | Reporte y serie de casos | pendiente |
-| 2027-02-10 | Blog | DAGs: cómo decidir qué variables ajustar (entrada propia que desarrolla el paso 1 del Prospecto R n.º 3: confusores, mediadores, colisionadores, conjunto mínimo de ajuste, `dagitty`/`ggdag`) | pendiente |
+| 2027-02-10 | Blog | DAGs: cómo decidir qué variables ajustar. Entrada completa que desarrolla el paso 1 del Prospecto R n.º 3: cómo construir el DAG (literatura y orden temporal, variables no medidas), caminos abiertos y cerrados y criterio de la puerta trasera sin fórmulas, confusión, sobreajuste, sesgo de colisionador (incluido ajustar por un descendiente y el sesgo M), poner a prueba el DAG con los datos (`impliedConditionalIndependencies()`), cómo reportarlo en la tesis (figura suplementaria, frase para métodos, dagitty.net) y sus límites. Enlaza al caso del colisionador (08/02) y al Prospecto R n.º 3 | pendiente |
 | 2027-02-17 | Prospecto R, n.º 5 | Medidas de asociación e impacto con una misma tabla 2×2 de la ENDES: RR/RP, OR, RA, RA% (= FER, fracción atribuible en expuestos), RAP y FAP, con `epiR` y su interpretación. Datos y pregunta: proponer a Anthony antes del 09/02. Respaldo: Blog "Cómo redactar la sección de resultados" si no se usó | pendiente |
+| 2027-03-17 | Prospecto R, n.º 6 | La tercera variable: confusor, mediador, modificador de efecto y colisionador, con la ENDES. Análisis estratificado, Mantel-Haenszel, prueba de homogeneidad y término de interacción; cómo se distingue cada papel en los números (confusor: el crudo cambia al ajustar y los estratos se parecen; modificador: los estratos difieren y se reportan por separado; mediador y colisionador: por su lugar en el DAG). Datos y pregunta: proponer a Anthony antes del 09/03. Enlaza al Blog de DAGs y al Prospecto R n.º 3 | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas (Vademécum: regresión logística, Cox; Blog: lectura crítica, STROBE/CONSORT; Consultorio: calculadora 2 × 2) y no publica nada hasta que él las apruebe.
