@@ -77,7 +77,7 @@ Las respuestas explican el razonamiento con las cifras del caso, y cada entrada 
     <span class="d">Tamaño de muestra en ensayos y cohortes.</span></div>
   <div class="serie-item pronto" data-slug="forest-plot"><span class="n">Caso n.º 28 · 5 feb.</span><strong>¿Cómo se lee un forest plot?</strong>
     <span class="d">Forest plot y heterogeneidad en el metaanálisis de la BCG.</span></div>
-  <div class="serie-item pronto" data-slug="sesgos-transversales-y-cohortes"><span class="n">Caso n.º 29 · 8 feb.</span><strong>¿Beber poco alarga la vida?</strong>
+  <div class="serie-item pronto" data-slug="sesgos-transversales-y-cohortes"><span class="n">Caso n.º 29 · 12 feb.</span><strong>¿Beber poco alarga la vida?</strong>
     <span class="d">Sesgos en estudios de cohortes y transversales.</span></div>
 </div>
 ```
