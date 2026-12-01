@@ -26,7 +26,7 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 | 2026-12-09 | Diseños, n.º 4 | El ensayo clínico | PR #35 |
 | 2026-12-16 | Vademécum, ficha n.º 6 | Prueba t pareada y Wilcoxon (mismas personas, dos mediciones) | PR #36 |
 | 2026-12-23 | Prospecto R, n.º 3 | Regresión logística y su interpretación (ENDES). Respaldo: Blog «Los errores que más observa el jurado en la sección de análisis» | pendiente |
-| 2026-12-30 | Diseños, n.º 5 | Estudios de pruebas diagnósticas | pendiente |
+| 2026-12-30 | Diseños, n.º 5 | Estudios de pruebas diagnósticas | PR #37 |
 | 2027-01-06 | Vademécum, ficha n.º 7 | McNemar | pendiente |
 | 2027-01-13 | Diseños, n.º 6 | El estudio ecológico | pendiente |
 | 2027-01-20 | Prospecto R, n.º 4 | Poisson robusta paso a paso (ENDES). Respaldo: Blog «Cómo redactar la sección de resultados» | pendiente |
