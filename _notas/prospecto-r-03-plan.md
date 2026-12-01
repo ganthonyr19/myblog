@@ -10,7 +10,7 @@ Aprobado por Anthony el 01/12/2026 ("escoge la mejor opción, para mantener la c
 
 - Desenlace: `QS109` "Le diagnosticaron diabetes o azúcar alta" (1 = sí, 2 = no; 8 = no sabe, 26 personas, se excluye). Prevalencia ponderada 5,1%: desenlace raro, por eso la logística es apropiada (contrapunto del n.º 1).
 - Exposición: obesidad abdominal con `QS907` (válida si `QS908 = 1` y 55 a 170 cm), ATP III (> 102 cm hombres, > 88 cm mujeres), gestantes excluidas (`V213` de RE223132). Misma definición que el n.º 1. No se usa IMC: en CSALUD01 el peso y la talla de casi todas las mujeres de 15 a 49 años están en otro módulo (`QS902 = 4`).
-- Confusores (DAG): edad `QS23` (15-29, 30-44, 45-59, 60+), sexo `QSSEXO`, área `HV025` (RECH0), quintil de riqueza `HV270` (RECH23), nivel educativo `QS25N` agrupado en "primaria o menos" (0-1), "secundaria" (2), "superior" (3-5). Las 1.103 personas con `QS25N` vacío tienen `QS24 = 2` (nunca asistieron a la escuela): van a "primaria o menos".
+- Confusores (DAG): edad `QS23` (15-29, 30-44, 45-59, 60+), sexo `QSSEXO`, área `HV025` (RECH0), quintil de riqueza `HV270` (RECH23), nivel educativo `HV106` de RECH1 (como en el n.º 2) agrupado en "primaria o menos" (0-1), "secundaria" (2), "superior" (3). Se cambió de `QS25N` a `HV106` al escribir, por coherencia con el n.º 2.
 - No se ajusta: hipertensión `QS102` (mediador o consecuencia de la obesidad). Ejemplo de qué no ajustar.
 - Diseño: `HV001` conglomerado, `HV022` estrato, `PESO15_AMAS / 1e6` peso. `subset()` sobre el diseño, nunca filtrar antes.
 
