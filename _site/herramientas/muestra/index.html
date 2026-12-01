@@ -396,7 +396,7 @@ window.Quarto = {
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -489,7 +489,7 @@ la página en app.js. verificacion.R compara el motor con R.
       <span class="d-s">«¿Qué porcentaje de gestantes tiene anemia?»</span></label>
     <label class="diseno"><input type="radio" name="mod" value="dprop">
       <span class="d-t">Comparar dos grupos: un desenlace sí/no</span>
-      <span class="d-s">Casos y controles, cohortes o transversal analítico</span></label>
+      <span class="d-s">Casos y controles, cohortes, transversal analítico o ensayo clínico</span></label>
     <label class="diseno"><input type="radio" name="mod" value="med">
       <span class="d-t">Comparar dos promedios</span>
       <span class="d-s">«¿La hemoglobina media difiere entre dos grupos?»</span></label>
@@ -543,6 +543,7 @@ la página en app.js. verificacion.R compara el motor con R.
         <option value="cc">Casos y controles (odds ratio)</option>
         <option value="co">Cohorte (riesgo relativo)</option>
         <option value="tr">Transversal analítico (razón de prevalencias)</option>
+        <option value="ec">Ensayo clínico (riesgo relativo)</option>
       </select>
     </div>
     <div class="campo">
@@ -715,7 +716,7 @@ la página en app.js. verificacion.R compara el motor con R.
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Comparar dos proporciones (casos y controles, cohortes, transversal)
+<span class="screen-reader-only">Nota</span>Comparar dos proporciones (casos y controles, cohortes, transversal, ensayo clínico)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -723,7 +724,7 @@ la página en app.js. verificacion.R compara el motor con R.
 <div class="callout-body-container callout-body">
 <p>Fórmula de Fleiss, con <em>r</em> participantes del grupo de comparación por cada uno del grupo índice y <span class="math inline">\bar p = (p_1 + r p_0)/(r+1)</span>:</p>
 <p><span class="math display">n_1 = \frac{\left[z_{1-\alpha/2}\sqrt{(r+1)\,\bar p \bar q} + z_{1-\beta}\sqrt{r\,p_1 q_1 + p_0 q_0}\right]^2}{r\,(p_1 - p_0)^2}</span></p>
-<p>Con corrección de continuidad: <span class="math inline">n_1' = \dfrac{n_1}{4}\left[1 + \sqrt{1 + \dfrac{2(r+1)}{n_1 r \lvert p_1 - p_0\rvert}}\right]^2</span>. En casos y controles, la proporción de expuestos entre los casos se obtiene del OR: <span class="math inline">p_1 = \dfrac{OR\,p_0}{1 + p_0(OR-1)}</span>; en cohortes y transversales, <span class="math inline">p_1 = RR \times p_0</span>. Fuente: Fleiss, Levin y Paik (2003).</p>
+<p>Con corrección de continuidad: <span class="math inline">n_1' = \dfrac{n_1}{4}\left[1 + \sqrt{1 + \dfrac{2(r+1)}{n_1 r \lvert p_1 - p_0\rvert}}\right]^2</span>. En casos y controles, la proporción de expuestos entre los casos se obtiene del OR: <span class="math inline">p_1 = \dfrac{OR\,p_0}{1 + p_0(OR-1)}</span>; en cohortes, transversales y ensayos clínicos, <span class="math inline">p_1 = RR \times p_0</span>. En un ensayo clínico, <span class="math inline">p_0</span> es el riesgo del desenlace en el grupo control y <span class="math inline">r</span>, la asignación (participantes del grupo control por cada uno del grupo de intervención). La fórmula es para un ensayo de superioridad con asignación individual. Fuente: Fleiss, Levin y Paik (2003).</p>
 </div>
 </div>
 </div>
@@ -901,6 +902,59 @@ la página en app.js. verificacion.R compara el motor con R.
     }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+</script>
+<script>
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
 })();
 </script>
 <script>
@@ -1395,17 +1449,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>
