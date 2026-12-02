@@ -162,13 +162,13 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Anthony Romero" href="blog.xml" data-external="1"><meta property="og:title" content="Blog – Anthony Romero">
 <meta property="og:description" content="Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.">
-<meta property="og:image" content="https://anthonyromero.netlify.app/casos/cegamiento/portada.png">
+<meta property="og:image" content="https://anthonyromero.netlify.app/vademecum/anova-y-kruskal-wallis/portada.png">
 <meta property="og:site_name" content="Anthony Romero">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Blog – Anthony Romero">
 <meta name="twitter:description" content="Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.">
-<meta name="twitter:image" content="https://anthonyromero.netlify.app/casos/cegamiento/portada.png">
+<meta name="twitter:image" content="https://anthonyromero.netlify.app/vademecum/anova-y-kruskal-wallis/portada.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -475,7 +475,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categorías</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Todas <span class="quarto-category-count">(19)</span></div><div class="category" data-category="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28=">Caso clínico estadístico <span class="quarto-category-count">(11)</span></div><div class="category" data-category="Q29uc3VsdG9yaW8lMjBlc3RhZCVDMyVBRHN0aWNv">Consultorio estadístico <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlv">Diseños de estudio <span class="quarto-category-count">(7)</span></div><div class="category" data-category="RXBpZGVtaW9sb2clQzMlQURh">Epidemiología <span class="quarto-category-count">(9)</span></div><div class="category" data-category="ZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZh">estadística descriptiva <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVz">estudios transversales <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNu">medidas de asociación <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2Fz">Pruebas estadísticas <span class="quarto-category-count">(8)</span></div><div class="category" data-category="VGVzaXM=">Tesis <span class="quarto-category-count">(18)</span></div><div class="category" data-category="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNv">Vademécum estadístico <span class="quarto-category-count">(4)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categorías</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Todas <span class="quarto-category-count">(20)</span></div><div class="category" data-category="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28=">Caso clínico estadístico <span class="quarto-category-count">(11)</span></div><div class="category" data-category="Q29uc3VsdG9yaW8lMjBlc3RhZCVDMyVBRHN0aWNv">Consultorio estadístico <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlv">Diseños de estudio <span class="quarto-category-count">(7)</span></div><div class="category" data-category="RXBpZGVtaW9sb2clQzMlQURh">Epidemiología <span class="quarto-category-count">(9)</span></div><div class="category" data-category="ZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZh">estadística descriptiva <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVz">estudios transversales <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNu">medidas de asociación <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2Fz">Pruebas estadísticas <span class="quarto-category-count">(9)</span></div><div class="category" data-category="VGVzaXM=">Tesis <span class="quarto-category-count">(19)</span></div><div class="category" data-category="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNv">Vademécum estadístico <span class="quarto-category-count">(5)</span></div></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
@@ -490,7 +490,38 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNUZXNpcw==" data-listing-date-sort="1796014800000" data-listing-file-modified-sort="1796037297820" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="930">
+<div class="g-col-1" data-index="0" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1796187600000" data-listing-file-modified-sort="1796210125394" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2196">
+<a href="./vademecum/anova-y-kruskal-wallis/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./vademecum/anova-y-kruskal-wallis/portada.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+ANOVA y Kruskal-Wallis
+</h5>
+<div class="listing-reading-time card-text text-muted">11 minutos</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNv'); return false;">Vademécum estadístico</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2Fz'); return false;">Pruebas estadísticas</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGVzaXM='); return false;">Tesis</div>
+
+</div>
+<div class="card-text listing-description delink">
+<p>Vademécum estadístico: indicación, contraindicaciones, posología, interacciones y reacciones adversas del ANOVA de un factor (clásico y de Welch) y de la prueba de…</p>
+</div>
+<div class="card-attribution card-text-small end">
+<div class="listing-date">
+2 dic 2026
+</div>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNUZXNpcw==" data-listing-date-sort="1796014800000" data-listing-file-modified-sort="1796210079482" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="930">
 <a href="./casos/cegamiento/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -521,7 +552,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1795755600000" data-listing-file-modified-sort="1796037230472" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="976">
+<div class="g-col-1" data-index="2" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1795755600000" data-listing-file-modified-sort="1796210079483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="956">
 <a href="./casos/curva-roc/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -552,7 +583,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGE=" data-listing-date-sort="1795410000000" data-listing-file-modified-sort="1795605220579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="832">
+<div class="g-col-1" data-index="3" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGE=" data-listing-date-sort="1795410000000" data-listing-file-modified-sort="1796210079487" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="825">
 <a href="./casos/falacia-ecologica/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -583,7 +614,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNUZXNpcw==" data-listing-date-sort="1795150800000" data-listing-file-modified-sort="1795605220592" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1037">
+<div class="g-col-1" data-index="4" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNUZXNpcw==" data-listing-date-sort="1795150800000" data-listing-file-modified-sort="1796210079489" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1018">
 <a href="./casos/itt-vs-protocolo/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -614,7 +645,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1795605220579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="940">
+<div class="g-col-1" data-index="5" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1794978000000" data-listing-file-modified-sort="1796210079486" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="928">
 <a href="./casos/error-tipo-i-y-ii/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -645,7 +676,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNlc3RhZCVDMyVBRHN0aWNhJTIwZGVzY3JpcHRpdmElMkNlc3R1ZGlvcyUyMHRyYW5zdmVyc2FsZXMlMkNUZXNpcw==" data-listing-date-sort="1794805200000" data-listing-file-modified-sort="1795605220576" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="859">
+<div class="g-col-1" data-index="6" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNlc3RhZCVDMyVBRHN0aWNhJTIwZGVzY3JpcHRpdmElMkNlc3R1ZGlvcyUyMHRyYW5zdmVyc2FsZXMlMkNUZXNpcw==" data-listing-date-sort="1794805200000" data-listing-file-modified-sort="1796210079483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="852">
 <a href="./casos/de-vs-ee/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -678,7 +709,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1794546000000" data-listing-file-modified-sort="1795605220596" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1040">
+<div class="g-col-1" data-index="7" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1794546000000" data-listing-file-modified-sort="1796210079492" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1024">
 <a href="./casos/sesgos-por-diseno/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -711,7 +742,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1794373200000" data-listing-file-modified-sort="1795605220684" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1071">
+<div class="g-col-1" data-index="8" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1794373200000" data-listing-file-modified-sort="1796210079568" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1063">
 <a href="./vademecum/correlacion/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -742,7 +773,7 @@ Correlación de Pearson y de Spearman
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="8" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNtZWRpZGFzJTIwZGUlMjBhc29jaWFjaSVDMyVCM24lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1794200400000" data-listing-file-modified-sort="1795605220594" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1152">
+<div class="g-col-1" data-index="9" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNtZWRpZGFzJTIwZGUlMjBhc29jaWFjaSVDMyVCM24lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1794200400000" data-listing-file-modified-sort="1796210079490" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1124">
 <a href="./casos/nnt-y-nnh/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -765,7 +796,7 @@ Correlación de Pearson y de Spearman
 
 </div>
 <div class="card-text listing-description delink">
-<p>Caso clínico estadístico: un ensayo de profilaxis con una reducción relativa del 50 %, un NNT y un NNH. Decide qué afirmaciones son verdaderas y por qué.</p>
+<p>Caso clínico estadístico: un ensayo de profilaxis con una reducción relativa del 50%, un NNT y un NNH. Decide qué afirmaciones son verdaderas y por qué.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -775,7 +806,7 @@ Correlación de Pearson y de Spearman
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="9" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1793941200000" data-listing-file-modified-sort="1795605220685" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1055">
+<div class="g-col-1" data-index="10" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1793941200000" data-listing-file-modified-sort="1796210079569" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1049">
 <a href="./vademecum/u-de-mann-whitney/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -806,7 +837,7 @@ U de Mann-Whitney
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="10" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1793682000000" data-listing-file-modified-sort="1795605220593" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1032">
+<div class="g-col-1" data-index="11" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1793682000000" data-listing-file-modified-sort="1796210079489" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1012">
 <a href="./casos/kaplan-meier/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -839,7 +870,7 @@ U de Mann-Whitney
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="11" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1793250000000" data-listing-file-modified-sort="1795605220684" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1096">
+<div class="g-col-1" data-index="12" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1793250000000" data-listing-file-modified-sort="1796210079568" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1092">
 <a href="./vademecum/t-de-welch/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -870,7 +901,7 @@ Prueba t para dos muestras independientes
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="12" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1793077200000" data-listing-file-modified-sort="1795605220592" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="960">
+<div class="g-col-1" data-index="13" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXMlMkNUZXNpcw==" data-listing-date-sort="1793077200000" data-listing-file-modified-sort="1796210079489" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="948">
 <a href="./casos/ic-vs-valor-p/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -901,7 +932,7 @@ p = 0,07: ¿la intervención no sirve?
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="13" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1792645200000" data-listing-file-modified-sort="1795605220684" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1478">
+<div class="g-col-1" data-index="14" data-categories="VmFkZW0lQzMlQTljdW0lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1792645200000" data-listing-file-modified-sort="1796210079567" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1462">
 <a href="./vademecum/chi-cuadrado/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -932,7 +963,7 @@ Chi cuadrado y prueba exacta de Fisher
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="14" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNtZWRpZGFzJTIwZGUlMjBhc29jaWFjaSVDMyVCM24lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1792472400000" data-listing-file-modified-sort="1795605220595" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1030">
+<div class="g-col-1" data-index="15" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNtZWRpZGFzJTIwZGUlMjBhc29jaWFjaSVDMyVCM24lMkNFcGlkZW1pb2xvZyVDMyVBRGElMkNUZXNpcw==" data-listing-date-sort="1792472400000" data-listing-file-modified-sort="1796210079491" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1004">
 <a href="./casos/rr-vs-or/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -965,7 +996,7 @@ Chi cuadrado y prueba exacta de Fisher
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="15" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1791435600000" data-listing-file-modified-sort="1795605220613" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1394">
+<div class="g-col-1" data-index="16" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1791435600000" data-listing-file-modified-sort="1796210079504" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1385">
 <a href="./disenos/cohortes/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -996,7 +1027,7 @@ El estudio de cohortes
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="16" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1790830800000" data-listing-file-modified-sort="1795605220613" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1370">
+<div class="g-col-1" data-index="17" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1790830800000" data-listing-file-modified-sort="1796210079504" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1366">
 <a href="./disenos/casos-y-controles/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -1027,11 +1058,11 @@ El estudio de casos y controles
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="17" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1790226000000" data-listing-file-modified-sort="1795605220613" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1394">
+<div class="g-col-1" data-index="18" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1790226000000" data-listing-file-modified-sort="1796210079505" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1386">
 <a href="./disenos/transversal/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./disenos/transversal/portada.png" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" data-src="./disenos/transversal/portada.png" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -1058,7 +1089,7 @@ El estudio transversal
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="18" data-categories="Q29uc3VsdG9yaW8lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1789016400000" data-listing-file-modified-sort="1795605220574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1130">
+<div class="g-col-1" data-index="19" data-categories="Q29uc3VsdG9yaW8lMjBlc3RhZCVDMyVBRHN0aWNvJTJDUHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2FzJTJDVGVzaXM=" data-listing-date-sort="1789016400000" data-listing-file-modified-sort="1796210079481" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1124">
 <a href="./blog/que-prueba-estadistica/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -1096,7 +1127,7 @@ El estudio transversal
 </nav>
 </div></main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -1180,7 +1211,7 @@ El estudio transversal
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -1209,7 +1240,7 @@ El estudio transversal
 })();
 </script>
 <script>
-/* «Cómo leer esta salida»: cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
    Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
    Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
 (function () {

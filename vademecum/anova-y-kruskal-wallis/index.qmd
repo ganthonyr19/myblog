@@ -2,7 +2,6 @@
 title: "ANOVA y Kruskal-Wallis"
 description: "Vademécum estadístico: indicación, contraindicaciones, posología, interacciones y reacciones adversas del ANOVA de un factor (clásico y de Welch) y de la prueba de Kruskal-Wallis, con su código en R."
 date: 2026-12-02
-draft: true
 image: portada.png
 categories: [Vademécum estadístico, Pruebas estadísticas, Tesis]
 ---
