@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",
@@ -41,6 +42,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",
@@ -72,6 +74,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
       "/casos/falacia-ecologica/index.html",

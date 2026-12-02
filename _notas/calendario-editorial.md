@@ -26,7 +26,7 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 
 | Miércoles | Serie | Entrada | Estado |
 |---|---|---|---|
-| 2026-12-02 | Vademécum, ficha n.º 5 | ANOVA y Kruskal-Wallis (tres o más grupos) | PR #31 |
+| 2026-12-02 | Vademécum, ficha n.º 5 | ANOVA y Kruskal-Wallis (tres o más grupos) | publicada |
 | 2026-12-09 | Diseños, n.º 4 | El ensayo clínico | PR #35 |
 | 2026-12-16 | Vademécum, ficha n.º 6 | Prueba t pareada y Wilcoxon (mismas personas, dos mediciones) | PR #36 |
 | 2026-12-23 | Prospecto R, n.º 3 | Regresión logística y su interpretación (ENDES). Aprobado: obesidad abdominal y diabetes diagnosticada, ver `_notas/prospecto-r-03-plan.md`. Paso 1: DAG con `dagitty` para decidir qué variables ajustar (versión corta; enlaza al caso "confusión" del 21/12). Respaldo: Blog "Los errores que más observa el jurado en la sección de análisis" | PR #43 |

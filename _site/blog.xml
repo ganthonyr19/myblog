@@ -10,7 +10,477 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>ANOVA y Kruskal-Wallis</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/vademecum/anova-y-kruskal-wallis/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 5</em></span></a></p>
+<div class="en-una-frase">
+<p>Comparan una variable numérica entre <strong>tres o más</strong> grupos de personas distintas: el ANOVA compara medias; Kruskal-Wallis, rangos. Un p pequeño dice que algún grupo difiere, no cuál: para eso hacen falta comparaciones múltiples.</p>
+</div>
+<section id="indicación" class="level2">
+<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
+<p>Comparar tres o más grupos independientes en una variable numérica: la hemoglobina según el piso altitudinal, el índice de masa corporal según el nivel educativo o la estancia hospitalaria según el tipo de cirugía. Usa el ANOVA si la variable es razonablemente simétrica o la muestra es grande, y Kruskal-Wallis si es ordinal o muy asimétrica con grupos pequeños.</p>
+</section>
+<section id="mecanismo-de-acción" class="level2">
+<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
+<p>El ANOVA (análisis de varianza) compara dos fuentes de variabilidad: la que hay <strong>entre</strong> las medias de los grupos y la que hay <strong>dentro</strong> de cada grupo. Su estadístico F es el cociente de ambas. Si la hipótesis nula de que todas las medias poblacionales son iguales fuera cierta, F estaría cerca de 1; cuanto mayor es, más se separan los grupos en relación con su dispersión interna.</p>
+<p>El ANOVA clásico supone que todos los grupos tienen la misma varianza. El ANOVA de Welch (1951) no lo supone, igual que la prueba t de Welch con dos grupos.</p>
+<p>Kruskal-Wallis (1952) reemplaza cada valor por su rango en el conjunto de todos los participantes y compara los rangos promedio de los grupos. Es la extensión de la <a href="../../vademecum/u-de-mann-whitney/index.html">U de Mann-Whitney</a> a más de dos grupos.</p>
+<p>Ninguna de las dos pruebas dice <strong>qué</strong> grupos difieren. Eso lo dicen las comparaciones múltiples, que se hacen después, con valores p ajustados.</p>
+</section>
+<section id="contraindicaciones" class="level2">
+<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
+<ul>
+<li><strong>Solo dos grupos.</strong> Corresponde la <a href="../../vademecum/t-de-welch/index.html">prueba t de Welch</a> o la U de Mann-Whitney.</li>
+<li><strong>Medidas repetidas.</strong> Si son las mismas personas medidas en tres o más momentos, corresponden el ANOVA de medidas repetidas o la prueba de Friedman.</li>
+<li><strong>ANOVA clásico con varianzas distintas y grupos de tamaño desigual.</strong> Es la combinación en la que más falla: usa el ANOVA de Welch.</li>
+<li><strong>Querer comparar medianas con Kruskal-Wallis.</strong> Como la U de Mann-Whitney, compara medianas solo si las distribuciones de los grupos tienen la misma forma.</li>
+</ul>
+</section>
+<section id="posología" class="level2">
+<h2 class="anchored" data-anchor-id="posología">Posología</h2>
+<p>El Consultorio estadístico aún no tiene un módulo para tres o más grupos. En R, <code>power.anova.test()</code> calcula el tamaño por grupo a partir de las medias que esperas en cada grupo y de la varianza dentro de los grupos. Otra opción es calcular el tamaño para la comparación entre dos grupos que más te importa:</p>
+<div class="usa-calc">
+<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
+<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
+</div>
+<p>Para Kruskal-Wallis vale la misma regla prudente que para la U de Mann-Whitney: calcula el tamaño del ANOVA y auméntalo alrededor de un 15%.</p>
+</section>
+<section id="interacciones" class="level2">
+<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
+<ul>
+<li><strong>Varias pruebas t en lugar de un ANOVA.</strong> Con cuatro grupos hay seis comparaciones posibles. Si cada una se hace con un nivel de significación de 0,05, la probabilidad de al menos un falso positivo (<a href="../../prospecto/diccionario.html#error-tipo-i-y-ii" class="dic">error tipo I</a>) es mucho mayor que 5%: cerca de 26% si las comparaciones fueran independientes.</li>
+<li><strong>Comparaciones múltiples.</strong> Tras el ANOVA clásico, Tukey; si las varianzas difieren, Games-Howell (<code>rstatix::games_howell_test()</code>) o pruebas t de Welch entre pares con ajuste de Holm. Tras Kruskal-Wallis, la prueba de Dunn (<code>rstatix::dunn_test()</code>) o pruebas de Mann-Whitney entre pares, también con ajuste.</li>
+<li><strong>Prueba de Levene como filtro.</strong> Igual que con dos grupos, elegir entre el ANOVA clásico y el de Welch según una prueba previa de varianzas añade un paso innecesario. Delacre et al.&nbsp;(2019) recomiendan usar el de Welch por defecto. En R, <code>oneway.test()</code> lo aplica si no se indica otra cosa.</li>
+<li><strong>La normalidad se evalúa en los residuos.</strong> El supuesto es que los residuos del modelo son aproximadamente normales, no la variable en toda la muestra. Con grupos grandes, el ANOVA es robusto a desviaciones moderadas.</li>
+<li><strong>Grupos ordenados.</strong> Si los grupos tienen un orden natural (estadios, quintiles de riqueza), el ANOVA y Kruskal-Wallis no usan ese orden. Si tu pregunta es si la variable aumenta o disminuye a lo largo de las categorías, una prueba de tendencia o una regresión responde mejor.</li>
+<li><strong>Confusión.</strong> Ninguna de las dos ajusta por otras variables. Para eso necesitas una regresión lineal.</li>
+</ul>
+</section>
+<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
+<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
+<ul>
+<li><strong>Detenerse en el ANOVA significativo.</strong> “Hubo diferencias entre los grupos” deja al jurado sin saber cuáles. Reporta las comparaciones múltiples.</li>
+<li><strong>Hacer comparaciones entre pares sin ajustar los valores p.</strong> Es el mismo problema que hacer varias pruebas t.</li>
+<li><strong>Reportar solo el valor p.</strong> Faltan las medias (o medianas) de cada grupo y una medida de la magnitud: las diferencias entre grupos o el <a href="../../prospecto/diccionario.html#tamano-del-efecto" class="dic">tamaño del efecto</a>.</li>
+<li><strong>Mezclar lenguajes.</strong> Si usas Kruskal-Wallis, describe a los grupos con <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y RIC</a>; si usas ANOVA, con media y <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a>.</li>
+</ul>
+</section>
+<section id="presentación-en-r" class="level2">
+<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
+<p>Con la base <code>pbc</code> comparamos la albúmina sérica, una variable bastante simétrica, entre los cuatro estadios histológicos de la enfermedad, con el ANOVA. Luego, la bilirrubina, muy asimétrica, con Kruskal-Wallis.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(survival)</span>
+<span id="cb1-2">d <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> pbc[<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(pbc<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>trt), ]                    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># los 312 pacientes del ensayo</span></span>
+<span id="cb1-3">d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>estadio <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>stage, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Estadio"</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>))</span>
+<span id="cb1-4"></span>
+<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. Albúmina según el estadio: n, media y desviación estándar</span></span>
+<span id="cb1-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aggregate</span>(albumin <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d,</span>
+<span id="cb1-7">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FUN =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(x), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">media =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(x), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">de =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sd</span>(x)), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    estadio albumin.n albumin.media albumin.de
+1 Estadio 1     16.00          3.74       0.30
+2 Estadio 2     67.00          3.63       0.36
+3 Estadio 3    120.00          3.63       0.37
+4 Estadio 4    109.00          3.30       0.43</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>albumin.n</code> Son las columnas: número de pacientes, media y desviación estándar de la albúmina (g/dL) en cada estadio.</li>
+<li><code>16.00</code> El estadio 1 tiene solo 16 pacientes, frente a 120 del estadio 3: los grupos son de tamaño muy desigual.</li>
+<li><code>3.74</code> Es la albúmina media del estadio 1 (3,74 g/dL). En los estadios 2 y 3 es de 3,63 g/dL.</li>
+<li><code>0.30</code> La desviación estándar del estadio 1 es de 0,30 g/dL, y la del estadio 4, de 0,43 g/dL: la varianza del estadio 4 es unas dos veces la del estadio 1. Con grupos desiguales, es motivo para preferir el ANOVA de Welch.</li>
+<li><code>3.30</code> En el estadio 4, la media baja a 3,30 g/dL.</li>
+</ol>
+<p><strong>En una frase:</strong> la albúmina media fue de 3,74 g/dL (DE 0,30) en el estadio 1, 3,63 (0,36) en el 2, 3,63 (0,37) en el 3 y 3,30 (0,43) en el 4.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">oneway.test</span>(albumin <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d)       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ANOVA de Welch</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  albumin and estadio
+F = 17.383, num df = 3.000, denom df = 68.859, p-value = 1.662e-08</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>not assuming equal variances</code> Es el ANOVA de Welch: no supone varianzas iguales. Es lo que hace <code>oneway.test()</code> por defecto; con <code>var.equal = TRUE</code> haría el clásico.</li>
+<li><code>F = 17.383</code> Es el estadístico F: la variabilidad entre los grupos es mucho mayor que la que se esperaría por la variabilidad dentro de ellos.</li>
+<li><code>num df = 3.000, denom df = 68.859</code> Son los grados de libertad. El del numerador es el número de grupos menos 1. El del denominador tiene decimales porque Welch lo ajusta por las varianzas distintas.</li>
+<li><code>p-value = 1.662e-08</code> Se reporta como p &lt; 0,001: al menos un estadio tiene una albúmina media distinta de los demás. Todavía no sabemos cuál.</li>
+</ol>
+<p><strong>En una frase:</strong> la albúmina media difirió según el estadio histológico (p &lt; 0,001; ANOVA de Welch).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Comparaciones entre pares: t de Welch con valores p ajustados por Holm</span></span>
+<span id="cb5-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pairwise.t.test</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>albumin, d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pool.sd =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p.adjust.method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"holm"</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using t tests with non-pooled SD 
+
+data:  d$albumin and d$estadio 
+
+          Estadio 1 Estadio 2 Estadio 3
+Estadio 2 0.62      -         -        
+Estadio 3 0.62      0.91      -        
+Estadio 4 7.9e-05   8.4e-07   8.8e-09  
+
+P value adjustment method: holm </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>t tests with non-pooled SD</code> Son pruebas t entre cada par de estadios, sin suponer varianzas iguales (<code>pool.sd = FALSE</code>): pruebas t de Welch.</li>
+<li><code>0.62</code> Cada celda es el valor p ajustado de un par. Estadio 2 frente a estadio 1: p = 0,62. Entre los estadios 1, 2 y 3 no hay diferencias claras.</li>
+<li><code>7.9e-05</code> Estadio 4 frente a estadio 1: p &lt; 0,001.</li>
+<li><code>8.4e-07</code> Estadio 4 frente a estadio 2: p &lt; 0,001.</li>
+<li><code>8.8e-09</code> Estadio 4 frente a estadio 3: p &lt; 0,001. La diferencia está en el estadio 4.</li>
+<li><code>P value adjustment method: holm</code> Los valores p ya están ajustados por el método de Holm, que corrige el aumento de falsos positivos por hacer seis comparaciones. Se comparan directamente con 0,05.</li>
+</ol>
+<p><strong>En una frase:</strong> la albúmina del estadio 4 fue menor que la de los estadios 1, 2 y 3 (p ajustado &lt; 0,001 en los tres casos), sin diferencias claras entre los estadios 1 a 3.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ANOVA clásico, para obtener el tamaño del efecto (eta cuadrado)</span></span>
+<span id="cb7-2">modelo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aov</span>(albumin <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d)</span>
+<span id="cb7-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(modelo)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+estadio       3   8.57  2.8558   19.01 2.45e-11 ***
+Residuals   308  46.26  0.1502                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1">sc <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(modelo)[[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]][[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sum Sq"</span>]]</span>
+<span id="cb9-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(sc[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(sc), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)                      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># eta cuadrado</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.156</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Sum Sq</code> Son las sumas de cuadrados: la variabilidad total de la albúmina se reparte entre la fila <code>estadio</code> (entre los grupos) y la fila <code>Residuals</code> (dentro de los grupos).</li>
+<li><code>8.57</code> Es la variabilidad entre los estadios.</li>
+<li><code>19.01</code> Es el F del ANOVA clásico. Difiere del de Welch (17,38) porque supone varianzas iguales; aquí ambos llevan a la misma conclusión.</li>
+<li><code>2.45e-11</code> Es su valor p: p &lt; 0,001.</li>
+<li><code>46.26</code> Es la variabilidad dentro de los estadios, mucho mayor que la que hay entre ellos.</li>
+<li><code>0.156</code> Es eta cuadrado: 8,57 ÷ (8,57 + 46,26). El estadio explica alrededor del 16% de la variabilidad de la albúmina; el 84% restante se debe a diferencias entre pacientes del mismo estadio.</li>
+</ol>
+<p><strong>En una frase:</strong> el estadio histológico explicó alrededor del 16% de la variabilidad de la albúmina (eta cuadrado = 0,16).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Bilirrubina según el estadio: mediana y rango intercuartílico</span></span>
+<span id="cb11-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aggregate</span>(bili <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FUN =</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(x, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.75</span>)))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    estadio bili.25% bili.50% bili.75%
+1 Estadio 1    0.575    0.700    1.000
+2 Estadio 2    0.600    0.900    2.050
+3 Estadio 3    0.800    1.300    3.100
+4 Estadio 4    1.300    2.800    6.400</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>bili.50%</code> Son los percentiles 25, 50 (la mediana) y 75 de la bilirrubina (mg/dL) en cada estadio.</li>
+<li><code>0.700</code> Es la mediana del estadio 1: 0,70 mg/dL (RIC: 0,58 a 1,00).</li>
+<li><code>2.800</code> Es la mediana del estadio 4: 2,80 mg/dL (RIC: 1,30 a 6,40), cuatro veces la del estadio 1. El percentil 75 (6,40) está mucho más lejos de la mediana que el 25: la distribución tiene una cola larga a la derecha.</li>
+</ol>
+<p><strong>En una frase:</strong> la mediana de bilirrubina aumentó del estadio 1 (0,70 mg/dL; RIC: 0,58 a 1,00) al estadio 4 (2,80 mg/dL; RIC: 1,30 a 6,40).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kruskal.test</span>(bili <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> d)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  bili by estadio
+Kruskal-Wallis chi-squared = 48.254, df = 3, p-value = 1.88e-10</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Kruskal-Wallis rank sum test</code> Es la prueba de Kruskal-Wallis, basada en la suma de rangos de cada grupo.</li>
+<li><code>Kruskal-Wallis chi-squared = 48.254</code> Es su estadístico (H). Con muestras de tamaño moderado se compara con una distribución chi cuadrado; por eso R lo llama así, aunque no es una prueba de chi cuadrado de una tabla.</li>
+<li><code>df = 3</code> Grados de libertad: número de grupos menos 1.</li>
+<li><code>p-value = 1.88e-10</code> p &lt; 0,001: la bilirrubina tiende a ser mayor en unos estadios que en otros.</li>
+</ol>
+<p><strong>En una frase:</strong> la bilirrubina difirió según el estadio histológico (p &lt; 0,001; prueba de Kruskal-Wallis).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Comparaciones entre pares: U de Mann-Whitney con valores p ajustados por Holm</span></span>
+<span id="cb15-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pairwise.wilcox.test</span>(d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>bili, d<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>estadio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p.adjust.method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"holm"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">exact =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  d$bili and d$estadio 
+
+          Estadio 1 Estadio 2 Estadio 3
+Estadio 2 0.16814   -         -        
+Estadio 3 0.00606   0.02391   -        
+Estadio 4 5.9e-06   1.2e-07   0.00015  
+
+P value adjustment method: holm </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Wilcoxon rank sum test</code> Son pruebas U de Mann-Whitney (R las llama de Wilcoxon) entre cada par de estadios. La prueba de Dunn es una alternativa que usa los rangos de Kruskal-Wallis.</li>
+<li><code>0.16814</code> Estadio 2 frente a estadio 1: p ajustado = 0,17, sin diferencia clara.</li>
+<li><code>0.00606</code> Estadio 3 frente a estadio 1: p ajustado = 0,006.</li>
+<li><code>0.02391</code> Estadio 3 frente a estadio 2: p ajustado = 0,024.</li>
+<li><code>5.9e-06</code> Estadio 4 frente a estadio 1: p ajustado &lt; 0,001. Los otros dos pares con el estadio 4 también tienen p &lt; 0,001.</li>
+<li><code>P value adjustment method: holm</code> Igual que antes, los valores p ya están ajustados.</li>
+</ol>
+<p><strong>En una frase:</strong> la bilirrubina fue mayor en el estadio 4 que en los demás (p ajustado &lt; 0,001) y en el estadio 3 que en los estadios 1 y 2 (p ajustado = 0,006 y 0,024).</p>
+</div>
+</section>
+<section id="cómo-reportarlo" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
+<div class="reporte">
+<blockquote class="blockquote">
+<p>La albúmina sérica media difirió según el estadio histológico (p &lt; 0,001; ANOVA de Welch): fue menor en el estadio 4 (3,30 g/dL; DE 0,43) que en los estadios 1 (3,74; DE 0,30), 2 (3,63; DE 0,36) y 3 (3,63; DE 0,37) (p &lt; 0,001 en las tres comparaciones; pruebas t de Welch con ajuste de Holm). La bilirrubina también difirió según el estadio (p &lt; 0,001; prueba de Kruskal-Wallis), con medianas de 0,70 mg/dL (RIC: 0,58 a 1,00) en el estadio 1 y de 2,80 mg/dL (RIC: 1,30 a 6,40) en el estadio 4.</p>
+</blockquote>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Prueba t de Welch y U de Mann-Whitney.</strong> Para dos grupos.</li>
+<li><strong>ANOVA de medidas repetidas y prueba de Friedman.</strong> Para las mismas personas medidas tres o más veces.</li>
+<li><strong>Regresión lineal.</strong> Para comparar grupos ajustando por confusores; el ANOVA de un factor es una regresión lineal con una sola variable categórica.</li>
+</ul>
+<p>Revisa también la receta corta de estas pruebas en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
+<li>Welch BL. On the comparison of several mean values: an alternative approach. <em>Biometrika</em>. 1951;38:330-6.</li>
+<li>Kruskal WH, Wallis WA. Use of ranks in one-criterion variance analysis. <em>J Am Stat Assoc</em>. 1952;47(260):583-621.</li>
+<li>Delacre M, Leys C, Mora YL, Lakens D. Taking parametric assumptions seriously: arguments for the use of Welch’s F-test instead of the classical F-test in one-way ANOVA. <em>Int Rev Soc Psychol</em>. 2019;32(1). doi:10.5334/irsp.198</li>
+<li>Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. <em>Hepatology</em>. 1989;10(1):1-7.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Tres grupos o más en tu tesis?</strong></p>
+<p>Te ayudo a elegir, ejecutar y reportar la prueba correcta, con sus comparaciones múltiples.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Vademécum estadístico</category>
+  <category>Pruebas estadísticas</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/vademecum/anova-y-kruskal-wallis/</guid>
+  <pubDate>Wed, 02 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/vademecum/anova-y-kruskal-wallis/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Importa quién evalúa al paciente?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -71,7 +541,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#cegamiento" class="dic">cegamiento</a> no es «todo o nada»: puede aplicarse al paciente, a quien da el tratamiento, a quien evalúa el desenlace y a quien analiza los datos. Cuando no se puede cegar a uno, se ciega a los demás. Un evaluador independiente que no participó en la cirugía y no sabe qué técnica se usó es una solución frecuente.
+<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#cegamiento" class="dic">cegamiento</a> no es “todo o nada”: puede aplicarse al paciente, a quien da el tratamiento, a quien evalúa el desenlace y a quien analiza los datos. Cuando no se puede cegar a uno, se ciega a los demás. Un evaluador independiente que no participó en la cirugía y no sabe qué técnica se usó es una solución frecuente.
 </details>
 </div>
 <div class="pregunta">
@@ -94,7 +564,7 @@ Ver respuesta
 <section id="diagnóstico-diferencial" class="level2">
 <h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
 <ul>
-<li><strong>«Doble ciego».</strong> Es un término ambiguo: no dice quiénes fueron cegados. Reporta por separado si lo estaban los pacientes, los tratantes, los evaluadores y los analistas.</li>
+<li><strong>“Doble ciego”.</strong> Es un término ambiguo: no dice quiénes fueron cegados. Reporta por separado si lo estaban los pacientes, los tratantes, los evaluadores y los analistas.</li>
 <li><strong>Efecto placebo.</strong> Es lo que se busca controlar al cegar al paciente; el sesgo del evaluador se controla cegando a quien mide.</li>
 </ul>
 </section>
@@ -216,7 +686,7 @@ font-style: inherit;">~</span> grupo)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>p.value   <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># diferencia «significativa» creada por el sesgo</span></span></code></pre></div></div>
+font-style: inherit;"># diferencia "significativa" creada por el sesgo</span></span></code></pre></div></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8.166647e-05</code></pre>
@@ -225,9 +695,9 @@ font-style: inherit;"># diferencia «significativa» creada por el sesgo</span><
 <div class="lee-salida">
 <ol type="1">
 <li><code>0.5131878</code> Es el valor p con el evaluador cegado: p = 0,51. No hay diferencia, como corresponde a un tratamiento sin efecto. <code>$p.value</code> extrae solo el valor p de toda la salida de <code>t.test()</code>.</li>
-<li><code>8.166647e-05</code> Es el valor p con el evaluador no cegado, en notación científica (<code>e-05</code> es «× 10⁻⁵»): 0,00008, es decir, p &lt; 0,001. Es una diferencia «significativa» creada solo por el sesgo de medición.</li>
+<li><code>8.166647e-05</code> Es el valor p con el evaluador no cegado, en notación científica (<code>e-05</code> es “× 10⁻⁵”): 0,00008, es decir, p &lt; 0,001. Es una diferencia “significativa” creada solo por el sesgo de medición.</li>
 </ol>
-<p><strong>En una frase:</strong> con los mismos pacientes, el evaluador no cegado convierte un tratamiento sin efecto en uno «significativo» (p &lt; 0,001 frente a p = 0,51).</p>
+<p><strong>En una frase:</strong> con los mismos pacientes, el evaluador no cegado convierte un tratamiento sin efecto en uno “significativo” (p &lt; 0,001 frente a p = 0,51).</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -275,8 +745,8 @@ font-style: inherit;"># diferencia «significativa» creada por el sesgo</span><
 <section id="el-caso" class="level2">
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
 <p><em>Estudio real: Prostate Cancer Prevention Trial, análisis publicado en 2005.</em></p>
-<p>En el grupo placebo de un gran ensayo de prevención del cáncer de próstata, los investigadores analizaron a los varones que tenían un PSA y un tacto rectal en el mismo año y a quienes, además, se les hizo al menos una biopsia. Fueron 5587 hombres, todos con un PSA inicial de 3,0 ng/mL o menos al entrar al ensayo. La biopsia, el patrón de referencia, encontró cáncer en 1225 (21,9 %).</p>
-<p>Con esos datos construyeron la <a href="../../prospecto/diccionario.html#curva-roc" class="dic">curva ROC</a> del PSA. El área bajo la curva (AUC) fue de <strong>0,678</strong> (IC 95 %: 0,666 a 0,689) para cualquier cáncer y de <strong>0,782</strong> para los cánceres con Gleason 7 o más.</p>
+<p>En el grupo placebo de un gran ensayo de prevención del cáncer de próstata, los investigadores analizaron a los varones que tenían un PSA y un tacto rectal en el mismo año y a quienes, además, se les hizo al menos una biopsia. Fueron 5587 hombres, todos con un PSA inicial de 3,0 ng/mL o menos al entrar al ensayo. La biopsia, el patrón de referencia, encontró cáncer en 1225 (21,9%).</p>
+<p>Con esos datos construyeron la <a href="../../prospecto/diccionario.html#curva-roc" class="dic">curva ROC</a> del PSA. El área bajo la curva (AUC) fue de <strong>0,678</strong> (IC 95%: 0,666 a 0,689) para cualquier cáncer y de <strong>0,782</strong> para los cánceres con Gleason 7 o más.</p>
 <div style="overflow-x:auto">
 
 <table class="mapa caption-top table">
@@ -290,23 +760,23 @@ font-style: inherit;"># diferencia «significativa» creada por el sesgo</span><
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">1,1</th>
-<td>83,4 %</td>
-<td>38,9 %</td>
+<td>83,4%</td>
+<td>38,9%</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">2,1</th>
-<td>52,6 %</td>
-<td>72,5 %</td>
+<td>52,6%</td>
+<td>72,5%</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">3,1</th>
-<td>32,2 %</td>
-<td>86,7 %</td>
+<td>32,2%</td>
+<td>86,7%</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">4,1</th>
-<td>20,5 %</td>
-<td>93,8 %</td>
+<td>20,5%</td>
+<td>93,8%</td>
 </tr>
 </tbody>
 </table>
@@ -319,7 +789,7 @@ font-style: inherit;"># diferencia «significativa» creada por el sesgo</span><
 <ol type="a">
 <li><p>Con un punto de corte de 4,1 ng/mL, el PSA no habría detectado casi 4 de cada 5 cánceres.</p></li>
 <li><p>Bajar el punto de corte a 1,1 ng/mL aumenta la sensibilidad sin pérdida de especificidad.</p></li>
-<li><p>Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8 % de los hombres.</p></li>
+<li><p>Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8% de los hombres.</p></li>
 <li><p>El PSA discriminó mejor los cánceres con Gleason 7 o más que el conjunto de todos los cánceres.</p></li>
 </ol>
 </section>
@@ -332,7 +802,7 @@ font-style: inherit;"># diferencia «significativa» creada por el sesgo</span><
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> La <a href="../../prospecto/diccionario.html#sensibilidad" class="dic">sensibilidad</a> con ese corte fue de 20,5 %: de cada 100 hombres con cáncer, solo unos 20 tenían un PSA de 4,1 o más. Los otros 80 habrían sido falsos negativos. La alta <a href="../../prospecto/diccionario.html#especificidad" class="dic">especificidad</a> (93,8 %) tiene ese precio.
+<strong>Verdadera.</strong> La <a href="../../prospecto/diccionario.html#sensibilidad" class="dic">sensibilidad</a> con ese corte fue de 20,5%: de cada 100 hombres con cáncer, solo unos 20 tenían un PSA de 4,1 o más. Los otros 80 habrían sido falsos negativos. La alta <a href="../../prospecto/diccionario.html#especificidad" class="dic">especificidad</a> (93,8%) tiene ese precio.
 </details>
 </div>
 <div class="pregunta">
@@ -341,11 +811,11 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Con una variable continua, mover el punto de corte siempre intercambia una por otra. Al bajar a 1,1, la sensibilidad sube a 83,4 %, pero la especificidad cae a 38,9 %: el 61 % de los hombres sin cáncer daría positivo y se expondría a una biopsia innecesaria. La curva ROC muestra justamente ese intercambio en todos los cortes posibles.
+<strong>Falsa.</strong> Con una variable continua, mover el punto de corte siempre intercambia una por otra. Al bajar a 1,1, la sensibilidad sube a 83,4%, pero la especificidad cae a 38,9%: el 61% de los hombres sin cáncer daría positivo y se expondría a una biopsia innecesaria. La curva ROC muestra justamente ese intercambio en todos los cortes posibles.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8 % de los hombres.</strong></p>
+<p><strong>c) Un AUC de 0,678 significa que el PSA clasifica correctamente al 67,8% de los hombres.</strong></p>
 <details>
 <summary>
 Ver respuesta
@@ -359,7 +829,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El AUC fue de 0,782 para los cánceres con Gleason 7 o más, frente a 0,678 para cualquier cáncer. La capacidad de una prueba depende de qué desenlace se define como «enfermo». Por eso, en tu tesis, el patrón de referencia y la definición de caso deben quedar explícitos.
+<strong>Verdadera.</strong> El AUC fue de 0,782 para los cánceres con Gleason 7 o más, frente a 0,678 para cualquier cáncer. La capacidad de una prueba depende de qué desenlace se define como “enfermo”. Por eso, en tu tesis, el patrón de referencia y la definición de caso deben quedar explícitos.
 </details>
 </div>
 </div>
@@ -548,9 +1018,9 @@ font-style: inherit;"># diagonal: prueba sin capacidad discriminativa</span></sp
 <li><code>RV_neg</code> Es la razón de verosimilitud negativa: cuánto la reduce un resultado negativo. Cuanto más cerca de 0, más útil.</li>
 <li><code>0.251</code> Es el mayor índice de Youden, en el punto de corte 2,1. Aun así es bajo, y sus razones de verosimilitud (1,91 y 0,65) apenas cambian la probabilidad de enfermedad.</li>
 </ol>
-<p><strong>En una frase:</strong> el mejor punto de corte según Youden es 2,1 (sensibilidad 52,6 %, especificidad 72,5 %), pero su capacidad para discriminar es modesta.</p>
+<p><strong>En una frase:</strong> el mejor punto de corte según Youden es 2,1 (sensibilidad 52,6%, especificidad 72,5%), pero su capacidad para discriminar es modesta.</p>
 </div>
-<p>Con datos individuales, el paquete <code>pROC</code> dibuja la curva completa y calcula el AUC con su IC 95 %.</p>
+<p>Con datos individuales, el paquete <code>pROC</code> dibuja la curva completa y calcula el AUC con su IC 95%.</p>
 </section>
 <section id="para-profundizar" class="level2">
 <h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
@@ -607,7 +1077,7 @@ font-style: inherit;"># diagonal: prueba sin capacidad discriminativa</span></sp
 <ol type="a">
 <li><p>En este estudio, la unidad de análisis es el país, no la persona.</p></li>
 <li><p>Con r = 0,79, se puede concluir que las personas que comen más chocolate tienen más probabilidad de ganar un Nobel.</p></li>
-<li><p>Una correlación de 0,79 significa que el 79 % de la variación en el número de premios se explica por el consumo de chocolate.</p></li>
+<li><p>Una correlación de 0,79 significa que el 79% de la variación en el número de premios se explica por el consumo de chocolate.</p></li>
 <li><p>Una característica de los países, como su riqueza, podría explicar a la vez el mayor consumo de chocolate y el mayor número de premios.</p></li>
 </ol>
 </section>
@@ -633,12 +1103,12 @@ Ver respuesta
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) Una correlación de 0,79 significa que el 79 % de la variación en el número de premios se explica por el consumo de chocolate.</strong></p>
+<p><strong>c) Una correlación de 0,79 significa que el 79% de la variación en el número de premios se explica por el consumo de chocolate.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> La proporción de variación compartida es el cuadrado del <a href="../../prospecto/diccionario.html#coeficiente-de-correlacion" class="dic">coeficiente de correlación</a>: r² = 0,791² = 0,63, es decir, 63 %. Y aun así, «explicar» se refiere solo a que ambas variables varían juntas, no a que una cause la otra.
+<strong>Falsa.</strong> La proporción de variación compartida es el cuadrado del <a href="../../prospecto/diccionario.html#coeficiente-de-correlacion" class="dic">coeficiente de correlación</a>: r² = 0,791² = 0,63, es decir, 63%. Y aun así, “explicar” se refiere solo a que ambas variables varían juntas, no a que una cause la otra.
 </details>
 </div>
 <div class="pregunta">
@@ -754,7 +1224,7 @@ font-style: inherit;">2</span>))</span></code></pre></div></div>
 <summary>Ver código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># IC 95 % de r con la transformación z de Fisher</span></span>
+font-style: inherit;"># IC 95% de r con la transformación z de Fisher</span></span>
 <span id="cb5-2">z <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
@@ -792,12 +1262,12 @@ font-style: inherit;">tanh</span>(z)</span></code></pre></div></div>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0.625681</code> Es r² = 0,63: el 63 % de la variación entre países de una variable se asocia linealmente con la otra.</li>
-<li><code>5.924684e+00</code> Es el estadístico t, en notación científica: <code>e+00</code> es «× 10⁰», así que vale 5,92.</li>
-<li><code>7.011815e-06</code> Es el valor p: 0,000007 (<code>e-06</code> es «× 10⁻⁶»). Se reporta como p &lt; 0,001.</li>
-<li><code>0.5620524 0.9073582</code> Es el IC 95 % de r: de 0,56 a 0,91. Incluso una correlación tan alta es imprecisa con solo 23 países.</li>
+<li><code>0.625681</code> Es r² = 0,63: el 63% de la variación entre países de una variable se asocia linealmente con la otra.</li>
+<li><code>5.924684e+00</code> Es el estadístico t, en notación científica: <code>e+00</code> es “× 10⁰”, así que vale 5,92.</li>
+<li><code>7.011815e-06</code> Es el valor p: 0,000007 (<code>e-06</code> es “× 10⁻⁶”). Se reporta como p &lt; 0,001.</li>
+<li><code>0.5620524 0.9073582</code> Es el IC 95% de r: de 0,56 a 0,91. Incluso una correlación tan alta es imprecisa con solo 23 países.</li>
 </ol>
-<p><strong>En una frase:</strong> la correlación entre países fue alta (r = 0,79; IC 95 %: 0,56 a 0,91; p &lt; 0,001), pero es imprecisa con 23 puntos y no dice nada sobre las personas.</p>
+<p><strong>En una frase:</strong> la correlación entre países fue alta (r = 0,79; IC 95%: 0,56 a 0,91; p &lt; 0,001), pero es imprecisa con 23 puntos y no dice nada sobre las personas.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -846,8 +1316,8 @@ font-style: inherit;">tanh</span>(z)</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
 <p><em>Estudio real: Coronary Drug Project, análisis publicado en 1980.</em></p>
 <p>El Coronary Drug Project fue un ensayo con asignación aleatoria en varones que habían sobrevivido a un infarto de miocardio. Uno de sus brazos comparó el clofibrato, un hipolipemiante, con un placebo.</p>
-<p>En el análisis por <strong><a href="../../prospecto/diccionario.html#intencion-de-tratar" class="dic">intención de tratar</a></strong>, que incluye a todos según el grupo al que fueron asignados, la mortalidad a 5 años fue de 20,0 % con clofibrato (1103 pacientes) y de 20,9 % con placebo (2789 pacientes), sin diferencia significativa.</p>
-<p>Luego, los investigadores clasificaron a los pacientes según su <strong>adherencia</strong>: buenos adherentes si tomaron al menos el 80 % de las cápsulas indicadas y malos adherentes si tomaron menos.</p>
+<p>En el análisis por <strong><a href="../../prospecto/diccionario.html#intencion-de-tratar" class="dic">intención de tratar</a></strong>, que incluye a todos según el grupo al que fueron asignados, la mortalidad a 5 años fue de 20,0% con clofibrato (1103 pacientes) y de 20,9% con placebo (2789 pacientes), sin diferencia significativa.</p>
+<p>Luego, los investigadores clasificaron a los pacientes según su <strong>adherencia</strong>: buenos adherentes si tomaron al menos el 80% de las cápsulas indicadas y malos adherentes si tomaron menos.</p>
 <div style="overflow-x:auto">
 
 <table class="mapa caption-top table">
@@ -861,13 +1331,13 @@ font-style: inherit;">tanh</span>(z)</span></code></pre></div></div>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Clofibrato</th>
-<td>15 %</td>
-<td>25 %</td>
+<td>15%</td>
+<td>25%</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Placebo</th>
-<td>15 %</td>
-<td>28 %</td>
+<td>15%</td>
+<td>28%</td>
 </tr>
 </tbody>
 </table>
@@ -893,7 +1363,7 @@ font-style: inherit;">tanh</span>(z)</span></code></pre></div></div>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> La mortalidad fue de 20,0 % frente a 20,9 %, una diferencia de menos de un punto porcentual y no significativa. El análisis por intención de tratar compara los grupos tal como los formó la aleatorización, sin importar si los pacientes tomaron o no el tratamiento. Así conserva la comparabilidad entre grupos y responde una pregunta práctica: qué pasa cuando se indica el fármaco.
+<strong>Verdadera.</strong> La mortalidad fue de 20,0% frente a 20,9%, una diferencia de menos de un punto porcentual y no significativa. El análisis por intención de tratar compara los grupos tal como los formó la aleatorización, sin importar si los pacientes tomaron o no el tratamiento. Así conserva la comparabilidad entre grupos y responde una pregunta práctica: qué pasa cuando se indica el fármaco.
 </details>
 </div>
 <div class="pregunta">
@@ -902,7 +1372,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Esa comparación ya no es aleatoria: los pacientes eligieron, sin saberlo, en qué grupo de adherencia quedar. El grupo placebo lo desmiente: sus buenos adherentes también murieron mucho menos (15 % frente a 28 %), y el placebo no tiene principio activo. La diferencia se explica por las características de quienes cumplen el tratamiento, no por el clofibrato.
+<strong>Falsa.</strong> Esa comparación ya no es aleatoria: los pacientes eligieron, sin saberlo, en qué grupo de adherencia quedar. El grupo placebo lo desmiente: sus buenos adherentes también murieron mucho menos (15% frente a 28%), y el placebo no tiene principio activo. La diferencia se explica por las características de quienes cumplen el tratamiento, no por el clofibrato.
 </details>
 </div>
 <div class="pregunta">
@@ -1059,12 +1529,12 @@ font-style: inherit;">3</span>)</span></code></pre></div></div>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0.196</code> Es la mortalidad por intención de tratar: 19,6 % con el fármaco y 19,0 % con placebo. No hay diferencia, como debe ser, porque el fármaco no tiene efecto.</li>
+<li><code>0.196</code> Es la mortalidad por intención de tratar: 19,6% con el fármaco y 19,0% con placebo. No hay diferencia, como debe ser, porque el fármaco no tiene efecto.</li>
 <li><code>adherente</code> Las columnas separan a los pacientes según su adherencia: 0 = no adherentes, 1 = adherentes.</li>
-<li><code>0.174</code> Con el fármaco, los adherentes murieron menos (17,4 %) que los no adherentes (25,0 %). Parece que el fármaco funciona.</li>
-<li><code>0.150</code> Pero con placebo pasa lo mismo: 15,0 % frente a 29,5 %. La diferencia se debe a que los adherentes son menos frágiles, no al fármaco.</li>
+<li><code>0.174</code> Con el fármaco, los adherentes murieron menos (17,4%) que los no adherentes (25,0%). Parece que el fármaco funciona.</li>
+<li><code>0.150</code> Pero con placebo pasa lo mismo: 15,0% frente a 29,5%. La diferencia se debe a que los adherentes son menos frágiles, no al fármaco.</li>
 </ol>
-<p><strong>En una frase:</strong> por intención de tratar no hay diferencia (19,6 % y 19,0 %); comparar según la adherencia crea un «efecto» que aparece incluso con placebo.</p>
+<p><strong>En una frase:</strong> por intención de tratar no hay diferencia (19,6% y 19,0%); comparar según la adherencia crea un “efecto” que aparece incluso con placebo.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -1113,15 +1583,15 @@ font-style: inherit;">3</span>)</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
 <p><em>Estudio real: ensayo ISIS-2, publicado en 1988.</em></p>
 <p>El ISIS-2 fue un ensayo con asignación aleatoria y diseño factorial que incluyó 17 187 pacientes con sospecha de infarto agudo de miocardio. Entre otras comparaciones, evaluó la aspirina oral frente a placebo.</p>
-<p>A las 5 semanas, la mortalidad vascular fue de 804/8587 (9,4 %) con aspirina y de 1016/8600 (11,8 %) con placebo: una reducción de la odds de muerte del 23 % (2p &lt; 0,00001).</p>
-<p>Los investigadores agregaron, a propósito, un análisis que nadie tomaría en serio: dividieron a los pacientes según su signo zodiacal. En los nacidos bajo <strong>Géminis o Libra</strong>, la aspirina se asoció con un aumento aparente del 9 % en la odds de muerte, no significativo. En los <strong>demás signos</strong>, la reducción fue del 28 % (2p &lt; 0,00001).</p>
+<p>A las 5 semanas, la mortalidad vascular fue de 804/8587 (9,4%) con aspirina y de 1016/8600 (11,8%) con placebo: una reducción de la odds de muerte del 23% (2p &lt; 0,00001).</p>
+<p>Los investigadores agregaron, a propósito, un análisis que nadie tomaría en serio: dividieron a los pacientes según su signo zodiacal. En los nacidos bajo <strong>Géminis o Libra</strong>, la aspirina se asoció con un aumento aparente del 9% en la odds de muerte, no significativo. En los <strong>demás signos</strong>, la reducción fue del 28% (2p &lt; 0,00001).</p>
 <p>Su objetivo era mostrar cuán engañosos pueden ser los análisis por subgrupos.</p>
 </section>
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
 <ol type="a">
 <li><p>El resultado en Géminis y Libra demuestra que la aspirina no beneficia a los pacientes nacidos bajo esos signos.</p></li>
-<li><p>Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46 %.</p></li>
+<li><p>Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46%.</p></li>
 <li><p>Como el subgrupo de Géminis y Libra es mucho más pequeño que el total, tiene menos potencia, y su resultado no significativo puede ser un error tipo II.</p></li>
 <li><p>Un error tipo I consiste en concluir que no hay efecto cuando en realidad sí lo hay.</p></li>
 </ol>
@@ -1139,7 +1609,7 @@ Ver respuesta
 </details>
 </div>
 <div class="pregunta">
-<p><strong>b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46 %.</strong></p>
+<p><strong>b) Si se prueban 12 subgrupos independientes, cada uno con α = 0,05 y sin efecto real en ninguno, la probabilidad de obtener al menos un resultado significativo por azar es cercana al 46%.</strong></p>
 <details>
 <summary>
 Ver respuesta
@@ -1237,10 +1707,10 @@ font-style: inherit;">12</span></span></code></pre></div></div>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0.05 0.23 0.46 0.64</code> Es la probabilidad de obtener al menos un falso positivo al hacer 1, 5, 12 y 20 pruebas independientes con α = 0,05, si ninguna diferencia es real: 5 %, 23 %, 46 % y 64 %.</li>
+<li><code>0.05 0.23 0.46 0.64</code> Es la probabilidad de obtener al menos un falso positivo al hacer 1, 5, 12 y 20 pruebas independientes con α = 0,05, si ninguna diferencia es real: 5%, 23%, 46% y 64%.</li>
 <li><code>0.004166667</code> Es el umbral de Bonferroni para 12 pruebas: 0,05 ÷ 12 = 0,0042. Cada prueba solo se considera significativa si su p es menor que ese valor.</li>
 </ol>
-<p><strong>En una frase:</strong> con 12 pruebas, la probabilidad de al menos un falso positivo sube al 46 %; la corrección de Bonferroni exige p &lt; 0,0042 a cada una.</p>
+<p><strong>En una frase:</strong> con 12 pruebas, la probabilidad de al menos un falso positivo sube al 46%; la corrección de Bonferroni exige p &lt; 0,0042 a cada una.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -1290,19 +1760,19 @@ font-style: inherit;">12</span></span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
 <p><em>Caso ilustrativo, con datos simulados.</em></p>
 <p>Un tesista realiza un estudio transversal en 225 niños de 6 a 35 meses atendidos en los establecimientos de salud de un distrito altoandino. Mide la hemoglobina capilar con un hemoglobinómetro portátil.</p>
-<p>En la Tabla 1 de su tesis escribe: «Hemoglobina: 11,2 ± 0,1 g/dL». En la sustentación, un jurado comenta que una dispersión tan pequeña es poco creíble en niños de esa edad. El tesista revisa su salida de R y descubre lo que pasó: reportó el error estándar de la media (EE), no la desviación estándar (DE).</p>
+<p>En la Tabla 1 de su tesis escribe: “Hemoglobina: 11,2 ± 0,1 g/dL”. En la sustentación, un jurado comenta que una dispersión tan pequeña es poco creíble en niños de esa edad. El tesista revisa su salida de R y descubre lo que pasó: reportó el error estándar de la media (EE), no la desviación estándar (DE).</p>
 <p>Con los datos correctos:</p>
 <ul>
 <li><strong>Media:</strong> 11,2 g/dL</li>
 <li><strong>DE:</strong> 1,5 g/dL</li>
 <li><strong>EE:</strong> 1,5 / √225 = 0,1 g/dL</li>
-<li><strong>IC 95 % de la media:</strong> 11,0 a 11,4 g/dL</li>
+<li><strong>IC 95% de la media:</strong> 11,0 a 11,4 g/dL</li>
 </ul>
 </section>
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
 <ol type="a">
-<li><p>El valor «± 0,1» indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</p></li>
+<li><p>El valor “± 0,1” indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</p></li>
 <li><p>Si 0,1 es el EE, la DE de la muestra es 0,1 × √225 = 1,5 g/dL.</p></li>
 <li><p>Para describir a los participantes en la Tabla 1, corresponde reportar la DE.</p></li>
 <li><p>Si la muestra se cuadruplicara, el EE se reduciría a la mitad, pero la DE se mantendría aproximadamente igual.</p></li>
@@ -1312,12 +1782,12 @@ font-style: inherit;">12</span></span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
 <div class="autoeval">
 <div class="pregunta">
-<p><strong>a) El valor «± 0,1» indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</strong></p>
+<p><strong>a) El valor “± 0,1” indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Ese rango es el IC 95 % de la <strong>media</strong>, no el de los valores individuales. La variabilidad entre niños la da la <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a>: si la hemoglobina tuviera una distribución aproximadamente normal, alrededor del 95 % de los niños estaría entre 11,2 ± 1,96 × 1,5, es decir, entre 8,3 y 14,1 g/dL. Es un rango casi 15 veces más amplio que el que sugería la Tabla 1.
+<strong>Falsa.</strong> Ese rango es el IC 95% de la <strong>media</strong>, no el de los valores individuales. La variabilidad entre niños la da la <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a>: si la hemoglobina tuviera una distribución aproximadamente normal, alrededor del 95% de los niños estaría entre 11,2 ± 1,96 × 1,5, es decir, entre 8,3 y 14,1 g/dL. Es un rango casi 15 veces más amplio que el que sugería la Tabla 1.
 </details>
 </div>
 <div class="pregunta">
@@ -1335,7 +1805,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> La Tabla 1 describe la muestra, y para eso se usa la DE (o la <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y el RIC</a> si la distribución es asimétrica). El EE mide la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> con que se estima la media y corresponde a la inferencia, normalmente expresada como un IC 95 %. Reportar «media ± EE» en una tabla descriptiva hace que los datos parezcan más homogéneos de lo que son.
+<strong>Verdadera.</strong> La Tabla 1 describe la muestra, y para eso se usa la DE (o la <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y el RIC</a> si la distribución es asimétrica). El EE mide la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> con que se estima la media y corresponde a la inferencia, normalmente expresada como un IC 95%. Reportar “media ± EE” en una tabla descriptiva hace que los datos parezcan más homogéneos de lo que son.
 </details>
 </div>
 <div class="pregunta">
@@ -1433,7 +1903,7 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <summary>Ver código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># IC 95 % de la media</span></span>
+font-style: inherit;"># IC 95% de la media</span></span>
 <span id="cb3-2"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
@@ -1478,10 +1948,10 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <ol type="1">
 <li><code>DE</code> La desviación estándar (1,5 g/dL) describe cuánto varía la hemoglobina de una persona a otra.</li>
 <li><code>EE</code> El error estándar (0,1 g/dL) describe la precisión de la media: es la DE dividida entre la raíz de n (1,5 ÷ 15).</li>
-<li><code>11.0 11.4</code> Es el IC 95 % de la media: de 11,0 a 11,4 g/dL. Se construye con el EE, no con la DE.</li>
+<li><code>11.0 11.4</code> Es el IC 95% de la media: de 11,0 a 11,4 g/dL. Se construye con el EE, no con la DE.</li>
 <li><code>0.05</code> Con una muestra cuatro veces mayor, el EE se reduce a la mitad (0,05 g/dL). La DE no cambia, porque la variabilidad entre personas es la misma.</li>
 </ol>
-<p><strong>En una frase:</strong> la hemoglobina media fue de 11,2 g/dL (DE: 1,5); la DE describe a las personas, y el EE (0,1) y el IC 95 % (11,0 a 11,4), la precisión de la media.</p>
+<p><strong>En una frase:</strong> la hemoglobina media fue de 11,2 g/dL (DE: 1,5); la DE describe a las personas, y el EE (0,1) y el IC 95% (11,0 a 11,4), la precisión de la media.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -1532,8 +2002,8 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <p><em>Caso ilustrativo, con datos simulados.</em></p>
 <p>Una tesista quiere saber si la infección urinaria en el primer trimestre del embarazo se asocia con malformaciones congénitas. Diseña un estudio de casos y controles en un hospital materno del Perú.</p>
 <p>Los casos son 150 madres de recién nacidos con alguna malformación congénita mayor. Los controles son 300 madres de recién nacidos sin malformaciones, atendidas en el mismo hospital y en el mismo periodo. A todas las entrevista durante el puerperio y les pregunta si tuvieron infección urinaria en el primer trimestre.</p>
-<p>Reportaron la infección 45 de las 150 madres de casos (30 %) y 54 de las 300 de controles (18 %): <strong>OR = 1,95</strong> (IC 95 %: 1,24 a 3,08).</p>
-<p>Su asesor le pide revisar también la historia clínica prenatal de cada madre. Con ese registro, hecho antes del parto, la infección consta en 33 casos (22 %) y 52 controles (17 %): <strong>OR = 1,35</strong> (IC 95 %: 0,83 a 2,19).</p>
+<p>Reportaron la infección 45 de las 150 madres de casos (30%) y 54 de las 300 de controles (18%): <strong>OR = 1,95</strong> (IC 95%: 1,24 a 3,08).</p>
+<p>Su asesor le pide revisar también la historia clínica prenatal de cada madre. Con ese registro, hecho antes del parto, la infección consta en 33 casos (22%) y 52 controles (17%): <strong>OR = 1,35</strong> (IC 95%: 0,83 a 2,19).</p>
 <div style="overflow-x:auto">
 
 <table class="mapa caption-top table">
@@ -1542,20 +2012,20 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <th data-quarto-table-cell-role="th">Fuente del dato</th>
 <th data-quarto-table-cell-role="th">Casos expuestas</th>
 <th data-quarto-table-cell-role="th">Controles expuestas</th>
-<th data-quarto-table-cell-role="th">OR (IC 95 %)</th>
+<th data-quarto-table-cell-role="th">OR (IC 95%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Entrevista en el puerperio</th>
-<td>45/150 (30 %)</td>
-<td>54/300 (18 %)</td>
+<td>45/150 (30%)</td>
+<td>54/300 (18%)</td>
 <td>1,95 (1,24 a 3,08)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Historia clínica prenatal</th>
-<td>33/150 (22 %)</td>
-<td>52/300 (17 %)</td>
+<td>33/150 (22%)</td>
+<td>52/300 (17%)</td>
 <td>1,35 (0,83 a 2,19)</td>
 </tr>
 </tbody>
@@ -1590,7 +2060,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> Cuando el dato de exposición se registró antes del desenlace y con el mismo procedimiento para casos y controles, el recuerdo de la madre ya no influye. Aquí el OR baja de 1,95 a 1,35 y su IC 95 % pasa a incluir el 1. Eso no prueba que no haya asociación, pero sí que la asociación inicial estaba sobreestimada. La historia clínica tiene sus propios límites: subregistro y datos incompletos.
+<strong>Verdadera.</strong> Cuando el dato de exposición se registró antes del desenlace y con el mismo procedimiento para casos y controles, el recuerdo de la madre ya no influye. Aquí el OR baja de 1,95 a 1,35 y su IC 95% pasa a incluir el 1. Eso no prueba que no haya asociación, pero sí que la asociación inicial estaba sobreestimada. La historia clínica tiene sus propios límites: subregistro y datos incompletos.
 </details>
 </div>
 <div class="pregunta">
@@ -1633,7 +2103,7 @@ Ver respuesta
 <summary>Ver código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># OR con IC 95 % (método de Woolf) a partir de la tabla 2 × 2</span></span>
+font-style: inherit;"># OR con IC 95% (método de Woolf) a partir de la tabla 2 × 2</span></span>
 <span id="cb1-2">or_ic <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
@@ -1788,9 +2258,9 @@ historia   1.35 0.83 2.19</code></pre>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>li</code> Con <code>ls</code>, son los límites inferior y superior del IC 95 % de cada OR.</li>
-<li><code>1.95</code> Es el OR con el dato de la entrevista: 1,95 (IC 95 %: 1,24 a 3,08).</li>
-<li><code>1.35</code> Es el OR con la historia clínica prenatal: 1,35 (IC 95 %: 0,83 a 2,19), que incluye el 1. La diferencia entre ambas fuentes sugiere sesgo de memoria: las madres de niños con malformaciones recuerdan o reportan más infecciones.</li>
+<li><code>li</code> Con <code>ls</code>, son los límites inferior y superior del IC 95% de cada OR.</li>
+<li><code>1.95</code> Es el OR con el dato de la entrevista: 1,95 (IC 95%: 1,24 a 3,08).</li>
+<li><code>1.35</code> Es el OR con la historia clínica prenatal: 1,35 (IC 95%: 0,83 a 2,19), que incluye el 1. La diferencia entre ambas fuentes sugiere sesgo de memoria: las madres de niños con malformaciones recuerdan o reportan más infecciones.</li>
 </ol>
 <p><strong>En una frase:</strong> el OR bajó de 1,95 con la entrevista a 1,35 con la historia clínica prenatal, un cambio compatible con sesgo de memoria.</p>
 </div>
@@ -1869,7 +2339,7 @@ historia   1.35 0.83 2.19</code></pre>
 <section id="interacciones" class="level2">
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
-<li><strong>r y r².</strong> El cuadrado de r es la proporción de la variabilidad que comparten ambas variables: un r de 0,5 equivale a un 25 % (ver el <a href="../../casos/falacia-ecologica/index.html">caso n.º 9</a>).</li>
+<li><strong>r y r².</strong> El cuadrado de r es la proporción de la variabilidad que comparten ambas variables: un r de 0,5 equivale a un 25% (ver el <a href="../../casos/falacia-ecologica/index.html">caso n.º 9</a>).</li>
 <li><strong>Transformaciones.</strong> Si una variable es muy asimétrica, el logaritmo puede volver lineal la relación y acercar Pearson a Spearman.</li>
 <li><strong>Tamaño de muestra.</strong> Con miles de participantes, una correlación muy débil puede ser significativa sin tener importancia práctica.</li>
 </ul>
@@ -1879,7 +2349,7 @@ historia   1.35 0.83 2.19</code></pre>
 <ul>
 <li><strong>Usar la correlación para comparar dos métodos de medición.</strong> Dos instrumentos pueden correlacionar casi perfectamente y aun así dar valores muy distintos. Para concordancia se usan el coeficiente de correlación intraclase y el gráfico de Bland-Altman.</li>
 <li><strong>Leer r como pendiente.</strong> Un r de 0,8 no significa que una variable aumente 0,8 unidades por cada unidad de la otra; eso lo da la regresión lineal.</li>
-<li><strong>Clasificar la fuerza con una sola regla rígida.</strong> Los cortes de «débil», «moderada» o «fuerte» varían entre autores; reporta el coeficiente con su IC 95 % e interprétalo en su contexto (Schober et al., 2018).</li>
+<li><strong>Clasificar la fuerza con una sola regla rígida.</strong> Los cortes de “débil”, “moderada” o “fuerte” varían entre autores; reporta el coeficiente con su IC 95% e interprétalo en su contexto (Schober et al., 2018).</li>
 <li><strong>Concluir causalidad.</strong> La correlación no indica qué variable influye en la otra.</li>
 </ul>
 </section>
@@ -1959,11 +2429,11 @@ sample estimates:
 <ol type="1">
 <li><code>Pearson's product-moment correlation</code> Es la correlación de Pearson, la que usa <code>cor.test()</code> si no se indica otro método.</li>
 <li><code>t = -6.2524, df = 310</code> Son el estadístico y sus grados de libertad (n − 2 = 312 − 2). Sirven para obtener el valor p; no hace falta reportarlos.</li>
-<li><code>p-value = 1.337e-09</code> Está en notación científica: <code>e-09</code> significa «× 10⁻⁹», o sea 0,000000001337. Se reporta como p &lt; 0,001. Indica que la correlación difiere de 0, no que sea fuerte.</li>
-<li><code>-0.4297095 -0.2322283</code> Es el IC 95 % del coeficiente: de −0,43 a −0,23.</li>
+<li><code>p-value = 1.337e-09</code> Está en notación científica: <code>e-09</code> significa “× 10⁻⁹”, o sea 0,000000001337. Se reporta como p &lt; 0,001. Indica que la correlación difiere de 0, no que sea fuerte.</li>
+<li><code>-0.4297095 -0.2322283</code> Es el IC 95% del coeficiente: de −0,43 a −0,23.</li>
 <li><code>-0.3346379</code> Es el coeficiente r = −0,33. El signo negativo indica que a mayor bilirrubina, menor albúmina; el valor, que la relación es débil a moderada. Con una bilirrubina tan asimétrica, Pearson no es el más adecuado.</li>
 </ol>
-<p><strong>En una frase:</strong> el coeficiente de Pearson fue de −0,33 (IC 95 %: −0,43 a −0,23; p &lt; 0,001), pero la asimetría de la bilirrubina obliga a revisar Spearman o una transformación.</p>
+<p><strong>En una frase:</strong> el coeficiente de Pearson fue de −0,33 (IC 95%: −0,43 a −0,23; p &lt; 0,001), pero la asimetría de la bilirrubina obliga a revisar Spearman o una transformación.</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -2003,7 +2473,7 @@ sample estimates:
 <li><code>Spearman's rank correlation rho</code> Es la correlación de Spearman: usa los rangos (el orden) de los valores, no los valores. Por eso no le afectan la asimetría ni los valores extremos.</li>
 <li><code>S = 6929942</code> Es el estadístico de la prueba, basado en las diferencias de rangos. No se interpreta ni se reporta.</li>
 <li><code>p-value = 1.676e-11</code> p = 0,00000000001676: se reporta como p &lt; 0,001.</li>
-<li><code>-0.369057</code> Es rho = −0,37: relación negativa, débil a moderada. Esta salida no trae IC 95 %, porque <code>cor.test()</code> no lo calcula para Spearman.</li>
+<li><code>-0.369057</code> Es rho = −0,37: relación negativa, débil a moderada. Esta salida no trae IC 95%, porque <code>cor.test()</code> no lo calcula para Spearman.</li>
 </ol>
 <p><strong>En una frase:</strong> la bilirrubina y la albúmina mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312).</p>
 </div>
@@ -2039,17 +2509,17 @@ sample estimates:
 <div class="lee-salida">
 <ol type="1">
 <li><code>log(d$bili) and d$albumin</code> Confirma que esta vez se usó el logaritmo de la bilirrubina, que corrige buena parte de su asimetría.</li>
-<li><code>-0.4732945 -0.2833405</code> Es el IC 95 % del coeficiente: de −0,47 a −0,28.</li>
+<li><code>-0.4732945 -0.2833405</code> Es el IC 95% del coeficiente: de −0,47 a −0,28.</li>
 <li><code>-0.3823498</code> r = −0,38, muy cercano al rho de Spearman (−0,37): al quitar la asimetría, ambos métodos coinciden.</li>
 </ol>
-<p><strong>En una frase:</strong> con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95 %: −0,47 a −0,28).</p>
+<p><strong>En una frase:</strong> con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La bilirrubina y la albúmina séricas mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312): a mayor bilirrubina, menor albúmina. Con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95 %: −0,47 a −0,28).</p>
+<p>La bilirrubina y la albúmina séricas mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312): a mayor bilirrubina, menor albúmina. Con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
 </blockquote>
 </div>
 </section>
@@ -2101,16 +2571,16 @@ sample estimates:
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
 <p><em>Caso ilustrativo, con datos simulados.</em></p>
 <p>Un ensayo con asignación aleatoria evalúa un fármaco profiláctico para prevenir la trombosis venosa en adultos hospitalizados por enfermedades médicas agudas. Participan 2000 pacientes: 1000 reciben el fármaco durante la hospitalización y 1000 reciben placebo.</p>
-<p>Durante la hospitalización, presentaron trombosis venosa sintomática 30 pacientes del grupo tratado (3 %) y 60 del grupo placebo (6 %). Hubo sangrado mayor en 25 pacientes tratados (2,5 %) y en 10 con placebo (1,0 %).</p>
+<p>Durante la hospitalización, presentaron trombosis venosa sintomática 30 pacientes del grupo tratado (3%) y 60 del grupo placebo (6%). Hubo sangrado mayor en 25 pacientes tratados (2,5%) y en 10 con placebo (1,0%).</p>
 <p>Con estos datos, el equipo reporta:</p>
 <ul>
-<li><strong>Reducción relativa del riesgo (RRR) de trombosis:</strong> 50 %.</li>
-<li><strong><a href="../../prospecto/diccionario.html#reduccion-absoluta-del-riesgo" class="dic">Reducción absoluta del riesgo</a> (RAR):</strong> 3,0 puntos porcentuales (IC 95 %: 1,2 a 4,8).</li>
-<li><strong><a href="../../prospecto/diccionario.html#numero-necesario-a-tratar" class="dic">Número necesario a tratar</a> (NNT):</strong> 34 (IC 95 %: 21 a 85).</li>
-<li><strong>Aumento absoluto del riesgo de sangrado:</strong> 1,5 puntos porcentuales (IC 95 %: 0,4 a 2,6).</li>
+<li><strong>Reducción relativa del riesgo (RRR) de trombosis:</strong> 50%.</li>
+<li><strong><a href="../../prospecto/diccionario.html#reduccion-absoluta-del-riesgo" class="dic">Reducción absoluta del riesgo</a> (RAR):</strong> 3,0 puntos porcentuales (IC 95%: 1,2 a 4,8).</li>
+<li><strong><a href="../../prospecto/diccionario.html#numero-necesario-a-tratar" class="dic">Número necesario a tratar</a> (NNT):</strong> 34 (IC 95%: 21 a 85).</li>
+<li><strong>Aumento absoluto del riesgo de sangrado:</strong> 1,5 puntos porcentuales (IC 95%: 0,4 a 2,6).</li>
 <li><strong>Número necesario para dañar (NNH):</strong> 67.</li>
 </ul>
-<p>La nota de prensa del hospital titula: «Nuevo fármaco evita la trombosis en la mitad de los pacientes».</p>
+<p>La nota de prensa del hospital titula: “Nuevo fármaco evita la trombosis en la mitad de los pacientes”.</p>
 </section>
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
@@ -2118,7 +2588,7 @@ sample estimates:
 <li><p>El titular es correcto: el fármaco evita la trombosis en la mitad de los pacientes tratados.</p></li>
 <li><p>Hay que tratar a unos 34 pacientes durante su hospitalización para evitar una trombosis que de otro modo habría ocurrido.</p></li>
 <li><p>Como el NNH (67) es mayor que el NNT (34), el fármaco siempre conviene.</p></li>
-<li><p>En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la misma reducción relativa del 50 %, el NNT seguiría siendo 34.</p></li>
+<li><p>En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.</p></li>
 </ol>
 </section>
 <section id="pase-de-visita" class="level2">
@@ -2130,7 +2600,7 @@ sample estimates:
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> La reducción relativa del 50 % se aplica al riesgo, no a los pacientes. Sin el fármaco, 94 de cada 100 pacientes no habrían tenido trombosis de todos modos. Con el fármaco, el riesgo baja de 6 % a 3 %: se evitan 3 trombosis por cada 100 tratados, no 50. Las cifras relativas suenan más impactantes que las absolutas, y por eso conviene reportar ambas.
+<strong>Falsa.</strong> La reducción relativa del 50% se aplica al riesgo, no a los pacientes. Sin el fármaco, 94 de cada 100 pacientes no habrían tenido trombosis de todos modos. Con el fármaco, el riesgo baja de 6% a 3%: se evitan 3 trombosis por cada 100 tratados, no 50. Las cifras relativas suenan más impactantes que las absolutas, y por eso conviene reportar ambas.
 </details>
 </div>
 <div class="pregunta">
@@ -2139,7 +2609,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El NNT es el inverso de la reducción absoluta del riesgo: 1 / 0,03 = 33,3, que se redondea hacia arriba a 34. Siempre se acompaña del periodo de tratamiento o seguimiento, aquí la hospitalización. Su IC 95 % (21 a 85) se obtiene invirtiendo los límites del IC de la RAR, y muestra que el beneficio real podría ser bastante menor que el estimado.
+<strong>Verdadera.</strong> El NNT es el inverso de la reducción absoluta del riesgo: 1 / 0,03 = 33,3, que se redondea hacia arriba a 34. Siempre se acompaña del periodo de tratamiento o seguimiento, aquí la hospitalización. Su IC 95% (21 a 85) se obtiene invirtiendo los límites del IC de la RAR, y muestra que el beneficio real podría ser bastante menor que el estimado.
 </details>
 </div>
 <div class="pregunta">
@@ -2152,12 +2622,12 @@ Ver respuesta
 </details>
 </div>
 <div class="pregunta">
-<p><strong>d) En pacientes de bajo riesgo, con una trombosis del 0,6 % sin profilaxis y la misma reducción relativa del 50 %, el NNT seguiría siendo 34.</strong></p>
+<p><strong>d) En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Con el mismo efecto relativo, el beneficio absoluto depende del riesgo basal. El riesgo bajaría de 0,6 % a 0,3 %, una RAR de 0,003, y el NNT sería 1 / 0,003 = 334. Habría que tratar a diez veces más pacientes para evitar una trombosis, mientras que el riesgo de sangrado probablemente no cambiaría. Por eso un mismo fármaco puede convenir en pacientes de alto riesgo y no en los de bajo riesgo.
+<strong>Falsa.</strong> Con el mismo efecto relativo, el beneficio absoluto depende del riesgo basal. El riesgo bajaría de 0,6% a 0,3%, una RAR de 0,003, y el NNT sería 1 / 0,003 = 334. Habría que tratar a diez veces más pacientes para evitar una trombosis, mientras que el riesgo de sangrado probablemente no cambiaría. Por eso un mismo fármaco puede convenir en pacientes de alto riesgo y no en los de bajo riesgo.
 </details>
 </div>
 </div>
@@ -2171,7 +2641,7 @@ Ver respuesta
 <section id="diagnóstico-diferencial" class="level2">
 <h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
 <ul>
-<li><strong><a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">Riesgo relativo</a> y RRR.</strong> El RR es 0,03 / 0,06 = 0,50 y la RRR es 1 − RR = 50 %. Ambos ignoran el riesgo basal.</li>
+<li><strong><a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">Riesgo relativo</a> y RRR.</strong> El RR es 0,03 / 0,06 = 0,50 y la RRR es 1 − RR = 50%. Ambos ignoran el riesgo basal.</li>
 <li><strong>NNT de un <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a>.</strong> El NNT se calcula con diferencias de riesgos. Si solo tienes un OR, necesitas además el riesgo basal para estimarlo.</li>
 <li><strong>NNT no significativo.</strong> Si el IC de la RAR incluye el 0, el IC del NNT pasa por el infinito y va de un NNT a un NNH. Se reporta así, sin recortar el intervalo.</li>
 </ul>
@@ -2287,7 +2757,7 @@ font-style: inherit;">2</span>])</span></code></pre></div></div>
 <summary>Ver código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># NNT con IC 95 % (se invierten los límites de la RAR)</span></span>
+font-style: inherit;"># NNT con IC 95% (se invierten los límites de la RAR)</span></span>
 <span id="cb3-2"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">c</span>(<span class="at" style="color: #657422;
@@ -2353,13 +2823,13 @@ font-style: inherit;">/</span> n))</span></code></pre></div></div>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0.50000000</code> Es la reducción relativa del riesgo (RRR): 50 %. El fármaco reduce a la mitad el riesgo de trombosis (de 6 % a 3 %).</li>
-<li><code>0.03000000</code> Es la reducción absoluta del riesgo (RAR): 0,03, es decir, 3 puntos porcentuales. <code>li</code> y <code>ls</code> son su IC 95 %: de 0,012 a 0,048.</li>
+<li><code>0.50000000</code> Es la reducción relativa del riesgo (RRR): 50%. El fármaco reduce a la mitad el riesgo de trombosis (de 6% a 3%).</li>
+<li><code>0.03000000</code> Es la reducción absoluta del riesgo (RAR): 0,03, es decir, 3 puntos porcentuales. <code>li</code> y <code>ls</code> son su IC 95%: de 0,012 a 0,048.</li>
 <li><code>34</code> Es el NNT: hay que tratar a 34 pacientes para evitar una trombosis (1 ÷ 0,03 = 33,3, que se redondea hacia arriba).</li>
-<li><code>85</code> Con el <code>21</code> forma el IC 95 % del NNT: de 21 a 85. Se obtiene invirtiendo los límites de la RAR, por eso el límite inferior del NNT sale del superior de la RAR.</li>
-<li><code>67</code> Es el NNH del sangrado mayor: por cada 67 pacientes tratados se produce un sangrado mayor más (2,5 % − 1,0 % = 1,5 puntos).</li>
+<li><code>85</code> Con el <code>21</code> forma el IC 95% del NNT: de 21 a 85. Se obtiene invirtiendo los límites de la RAR, por eso el límite inferior del NNT sale del superior de la RAR.</li>
+<li><code>67</code> Es el NNH del sangrado mayor: por cada 67 pacientes tratados se produce un sangrado mayor más (2,5% − 1,0% = 1,5 puntos).</li>
 </ol>
-<p><strong>En una frase:</strong> tratar a 34 pacientes evita una trombosis (IC 95 %: 21 a 85), y por cada 67 tratados se produce un sangrado mayor.</p>
+<p><strong>En una frase:</strong> tratar a 34 pacientes evita una trombosis (IC 95%: 21 a 85), y por cada 67 tratados se produce un sangrado mayor.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -2427,7 +2897,7 @@ font-style: inherit;">/</span> n))</span></code></pre></div></div>
 </section>
 <section id="posología" class="level2">
 <h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15 %.</p>
+<p>No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15%.</p>
 <div class="usa-calc">
 <p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
 <p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
@@ -2437,14 +2907,14 @@ font-style: inherit;">/</span> n))</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
 <li><strong>Prueba de normalidad como filtro automático.</strong> Elegir Mann-Whitney solo porque Shapiro-Wilk dio p &lt; 0,05 no es un buen criterio. Con muestras grandes, la prueba t de Welch suele funcionar bien aunque la variable no sea normal (Ruxton, 2006); la decisión depende también de qué quieres comparar.</li>
-<li><strong>Medida del efecto.</strong> El valor p no dice cuánto difieren los grupos. Con <code>wilcox.test(conf.int = TRUE)</code>, R estima la diferencia de Hodges-Lehmann con su IC 95 %: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.</li>
+<li><strong>Medida del efecto.</strong> El valor p no dice cuánto difieren los grupos. Con <code>wilcox.test(conf.int = TRUE)</code>, R estima la diferencia de Hodges-Lehmann con su IC 95%: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.</li>
 <li><strong>Descripción coherente.</strong> Si usas una prueba de rangos, describe a los grupos con <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y RIC</a>, no con media y desviación estándar.</li>
 </ul>
 </section>
 <section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
-<li><strong>Escribir «se compararon las medianas».</strong> Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.</li>
+<li><strong>Escribir “se compararon las medianas”.</strong> Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.</li>
 <li><strong>Reportar media y desviación estándar junto a un p de Mann-Whitney.</strong> La descripción y la prueba deben ir en el mismo lenguaje.</li>
 <li><strong>Usarla con datos pareados.</strong> Un diseño antes y después necesita la prueba de rangos con signo.</li>
 </ul>
@@ -2536,7 +3006,7 @@ font-style: inherit;">0.75</span>)))</span></code></pre></div></div>
 <summary>Ver código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Prueba y diferencia de Hodges-Lehmann con su IC 95 %</span></span>
+font-style: inherit;"># Prueba y diferencia de Hodges-Lehmann con su IC 95%</span></span>
 <span id="cb3-2"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">wilcox.test</span>(bili <span class="sc" style="color: #5E5E5E;
@@ -2569,20 +3039,20 @@ difference in location
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>Wilcoxon rank sum test with continuity correction</code> Es la prueba U de Mann-Whitney: R la llama «prueba de suma de rangos de Wilcoxon» (son la misma). Usa una aproximación con corrección de continuidad porque pedimos <code>exact = FALSE</code>, necesario cuando hay valores repetidos.</li>
+<li><code>Wilcoxon rank sum test with continuity correction</code> Es la prueba U de Mann-Whitney: R la llama “prueba de suma de rangos de Wilcoxon” (son la misma). Usa una aproximación con corrección de continuidad porque pedimos <code>exact = FALSE</code>, necesario cuando hay valores repetidos.</li>
 <li><code>W = 12007</code> Es el estadístico de la prueba (equivale a la U del primer grupo). Por sí solo no se interpreta y no suele reportarse.</li>
 <li><code>p-value = 0.8422</code> p = 0,84: no hay evidencia de que la bilirrubina difiera entre los grupos.</li>
-<li><code>-0.2000024  0.2000073</code> Es el IC 95 % de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.</li>
-<li><code>-5.294983e-05</code> Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: <code>e-05</code> significa «× 10⁻⁵», es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.</li>
+<li><code>-0.2000024  0.2000073</code> Es el IC 95% de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.</li>
+<li><code>-5.294983e-05</code> Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: <code>e-05</code> significa “× 10⁻⁵”, es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.</li>
 </ol>
-<p><strong>En una frase:</strong> la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95 %: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).</p>
+<p><strong>En una frase:</strong> la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95%: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95 %: −0,20 a 0,20).</p>
+<p>La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95%: −0,20 a 0,20).</p>
 </blockquote>
 </div>
 </section>
@@ -2642,7 +3112,7 @@ difference in location
 <li><strong>3 se perdieron en el seguimiento</strong> a los 3, 5 y 8 meses, porque se trasladaron a otra región o dejaron de acudir.</li>
 <li><strong>2 seguían vivos</strong> al cerrar el estudio, tras 11 y 12 meses de seguimiento (uno había ingresado un mes más tarde).</li>
 </ul>
-<p>En su borrador, la tesista reporta una «mortalidad al año del 50 %» (5 de 10). Su asesor le pide rehacer el análisis con el <a href="../../prospecto/diccionario.html#metodo-de-kaplan-meier" class="dic">método de Kaplan-Meier</a>, que da una supervivencia a los 12 meses del 35 % (IC 95 %: 12 % a 98 %) y una mediana de supervivencia de 9 meses.</p>
+<p>En su borrador, la tesista reporta una “mortalidad al año del 50%” (5 de 10). Su asesor le pide rehacer el análisis con el <a href="../../prospecto/diccionario.html#metodo-de-kaplan-meier" class="dic">método de Kaplan-Meier</a>, que da una supervivencia a los 12 meses del 35% (IC 95%: 12% a 98%) y una mediana de supervivencia de 9 meses.</p>
 <div style="overflow-x:auto">
 
 <table class="mapa caption-top table">
@@ -2726,7 +3196,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El cálculo de 5 de 10 trata a los tres pacientes perdidos como si hubieran llegado vivos a los 12 meses, algo que nunca se observó. Kaplan-Meier estima una supervivencia al año de 0,35, es decir, un riesgo de morir de 1 − 0,35 = 0,65 (65 %), no del 50 %. La diferencia viene de usar en cada momento solo a quienes seguían en observación.
+<strong>Verdadera.</strong> El cálculo de 5 de 10 trata a los tres pacientes perdidos como si hubieran llegado vivos a los 12 meses, algo que nunca se observó. Kaplan-Meier estima una supervivencia al año de 0,35, es decir, un riesgo de morir de 1 − 0,35 = 0,65 (65%), no del 50%. La diferencia viene de usar en cada momento solo a quienes seguían en observación.
 </details>
 </div>
 <div class="pregunta">
@@ -2832,7 +3302,7 @@ font-style: inherit;">1</span>)</span>
 background-color: null;
 font-style: inherit;">summary</span>(km)   <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># tabla de supervivencia con IC 95 %</span></span></code></pre></div></div>
+font-style: inherit;"># tabla de supervivencia con IC 95%</span></span></code></pre></div></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call: survfit(formula = Surv(tiempo, evento) ~ 1)
@@ -2862,12 +3332,12 @@ font-style: inherit;"># mediana de supervivencia</span></span></code></pre></div
 <li><code>n.risk</code> Son los pacientes en riesgo justo antes de cada tiempo: los que siguen vivos y en seguimiento. Baja con cada muerte y con cada censura; por eso en el mes 4 quedan 8 y no 9, porque uno se censuró en el mes 3.</li>
 <li><code>n.event</code> Son las muertes en ese tiempo. Solo aparecen los meses con muertes: las censuras no tienen fila propia.</li>
 <li><code>survival</code> Es la supervivencia acumulada: la probabilidad de seguir vivo después de ese tiempo.</li>
-<li><code>0.350</code> A los 9 meses, la supervivencia es del 35 %, y se mantiene así hasta el mes 12 porque no hubo más muertes.</li>
-<li><code>0.985</code> Con <code>0.124</code>, forma su IC 95 %: de 12 % a 98 %. Es muy ancho porque hay pocos pacientes.</li>
-<li><code>median</code> Es la mediana de supervivencia: 9 meses, el momento en que la curva baja del 50 %.</li>
-<li><code>NA</code> Es el límite superior del IC 95 % de la mediana. No es un error: la curva superior del intervalo nunca baja del 50 %, así que ese límite no se alcanza. El inferior es 6 meses.</li>
+<li><code>0.350</code> A los 9 meses, la supervivencia es del 35%, y se mantiene así hasta el mes 12 porque no hubo más muertes.</li>
+<li><code>0.985</code> Con <code>0.124</code>, forma su IC 95%: de 12% a 98%. Es muy ancho porque hay pocos pacientes.</li>
+<li><code>median</code> Es la mediana de supervivencia: 9 meses, el momento en que la curva baja del 50%.</li>
+<li><code>NA</code> Es el límite superior del IC 95% de la mediana. No es un error: la curva superior del intervalo nunca baja del 50%, así que ese límite no se alcanza. El inferior es 6 meses.</li>
 </ol>
-<p><strong>En una frase:</strong> la supervivencia a los 12 meses fue del 35 % (IC 95 %: 12 % a 98 %) y la mediana, de 9 meses (IC 95 %: 6 a no alcanzado).</p>
+<p><strong>En una frase:</strong> la supervivencia a los 12 meses fue del 35% (IC 95%: 12% a 98%) y la mediana, de 9 meses (IC 95%: 6 a no alcanzado).</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -2983,9 +3453,9 @@ font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
 <li><strong>Aplicar Shapiro-Wilk a todo antes de decidir.</strong> Con muestras grandes rechaza la normalidad por desviaciones mínimas; con muestras pequeñas casi nunca la rechaza. Mira el histograma.</li>
-<li><strong>Reportar «media ± error estándar».</strong> Para describir a los grupos va la desviación estándar (ver el <a href="../../casos/de-vs-ee/index.html">caso n.º 6</a>).</li>
-<li><strong>Reportar solo el valor p.</strong> Falta la diferencia de medias y su IC 95 %.</li>
-<li><strong>Concluir «no hay diferencia» con un p &gt; 0,05.</strong> Revisa qué diferencias siguen siendo compatibles con el IC (ver el <a href="../../casos/ic-vs-valor-p/index.html">caso n.º 2</a>).</li>
+<li><strong>Reportar “media ± error estándar”.</strong> Para describir a los grupos va la desviación estándar (ver el <a href="../../casos/de-vs-ee/index.html">caso n.º 6</a>).</li>
+<li><strong>Reportar solo el valor p.</strong> Falta la diferencia de medias y su IC 95%.</li>
+<li><strong>Concluir “no hay diferencia” con un p &gt; 0,05.</strong> Revisa qué diferencias siguen siendo compatibles con el IC (ver el <a href="../../casos/ic-vs-valor-p/index.html">caso n.º 2</a>).</li>
 </ul>
 </section>
 <section id="presentación-en-r" class="level2">
@@ -3145,17 +3615,17 @@ mean in group Hombre  mean in group Mujer
 <li><code>df = 43.042</code> Son los grados de libertad de Welch. Tienen decimales porque se ajustan según las varianzas y el tamaño de cada grupo; es normal.</li>
 <li><code>p-value = 0.4051</code> p = 0,41: no hay evidencia de que la albúmina media difiera entre hombres y mujeres.</li>
 <li><code>between group Hombre and group Mujer</code> Indica el orden de la resta: hombres menos mujeres. Un valor positivo significa que los hombres tienen la media más alta.</li>
-<li><code>-0.09351911  0.22728723</code> Es el IC 95 % de esa diferencia: de −0,09 a 0,23 g/dL. Incluye el 0, coherente con p &gt; 0,05, y muestra que cualquier diferencia real sería pequeña.</li>
+<li><code>-0.09351911  0.22728723</code> Es el IC 95% de esa diferencia: de −0,09 a 0,23 g/dL. Incluye el 0, coherente con p &gt; 0,05, y muestra que cualquier diferencia real sería pequeña.</li>
 <li><code>3.579167</code> Son las medias de cada grupo. La diferencia es 3,58 − 3,51 = 0,07 g/dL; R no la imprime, se calcula restando.</li>
 </ol>
-<p><strong>En una frase:</strong> la albúmina media no difirió entre hombres y mujeres (diferencia: 0,07 g/dL; IC 95 %: −0,09 a 0,23; p = 0,41; t de Welch).</p>
+<p><strong>En una frase:</strong> la albúmina media no difirió entre hombres y mujeres (diferencia: 0,07 g/dL; IC 95%: −0,09 a 0,23; p = 0,41; t de Welch).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La albúmina sérica media fue de 3,58 g/dL (DE: 0,45) en los hombres (n = 36) y de 3,51 g/dL (DE: 0,42) en las mujeres (n = 276); diferencia: 0,07 g/dL (IC 95 %: −0,09 a 0,23; p = 0,41; prueba t de Welch).</p>
+<p>La albúmina sérica media fue de 3,58 g/dL (DE: 0,45) en los hombres (n = 36) y de 3,51 g/dL (DE: 0,42) en las mujeres (n = 276); diferencia: 0,07 g/dL (IC 95%: −0,09 a 0,23; p = 0,41; prueba t de Welch).</p>
 </blockquote>
 </div>
 <p>El IC indica que, con estos datos, la diferencia real podría estar entre 0,09 g/dL a favor de las mujeres y 0,23 g/dL a favor de los hombres.</p>
@@ -3211,15 +3681,15 @@ mean in group Hombre  mean in group Mujer
 <p><em>Caso ilustrativo, con datos simulados.</em></p>
 <p>Un tesista evalúa un programa de seguimiento a cargo de agentes comunitarios de salud para adultos con hipertensión arterial en un distrito andino. El programa incluye visitas domiciliarias mensuales y recordatorios para tomar la medicación.</p>
 <p>Diseña un ensayo con asignación aleatoria y 120 participantes: 60 reciben el programa y 60 continúan con la atención habitual del puesto de salud. El desenlace es la reducción de la presión arterial sistólica (PAS) a los 6 meses.</p>
-<p>La PAS bajó en promedio 14 mmHg en el grupo del programa y 10 mmHg en el grupo control, con una desviación estándar de 12 mmHg en ambos. La diferencia fue de 4,0 mmHg a favor del programa (IC 95 %: −0,3 a 8,3; p = 0,070; prueba t para muestras independientes).</p>
-<p>En sus conclusiones, el tesista escribe: «El programa no tiene efecto sobre la presión arterial».</p>
+<p>La PAS bajó en promedio 14 mmHg en el grupo del programa y 10 mmHg en el grupo control, con una desviación estándar de 12 mmHg en ambos. La diferencia fue de 4,0 mmHg a favor del programa (IC 95%: −0,3 a 8,3; p = 0,070; prueba t para muestras independientes).</p>
+<p>En sus conclusiones, el tesista escribe: “El programa no tiene efecto sobre la presión arterial”.</p>
 </section>
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
 <ol type="a">
 <li><p>Como p &gt; 0,05, el estudio demostró que el programa no reduce la presión arterial.</p></li>
-<li><p>Que el IC 95 % incluya el 0 es coherente con que p sea mayor que 0,05.</p></li>
-<li><p>Hay una probabilidad del 95 % de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</p></li>
+<li><p>Que el IC 95% incluya el 0 es coherente con que p sea mayor que 0,05.</p></li>
+<li><p>Hay una probabilidad del 95% de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</p></li>
 <li><p>Con estos datos no puede descartarse que el programa reduzca la PAS en 5 mmHg más que la atención habitual.</p></li>
 </ol>
 </section>
@@ -3232,25 +3702,25 @@ mean in group Hombre  mean in group Mujer
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Un <a href="../../prospecto/diccionario.html#valor-p" class="dic">valor p</a> de 0,070 solo indica que los datos no son lo bastante incompatibles con la hipótesis de «ninguna diferencia» como para rechazarla al 5 %. No rechazar la hipótesis nula no equivale a demostrarla: la ausencia de evidencia no es evidencia de ausencia. La conclusión correcta es que el estudio no encontró una diferencia estadísticamente significativa y que el resultado es impreciso.
+<strong>Falsa.</strong> Un <a href="../../prospecto/diccionario.html#valor-p" class="dic">valor p</a> de 0,070 solo indica que los datos no son lo bastante incompatibles con la hipótesis de “ninguna diferencia” como para rechazarla al 5%. No rechazar la hipótesis nula no equivale a demostrarla: la ausencia de evidencia no es evidencia de ausencia. La conclusión correcta es que el estudio no encontró una diferencia estadísticamente significativa y que el resultado es impreciso.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>b) Que el IC 95 % incluya el 0 es coherente con que p sea mayor que 0,05.</strong></p>
+<p><strong>b) Que el IC 95% incluya el 0 es coherente con que p sea mayor que 0,05.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> Cuando el <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a> y el valor p salen de la misma prueba, como aquí, son dos caras de una misma moneda. Si el IC 95 % de una diferencia de medias incluye el 0, el valor p bilateral es mayor que 0,05; si lo excluye, es menor. Lo que el IC agrega es el tamaño y la dirección del efecto.
+<strong>Verdadera.</strong> Cuando el <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a> y el valor p salen de la misma prueba, como aquí, son dos caras de una misma moneda. Si el IC 95% de una diferencia de medias incluye el 0, el valor p bilateral es mayor que 0,05; si lo excluye, es menor. Lo que el IC agrega es el tamaño y la dirección del efecto.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) Hay una probabilidad del 95 % de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</strong></p>
+<p><strong>c) Hay una probabilidad del 95% de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> Es la mala interpretación más frecuente, y un jurado exigente la observa. La verdadera diferencia es un valor fijo: está o no está dentro de este intervalo concreto. El 95 % describe el método: si se repitiera el estudio muchas veces, el 95 % de los intervalos así calculados contendría el valor verdadero. En tu tesis, escribe que el intervalo muestra los valores compatibles con los datos.
+<strong>Falsa.</strong> Es la mala interpretación más frecuente, y un jurado exigente la observa. La verdadera diferencia es un valor fijo: está o no está dentro de este intervalo concreto. El 95% describe el método: si se repitiera el estudio muchas veces, el 95% de los intervalos así calculados contendría el valor verdadero. En tu tesis, escribe que el intervalo muestra los valores compatibles con los datos.
 </details>
 </div>
 <div class="pregunta">
@@ -3259,7 +3729,7 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El valor 5 mmHg está dentro del IC 95 % (−0,3 a 8,3), así que es compatible con los datos. Por eso decir que el programa «no tiene efecto» es apresurado. El intervalo va desde un efecto nulo hasta una reducción de más de 8 mmHg, que podría ser clínicamente relevante. Con 60 participantes por grupo, el estudio no tuvo la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> suficiente para distinguir entre ambos escenarios.
+<strong>Verdadera.</strong> El valor 5 mmHg está dentro del IC 95% (−0,3 a 8,3), así que es compatible con los datos. Por eso decir que el programa “no tiene efecto” es apresurado. El intervalo va desde un efecto nulo hasta una reducción de más de 8 mmHg, que podría ser clínicamente relevante. Con 60 participantes por grupo, el estudio no tuvo la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> suficiente para distinguir entre ambos escenarios.
 </details>
 </div>
 </div>
@@ -3360,11 +3830,11 @@ mean of x mean of y
 <ol type="1">
 <li><code>Two Sample t-test</code> Es la t de Student clásica, porque pedimos <code>var.equal = TRUE</code>. Sin esa opción, R usaría la t de Welch.</li>
 <li><code>df = 118</code> Son los grados de libertad: 60 + 60 − 2.</li>
-<li><code>p-value = 0.07042</code> p = 0,070: mayor que 0,05, así que la diferencia «no es significativa».</li>
-<li><code>-0.3385591  8.3385591</code> Es el IC 95 % de la diferencia (programa menos control): de −0,34 a 8,34 mmHg. Es compatible tanto con ningún efecto como con una reducción adicional de 8 mmHg, que sería clínicamente importante. No significativo no es lo mismo que sin efecto.</li>
+<li><code>p-value = 0.07042</code> p = 0,070: mayor que 0,05, así que la diferencia “no es significativa”.</li>
+<li><code>-0.3385591  8.3385591</code> Es el IC 95% de la diferencia (programa menos control): de −0,34 a 8,34 mmHg. Es compatible tanto con ningún efecto como con una reducción adicional de 8 mmHg, que sería clínicamente importante. No significativo no es lo mismo que sin efecto.</li>
 <li><code>mean of x mean of y</code> Son las medias de cada grupo, en el orden en que se pusieron en <code>t.test()</code>: x es el programa (14 mmHg) e y el control (10 mmHg). La diferencia, 4 mmHg, se obtiene restando.</li>
 </ol>
-<p><strong>En una frase:</strong> el programa redujo la PAS 4 mmHg más que el control (IC 95 %: −0,34 a 8,34; p = 0,070); el resultado no descarta un efecto clínicamente importante.</p>
+<p><strong>En una frase:</strong> el programa redujo la PAS 4 mmHg más que el control (IC 95%: −0,34 a 8,34; p = 0,070); el resultado no descarta un efecto clínicamente importante.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -3425,7 +3895,7 @@ mean of x mean of y
 <h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
 <ul>
 <li><strong>Observaciones pareadas.</strong> Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la prueba de McNemar.</li>
-<li><strong>Frecuencias esperadas pequeñas.</strong> El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.</li>
+<li><strong>Frecuencias esperadas pequeñas.</strong> El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.</li>
 <li><strong>Variables ordinales con una tendencia de interés.</strong> Si quieres saber si el riesgo aumenta a lo largo de categorías ordenadas, una prueba de tendencia responde mejor que el chi cuadrado general.</li>
 </ul>
 </section>
@@ -3440,7 +3910,7 @@ mean of x mean of y
 <section id="interacciones" class="level2">
 <h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
 <ul>
-<li><strong>Corrección de continuidad.</strong> En tablas de 2 × 2, <code>chisq.test()</code> aplica por defecto la <a href="../../prospecto/diccionario.html#correccion-de-continuidad" class="dic">corrección de Yates</a>, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado «N − 1», que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.</li>
+<li><strong>Corrección de continuidad.</strong> En tablas de 2 × 2, <code>chisq.test()</code> aplica por defecto la <a href="../../prospecto/diccionario.html#correccion-de-continuidad" class="dic">corrección de Yates</a>, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado “N − 1”, que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.</li>
 <li><strong>Encuestas con diseño complejo.</strong> Con datos de la ENDES o la ENAHO, el chi cuadrado clásico no es válido: usa la versión de Rao-Scott, que considera el <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral</a>.</li>
 <li><strong>Variables de confusión.</strong> El chi cuadrado no ajusta por otras variables. Para eso necesitas un modelo de regresión.</li>
 </ul>
@@ -3449,7 +3919,7 @@ mean of x mean of y
 <h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
 <ul>
 <li><strong>Cambiar a Fisher porque una celda observada tiene menos de 5.</strong> El criterio se aplica a las frecuencias esperadas, no a las observadas.</li>
-<li><strong>Reportar solo el valor p.</strong> El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95 %.</li>
+<li><strong>Reportar solo el valor p.</strong> El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95%.</li>
 <li><strong>Confundir porcentajes por fila y por columna.</strong> El <a href="../../prospecto/diccionario.html#porcentaje-por-columna" class="dic">porcentaje</a> debe calcularse dentro de los grupos que comparas.</li>
 <li><strong>Leer la asociación como causa.</strong> Un p pequeño indica que las proporciones difieren, no que una variable cause la otra.</li>
 </ul>
@@ -3554,11 +4024,11 @@ font-style: inherit;"># porcentajes por grupo (fila)</span></span></code></pre><
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>0    1</code> Son las columnas: el código de <code>spiders</code>, donde 0 es «sin arañas vasculares» y 1 es «con arañas vasculares». Las filas son los grupos de tratamiento.</li>
-<li><code>28.5</code> El 28,5 % de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100 % porque <code>prop.table(tabla, 1)</code> calcula los porcentajes por fila (el <code>1</code> indica filas; un <code>2</code> los daría por columna).</li>
-<li><code>29.2</code> Con placebo, el 29,2 %.</li>
+<li><code>0    1</code> Son las columnas: el código de <code>spiders</code>, donde 0 es “sin arañas vasculares” y 1 es “con arañas vasculares”. Las filas son los grupos de tratamiento.</li>
+<li><code>28.5</code> El 28,5% de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100% porque <code>prop.table(tabla, 1)</code> calcula los porcentajes por fila (el <code>1</code> indica filas; un <code>2</code> los daría por columna).</li>
+<li><code>29.2</code> Con placebo, el 29,2%.</li>
 </ol>
-<p><strong>En una frase:</strong> la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5 % y 29,2 %).</p>
+<p><strong>En una frase:</strong> la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5% y 29,2%).</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -3581,7 +4051,7 @@ font-style: inherit;"># frecuencias esperadas</span></span></code></pre></div></
 <div class="lee-salida">
 <ol type="1">
 <li><code>112.4231</code> Son frecuencias esperadas: cuántas personas habría en cada celda si el tratamiento y las arañas vasculares no estuvieran asociados (total de la fila × total de la columna ÷ total general). Por eso tienen decimales.</li>
-<li><code>44.42308</code> Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20 % es menor que 5 (Cochran, 1954). Aquí todas superan 44.</li>
+<li><code>44.42308</code> Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Aquí todas superan 44.</li>
 </ol>
 <p><strong>En una frase:</strong> todas las frecuencias esperadas son mayores que 5, así que corresponde el chi cuadrado.</p>
 </div>
@@ -3609,7 +4079,7 @@ X-squared = 0.00036966, df = 1, p-value = 0.9847</code></pre>
 <li><code>df = 1</code> Son los grados de libertad: (filas − 1) × (columnas − 1). En una tabla de 2 × 2 siempre es 1.</li>
 <li><code>p-value = 0.9847</code> Se lee p = 0,98 (R usa punto decimal). Si no hubiera asociación, una diferencia como esta o mayor sería muy frecuente, así que no hay evidencia de diferencia entre los grupos. Ojo: no demuestra que los grupos sean iguales.</li>
 </ol>
-<p><strong>En una frase:</strong> la presencia de arañas vasculares fue similar con D-penicilamina (28,5 %) y con placebo (29,2 %) (p = 0,98; chi cuadrado con corrección de Yates).</p>
+<p><strong>En una frase:</strong> la presencia de arañas vasculares fue similar con D-penicilamina (28,5%) y con placebo (29,2%) (p = 0,98; chi cuadrado con corrección de Yates).</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -3649,7 +4119,7 @@ font-style: inherit;">1</span>)</span></code></pre></div></div>
 <div class="lee-salida">
 <ol type="1">
 <li><code>Chi-squared approximation may be incorrect</code> Es un aviso, no un error. R advierte que alguna frecuencia esperada es baja y que la aproximación del chi cuadrado puede no ser confiable. Aparece aunque solo pedimos las esperadas, porque <code>chisq.test()</code> calcula la prueba de todos modos.</li>
-<li><code>2.8</code> Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25 %), más del 20 % que permite el criterio de Cochran.</li>
+<li><code>2.8</code> Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25%), más del 20% que permite el criterio de Cochran.</li>
 </ol>
 <p><strong>En una frase:</strong> con una frecuencia esperada menor que 5 en una tabla de 2 × 2, corresponde la prueba exacta de Fisher.</p>
 </div>
@@ -3679,17 +4149,17 @@ odds ratio
 <li><code>Fisher's Exact Test for Count Data</code> Es la prueba exacta de Fisher: calcula la probabilidad directamente, sin la aproximación del chi cuadrado. Por eso no tiene estadístico ni grados de libertad.</li>
 <li><code>p-value = 0.7474</code> p = 0,75: no hay evidencia de asociación entre el sexo y la ascitis.</li>
 <li><code>true odds ratio is not equal to 1</code> No es un resultado: es la hipótesis alternativa que se contrasta (bilateral, el OR podría ser mayor o menor que 1).</li>
-<li><code>0.2496388 4.9989515</code> Es el IC 95 % del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.</li>
+<li><code>0.2496388 4.9989515</code> Es el IC 95% del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.</li>
 <li><code>0.9061537</code> OR = 0,91: la odds de ascitis en las mujeres (segunda fila) es 0,91 veces la de los hombres (primera fila). Es una estimación condicional, por eso puede diferir un poco del OR calculado a mano con la tabla.</li>
 </ol>
-<p><strong>En una frase:</strong> la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95 %: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).</p>
+<p><strong>En una frase:</strong> la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95%: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).</p>
 </div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5 %) y en los que recibieron placebo (29,2 %) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).</p>
+<p>La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5%) y en los que recibieron placebo (29,2%) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).</p>
 </blockquote>
 </div>
 </section>
@@ -3744,12 +4214,12 @@ odds ratio
 <p><em>Caso ilustrativo, con datos simulados.</em></p>
 <p>Una tesista quiere saber si la inducción del trabajo de parto se asocia con terminar en cesárea. Para responderlo, diseña una cohorte retrospectiva en un hospital regional del Perú. Revisa las historias clínicas de 500 gestantes nulíparas a término, con feto único en presentación cefálica, atendidas durante un año.</p>
 <p>La exposición es el inicio del trabajo de parto: inducido (200 gestantes) o espontáneo (300). El desenlace es el parto por cesárea.</p>
-<p>Terminaron en cesárea 90 de las 200 gestantes inducidas (45 %) y 75 de las 300 con inicio espontáneo (25 %). En su borrador, la tesista reporta dos cifras:</p>
+<p>Terminaron en cesárea 90 de las 200 gestantes inducidas (45%) y 75 de las 300 con inicio espontáneo (25%). En su borrador, la tesista reporta dos cifras:</p>
 <ul>
-<li><strong>RR = 1,80</strong> (IC 95 %: 1,40 a 2,31)</li>
-<li><strong>OR = 2,45</strong> (IC 95 %: 1,68 a 3,60)</li>
+<li><strong>RR = 1,80</strong> (IC 95%: 1,40 a 2,31)</li>
+<li><strong>OR = 2,45</strong> (IC 95%: 1,68 a 3,60)</li>
 </ul>
-<p>Su conclusión es que «las gestantes inducidas tienen 2,45 veces más riesgo de cesárea».</p>
+<p>Su conclusión es que “las gestantes inducidas tienen 2,45 veces más riesgo de cesárea”.</p>
 <div style="overflow-x:auto">
 
 <table class="mapa caption-top table">
@@ -3768,14 +4238,14 @@ odds ratio
 <td><strong>a</strong> = 90</td>
 <td><strong>b</strong> = 110</td>
 <td>200</td>
-<td>45 %</td>
+<td>45%</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Espontáneo</th>
 <td><strong>c</strong> = 75</td>
 <td><strong>d</strong> = 225</td>
 <td>300</td>
-<td>25 %</td>
+<td>25%</td>
 </tr>
 </tbody>
 </table>
@@ -3785,9 +4255,9 @@ odds ratio
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
 <ol type="a">
-<li><p>El riesgo de cesárea fue 80 % mayor en las gestantes inducidas que en las de inicio espontáneo.</p></li>
+<li><p>El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.</p></li>
 <li><p>La conclusión de la tesista es correcta: el OR de 2,45 indica que el riesgo de cesárea es 2,45 veces mayor con la inducción.</p></li>
-<li><p>Si la cesárea hubiera sido rara (por ejemplo, 2 % frente a 1 %), el OR y el RR habrían sido casi iguales.</p></li>
+<li><p>Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.</p></li>
 <li><p>Si la misma pregunta se estudiara con un diseño de casos y controles, el RR podría calcularse directamente de la tabla 2 × 2.</p></li>
 </ol>
 </section>
@@ -3795,12 +4265,12 @@ odds ratio
 <h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
 <div class="autoeval">
 <div class="pregunta">
-<p><strong>a) El riesgo de cesárea fue 80 % mayor en las gestantes inducidas que en las de inicio espontáneo.</strong></p>
+<p><strong>a) El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> En una cohorte se mide directamente el riesgo (la incidencia acumulada) en cada grupo: 90/200 = 0,45 y 75/300 = 0,25. El <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> es 0,45/0,25 = 1,80, es decir, un riesgo 80 % mayor. El IC 95 % (1,40 a 2,31) no incluye el 1, así que el resultado es compatible con un aumento real del riesgo.
+<strong>Verdadera.</strong> En una cohorte se mide directamente el riesgo (la incidencia acumulada) en cada grupo: 90/200 = 0,45 y 75/300 = 0,25. El <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> es 0,45/0,25 = 1,80, es decir, un riesgo 80% mayor. El IC 95% (1,40 a 2,31) no incluye el 1, así que el resultado es compatible con un aumento real del riesgo.
 </details>
 </div>
 <div class="pregunta">
@@ -3809,16 +4279,16 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> compara <a href="../../prospecto/diccionario.html#odds" class="dic">odds</a>, no riesgos. La odds de cesárea fue 90/110 = 0,82 en las inducidas y 75/225 = 0,33 en las de inicio espontáneo; su cociente es 2,45. Leerlo como «2,45 veces más riesgo» exagera la asociación, porque el riesgo en realidad fue 1,8 veces mayor. Un jurado atento lo va a observar.
+<strong>Falsa.</strong> El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> compara <a href="../../prospecto/diccionario.html#odds" class="dic">odds</a>, no riesgos. La odds de cesárea fue 90/110 = 0,82 en las inducidas y 75/225 = 0,33 en las de inicio espontáneo; su cociente es 2,45. Leerlo como “2,45 veces más riesgo” exagera la asociación, porque el riesgo en realidad fue 1,8 veces mayor. Un jurado atento lo va a observar.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) Si la cesárea hubiera sido rara (por ejemplo, 2 % frente a 1 %), el OR y el RR habrían sido casi iguales.</strong></p>
+<p><strong>c) Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> Cuando el desenlace es raro, casi todas las personas quedan en la columna «sin desenlace», y la odds (a/b) se parece mucho al riesgo (a/[a + b]). Con 4 cesáreas de 200 inducidas y 3 de 300 espontáneas, el RR sería 2,00 y el OR 2,02. Con un desenlace del 25 % al 45 %, como en este caso, la diferencia es grande. El OR siempre queda más lejos de 1 que el RR.
+<strong>Verdadera.</strong> Cuando el desenlace es raro, casi todas las personas quedan en la columna “sin desenlace”, y la odds (a/b) se parece mucho al riesgo (a/[a + b]). Con 4 cesáreas de 200 inducidas y 3 de 300 espontáneas, el RR sería 2,00 y el OR 2,02. Con un desenlace del 25% al 45%, como en este caso, la diferencia es grande. El OR siempre queda más lejos de 1 que el RR.
 </details>
 </div>
 <div class="pregunta">
@@ -3878,7 +4348,7 @@ font-style: inherit;"># espontáneo: cesárea, parto vaginal</span></span>
 <span id="cb1-4"></span>
 <span id="cb1-5"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Riesgo relativo con IC 95 % (método log)</span></span>
+font-style: inherit;"># Riesgo relativo con IC 95% (método log)</span></span>
 <span id="cb1-6">rr    <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> (a <span class="sc" style="color: #5E5E5E;
@@ -3926,7 +4396,7 @@ font-style: inherit;">+</span> d))</span>
 <span id="cb1-8"></span>
 <span id="cb1-9"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Odds ratio con IC 95 % (método de Woolf)</span></span>
+font-style: inherit;"># Odds ratio con IC 95% (método de Woolf)</span></span>
 <span id="cb1-10">or    <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> (a <span class="sc" style="color: #5E5E5E;
@@ -4043,11 +4513,11 @@ OR     2.45 1.68 3.60</code></pre>
 </div>
 <div class="lee-salida">
 <ol type="1">
-<li><code>estimado</code> Es la estimación puntual; <code>li</code> y <code>ls</code> son los límites inferior y superior del IC 95 %.</li>
-<li><code>1.80</code> Es el RR: el riesgo de cesárea fue 1,8 veces mayor (80 % mayor) en las gestantes inducidas, con IC 95 % de 1,40 a 2,31.</li>
-<li><code>2.45</code> Es el OR: 2,45 (IC 95 %: 1,68 a 3,60). Está más lejos de 1 que el RR porque la cesárea es frecuente (25 % a 45 %). No se lee como «2,45 veces más riesgo».</li>
+<li><code>estimado</code> Es la estimación puntual; <code>li</code> y <code>ls</code> son los límites inferior y superior del IC 95%.</li>
+<li><code>1.80</code> Es el RR: el riesgo de cesárea fue 1,8 veces mayor (80% mayor) en las gestantes inducidas, con IC 95% de 1,40 a 2,31.</li>
+<li><code>2.45</code> Es el OR: 2,45 (IC 95%: 1,68 a 3,60). Está más lejos de 1 que el RR porque la cesárea es frecuente (25% a 45%). No se lee como “2,45 veces más riesgo”.</li>
 </ol>
-<p><strong>En una frase:</strong> el riesgo de cesárea fue 80 % mayor con la inducción (RR 1,80; IC 95 %: 1,40 a 2,31); el OR de 2,45 exagera la asociación porque el desenlace es frecuente.</p>
+<p><strong>En una frase:</strong> el riesgo de cesárea fue 80% mayor con la inducción (RR 1,80; IC 95%: 1,40 a 2,31); el OR de 2,45 exagera la asociación porque el desenlace es frecuente.</p>
 </div>
 </section>
 <section id="para-profundizar" class="level2">
@@ -4118,17 +4588,17 @@ OR     2.45 1.68 3.60</code></pre>
     <text x="475" y="58" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
     <text x="475" y="183" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
     <rect x="570" y="40" width="170" height="56" rx="12" fill="none" stroke="#E5636F" stroke-width="2"></rect>
-    <text x="655" y="64" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 6 %</text>
+    <text x="655" y="64" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 6%</text>
     <text x="655" y="83" text-anchor="middle" class="dg-s" font-size="12">60 de 1000</text>
     <rect x="570" y="165" width="170" height="56" rx="12" fill="none" stroke="#2A9DA3" stroke-width="2"></rect>
-    <text x="655" y="189" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 3 %</text>
+    <text x="655" y="189" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 3%</text>
     <text x="655" y="208" text-anchor="middle" class="dg-s" font-size="12">60 de 2000</text>
     <line x1="20" y1="252" x2="740" y2="252" class="dg-l" stroke-width="1.5" marker-end="url(#fo)"></line>
     <text x="20" y="276" class="dg-s" font-size="12">Inicio: se mide la exposición</text>
     <text x="740" y="276" text-anchor="end" class="dg-s" font-size="12">Final: aparecen los desenlaces</text>
   </g>
 </svg>
-<p class="cap">Datos ilustrativos. La comparación de la incidencia entre ambos grupos da el riesgo relativo: 6 % / 3 % = 2,0.</p>
+<p class="cap">Datos ilustrativos. La comparación de la incidencia entre ambos grupos da el riesgo relativo: 6% / 3% = 2,0.</p>
 </div>
 </section>
 <section id="prospectiva-o-retrospectiva" class="level2">
@@ -4171,14 +4641,14 @@ OR     2.45 1.68 3.60</code></pre>
 <td><strong>a</strong> = 60</td>
 <td><strong>b</strong> = 940</td>
 <td>1000</td>
-<td>6 %</td>
+<td>6%</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">No expuestos</th>
 <td><strong>c</strong> = 60</td>
 <td><strong>d</strong> = 1940</td>
 <td>2000</td>
-<td>3 %</td>
+<td>3%</td>
 </tr>
 </tbody>
 </table>
@@ -4291,7 +4761,7 @@ font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
 <section id="errores-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
 <ol type="1">
-<li><strong>Llamar «cohorte retrospectiva» a una revisión de historias</strong> en la que la exposición y el desenlace se registraron al mismo tiempo. Sin seguimiento desde la exposición, el estudio es transversal.</li>
+<li><strong>Llamar “cohorte retrospectiva” a una revisión de historias</strong> en la que la exposición y el desenlace se registraron al mismo tiempo. Sin seguimiento desde la exposición, el estudio es transversal.</li>
 <li><strong>No verificar que nadie tenía el desenlace al inicio.</strong></li>
 <li><strong>No reportar el tiempo de seguimiento ni las pérdidas</strong> de cada grupo.</li>
 <li><strong>Usar el RR con seguimientos muy distintos</strong> entre personas, en lugar de tasas o regresión de Cox.</li>
@@ -4308,7 +4778,7 @@ font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): describe cómo se definió la cohorte, cómo y cuándo se midió la exposición, la duración del seguimiento, las pérdidas en cada grupo y cómo se confirmó el desenlace. Reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95 %.</p>
+<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): describe cómo se definió la cohorte, cómo y cuándo se midió la exposición, la duración del seguimiento, las pérdidas en cada grupo y cómo se confirmó el desenlace. Reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.</p>
 </section>
 <section id="autoevaluación" class="level2">
 <h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
@@ -4332,7 +4802,7 @@ Porque quien fue seguido más tiempo tuvo más oportunidad de presentar el event
 </details>
 </div>
 <div class="pregunta">
-<p>El 25 % de los expuestos y el 5 % de los no expuestos abandonaron el seguimiento. ¿Qué problema puede haber?</p>
+<p>El 25% de los expuestos y el 5% de los no expuestos abandonaron el seguimiento. ¿Qué problema puede haber?</p>
 <details>
 <summary>
 Ver respuesta
@@ -4402,8 +4872,8 @@ Un sesgo por pérdidas diferenciales: si quienes se fueron tenían un riesgo dis
     <text x="180" y="60" text-anchor="middle" class="dg-t" font-weight="700">¿Estuvieron expuestos?</text>
     <text x="180" y="95" text-anchor="middle" class="dg-s" font-size="12">Entrevista, historia clínica,</text>
     <text x="180" y="112" text-anchor="middle" class="dg-s" font-size="12">registros previos</text>
-    <text x="180" y="150" text-anchor="middle" fill="#E5636F" font-weight="700">Expuestos en casos: 40 %</text>
-    <text x="180" y="172" text-anchor="middle" fill="#2A9DA3" font-weight="700">Expuestos en controles: 25 %</text>
+    <text x="180" y="150" text-anchor="middle" fill="#E5636F" font-weight="700">Expuestos en casos: 40%</text>
+    <text x="180" y="172" text-anchor="middle" fill="#2A9DA3" font-weight="700">Expuestos en controles: 25%</text>
     <line x1="40" y1="232" x2="740" y2="232" class="dg-l" stroke-width="1.5" marker-start="url(#fc)"></line>
     <text x="40" y="256" class="dg-s" font-size="12">Pasado: la exposición</text>
     <text x="740" y="256" text-anchor="end" class="dg-s" font-size="12">Presente: el diagnóstico</text>
@@ -4547,7 +5017,7 @@ font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
 <section id="errores-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
 <ol type="1">
-<li><strong>Llamar «casos y controles» a un transversal.</strong> Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.</li>
+<li><strong>Llamar “casos y controles” a un transversal.</strong> Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.</li>
 <li><strong>Calcular la prevalencia o el riesgo relativo.</strong> En casos y controles solo es válido el OR.</li>
 <li><strong>Elegir los controles por conveniencia,</strong> de otro servicio o de otra población, sin justificar que representan a la población de origen de los casos.</li>
 <li><strong>Emparejar y analizar como si no hubiera emparejamiento.</strong></li>
@@ -4564,13 +5034,13 @@ font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): explica cómo se definieron y seleccionaron los casos y los controles, la proporción de controles por caso, si hubo emparejamiento y cómo se midió la exposición. Reporta los OR crudos y ajustados con su intervalo de confianza al 95 %.</p>
+<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): explica cómo se definieron y seleccionaron los casos y los controles, la proporción de controles por caso, si hubo emparejamiento y cómo se midió la exposición. Reporta los OR crudos y ajustados con su intervalo de confianza al 95%.</p>
 </section>
 <section id="autoevaluación" class="level2">
 <h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
 <div class="autoeval">
 <div class="pregunta">
-<p>En tu estudio incluiste 100 niños con neumonía y 200 sin neumonía del mismo hospital. Escribiste: «la prevalencia de neumonía fue 33,3 %». ¿Qué está mal?</p>
+<p>En tu estudio incluiste 100 niños con neumonía y 200 sin neumonía del mismo hospital. Escribiste: “la prevalencia de neumonía fue 33,3%”. ¿Qué está mal?</p>
 <details>
 <summary>
 Ver respuesta
@@ -4712,9 +5182,9 @@ Para reducir el sesgo de recuerdo: los casos tienden a recordar o reportar sus e
 </table>
 
 </div>
-<p>Con estos datos ilustrativos, la prevalencia es 90/300 = 30 % en los expuestos y 105/700 = 15 % en los no expuestos:</p>
+<p>Con estos datos ilustrativos, la prevalencia es 90/300 = 30% en los expuestos y 105/700 = 15% en los no expuestos:</p>
 <p><img src="https://latex.codecogs.com/png.latex?RP%20=%20%5Cfrac%7Ba/(a+b)%7D%7Bc/(c+d)%7D%20=%20%5Cfrac%7B0%7B,%7D30%7D%7B0%7B,%7D15%7D%20=%202%7B,%7D0%20%5Cqquad%20OR%20=%20%5Cfrac%7Ba%20%5Ctimes%20d%7D%7Bb%20%5Ctimes%20c%7D%20=%20%5Cfrac%7B90%20%5Ctimes%20595%7D%7B210%20%5Ctimes%20105%7D%20=%202%7B,%7D43"></p>
-<p>El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> da 2,43 cuando el desenlace es «solo» el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0 % en mujeres y de 20,3 % en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10 %), se recomienda reportar la RP, estimada con <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">regresión de Poisson</a> con <a href="../../prospecto/diccionario.html#varianza-robusta" class="dic">varianza robusta</a> cuando hay que ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a> (Barros y Hirakata, 2003).</p>
+<p>El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> da 2,43 cuando el desenlace es “solo” el doble de frecuente. Esa diferencia crece cuanto más frecuente es el desenlace: en la ENDES 2024, la obesidad abdominal fue de 62,0% en mujeres y de 20,3% en hombres, con una RP de 3,05 y un OR de 6,38. Por eso, en un transversal con un desenlace frecuente (más de 10%), se recomienda reportar la RP, estimada con <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">regresión de Poisson</a> con <a href="../../prospecto/diccionario.html#varianza-robusta" class="dic">varianza robusta</a> cuando hay que ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a> (Barros y Hirakata, 2003).</p>
 <div class="usa-calc">
 <p><img src="https://anthonyromero.netlify.app/images/marcas/prospecto.svg" class="img-fluid"></p>
 <p>El análisis completo, paso a paso en R y con datos reales de la ENDES, está en el <strong>Prospecto R n.º 1</strong>: <a href="../../prospecto/or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a></p>
@@ -4795,10 +5265,10 @@ font-style: inherit;">"HC0"</span>))</span></code></pre></div></div>
 <section id="errores-frecuentes-en-las-tesis" class="level2">
 <h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
 <ol type="1">
-<li><strong>Llamarlo «casos y controles»</strong> porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.</li>
-<li><strong>Llamarlo «cohorte retrospectiva»</strong> cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.</li>
-<li><strong>Reportar el OR con un desenlace frecuente</strong> y leerlo como si fuera una RP: «los expuestos tienen 6 veces más obesidad».</li>
-<li><strong>Concluir causalidad.</strong> Escribe «se asoció con», no «causa» ni «es un factor de riesgo».</li>
+<li><strong>Llamarlo “casos y controles”</strong> porque se compara a quienes tienen el desenlace con quienes no lo tienen. Si tomaste a toda la población (o una muestra de ella) y luego la dividiste según el desenlace, el estudio es transversal.</li>
+<li><strong>Llamarlo “cohorte retrospectiva”</strong> cuando se revisan historias clínicas y la exposición y el desenlace se registran al mismo tiempo. Sin seguimiento no hay cohorte.</li>
+<li><strong>Reportar el OR con un desenlace frecuente</strong> y leerlo como si fuera una RP: “los expuestos tienen 6 veces más obesidad”.</li>
+<li><strong>Concluir causalidad.</strong> Escribe “se asoció con”, no “causa” ni “es un factor de riesgo”.</li>
 <li><strong>Olvidar el diseño muestral</strong> cuando los datos son de una encuesta nacional.</li>
 </ol>
 </section>
@@ -4812,7 +5282,7 @@ font-style: inherit;">"HC0"</span>))</span></code></pre></div></div>
 </section>
 <section id="cómo-reportarlo" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95 %.</p>
+<p>Sigue la guía <strong>STROBE</strong> para estudios observacionales (von Elm et al., 2007): describe el muestreo, la tasa de respuesta, cómo se midieron la exposición y el desenlace, y reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.</p>
 </section>
 <section id="autoevaluación" class="level2">
 <h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
@@ -4827,7 +5297,7 @@ Transversal analítico. Ambas variables corresponden al mismo periodo y no hay s
 </details>
 </div>
 <div class="pregunta">
-<p>La prevalencia de anemia es 40 % en un grupo y 20 % en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?</p>
+<p>La prevalencia de anemia es 40% en un grupo y 20% en otro. ¿Qué es más fácil de explicar al lector, la RP o el OR?</p>
 <details>
 <summary>
 Ver respuesta
@@ -4883,7 +5353,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 
 
 <p><a href="../../herramientas/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/triaje.svg" class="img-fluid"><span><b>Consultorio estadístico</b><em>Módulo Triaje</em></span></a></p>
-<p>En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta «¿qué prueba uso?» casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.</p>
+<p>En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta “¿qué prueba uso?” casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.</p>
 <div class="en-una-frase">
 <p>La prueba no se elige por el tipo de variable: se elige por <strong>lo que quieres responder</strong>, y luego por cómo son tus datos.</p>
 </div>
@@ -4910,7 +5380,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 </section>
 <section id="haz-tu-triaje" class="level2">
 <h2 class="anchored" data-anchor-id="haz-tu-triaje">Haz tu triaje</h2>
-<p>Responde las preguntas. Al final obtienes una «receta» con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.</p>
+<p>Responde las preguntas. Al final obtienes una “receta” con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.</p>
 <div id="triaje" class="triaje" aria-live="polite"><noscript>Activa JavaScript para usar el triaje. El mapa completo está en la siguiente sección.</noscript></div>
 </section>
 <section id="el-mapa-completo" class="level2">
@@ -4934,7 +5404,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 <th rowspan="2" data-quarto-table-cell-role="th">Describir</th>
 <td>Categórico</td>
 <td>—</td>
-<td>Frecuencias, % e IC 95 %</td>
+<td>Frecuencias, % e IC 95%</td>
 <td>—</td>
 </tr>
 <tr class="even">
@@ -5050,7 +5520,7 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 Mito 1
 </p>
 <p>
-«Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables».
+“Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables”.
 </p>
 </div>
 <div>
@@ -5068,7 +5538,7 @@ Con muestras grandes, Shapiro-Wilk rechaza la normalidad por desviaciones mínim
 Mito 2
 </p>
 <p>
-«Si una celda de la tabla tiene menos de 5 personas, uso Fisher».
+“Si una celda de la tabla tiene menos de 5 personas, uso Fisher”.
 </p>
 </div>
 <div>
@@ -5076,7 +5546,7 @@ Mito 2
 Realidad
 </p>
 <p>
-El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20 % es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.
+El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20% es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.
 </p>
 </div>
 </div>
@@ -5086,7 +5556,7 @@ El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas
 Mito 3
 </p>
 <p>
-«Si tengo tres grupos, hago tres pruebas t».
+“Si tengo tres grupos, hago tres pruebas t”.
 </p>
 </div>
 <div>
@@ -5104,7 +5574,7 @@ Cada prueba adicional aumenta la probabilidad de un falso positivo. Con tres o m
 Mito 4
 </p>
 <p>
-«Un chi cuadrado por cada variable y ya tengo los factores asociados».
+“Un chi cuadrado por cada variable y ya tengo los factores asociados”.
 </p>
 </div>
 <div>
@@ -5112,7 +5582,7 @@ Mito 4
 Realidad
 </p>
 <p>
-El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de «factores asociados», necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.
+El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de “factores asociados”, necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.
 </p>
 </div>
 </div>
@@ -5122,7 +5592,7 @@ El análisis bivariado no controla la <a class="dic" href="../../prospecto/dicci
 Mito 5
 </p>
 <p>
-«p &lt; 0,05 significa que el efecto es importante».
+“p &lt; 0,05 significa que el efecto es importante”.
 </p>
 </div>
 <div>
@@ -5130,7 +5600,7 @@ Mito 5
 Realidad
 </p>
 <p>
-El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95 %.
+El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95%.
 </p>
 </div>
 </div>
@@ -5141,7 +5611,7 @@ El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no
 <p>En la sección de análisis de datos, cada prueba debe estar ligada a un objetivo. Por ejemplo:</p>
 <div class="reporte">
 <blockquote class="blockquote">
-<p>Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20 % de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95 %. El análisis se realizará en R.</p>
+<p>Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20% de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95%. El análisis se realizará en R.</p>
 </blockquote>
 </div>
 <p>Ajusta el párrafo a tus objetivos: si no vas a ajustar por confusores, retira la última parte; si tu estudio es de casos y controles, cambia la regresión de Poisson por la logística y la RP por el OR.</p>
@@ -5172,7 +5642,7 @@ Chi cuadrado. El criterio de Cochran se basa en las frecuencias esperadas, no en
 </details>
 </div>
 <div class="pregunta">
-<p>Tu objetivo es «determinar los factores asociados a la anemia» en un estudio transversal con la ENDES, y la anemia es frecuente (30 %). ¿Qué análisis corresponde?</p>
+<p>Tu objetivo es “determinar los factores asociados a la anemia” en un estudio transversal con la ENDES, y la anemia es frecuente (30%). ¿Qué análisis corresponde?</p>
 <details>
 <summary>
 Ver respuesta
