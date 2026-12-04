@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
@@ -42,6 +43,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",
@@ -74,6 +76,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
       "/casos/curva-roc/index.html",

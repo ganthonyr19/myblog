@@ -10,7 +10,244 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Wed, 02 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Dónde están los ensayos negativos?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/sesgo-de-publicacion/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 12</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: Turner y colaboradores, publicado en 2008.</em></p>
+<p>Antes de aprobar un medicamento, la agencia reguladora de Estados Unidos (FDA) revisa todos los ensayos que el fabricante registró, hayan salido bien o mal. Un grupo de investigadores comparó esas revisiones con lo que se publicó en revistas científicas para 12 antidepresivos.</p>
+<p>La FDA tenía registrados <strong>74 ensayos</strong>, con 12 564 pacientes. Según su evaluación, 38 fueron positivos y 36 fueron negativos o dudosos.</p>
+<p>En la literatura:</p>
+<ul>
+<li>De los <strong>38 positivos</strong>, se publicaron 37.</li>
+<li>De los <strong>36 negativos o dudosos</strong>, 22 no se publicaron, 11 se publicaron presentados como si fueran positivos y solo 3 se publicaron como negativos.</li>
+</ul>
+<p>Quien leyera la literatura habría visto que el 94% de los ensayos eran positivos; según la FDA, lo eran el 51%. El tamaño del efecto en los datos publicados fue, en conjunto, un 32% mayor que en los datos de la FDA.</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>Casi un tercio de los ensayos registrados nunca se publicó.</p></li>
+<li><p>Un metaanálisis basado solo en los ensayos publicados habría sobrestimado la eficacia de estos antidepresivos.</p></li>
+<li><p>Si un metaanálisis incluye suficientes estudios publicados, el sesgo de publicación se compensa.</p></li>
+<li><p>Si el funnel plot de un metaanálisis es simétrico, se puede descartar el sesgo de publicación.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) Casi un tercio de los ensayos registrados nunca se publicó.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Quedaron sin publicar 23 de los 74 ensayos: 22 negativos o dudosos y 1 positivo. Eso es el 31%. La publicación no fue al azar: casi todos los positivos se publicaron, y la mayoría de los negativos no, o se publicaron con otro enfoque.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) Un metaanálisis basado solo en los ensayos publicados habría sobrestimado la eficacia de estos antidepresivos.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> El metaanálisis combina lo que encuentra. Si faltan los ensayos negativos y algunos negativos aparecen como positivos, el efecto combinado se infla. Aquí, el tamaño del efecto en los datos publicados fue un 32% mayor que en los datos completos de la FDA. Quien se basara solo en la literatura habría creído que estos fármacos funcionan mejor de lo que funcionan.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) Si un metaanálisis incluye suficientes estudios publicados, el sesgo de publicación se compensa.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El <a href="../../prospecto/diccionario.html#sesgo-de-publicacion" class="dic">sesgo de publicación</a> es sistemático: los estudios que faltan no faltan al azar, sino porque tenían resultados desfavorables. Sumar más estudios publicados aumenta la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> de una estimación sesgada, pero no corrige el sesgo. Se obtiene un intervalo de confianza más estrecho alrededor del valor equivocado.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) Si el funnel plot de un metaanálisis es simétrico, se puede descartar el sesgo de publicación.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El funnel plot grafica el efecto de cada estudio frente a su precisión: sin sesgo, los estudios pequeños se dispersan a ambos lados del efecto combinado. La asimetría sugiere que faltan estudios pequeños con resultados desfavorables, pero también puede deberse a heterogeneidad o al azar. Y un gráfico simétrico, sobre todo con pocos estudios, no garantiza que no falten ensayos: la mejor protección es buscarlos en registros de ensayos y en documentos regulatorios.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>Lo publicado no es todo lo investigado: en tu revisión sistemática, busca también en registros de ensayos y en la literatura gris.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Reporte selectivo de desenlaces.</strong> El estudio se publica, pero se destacan los desenlaces favorables y se omiten los demás. Es lo que pasó con los 11 ensayos negativos presentados como positivos.</li>
+<li><strong>Heterogeneidad.</strong> Los estudios difieren en sus resultados por diferencias reales de población, dosis o diseño. Puede producir asimetría en el funnel plot sin que haya sesgo de publicación.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Ensayos según la evaluación de la FDA y su destino en la literatura</span></span>
+<span id="cb1-2">positivos <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">publicados =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">37</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">no_publicados =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb1-3">negativos <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">publicados_como_positivos =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">publicados_como_negativos =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>,</span>
+<span id="cb1-4">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">no_publicados =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>)</span>
+<span id="cb1-5">total <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(positivos) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(negativos)</span>
+<span id="cb1-6"></span>
+<span id="cb1-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Proporción no publicada</span></span>
+<span id="cb1-8">(positivos[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"no_publicados"</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> negativos[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"no_publicados"</span>]) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> total</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>no_publicados 
+    0.3108108 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Proporción positiva según la FDA y según la literatura</span></span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FDA        =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(positivos) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> total,</span>
+<span id="cb3-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">literatura =</span> (positivos[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"publicados"</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> negativos[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"publicados_como_positivos"</span>]) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span></span>
+<span id="cb3-4">               (positivos[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"publicados"</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(negativos[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>])))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                  FDA literatura.publicados 
+            0.5135135             0.9411765 </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>0.3108108</code> El 31% de los ensayos (23 de 74) nunca se publicó.</li>
+<li><code>literatura.publicados</code> Es solo una etiqueta: R junta el nombre que le pusimos con el del vector original. Los valores debajo son proporciones.</li>
+<li><code>0.5135135</code> Según la FDA, el 51% de los ensayos fue positivo (38 de 74).</li>
+<li><code>0.9411765</code> En la literatura publicada, el 94% parecía positivo (48 de 51), porque se publicaron casi todos los positivos y varios negativos se presentaron como positivos.</li>
+</ol>
+<p><strong>En una frase:</strong> según la FDA, la mitad de los ensayos fue positiva (51%), pero en la literatura publicada lo parecía casi todos (94%).</p>
+</div>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li>Caso n.º 2: <a href="../../casos/ic-vs-valor-p/index.html">p = 0,07: ¿la intervención no sirve?</a>, sobre cómo leer un resultado no significativo.</li>
+<li><a href="../../disenos/index.html">Diseños de estudio</a>: qué diseño responde qué pregunta.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Turner EH, Matthews AM, Linardatos E, Tell RA, Rosenthal R. Selective publication of antidepressant trials and its influence on apparent efficacy. <em>N Engl J Med</em>. 2008;358(3):252-60.</li>
+<li>Sterne JA, Sutton AJ, Ioannidis JP, Terrin N, Jones DR, Lau J, et al.&nbsp;Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. <em>BMJ</em>. 2011;343:d4002.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Epidemiología</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/casos/sesgo-de-publicacion/</guid>
+  <pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/sesgo-de-publicacion/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>ANOVA y Kruskal-Wallis</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5340,343 +5577,6 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
   <guid>https://anthonyromero.netlify.app/disenos/transversal/</guid>
   <pubDate>Thu, 24 Sep 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/disenos/transversal/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿Qué prueba estadística uso?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/blog/que-prueba-estadistica/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../herramientas/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/triaje.svg" class="img-fluid"><span><b>Consultorio estadístico</b><em>Módulo Triaje</em></span></a></p>
-<p>En emergencia nadie empieza pidiendo exámenes al azar: primero se pregunta qué le pasa al paciente, cuánto urge y qué se necesita descartar. Con la estadística de una tesis pasa lo mismo. La pregunta “¿qué prueba uso?” casi siempre se responde mirando una tabla de tipos de variables, y por eso termina en errores que el jurado detecta rápido: un chi cuadrado donde las mediciones eran de las mismas personas, una t de Student con tres grupos o un odds ratio en un estudio transversal con un desenlace frecuente.</p>
-<div class="en-una-frase">
-<p>La prueba no se elige por el tipo de variable: se elige por <strong>lo que quieres responder</strong>, y luego por cómo son tus datos.</p>
-</div>
-<section id="las-cuatro-preguntas-del-triaje" class="level2">
-<h2 class="anchored" data-anchor-id="las-cuatro-preguntas-del-triaje">Las cuatro preguntas del triaje</h2>
-<div class="tarjetas">
-<div>
-<p><strong>¿Qué quieres hacer?</strong></p>
-<p>Describir, comparar grupos, medir una asociación ajustada o evaluar una prueba diagnóstica. Sale de tu objetivo específico.</p>
-</div>
-<div>
-<p><strong>¿Qué tipo de desenlace tienes?</strong></p>
-<p>Categórico (sí/no, varias categorías), numérico, un conteo o el tiempo hasta un evento.</p>
-</div>
-<div>
-<p><strong>¿Los grupos son independientes?</strong></p>
-<p>Personas distintas, o las mismas personas medidas más de una vez (antes y después, pares emparejados).</p>
-</div>
-<div>
-<p><strong>¿Necesitas ajustar?</strong></p>
-<p>Si hay <a href="../../prospecto/diccionario.html#confusion" class="dic">confusores</a>, una prueba bivariada no basta: necesitas un modelo de regresión.</p>
-</div>
-</div>
-</section>
-<section id="haz-tu-triaje" class="level2">
-<h2 class="anchored" data-anchor-id="haz-tu-triaje">Haz tu triaje</h2>
-<p>Responde las preguntas. Al final obtienes una “receta” con la prueba, cuándo usarla, con qué se suele confundir, el código en R y un ejemplo de cómo reportarla. Puedes volver a cualquier paso tocando tu respuesta.</p>
-<div id="triaje" class="triaje" aria-live="polite"><noscript>Activa JavaScript para usar el triaje. El mapa completo está en la siguiente sección.</noscript></div>
-</section>
-<section id="el-mapa-completo" class="level2">
-<h2 class="anchored" data-anchor-id="el-mapa-completo">El mapa completo</h2>
-<p>Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La columna de la derecha es la alternativa cuando la variable numérica es muy sesgada, tiene valores extremos o es ordinal.</p>
-<p><a href="mapa-pruebas-estadisticas.pdf" class="btn-descarga" download="">Descargar para repasar después (PDF)</a></p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Quiero…</th>
-<th data-quarto-table-cell-role="th">Desenlace</th>
-<th data-quarto-table-cell-role="th">Grupos</th>
-<th data-quarto-table-cell-role="th">Prueba</th>
-<th data-quarto-table-cell-role="th">Alternativa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th">Describir</th>
-<td>Categórico</td>
-<td>—</td>
-<td>Frecuencias, % e IC 95%</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td>Numérico</td>
-<td>—</td>
-<td>Media (DE)</td>
-<td>Mediana (RIC)</td>
-</tr>
-<tr class="odd">
-<th rowspan="9" data-quarto-table-cell-role="th">Comparar</th>
-<td rowspan="3">Categórico</td>
-<td>Independientes</td>
-<td>Chi cuadrado</td>
-<td>Exacta de Fisher <span class="small">(esperadas &lt; 5)</span></td>
-</tr>
-<tr class="even">
-<td>Mismas personas, 2 veces</td>
-<td>McNemar</td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Mismas personas, 3+ veces</td>
-<td>Q de Cochran</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td rowspan="5">Numérico</td>
-<td>2 independientes</td>
-<td>t de Welch</td>
-<td>U de Mann-Whitney</td>
-</tr>
-<tr class="odd">
-<td>3+ independientes</td>
-<td>ANOVA</td>
-<td>Kruskal-Wallis</td>
-</tr>
-<tr class="even">
-<td>Mismas personas, 2 veces</td>
-<td>t pareada</td>
-<td>Rangos con signo de Wilcoxon</td>
-</tr>
-<tr class="odd">
-<td>Mismas personas, 3+ veces</td>
-<td>ANOVA de medidas repetidas</td>
-<td>Friedman</td>
-</tr>
-<tr class="even">
-<td>Otra variable numérica</td>
-<td>Correlación de Pearson</td>
-<td>Correlación de Spearman</td>
-</tr>
-<tr class="odd">
-<td>Tiempo al evento</td>
-<td>Independientes</td>
-<td>Kaplan-Meier y log-rank</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<th rowspan="4" data-quarto-table-cell-role="th">Ajustar</th>
-<td>Binario</td>
-<td>—</td>
-<td>Poisson robusta (RP, RR) <span class="small">o logística (OR) en casos y controles</span></td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Numérico</td>
-<td>—</td>
-<td>Regresión lineal</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td>Conteo</td>
-<td>—</td>
-<td>Poisson o binomial negativa</td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Tiempo al evento</td>
-<td>—</td>
-<td>Regresión de Cox</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<th rowspan="3" data-quarto-table-cell-role="th">Diagnóstico y concordancia</th>
-<td>Prueba vs. estándar</td>
-<td>—</td>
-<td>Sensibilidad, especificidad, curva ROC</td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>Categórico, 2 observadores</td>
-<td>—</td>
-<td>Kappa de Cohen</td>
-<td>Kappa ponderado <span class="small">(ordinal)</span></td>
-</tr>
-<tr class="even">
-<td>Numérico, 2 métodos</td>
-<td>—</td>
-<td>CCI y Bland-Altman</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</section>
-<section id="cinco-mitos-que-el-jurado-sí-detecta" class="level2">
-<h2 class="anchored" data-anchor-id="cinco-mitos-que-el-jurado-sí-detecta">Cinco mitos que el jurado sí detecta</h2>
-<div class="mitos">
-<div class="mito">
-<div>
-<p class="et">
-Mito 1
-</p>
-<p>
-“Antes de elegir la prueba hay que aplicar Shapiro-Wilk a todas las variables”.
-</p>
-</div>
-<div>
-<p class="et">
-Realidad
-</p>
-<p>
-Con muestras grandes, Shapiro-Wilk rechaza la normalidad por desviaciones mínimas, y con muestras pequeñas casi nunca la rechaza. La prueba t es robusta con tamaños moderados (Lumley et al., 2002). Decide mirando el histograma, la presencia de valores extremos y el tamaño de cada grupo.
-</p>
-</div>
-</div>
-<div class="mito">
-<div>
-<p class="et">
-Mito 2
-</p>
-<p>
-“Si una celda de la tabla tiene menos de 5 personas, uso Fisher”.
-</p>
-</div>
-<div>
-<p class="et">
-Realidad
-</p>
-<p>
-El criterio se refiere a las frecuencias <em>esperadas</em>, no a las observadas: el chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más de 20% es menor que 5 (Cochran, 1954). En R: <code>chisq.test(tabla)$expected</code>.
-</p>
-</div>
-</div>
-<div class="mito">
-<div>
-<p class="et">
-Mito 3
-</p>
-<p>
-“Si tengo tres grupos, hago tres pruebas t”.
-</p>
-</div>
-<div>
-<p class="et">
-Realidad
-</p>
-<p>
-Cada prueba adicional aumenta la probabilidad de un falso positivo. Con tres o más grupos se usa ANOVA o Kruskal-Wallis y, solo si resultan significativos, comparaciones múltiples con ajuste.
-</p>
-</div>
-</div>
-<div class="mito">
-<div>
-<p class="et">
-Mito 4
-</p>
-<p>
-“Un chi cuadrado por cada variable y ya tengo los factores asociados”.
-</p>
-</div>
-<div>
-<p class="et">
-Realidad
-</p>
-<p>
-El análisis bivariado no controla la <a class="dic" href="../../prospecto/diccionario.html#confusion">confusión</a>. Si tu objetivo habla de “factores asociados”, necesitas un modelo de regresión y reportar la medida de asociación ajustada con su intervalo de confianza.
-</p>
-</div>
-</div>
-<div class="mito">
-<div>
-<p class="et">
-Mito 5
-</p>
-<p>
-“p &lt; 0,05 significa que el efecto es importante”.
-</p>
-</div>
-<div>
-<p class="et">
-Realidad
-</p>
-<p>
-El <a class="dic" href="../../prospecto/diccionario.html#valor-p">valor p</a> no mide el tamaño ni la relevancia clínica de un efecto (Wasserstein y Lazar, 2016). Reporta siempre la diferencia o la medida de asociación con su IC 95%.
-</p>
-</div>
-</div>
-</div>
-</section>
-<section id="cómo-escribirlo-en-tu-proyecto" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-escribirlo-en-tu-proyecto">Cómo escribirlo en tu proyecto</h2>
-<p>En la sección de análisis de datos, cada prueba debe estar ligada a un objetivo. Por ejemplo:</p>
-<div class="reporte">
-<blockquote class="blockquote">
-<p>Las variables categóricas se describirán con frecuencias y porcentajes, y las numéricas con media y desviación estándar o mediana y rango intercuartílico, según su distribución. Para comparar las características entre los grupos se usará la prueba de chi cuadrado de Pearson (o la exacta de Fisher si más de 20% de las frecuencias esperadas es menor que 5) y la prueba t de Welch (o la U de Mann-Whitney). Para el objetivo general se estimarán razones de prevalencias crudas y ajustadas con regresión de Poisson con varianza robusta. Se considerará un nivel de significancia de 0,05 y se reportarán intervalos de confianza al 95%. El análisis se realizará en R.</p>
-</blockquote>
-</div>
-<p>Ajusta el párrafo a tus objetivos: si no vas a ajustar por confusores, retira la última parte; si tu estudio es de casos y controles, cambia la regresión de Poisson por la logística y la RP por el OR.</p>
-</section>
-<section id="antes-de-elegir-la-prueba" class="level2">
-<h2 class="anchored" data-anchor-id="antes-de-elegir-la-prueba">Antes de elegir la prueba</h2>
-<p>La prueba depende del diseño. Si todavía dudas de si tu estudio es transversal, de casos y controles o de cohortes, revisa la serie <a href="../../disenos/index.html">Diseños de estudio</a>. Y si estás en la etapa del proyecto, calcula tu tamaño de muestra con el <a href="../../herramientas/muestra/index.html">módulo Muestra del Consultorio estadístico</a>.</p>
-</section>
-<section id="autoevaluación" class="level2">
-<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p>Mides la hemoglobina de 40 gestantes antes y después de tres meses de suplementación con hierro. ¿Qué prueba usas?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Una t pareada, porque son las mismas personas medidas dos veces. Si las diferencias estuvieran muy sesgadas, la prueba de rangos con signo de Wilcoxon. La t para muestras independientes sería un error.
-</details>
-</div>
-<div class="pregunta">
-<p>En una tabla 2 × 2 una celda tiene 3 personas, pero todas las frecuencias esperadas son mayores que 5. ¿Chi cuadrado o Fisher?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Chi cuadrado. El criterio de Cochran se basa en las frecuencias esperadas, no en las observadas.
-</details>
-</div>
-<div class="pregunta">
-<p>Tu objetivo es “determinar los factores asociados a la anemia” en un estudio transversal con la ENDES, y la anemia es frecuente (30%). ¿Qué análisis corresponde?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Una regresión de Poisson con varianza robusta para estimar razones de prevalencias ajustadas, con el diseño muestral de la encuesta. Un chi cuadrado por variable no controla la confusión, y el OR de una regresión logística exageraría la asociación porque el desenlace es frecuente. Lo explica el <a href="../../prospecto/or-vs-rp/inicial.html">Prospecto R n.º 1</a>.
-</details>
-</div>
-</div>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ul>
-<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
-<li>Lumley T, Diehr P, Emerson S, Chen L. The importance of the normality assumption in large public health data sets. <em>Annu Rev Public Health</em>. 2002;23:151-69.</li>
-<li>Cochran WG. Some methods for strengthening the common χ² tests. <em>Biometrics</em>. 1954;10(4):417-51.</li>
-<li>Wasserstein RL, Lazar NA. The ASA’s statement on p-values: context, process, and purpose. <em>Am Stat</em>. 2016;70(2):129-33.</li>
-<li>Zou G. A modified Poisson regression approach to prospective studies with binary data. <em>Am J Epidemiol</em>. 2004;159(7):702-6.</li>
-</ul>
-<div class="cta">
-<p><strong>¿Tu caso no encaja en el triaje?</strong></p>
-<p>Diseños complejos, encuestas nacionales, modelos con muchas variables: te ayudo a elegir y justificar el análisis de tu tesis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20tu%20triaje%20estad%C3%ADstico%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Consultorio estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/blog/que-prueba-estadistica/</guid>
-  <pubDate>Thu, 10 Sep 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/blog/que-prueba-estadistica/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
