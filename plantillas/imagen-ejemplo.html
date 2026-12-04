@@ -1,0 +1,83 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;src:url(../../prospecto/estilo/fuentes/fraunces-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(../../prospecto/estilo/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../../prospecto/estilo/fuentes/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Inter;src:url(../../prospecto/estilo/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(../../prospecto/estilo/fuentes/inter-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--acento:#E5636F;--tenue:#A9B8CC;--borde:#2A4D74;--sec:#12305A;--ok:#8FD694}
+body{width:1080px;height:1350px;background:#0B1F3A;color:#F5F7FA;font-family:Inter;position:relative;overflow:hidden;padding:64px 72px}
+.curva{position:absolute;right:-80px;top:250px;opacity:.45}
+.cab{display:flex;align-items:center;gap:22px;position:relative}
+.cab img{width:84px;height:84px;border-radius:19px;box-shadow:0 0 0 2px var(--borde)}
+.serie{font-weight:700;letter-spacing:.16em;font-size:19px;color:var(--acento);text-transform:uppercase}
+.sub{font-size:19px;color:var(--tenue);margin-top:6px}
+h1{font-family:Fraunces;font-weight:600;font-size:60px;line-height:1.1;margin-top:44px;position:relative}
+h1 em{font-style:normal;color:var(--acento)}
+.bajada{font-size:27px;line-height:1.4;color:var(--tenue);margin-top:20px;position:relative}
+.bajada b{color:#F5F7FA;font-weight:600}
+.formula{margin-top:30px;background:var(--sec);border:2px solid var(--borde);border-radius:18px;padding:20px 26px;font-size:24px;position:relative}
+.formula .et{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:600;margin-bottom:8px}
+.formula b{color:var(--acento);font-weight:700}
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;position:relative}
+.caso{border:2px solid var(--borde);border-radius:18px;padding:22px 22px 20px;background:rgba(18,48,90,.55)}
+.caso h3{font-size:21px;font-weight:600;line-height:1.3}
+table{width:100%;border-collapse:separate;border-spacing:6px;margin-top:12px;font-size:17px}
+th{color:var(--tenue);font-weight:500;text-align:center;padding-bottom:2px}
+th.f{text-align:left}
+td{background:#0B1F3A;border-radius:10px;text-align:center;padding:9px 4px 8px;border:2px solid transparent}
+td .o{font-size:30px;font-weight:700;line-height:1.1;display:block}
+td .e{font-size:15px;color:var(--tenue);display:block;margin-top:3px}
+td.foco{border-color:var(--acento)}
+td.foco .e{color:#F5F7FA;font-weight:600}
+.veredicto{margin-top:14px;font-size:19px;line-height:1.35;color:var(--tenue)}
+.veredicto b{display:block;font-size:23px;margin-top:6px}
+.v-ok b{color:var(--ok)}
+.v-fi b{color:var(--acento)}
+.regla{margin-top:28px;font-size:22px;line-height:1.45;position:relative;border-left:5px solid var(--acento);padding-left:20px}
+.regla span{color:var(--tenue)}
+.pie{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end}
+.firma{font-size:18px;color:var(--tenue);line-height:1.55}
+.firma b{color:#F5F7FA;font-weight:600}
+.fuente{font-size:15px;color:var(--tenue);margin-bottom:10px}
+.logo{height:50px}
+</style></head><body>
+<svg class="curva" width="700" height="330" viewBox="0 0 640 300"><path d="M0 298 C180 298 230 40 320 40 C410 40 460 298 640 298" fill="#12305A" stroke="#1E4A72" stroke-width="2"/></svg>
+<div class="cab"><img src="vademecum.svg"><div><div class="serie">Vademécum estadístico</div><div class="sub">Reacción adversa frecuente en las tesis</div></div></div>
+
+<h1>¿Una celda con menos de 5 obliga a usar <em>Fisher</em>?</h1>
+<p class="bajada">No necesariamente. El criterio de Cochran se aplica a las frecuencias <b>esperadas</b>, no a las observadas.</p>
+
+<div class="formula"><div class="et">Frecuencia esperada de cada celda</div>
+<b>total de la fila × total de la columna ÷ total general</b><br><span style="color:var(--tenue);font-size:20px">Lo que habría en la celda si las variables no estuvieran asociadas. Por eso tiene decimales.</span></div>
+
+<div class="casos">
+  <div class="caso">
+    <h3>Arañas vasculares según el sexo</h3>
+    <table>
+      <tr><th class="f"></th><th>Sin</th><th>Con</th></tr>
+      <tr><th class="f">Hombre</th><td><span class="o">32</span><span class="e">esp. 25,6</span></td><td class="foco"><span class="o">4</span><span class="e">esp. 10,4</span></td></tr>
+      <tr><th class="f">Mujer</th><td><span class="o">190</span><span class="e">esp. 196,4</span></td><td><span class="o">86</span><span class="e">esp. 79,6</span></td></tr>
+    </table>
+    <p class="veredicto v-ok">Observada 4, pero ninguna esperada es menor que 5.<b>Chi cuadrado ✓</b></p>
+  </div>
+  <div class="caso">
+    <h3>Ascitis según el sexo</h3>
+    <table>
+      <tr><th class="f"></th><th>Sin</th><th>Con</th></tr>
+      <tr><th class="f">Hombre</th><td><span class="o">33</span><span class="e">esp. 33,2</span></td><td class="foco"><span class="o">3</span><span class="e">esp. 2,8</span></td></tr>
+      <tr><th class="f">Mujer</th><td><span class="o">255</span><span class="e">esp. 254,8</span></td><td><span class="o">21</span><span class="e">esp. 21,2</span></td></tr>
+    </table>
+    <p class="veredicto v-fi">Una esperada menor que 5: es el 25% de las celdas.<b>Prueba exacta de Fisher</b></p>
+  </div>
+</div>
+
+<p class="regla">Chi cuadrado adecuado si <b>ninguna esperada es menor que 1</b> y <b>no más del 20% es menor que 5</b>. <span>(Cochran, 1954)</span></p>
+
+<div class="pie">
+  <div><div class="fuente">Datos reales: base <i>pbc</i> del paquete survival de R, 312 pacientes del ensayo.</div>
+  <div class="firma"><b>Anthony Romero-Cerdán, MD</b> · anthonyromero.netlify.app<br>Instagram y TikTok @bioestadisticaenlinea</div></div>
+  <img class="logo" src="logo-bel.png">
+</div>
+</body></html>
