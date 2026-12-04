@@ -11,7 +11,9 @@ Estructura de la rama:
   - `carrusel-ejemplo`: carrusel en PDF, solo si el tema lo pide.
   - `fuentes/` y `logo-tinta.png` (prospecto y receta) y `render.py`, que convierte y revisa que nada se desborde.
 
-Formato: fecha del borrador · formato · estilo de imagen · entrada de la web (ruta) · título
+Día de publicación (decisión de Anthony, 04/12/2026): jueves de 14:00 a 16:00, hora de Lima; si ese jueves tiene guardia, martes o miércoles por la tarde. Para comparar horarios, cuando Anthony pase las cifras se completan en la línea del borrador: publicado <día y hora> · <impresiones>, <reacciones>, <comentarios> a las 24 h.
+
+Formato: fecha del borrador · formato · estilo de imagen · entrada de la web (ruta) · título · publicado <día y hora> · cifras a las 24 h
 
 - 2026-11-23 · caso con pregunta (publicado por Anthony) · casos/rr-vs-or · ¿El odds ratio es un riesgo relativo? · 578 impresiones, 8 reacciones, 4 comentarios al 24/11
 - 2026-11-30 · ficha del Vademécum desde un error frecuente · vademecum/chi-cuadrado · Chi cuadrado y prueba exacta de Fisher
