@@ -1,0 +1,71 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cond;src:url(fuentes/ibm-plex-sans-condensed-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Cond;src:url(fuentes/ibm-plex-sans-condensed-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Cond;src:url(fuentes/ibm-plex-sans-condensed-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Mano;src:url(fuentes/caveat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Mano;src:url(fuentes/caveat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Mono;src:url(fuentes/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Serif4;src:url(fuentes/source-serif-4-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tinta:#1E3A8A;--rojo:#C8323E;--gris:#5B6B80;--teal:#2A9DA3;--negro:#1F2A37}
+body{width:1080px;height:1350px;background:#CFD6D2;position:relative;overflow:hidden;font-family:Cond;color:var(--negro)}
+.hoja{position:absolute;left:46px;right:46px;top:40px;bottom:40px;background:#FFFEFA;box-shadow:0 20px 44px rgba(31,42,55,.22);padding:46px 58px}
+.memb{display:flex;align-items:center;gap:20px;border-bottom:3px solid var(--teal);padding-bottom:16px}
+.memb img{width:70px;height:70px;border-radius:16px}
+.memb .n{font-weight:700;font-size:30px;letter-spacing:.01em}
+.memb .s{font-size:19px;color:var(--gris);margin-top:2px}
+.memb .d{margin-left:auto;text-align:right;font-size:17px;color:var(--gris);line-height:1.45}
+.memb .d b{color:var(--teal);font-weight:600;letter-spacing:.08em}
+.datos{display:flex;gap:40px;margin-top:20px;font-size:20px;color:var(--gris)}
+.datos span{flex:1;border-bottom:1.5px dotted #9AA6B4;padding-bottom:2px;white-space:nowrap}
+.datos em{font-family:Mano;font-style:normal;font-weight:500;font-size:31px;color:var(--tinta);margin-left:8px}
+.rp{font-family:Serif4;font-size:66px;font-style:italic;margin-top:20px;line-height:1}
+.mano{font-family:Mano;font-weight:500;color:var(--tinta);font-size:46px;line-height:1.25;margin:8px 0 0 30px}
+.mano u{text-decoration-color:var(--rojo);text-decoration-thickness:3px}
+.resultados{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:34px;position:relative}
+.ticket{background:#F3F4EF;border:1px solid #D9DCD3;padding:18px 20px 16px;font-family:Mono;font-size:22px;line-height:1.5;white-space:pre;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.07)}
+.ticket:nth-child(1){transform:rotate(-1.2deg)}.ticket:nth-child(2){transform:rotate(1deg)}
+.ticket::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(230,215,160,.75);transform:rotate(-3deg)}
+.ticket .tt{font-family:Cond;font-weight:600;font-size:18px;white-space:normal;color:var(--negro);margin-bottom:4px}
+.ticket .cmd{color:var(--gris)}
+.circ{position:relative;display:inline-block}
+.circ::after{content:"";position:absolute;inset:-8px -10px;border:3px solid var(--rojo);border-radius:50%;transform:rotate(-6deg)}
+.nota{font-family:Mano;font-weight:700;font-size:37px;color:var(--rojo);margin-top:14px;line-height:1.1;text-align:center}
+.ind{margin-top:44px;font-size:21px;color:var(--gris);font-weight:600;letter-spacing:.1em}
+.mano2{font-family:Mano;font-weight:500;color:var(--tinta);font-size:42px;line-height:1.25;margin:6px 0 0 30px}
+.firma{position:absolute;right:70px;bottom:150px;text-align:center;font-size:17px;color:var(--gris)}
+.firma svg{display:block;margin:0 auto -6px}
+.firma div{border-top:1.5px solid var(--negro);padding-top:6px;width:280px}
+.sello{position:absolute;right:390px;bottom:132px;width:150px;height:150px;border:3px solid rgba(42,157,163,.75);border-radius:50%;transform:rotate(-14deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px;letter-spacing:.06em;color:rgba(42,157,163,.85);line-height:1.25}
+.sello::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(42,157,163,.6);border-radius:50%}
+.pie{position:absolute;left:58px;right:58px;bottom:34px;border-top:1.5px solid #C9CFD6;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;font-size:17px;color:var(--gris);line-height:1.5}
+.pie b{color:var(--negro);font-weight:600}
+.pie img{height:42px}
+</style></head><body><div class="hoja">
+<div class="memb"><img src="vademecum.svg"><div><div class="n">Anthony Romero-Cerdán, MD</div><div class="s">Bioestadística para tesis de ciencias de la salud</div></div><div class="d"><b>CONSULTORIO ESTADÍSTICO</b><br>anthonyromero.netlify.app</div></div>
+<div class="datos"><span>Paciente:<em>tesista con tabla de 2 × 2</em></span><span style="flex:.6">Dx:<em>¿Fisher?</em></span></div>
+
+<div class="rp">Rp/</div>
+<p class="mano">Antes de cambiar a Fisher, calcular las frecuencias <u>esperadas</u>. No decidir con las observadas.</p>
+
+<div class="resultados">
+ <div class="ticket"><div class="tt">Arañas vasculares según el sexo</div><span class="cmd">&gt; chisq.test(t)$expected</span>
+             0    1
+  Hombre  25.6 <span class="circ">10.4</span>
+  Mujer  196.4 79.6</div>
+ <div class="ticket"><div class="tt">Ascitis según el sexo</div><span class="cmd">&gt; chisq.test(t)$expected</span>
+             0    1
+  Hombre  33.2  <span class="circ">2.8</span>
+  Mujer  254.8 21.2</div>
+</div>
+<div class="resultados" style="margin-top:0"><p class="nota">4 observados, pero esperada ≥ 5<br>→ chi cuadrado ✓</p><p class="nota">esperada &lt; 5<br>→ prueba exacta de Fisher</p></div>
+
+<div class="ind">INDICACIONES</div>
+<p class="mano2">Chi cuadrado si ninguna esperada es &lt; 1 y no más del 20% es &lt; 5 (Cochran, 1954).</p>
+
+<div class="sello">BIOESTADÍSTICA<br>EN LÍNEA<br>✚</div>
+<div class="firma"><svg width="230" height="70" viewBox="0 0 230 70"><path d="M8 52 C30 10 42 8 46 30 C50 52 60 56 72 30 C80 14 88 18 90 34 C92 48 104 50 118 26 C126 14 134 22 136 36 C140 52 160 40 176 30 C190 22 204 26 222 20" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/></svg><div>Firma y sello</div></div>
+
+<div class="pie"><div><b>Control:</b> anthonyromero.netlify.app/vademecum/chi-cuadrado<br>Datos reales: base pbc (survival, R), 312 pacientes del ensayo. R usa punto decimal.</div><img src="logo-tinta.png"></div>
+</div></body></html>

@@ -1,6 +1,7 @@
 """Renderiza una imagen (PNG) o un carrusel (PDF) de LinkedIn y revisa que nada se desborde.
 
-Uso (el HTML debe estar copiado dentro de myblog/images/marcas/ para que carguen fuentes y logos):
+Uso. Estilo azul y carrusel: copia el HTML dentro de myblog/images/marcas/ (ahí están sus fuentes y logos).
+Estilos prospecto y receta: déjalo en esta carpeta plantillas/ (usa fuentes/ y logo-tinta.png) y copia aquí el emblema .svg de la serie desde myblog/images/marcas/.
   python3 render.py <archivo.html> <salida.png>   # una imagen 1080 x 1350
   python3 render.py <archivo.html> <salida.pdf>   # carrusel: una página por cada .lamina
 En modo PDF también guarda <salida>-N.png de cada lámina para revisarlas.
@@ -18,7 +19,7 @@ REVISION = """() => {
     const pie = c.querySelector('.pie');
     const tope = pie ? pie.getBoundingClientRect().top - 16 : r.bottom - 40;
     c.querySelectorAll('*').forEach(e => {
-      if (e.matches('.cuerpo') || e.closest('.pie') || e.closest('.curva') || e.closest('svg')) return;
+      if (e.matches('.cuerpo,.hoja') || e.closest('.pie') || e.closest('.curva') || e.closest('svg')) return;
       const b = e.getBoundingClientRect();
       if (!b.width || !b.height) return;
       if (b.right > r.right - 40 || b.left < r.left + 40) problemas.push(`lámina ${i+1}: <${e.tagName.toLowerCase()} class="${e.className}"> se sale por los lados`);
@@ -32,7 +33,8 @@ REVISION = """() => {
       const cab = c.querySelector('.cab').getBoundingClientRect().bottom;
       if (alto < 0.5 * (tope - cab)) problemas.push(`lámina ${i+1}: el contenido es pequeño para la lámina (${Math.round(alto)} de ${Math.round(tope - cab)} px): agranda la letra o junta láminas`);
     } else {
-      const ultimo = Math.max(...[...c.children].filter(e => !e.matches('.pie,.curva')).map(e => e.getBoundingClientRect().bottom));
+      const caja = c.querySelector('.hoja') || c;
+      const ultimo = Math.max(...[...caja.children].filter(e => !e.matches('.pie,.curva,.firma,.sello')).map(e => e.getBoundingClientRect().bottom));
       if (tope - ultimo > 260) problemas.push(`lámina ${i+1}: queda un espacio vacío grande (${Math.round(tope - ultimo)} px) antes del pie`);
     }
   });
