@@ -14,7 +14,7 @@ Pendiente de escribir (no lo hace ninguna tarea programada): caso n.º 29 "sesgo
 |---|---|---|
 | Lunes y viernes | Caso clínico estadístico (ya escritos, en borrador con su fecha) | Tarea "Web: PR de publicación" (lunes, miércoles y viernes) |
 | Miércoles | Una entrada de otra serie, según la rotación de abajo | Tarea "Web: entrada del miércoles" la redacta el jueves anterior y abre una PR para que Anthony la revise; el miércoles la publica la tarea de publicación |
-| Martes | Publicación en LinkedIn (borrador el lunes) | Tarea "LinkedIn: publicación semanal" |
+| Jueves | Publicación en LinkedIn, de 14:00 a 16:00 hora de Lima (borrador el lunes; si ese jueves Anthony tiene guardia, martes o miércoles por la tarde). Decisión de Anthony del 04/12/2026 | Tarea "LinkedIn: publicación semanal" |
 
 - Casos: 2 por semana, del 27/11/2026 al 12/02/2027 (sin publicar el 25/12 ni el 01/01). El lunes 08/02/2027 queda para el caso nuevo sobre el sesgo de colisionador ("paradoja del peso al nacer"); `sesgos-transversales-y-cohortes` pasó del 08/02 al viernes 12/02 (decisión de Anthony, 01/12/2026).
 - Rotación de los miércoles, por complejidad: Vademécum (media) y Diseños de estudio (media) se alternan; Prospecto R (alta: datos reales de la ENDES, dos niveles) una vez al mes.
