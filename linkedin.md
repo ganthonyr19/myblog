@@ -18,3 +18,4 @@ Formato: fecha del borrador · formato · estilo de imagen · entrada de la web 
 - 2026-11-23 · caso con pregunta (publicado por Anthony) · casos/rr-vs-or · ¿El odds ratio es un riesgo relativo? · 578 impresiones, 8 reacciones, 4 comentarios al 24/11
 - 2026-11-30 · ficha del Vademécum desde un error frecuente · vademecum/chi-cuadrado · Chi cuadrado y prueba exacta de Fisher
 - 2026-12-04 · imagen suelta (Anthony la usa hoy) · prospecto · vademecum/chi-cuadrado · Chi cuadrado o prueba exacta de Fisher: cómo elegir
+- 2026-12-06 · ficha del Vademécum desde un error frecuente (preparado en el chat) · receta · vademecum/chi-cuadrado · Una celda con 4 pacientes no siempre es una celda pequeña · publicado (pendiente) · cifras (pendiente)
