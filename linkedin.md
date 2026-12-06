@@ -11,6 +11,8 @@ Estructura de la rama:
   - `carrusel-ejemplo`: carrusel en PDF, solo si el tema lo pide.
   - `fuentes/` y `logo-tinta.png` (prospecto y receta) y `render.py`, que convierte y revisa que nada se desborde.
 
+Texto (decisión de Anthony, 06/12/2026): autosuficiente. Quien solo lea el post debe aprender la idea completa (qué es, un ejemplo con números, qué hacer); la web queda para profundizar (código, salidas, reporte), sin copiar su texto. Unas 220 a 350 palabras.
+
 Día de publicación (decisión de Anthony, 04/12/2026): jueves de 14:00 a 16:00, hora de Lima; si ese jueves tiene guardia, martes o miércoles por la tarde. Para comparar horarios, cuando Anthony pase las cifras se completan en la línea del borrador: publicado <día y hora> · <impresiones>, <reacciones>, <comentarios> a las 24 h.
 
 Formato: fecha del borrador · formato · estilo de imagen · entrada de la web (ruta) · título · publicado <día y hora> · cifras a las 24 h
