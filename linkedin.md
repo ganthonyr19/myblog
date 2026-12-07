@@ -21,3 +21,4 @@ Formato: fecha del borrador · formato · estilo de imagen · entrada de la web 
 - 2026-11-30 · ficha del Vademécum desde un error frecuente · vademecum/chi-cuadrado · Chi cuadrado y prueba exacta de Fisher
 - 2026-12-04 · imagen suelta (Anthony la usa hoy) · prospecto · vademecum/chi-cuadrado · Chi cuadrado o prueba exacta de Fisher: cómo elegir
 - 2026-12-06 · ficha del Vademécum desde un error frecuente (preparado en el chat) · receta · vademecum/chi-cuadrado · Una celda con 4 pacientes no siempre es una celda pequeña · publicado (pendiente) · cifras (pendiente)
+- 2026-12-07 · concepto explicado con un ejemplo · prospecto · casos/de-vs-ee · DE o EE: ¿qué va después del ± en la Tabla 1? · publicado (pendiente) · cifras (pendiente)
