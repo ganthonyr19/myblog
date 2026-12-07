@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
@@ -43,6 +44,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
@@ -76,6 +78,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
       "/casos/cegamiento/index.html",
