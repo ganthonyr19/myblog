@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
@@ -44,6 +45,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",
@@ -78,6 +80,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",
       "/casos/sesgo-de-publicacion/index.html",
       "/vademecum/anova-y-kruskal-wallis/index.html",

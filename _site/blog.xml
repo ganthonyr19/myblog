@@ -10,7 +10,325 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 07 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>El ensayo clínico</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/disenos/ensayo-clinico/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../disenos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/disenos.svg" class="img-fluid"><span><b>Diseños de estudio</b><em>Diseño n.º 4</em></span></a></p>
+<div class="en-una-frase">
+<p>En un ensayo clínico, <strong>el investigador asigna la intervención</strong>; si lo hace al azar, los grupos solo difieren en el tratamiento recibido y en el azar.</p>
+</div>
+<p>Es el único diseño de esta serie en el que la exposición no se observa, sino que se decide. Esa diferencia es su mayor fortaleza: la asignación aleatoria reparte por igual, en promedio, los factores pronósticos conocidos y los desconocidos, de modo que el grupo control muestra lo que habría pasado sin la intervención. Buena parte de lo que dice el prospecto de un medicamento (indicaciones, dosis, efectos adversos frecuentes) proviene de ensayos clínicos. Uno de los primeros con asignación aleatoria fue el del Medical Research Council británico sobre estreptomicina en tuberculosis pulmonar (Medical Research Council, 1948).</p>
+<section id="cómo-se-ve" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-ve">Cómo se ve</h2>
+<div class="diagrama">
+<svg viewbox="0 0 760 300" aria-label="Esquema del ensayo clínico aleatorizado">
+  <defs><marker id="fe" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"></path></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="100" width="140" height="70" rx="14" fill="#0B1F3A"></rect>
+    <text x="90" y="130" text-anchor="middle" fill="#fff" font-weight="700">Participantes</text>
+    <text x="90" y="148" text-anchor="middle" fill="#fff" font-weight="700">elegibles</text>
+    <text x="90" y="192" text-anchor="middle" class="dg-s" font-size="12">con consentimiento</text>
+    <path d="M160 135 L200 135" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"></path>
+    <rect x="205" y="105" width="130" height="60" rx="30" fill="none" class="dg-l" stroke-width="2"></rect>
+    <text x="270" y="132" text-anchor="middle" class="dg-t" font-weight="700">Aleatorización</text>
+    <text x="270" y="150" text-anchor="middle" class="dg-s" font-size="12">secuencia oculta</text>
+    <path d="M335 125 L395 75" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"></path>
+    <path d="M335 145 L395 195" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fe)"></path>
+    <rect x="400" y="40" width="140" height="56" rx="12" fill="#E5636F"></rect>
+    <text x="470" y="73" text-anchor="middle" fill="#fff" font-weight="700">Intervención</text>
+    <rect x="400" y="170" width="140" height="56" rx="12" fill="#2A9DA3"></rect>
+    <text x="470" y="193" text-anchor="middle" fill="#fff" font-weight="700">Control</text>
+    <text x="470" y="212" text-anchor="middle" fill="#fff" font-size="12">placebo o estándar</text>
+    <path d="M545 68 L598 68" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fe)"></path>
+    <path d="M545 198 L598 198" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fe)"></path>
+    <rect x="605" y="40" width="135" height="56" rx="12" fill="none" stroke="#E5636F" stroke-width="2"></rect>
+    <text x="672" y="64" text-anchor="middle" class="dg-t" font-weight="700">Evento: 15%</text>
+    <text x="672" y="83" text-anchor="middle" class="dg-s" font-size="12">75 de 500</text>
+    <rect x="605" y="170" width="135" height="56" rx="12" fill="none" stroke="#2A9DA3" stroke-width="2"></rect>
+    <text x="672" y="194" text-anchor="middle" class="dg-t" font-weight="700">Evento: 20%</text>
+    <text x="672" y="213" text-anchor="middle" class="dg-s" font-size="12">100 de 500</text>
+    <line x1="20" y1="255" x2="740" y2="255" class="dg-l" stroke-width="1.5" marker-end="url(#fe)"></line>
+    <text x="20" y="280" class="dg-s" font-size="12">Inicio: el azar decide el grupo</text>
+    <text x="740" y="280" text-anchor="end" class="dg-s" font-size="12">Final: se compara el desenlace</text>
+  </g>
+</svg>
+<p class="cap">Datos ilustrativos. Como en una cohorte, se sigue a los grupos hacia adelante; la diferencia es que el grupo lo decidió el azar, no el paciente ni su médico.</p>
+</div>
+</section>
+<section id="las-tres-piezas-que-lo-protegen" class="level2">
+<h2 class="anchored" data-anchor-id="las-tres-piezas-que-lo-protegen">Las tres piezas que lo protegen</h2>
+<ul>
+<li><strong>Aleatorización.</strong> La secuencia se genera con números aleatorios (en R, en una tabla o con un programa), no por alternancia, día de la semana ni número de historia par o impar. Esos métodos son predecibles (Schulz y Grimes, 2002a).</li>
+<li><strong>Ocultamiento de la asignación.</strong> Quien incluye al paciente no debe poder saber qué grupo le tocará antes de incluirlo: sobres opacos, sellados y numerados, o asignación centralizada por teléfono o en línea. Sin ocultamiento, alguien puede dirigir a ciertos pacientes a un grupo, y la aleatorización se pierde aunque la secuencia sea perfecta. Siempre es posible ocultar la asignación (Schulz y Grimes, 2002b).</li>
+<li><strong><a href="../../prospecto/diccionario.html#cegamiento" class="dic">Cegamiento</a>.</strong> Ocurre después de asignar: que el paciente, quien lo trata o quien evalúa el desenlace no sepan qué recibió. No siempre es posible (una cirugía frente a un fármaco), pero casi siempre se puede cegar a quien mide el desenlace. “Doble ciego” no dice a quiénes se cegó: escríbelo con nombre propio (Schulz y Grimes, 2002c). El caso <a href="../../casos/cegamiento/index.html">¿Importa quién evalúa al paciente?</a> muestra lo que cambia un resultado cuando el evaluador conoce el tratamiento.</li>
+</ul>
+</section>
+<section id="cuándo-elegirlo" class="level2">
+<h2 class="anchored" data-anchor-id="cuándo-elegirlo">Cuándo elegirlo</h2>
+<ul>
+<li>Quieres saber si una <strong>intervención funciona</strong>: un fármaco, una técnica quirúrgica, una intervención educativa.</li>
+<li>Existe una <strong>duda genuina</strong> sobre cuál alternativa es mejor; si ya se sabe, no es ético asignar al azar.</li>
+<li>La intervención es <strong>asignable</strong> y el desenlace ocurre en un plazo que puedes seguir.</li>
+</ul>
+<p>Los ensayos de medicamentos avanzan por <strong>fases</strong>: la fase 1 estudia la seguridad y la dosis en pocos participantes; la fase 2, la actividad y la dosis en un grupo mayor de pacientes; la fase 3 compara la eficacia con el tratamiento estándar o con placebo en muchos pacientes; y la fase 4 vigila al medicamento ya comercializado.</p>
+<p>No es el diseño adecuado para estudiar factores de riesgo (nadie puede asignar el tabaco) ni efectos adversos raros o tardíos, que necesitan muestras y seguimientos que un ensayo no alcanza.</p>
+</section>
+<section id="cómo-se-analiza" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-analiza">Cómo se analiza</h2>
+<p>El análisis principal es por <strong><a href="../../prospecto/diccionario.html#intencion-de-tratar" class="dic">intención de tratar</a></strong>: cada participante se analiza en el grupo al que fue asignado, haya recibido o no el tratamiento. Así se conserva lo que logró el azar. El análisis <strong>por protocolo</strong>, solo con quienes cumplieron, es un complemento; el caso <a href="../../casos/itt-vs-protocolo/index.html">¿Funciona el fármaco si el placebo también funciona?</a> muestra por qué no lo reemplaza.</p>
+<p>Si el desenlace es sí/no, se compara el riesgo de cada grupo:</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Con evento</th>
+<th data-quarto-table-cell-role="th">Sin evento</th>
+<th data-quarto-table-cell-role="th">Total</th>
+<th data-quarto-table-cell-role="th">Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Intervención</th>
+<td><strong>a</strong> = 75</td>
+<td><strong>b</strong> = 425</td>
+<td>500</td>
+<td>15%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Control</th>
+<td><strong>c</strong> = 100</td>
+<td><strong>d</strong> = 400</td>
+<td>500</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p><img src="https://latex.codecogs.com/png.latex?RR%20=%20%5Cfrac%7B0%7B,%7D15%7D%7B0%7B,%7D20%7D%20=%200%7B,%7D75%20%5Cqquad%20RAR%20=%200%7B,%7D20%20-%200%7B,%7D15%20=%200%7B,%7D05%20%5Cqquad%20NNT%20=%20%5Cfrac%7B1%7D%7B0%7B,%7D05%7D%20=%2020"></p>
+<p>Con estos datos ilustrativos, el <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> es 0,75 (el riesgo baja un 25% en términos relativos), la <a href="../../prospecto/diccionario.html#reduccion-absoluta-del-riesgo" class="dic">reducción absoluta del riesgo</a> es de 5 puntos porcentuales y el <a href="../../prospecto/diccionario.html#numero-necesario-a-tratar" class="dic">número necesario a tratar</a> es 20: hay que tratar a 20 pacientes, durante el periodo del estudio, para evitar un evento. Reporta siempre la medida absoluta junto a la relativa; lo explica el caso <a href="../../casos/nnt-y-nnh/index.html">¿A cuántos hay que tratar para que uno se beneficie?</a>. Si el desenlace es el tiempo hasta un evento, se usan curvas de <a href="../../prospecto/diccionario.html#metodo-de-kaplan-meier" class="dic">Kaplan-Meier</a> y la <a href="../../prospecto/diccionario.html#regresion-de-cox" class="dic">regresión de Cox</a>, que da el <a href="../../prospecto/diccionario.html#hazard-ratio" class="dic">hazard ratio</a>. Si es numérico (hemoglobina, presión arterial), se comparan las medias al final, de preferencia ajustando por el valor basal.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Diferencia de riesgos (RAR) con su IC 95%</span></span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prop.test</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">75</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">500</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">500</span>))</span>
+<span id="cb1-3"></span>
+<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># RR con modelo log-binomial (grupo: control como referencia)</span></span>
+<span id="cb1-5">m <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">glm</span>(evento <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> grupo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">family =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">binomial</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">link =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"log"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> datos)</span>
+<span id="cb1-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">RR =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coef</span>(m), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">confint.default</span>(m)))</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Desenlace numérico: valor final ajustado por el valor basal</span></span>
+<span id="cb1-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(final <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> grupo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> basal, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> datos)</span>
+<span id="cb1-10"></span>
+<span id="cb1-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Tiempo hasta el evento</span></span>
+<span id="cb1-12"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(survival)</span>
+<span id="cb1-13"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coxph</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">Surv</span>(tiempo, evento) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> grupo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
+<p>El RR también puede estimarse con un <a href="../../prospecto/diccionario.html#modelo-log-binomial" class="dic">modelo log-binomial</a> o con Poisson y varianza robusta, como en las <a href="../../disenos/cohortes/index.html">cohortes</a>. ¿Dudas sobre qué prueba corresponde a tu objetivo? Pásalo por el <a href="../../blog/que-prueba-estadistica/index.html">Triaje estadístico</a>.</p>
+</section>
+<section id="fortalezas-y-límites" class="level2">
+<h2 class="anchored" data-anchor-id="fortalezas-y-límites">Fortalezas y límites</h2>
+<div class="pros-contras">
+<div>
+<p><strong>Fortalezas</strong></p>
+<ul>
+<li>La aleatorización controla la <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a>, incluso por factores que nadie midió.</li>
+<li>La intervención precede al desenlace y se aplica de forma estandarizada.</li>
+<li>Permite cegar y medir el desenlace de la misma forma en ambos grupos.</li>
+<li>Es la evidencia más sólida sobre la eficacia de una intervención.</li>
+</ul>
+</div>
+<div>
+<p><strong>Límites</strong></p>
+<ul>
+<li>Costoso, lento y con exigencias éticas y regulatorias altas.</li>
+<li>Los participantes seleccionados pueden no parecerse a los pacientes de la práctica diaria.</li>
+<li>Poco útil para efectos adversos raros o tardíos.</li>
+<li>No sirve para exposiciones que no se pueden o no se deben asignar.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="los-sesgos-que-más-se-observan" class="level2">
+<h2 class="anchored" data-anchor-id="los-sesgos-que-más-se-observan">Los sesgos que más se observan</h2>
+<ul>
+<li><strong>Sesgo de selección en la asignación.</strong> Sin ocultamiento, quien recluta puede elegir a quién incluir según el grupo que sigue. Los ensayos con ocultamiento inadecuado tienden a mostrar efectos mayores (Schulz y Grimes, 2002b).</li>
+<li><strong>Sesgo de realización y de detección.</strong> Si se sabe quién recibió qué, cambian los cuidados, el reporte de síntomas y la medición del desenlace. Se reduce con cegamiento, y pesa más cuanto más subjetivo es el desenlace.</li>
+<li><strong><a href="../../prospecto/diccionario.html#perdidas" class="dic">Pérdidas</a> y exclusiones después de aleatorizar.</strong> Si abandonan más los que empeoran, o se excluye a quienes no cumplieron, los grupos dejan de ser los que formó el azar.</li>
+<li><strong>Reporte selectivo de desenlaces.</strong> Cambiar el desenlace principal al ver los resultados. Por eso el ensayo se registra antes de empezar.</li>
+</ul>
+</section>
+<section id="por-qué-casi-nunca-es-la-tesis-de-pregrado" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-casi-nunca-es-la-tesis-de-pregrado">Por qué casi nunca es la tesis de pregrado</h2>
+<p>Un ensayo exige una duda genuina sobre qué alternativa es mejor, la aprobación de un comité de ética, el consentimiento informado, un seguimiento que puede durar meses y, a menudo, más participantes de los que una tesis consigue. En el Perú, un ensayo clínico con un producto en investigación requiere además la autorización previa del Instituto Nacional de Salud (Reglamento de Ensayos Clínicos, DS 021-2017-SA), que publica la información de los ensayos autorizados en el Registro Peruano de Ensayos Clínicos (REPEC).</p>
+<p>Lo que sí aparece en las tesis, y conviene nombrar bien:</p>
+<ul>
+<li><strong>Estudio cuasiexperimental con grupo control.</strong> Se aplica una intervención (por ejemplo, educativa) a un grupo y se compara con otro que no la recibe, pero sin asignación aleatoria. Hay que medir y ajustar las diferencias basales.</li>
+<li><strong>Estudio antes-después sin grupo control.</strong> Se mide, se interviene y se vuelve a medir. La mejoría puede deberse a la <a href="../../prospecto/diccionario.html#regresion-a-la-media" class="dic">regresión a la media</a>, a la evolución natural, a lo que cambió en ese tiempo o al <a href="../../prospecto/diccionario.html#efecto-hawthorne" class="dic">efecto Hawthorne</a>: describe el cambio, pero no lo atribuyas por completo a la intervención.</li>
+</ul>
+</section>
+<section id="errores-frecuentes-en-las-tesis" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
+<ol type="1">
+<li><strong>Llamar “aleatorio” a asignar por alternancia,</strong> día de atención o número de historia. Es asignación sistemática: predecible y, por eso, vulnerable.</li>
+<li><strong>Comparar las características basales con valores p.</strong> Si la aleatorización fue correcta, toda diferencia basal se debe al azar; lo que importa es si es de magnitud clínica relevante.</li>
+<li><strong>Analizar solo a quienes completaron el tratamiento</strong> y presentarlo como resultado principal.</li>
+<li><strong>Comparar cada grupo consigo mismo</strong> (“mejoró en la intervención, p &lt; 0,05; no cambió en el control”) en lugar de comparar los grupos entre sí.</li>
+<li><strong>Reportar solo el efecto relativo</strong> (“redujo el riesgo en 25%”) sin los riesgos de cada grupo, la diferencia absoluta ni el NNT.</li>
+</ol>
+</section>
+<section id="tu-tamaño-de-muestra" class="level2">
+<h2 class="anchored" data-anchor-id="tu-tamaño-de-muestra">Tu tamaño de muestra</h2>
+<p>Necesitas el porcentaje de eventos esperado en el grupo control (de un antecedente), el efecto mínimo con importancia clínica, la <a href="../../prospecto/diccionario.html#potencia-estadistica" class="dic">potencia</a> y las pérdidas esperadas. Para un desenlace sí/no, la fórmula es la misma de comparar dos proporciones de una cohorte: el control hace de “no expuestos”, la intervención de “expuestos” y, si la intervención protege, el RR mínimo es menor que 1. El párrafo que genera la calculadora dirá “cohortes”: cámbialo por “ensayo clínico”.</p>
+<div class="usa-calc">
+<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
+<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=co">desenlace sí/no</a> o <a href="../../herramientas/muestra/index.html#mod=med">desenlace numérico</a>.</p>
+</div>
+</section>
+<section id="cómo-reportarlo" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
+<p>Sigue la guía <strong>CONSORT</strong>, actualizada en 2025 (Hopewell et al., 2025), que reemplaza a la de 2010 (Schulz et al., 2010): una lista de 30 ítems y un diagrama de flujo con cuántos participantes se evaluaron, aleatorizaron, recibieron la intervención, se perdieron y se analizaron en cada grupo. Describe cómo se generó la secuencia, cómo se ocultó, a quiénes se cegó y cuál era el desenlace principal. Registra el ensayo antes de incluir al primer participante: las revistas del ICMJE lo exigen como condición para publicar (De Angelis et al., 2004). Reporta el efecto con su intervalo de confianza al 95%.</p>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>En tu estudio, los pacientes con número de historia par reciben la intervención y los impares, el cuidado habitual. ¿Es un ensayo aleatorizado?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;Es una asignación sistemática: quien recluta puede saber de antemano qué grupo le toca a cada paciente y, sin quererlo, influir en a quién incluye. Hay que generar una secuencia aleatoria y ocultarla.
+</details>
+</div>
+<div class="pregunta">
+<p>El desenlace ocurrió en el 10% del grupo control y en el 6% del grupo intervención. ¿Cuál es el NNT?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+La reducción absoluta del riesgo es 10% − 6% = 4 puntos porcentuales (0,04), y el NNT es 1 / 0,04 = 25: hay que tratar a 25 pacientes durante el periodo del estudio para evitar un evento. El RR es 0,60.
+</details>
+</div>
+<div class="pregunta">
+<p>De 120 participantes aleatorizados a la intervención, 30 la abandonaron. ¿Los excluyes del análisis principal?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;El análisis principal es por intención de tratar: se analizan en el grupo al que fueron asignados. Si se excluyen, los grupos dejan de ser comparables, porque quienes abandonan suelen ser distintos de quienes continúan. Reporta las pérdidas de cada grupo en el diagrama de flujo.
+</details>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>Br Med J</em>. 1948;2(4582):769-82.</li>
+<li>Grimes DA, Schulz KF. An overview of clinical research: the lay of the land. <em>Lancet</em>. 2002;359(9300):57-61.</li>
+<li>Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. <em>Lancet</em>. 2002a;359(9305):515-9.</li>
+<li>Schulz KF, Grimes DA. Allocation concealment in randomised trials: defending against deciphering. <em>Lancet</em>. 2002b;359(9306):614-8.</li>
+<li>Schulz KF, Grimes DA. Blinding in randomised trials: hiding who got what. <em>Lancet</em>. 2002c;359(9307):696-700.</li>
+<li>Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. <em>BMJ</em>. 2010;340:c332.</li>
+<li>Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al.&nbsp;CONSORT 2025 statement: updated guideline for reporting randomised trials. <em>BMJ</em>. 2025;389:e081123.</li>
+<li>De Angelis C, Drazen JM, Frizelle FA, Haug C, Hoey J, Horton R, et al.&nbsp;Clinical trial registration: a statement from the International Committee of Medical Journal Editors. <em>N Engl J Med</em>. 2004;351(12):1250-1.</li>
+<li>Ministerio de Salud del Perú. Decreto Supremo N.º 021-2017-SA, que aprueba el Reglamento de Ensayos Clínicos. Lima: MINSA; 2017.</li>
+</ul>
+<div class="cta">
+<p><strong>¿Tu tesis evalúa una intervención?</strong></p>
+<p>Te ayudo a decidir si es un ensayo o un cuasiexperimento, a calcular la muestra y a plantear el análisis.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20ensayos%20cl%C3%ADnicos%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Diseños de estudio</category>
+  <category>Epidemiología</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/disenos/ensayo-clinico/</guid>
+  <pubDate>Wed, 09 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/disenos/ensayo-clinico/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Nos lavamos más las manos cuando nos miran?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5272,262 +5590,6 @@ Un sesgo por pérdidas diferenciales: si quienes se fueron tenían un riesgo dis
   <guid>https://anthonyromero.netlify.app/disenos/cohortes/</guid>
   <pubDate>Thu, 08 Oct 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/disenos/cohortes/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>El estudio de casos y controles</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/disenos/casos-y-controles/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../disenos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/disenos.svg" class="img-fluid"><span><b>Diseños de estudio</b><em>Diseño n.º 2</em></span></a></p>
-<div class="en-una-frase">
-<p>Un estudio de casos y controles parte de personas <strong>con</strong> y <strong>sin</strong> la enfermedad, y mira hacia atrás para comparar cuántas estuvieron expuestas.</p>
-</div>
-<p>Es el diseño más eficiente para estudiar <strong>enfermedades raras</strong> o con un periodo de latencia largo: en lugar de esperar años a que aparezcan los casos, se empieza por ellos. Uno de los estudios que cambió la historia de la salud pública fue de este tipo: Doll y Hill (1950) compararon pacientes con cáncer de pulmón y pacientes sin él en hospitales de Londres, y encontraron que fumar era mucho más frecuente entre los casos.</p>
-<section id="cómo-se-ve" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-ve">Cómo se ve</h2>
-<div class="diagrama">
-<svg viewbox="0 0 760 270" aria-label="Esquema del estudio de casos y controles">
-  <defs><marker id="fc" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"></path></marker></defs>
-  <g font-size="13">
-    <rect x="540" y="30" width="190" height="70" rx="14" fill="#E5636F"></rect>
-    <text x="635" y="60" text-anchor="middle" fill="#fff" font-weight="700">Casos</text>
-    <text x="635" y="80" text-anchor="middle" fill="#fff" font-size="12">Con la enfermedad</text>
-    <rect x="540" y="130" width="190" height="70" rx="14" fill="#0B1F3A"></rect>
-    <text x="635" y="160" text-anchor="middle" fill="#fff" font-weight="700">Controles</text>
-    <text x="635" y="180" text-anchor="middle" fill="#A9B8CC" font-size="12">Sin la enfermedad</text>
-    <path d="M530 65 L330 65" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fc)"></path>
-    <path d="M530 165 L330 165" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fc)"></path>
-    <text x="430" y="55" text-anchor="middle" class="dg-s" font-size="12">se mira hacia atrás</text>
-    <rect x="40" y="30" width="280" height="170" rx="14" fill="none" stroke="#2A9DA3" stroke-width="2"></rect>
-    <text x="180" y="60" text-anchor="middle" class="dg-t" font-weight="700">¿Estuvieron expuestos?</text>
-    <text x="180" y="95" text-anchor="middle" class="dg-s" font-size="12">Entrevista, historia clínica,</text>
-    <text x="180" y="112" text-anchor="middle" class="dg-s" font-size="12">registros previos</text>
-    <text x="180" y="150" text-anchor="middle" fill="#E5636F" font-weight="700">Expuestos en casos: 40%</text>
-    <text x="180" y="172" text-anchor="middle" fill="#2A9DA3" font-weight="700">Expuestos en controles: 25%</text>
-    <line x1="40" y1="232" x2="740" y2="232" class="dg-l" stroke-width="1.5" marker-start="url(#fc)"></line>
-    <text x="40" y="256" class="dg-s" font-size="12">Pasado: la exposición</text>
-    <text x="740" y="256" text-anchor="end" class="dg-s" font-size="12">Presente: el diagnóstico</text>
-  </g>
-</svg>
-<p class="cap">El investigador decide cuántos casos y cuántos controles incluir. Por eso no puede calcular la frecuencia de la enfermedad.</p>
-</div>
-</section>
-<section id="cuándo-elegirlo" class="level2">
-<h2 class="anchored" data-anchor-id="cuándo-elegirlo">Cuándo elegirlo</h2>
-<ul>
-<li>La enfermedad es <strong>rara</strong>: una cohorte necesitaría seguir a miles de personas para observar unos pocos casos.</li>
-<li>La enfermedad tarda <strong>mucho en aparecer</strong> después de la exposición.</li>
-<li>Quieres explorar <strong>varias exposiciones</strong> para un mismo desenlace.</li>
-<li>Necesitas una respuesta <strong>rápida</strong>, por ejemplo, ante un brote.</li>
-</ul>
-<p>No es el diseño adecuado si la exposición es rara (pocos casos o controles expuestos) o si quieres estimar cuántas personas enferman.</p>
-</section>
-<section id="la-pieza-clave-los-controles" class="level2">
-<h2 class="anchored" data-anchor-id="la-pieza-clave-los-controles">La pieza clave: los controles</h2>
-<p>Los controles deben representar a la población de la que salieron los casos: personas que, si hubieran desarrollado la enfermedad, habrían sido incluidas como casos. Un control mal elegido arruina el estudio aunque todo lo demás esté bien.</p>
-<ul>
-<li><strong>Controles de la misma población:</strong> del mismo hospital y con la misma área de influencia, de la misma comunidad, del mismo registro.</li>
-<li><strong>Controles hospitalarios:</strong> son prácticos, pero no deben tener enfermedades relacionadas con la exposición. Si estudias tabaco y cáncer de pulmón, un control con EPOC no sirve.</li>
-<li><strong>Emparejamiento:</strong> puedes elegir controles parecidos a cada caso en edad o sexo, pero entonces el análisis también debe ser emparejado, y ya no podrás evaluar esas variables como factores asociados.</li>
-<li><strong>Más de un control por caso:</strong> aumenta la potencia, pero más allá de cuatro controles por caso la ganancia es pequeña.</li>
-</ul>
-</section>
-<section id="cómo-se-analiza" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-analiza">Cómo se analiza</h2>
-<p>Como el investigador fijó cuántos casos y controles hay, la proporción de enfermos en la muestra no refleja la de la población. Por eso <strong>no se puede calcular la prevalencia, la incidencia, la RP ni el riesgo relativo</strong>. Lo que sí se puede comparar es la odds de exposición en casos y controles: el <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a>.</p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Casos</th>
-<th data-quarto-table-cell-role="th">Controles</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Expuestos</th>
-<td><strong>a</strong> = 80</td>
-<td><strong>b</strong> = 50</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">No expuestos</th>
-<td><strong>c</strong> = 120</td>
-<td><strong>d</strong> = 150</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Total</th>
-<td>200</td>
-<td>200</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-<p><img src="https://latex.codecogs.com/png.latex?OR%20=%20%5Cfrac%7Ba/c%7D%7Bb/d%7D%20=%20%5Cfrac%7Ba%20%5Ctimes%20d%7D%7Bb%20%5Ctimes%20c%7D%20=%20%5Cfrac%7B80%20%5Ctimes%20150%7D%7B50%20%5Ctimes%20120%7D%20=%202%7B,%7D0"></p>
-<p>Con estos datos ilustrativos, la odds de haber estado expuesto es el doble en los casos que en los controles. Cuando la enfermedad es rara en la población, el OR se aproxima al riesgo relativo. Para ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusores</a> se usa <a href="../../prospecto/diccionario.html#regresion-logistica" class="dic">regresión logística</a>; si los controles fueron emparejados, regresión logística condicional.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># OR crudo y ajustado</span></span>
-<span id="cb1-2">m <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">glm</span>(caso <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> exposicion <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> edad <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">family =</span> binomial, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> datos)</span>
-<span id="cb1-3">gtsummary<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tbl_regression</span>(m, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">exponentiate =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Con emparejamiento (un conjunto por caso y sus controles)</span></span>
-<span id="cb1-6">survival<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">clogit</span>(caso <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> exposicion <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">strata</span>(conjunto), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
-</section>
-<section id="fortalezas-y-límites" class="level2">
-<h2 class="anchored" data-anchor-id="fortalezas-y-límites">Fortalezas y límites</h2>
-<div class="pros-contras">
-<div>
-<p><strong>Fortalezas</strong></p>
-<ul>
-<li>Eficiente para enfermedades raras o de latencia larga.</li>
-<li>Rápido y de menor costo que una cohorte.</li>
-<li>Permite estudiar varias exposiciones a la vez.</li>
-<li>Necesita menos participantes.</li>
-</ul>
-</div>
-<div>
-<p><strong>Límites</strong></p>
-<ul>
-<li>No estima la frecuencia de la enfermedad ni el riesgo.</li>
-<li>La exposición se mide después del diagnóstico: hay riesgo de sesgo de recuerdo.</li>
-<li>La selección de controles es difícil y es la fuente principal de sesgo.</li>
-<li>No sirve para exposiciones raras.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="los-sesgos-que-más-se-observan" class="level2">
-<h2 class="anchored" data-anchor-id="los-sesgos-que-más-se-observan">Los sesgos que más se observan</h2>
-<ul>
-<li><strong>Sesgo de selección.</strong> Los controles no provienen de la misma población que los casos, o los casos incluidos no representan a todos los casos (por ejemplo, solo los graves de un hospital de referencia).</li>
-<li><strong>Sesgo de Berkson.</strong> Con controles hospitalarios, las combinaciones de enfermedades que llevan a hospitalizarse pueden crear asociaciones que no existen en la población.</li>
-<li><strong>Sesgo de recuerdo.</strong> Quien tiene la enfermedad suele recordar mejor (o buscar más) sus exposiciones. Se reduce midiendo la exposición con registros previos al diagnóstico.</li>
-<li><strong>Sesgo del entrevistador.</strong> Si quien pregunta sabe quién es caso, puede insistir más. Lo ideal es que no lo sepa.</li>
-</ul>
-</section>
-<section id="errores-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
-<ol type="1">
-<li><strong>Llamar “casos y controles” a un transversal.</strong> Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.</li>
-<li><strong>Calcular la prevalencia o el riesgo relativo.</strong> En casos y controles solo es válido el OR.</li>
-<li><strong>Elegir los controles por conveniencia,</strong> de otro servicio o de otra población, sin justificar que representan a la población de origen de los casos.</li>
-<li><strong>Emparejar y analizar como si no hubiera emparejamiento.</strong></li>
-<li><strong>Confundir los supuestos del tamaño de muestra:</strong> se necesita la frecuencia de la exposición en los controles, no la prevalencia de la enfermedad.</li>
-</ol>
-</section>
-<section id="tu-tamaño-de-muestra" class="level2">
-<h2 class="anchored" data-anchor-id="tu-tamaño-de-muestra">Tu tamaño de muestra</h2>
-<p>Necesitas tres supuestos: la proporción de expuestos entre los controles, el OR mínimo que quieres detectar y cuántos controles tendrás por caso.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: <a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=cc">tamaño de muestra para casos y controles</a>.</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): explica cómo se definieron y seleccionaron los casos y los controles, la proporción de controles por caso, si hubo emparejamiento y cómo se midió la exposición. Reporta los OR crudos y ajustados con su intervalo de confianza al 95%.</p>
-</section>
-<section id="autoevaluación" class="level2">
-<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p>En tu estudio incluiste 100 niños con neumonía y 200 sin neumonía del mismo hospital. Escribiste: “la prevalencia de neumonía fue 33,3%”. ¿Qué está mal?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Esa cifra la decidiste tú al elegir uno a dos casos por control; no es la prevalencia de neumonía en ninguna población. En casos y controles no se reporta la prevalencia del desenlace.
-</details>
-</div>
-<div class="pregunta">
-<p>Emparejaste cada caso con dos controles de la misma edad y sexo. ¿Puedes reportar el sexo como factor asociado?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-No.&nbsp;Al emparejar por sexo, lo hiciste igual en casos y controles; su asociación queda anulada por diseño. Además, el análisis debe ser emparejado (regresión logística condicional).
-</details>
-</div>
-<div class="pregunta">
-<p>¿Por qué conviene medir la exposición con registros anteriores al diagnóstico y no solo con una entrevista?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Para reducir el sesgo de recuerdo: los casos tienden a recordar o reportar sus exposiciones de forma distinta que los controles.
-</details>
-</div>
-</div>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ul>
-<li>Doll R, Hill AB. Smoking and carcinoma of the lung: preliminary report. <em>Br Med J</em>. 1950;2(4682):739-48.</li>
-<li>Rothman KJ, Greenland S, Lash TL. <em>Modern Epidemiology</em>. 3.ª ed.&nbsp;Filadelfia: Lippincott Williams &amp; Wilkins; 2008.</li>
-<li>Grimes DA, Schulz KF. Compared to what? Finding controls for case-control studies. <em>Lancet</em>. 2005;365(9468):1429-33.</li>
-<li>von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. <em>Lancet</em>. 2007;370(9596):1453-7.</li>
-</ul>
-<div class="cta">
-<p><strong>¿Estás armando un estudio de casos y controles?</strong></p>
-<p>Te ayudo a definir los controles, calcular la muestra y plantear el análisis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20casos%20y%20controles%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Diseños de estudio</category>
-  <category>Epidemiología</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/disenos/casos-y-controles/</guid>
-  <pubDate>Thu, 01 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/disenos/casos-y-controles/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

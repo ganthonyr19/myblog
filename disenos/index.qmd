@@ -70,7 +70,7 @@ Tres preguntas bastan para ubicar casi cualquier estudio (Grimes y Schulz, 2002)
     <span class="d">Del desenlace hacia atrás: por qué aquí solo existe el odds ratio.</span></a>
   <a class="serie-item" href="cohortes/index.html"><span class="n">Diseño n.º 3</span><strong>El estudio de cohortes</strong>
     <span class="d">De la exposición hacia adelante: incidencia, riesgo relativo y seguimiento.</span></a>
-  <div class="serie-item pronto" data-slug="ensayo-clinico"><span class="n">Diseño n.º 4 · 9 dic.</span><strong>El ensayo clínico</strong><span class="d">Cuando el investigador asigna la exposición.</span></div>
+  <a class="serie-item" href="ensayo-clinico/index.html"><span class="n">Diseño n.º 4</span><strong>El ensayo clínico</strong><span class="d">Cuando el investigador asigna la exposición.</span></a>
   <div class="serie-item pronto" data-slug="pruebas-diagnosticas"><span class="n">Diseño n.º 5 · 30 dic.</span><strong>Estudios de pruebas diagnósticas</strong><span class="d">Sensibilidad, especificidad y sus sesgos.</span></div>
   <div class="serie-item pronto"><span class="n">Próximamente</span><strong>El estudio ecológico</strong><span class="d">Cuando la unidad de análisis es un grupo.</span></div>
   <div class="serie-item pronto"><span class="n">Próximamente</span><strong>Reporte y serie de casos</strong><span class="d">El primer paso para describir lo nuevo.</span></div>
