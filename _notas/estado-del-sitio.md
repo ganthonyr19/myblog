@@ -1,6 +1,6 @@
 # Estado del sitio y de Prospecto R
 
-Última actualización: 13 de octubre de 2026. Este archivo resume lo hecho en la conversación que creó Prospecto R, para continuar el trabajo del sitio en otra conversación sin perder contexto. Quarto no publica las carpetas que empiezan con `_`, así que este archivo no aparece en la web.
+Última actualización: 10 de diciembre de 2026. Empezó el 13 de octubre de 2026 como resumen de la conversación que creó Prospecto R, para continuar el trabajo del sitio en otra conversación sin perder contexto; desde entonces suma una sección por cada cambio técnico. Quarto no publica las carpetas que empiezan con `_`, así que este archivo no aparece en la web.
 
 ## 1. Ramas
 
@@ -225,7 +225,7 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Pedido de Anthony. En "Comparar dos grupos: un desenlace sí/no" hay un cuarto diseño, `ec` ("Ensayo clínico (riesgo relativo)"): misma fórmula de Fleiss que cohortes ($p_1 = RR \times p_0$), con etiquetas propias (riesgo en el grupo control, asignación grupo control por cada uno del grupo de intervención), párrafo para el proyecto, código R con nombres `intervencion` y `control`, y avisos (superioridad con asignación individual; no sirve para no inferioridad, equivalencia ni conglomerados; pérdidas por abandono). Enlace directo: `herramientas/muestra/index.html#mod=dprop&dis=ec`.
 - Pruebas (`herramientas/muestra/pruebas/ensayo-clinico.R`): 4 escenarios (RR < 1 y > 1, asignación 1:1, 2:1 y 1:2, con y sin corrección de continuidad, potencia 80% y 90%). La calculadora coincide con la fórmula en R en los 4; con `power.prop.test()` en el caso sin corrección; y en 20 000 ensayos simulados por escenario la potencia obtenida fue 0,802, 0,803, 0,904 y 0,799 (objetivos 0,80, 0,80, 0,90 y 0,80). El código R que entrega la página reproduce los mismos números.
 - De paso: los selectores ya no desbordan en celular y la casilla "Aplicar corrección de continuidad" ya no se parte en columnas.
-- Cuando se publique "El ensayo clínico" (Diseños n.º 4, 9/12), agregar su enlace en `LEE.dprop_ec` de `app.js`.
+- Enlace a "El ensayo clínico" (Diseños n.º 4, publicado el 09/12) agregado en `LEE.dprop_ec` de `app.js` el 10/12/2026, antes de los dos casos que ya enlazaba.
 
 ## Estilo: % pegado y comillas rectas (1/12/2026)
 

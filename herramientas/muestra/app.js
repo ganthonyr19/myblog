@@ -365,7 +365,7 @@
     prop: 'Lee más: <a href="' + D + 'transversal/index.html">el estudio transversal</a> y <a href="' + P + 'tabla-1/inicial.html">La Tabla 1 de tu tesis</a> (Prospecto R).',
     dprop_cc: 'Lee más: <a href="' + D + 'casos-y-controles/index.html">el estudio de casos y controles</a> y por qué ahí solo se estima el OR.',
     dprop_co: 'Lee más: <a href="' + D + 'cohortes/index.html">el estudio de cohortes</a> y cómo se calcula el riesgo relativo.',
-    dprop_ec: 'Lee más: <a href="../../casos/itt-vs-protocolo/index.html">por qué se analiza por intención de tratar</a> y <a href="../../casos/cegamiento/index.html">por qué importa el cegamiento</a> (Caso clínico estadístico).',
+    dprop_ec: 'Lee más: <a href="' + D + 'ensayo-clinico/index.html">el ensayo clínico</a> y, en el Caso clínico estadístico, <a href="../../casos/itt-vs-protocolo/index.html">por qué se analiza por intención de tratar</a> y <a href="../../casos/cegamiento/index.html">por qué importa el cegamiento</a>.',
     dprop_tr: 'Lee más: <a href="' + D + 'transversal/index.html">el estudio transversal</a> y <a href="' + P + 'or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a> (Prospecto R).',
     med: '¿Qué prueba usarás después? Míralo en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.',
     dx: 'Para analizar tu prueba diagnóstica, revisa la receta de validez en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.',
