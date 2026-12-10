@@ -56,7 +56,7 @@ Cómo funciona:
 
 | Fecha | Serie | Entrada | Estado |
 |---|---|---|---|
-| por decidir | Blog | Cómo elegir revista para publicar (temario C1) | pendiente |
+| 2026-12-17 (jueves; sale en la corrida del viernes 18/12) | Blog | "¿A qué revista envío mi artículo?" (`blog/a-que-revista-envio/`, temario C1) | PR #52 |
 | por decidir | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
 | por decidir | Blog, miniserie | Redacción científica por secciones, 6 entregas (temario C3). Si "Cómo redactar la sección de resultados" se publica como respaldo, es la entrega 5 | pendiente |
 
