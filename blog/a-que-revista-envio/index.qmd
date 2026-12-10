@@ -1,0 +1,249 @@
+---
+title: "¿A qué revista envío mi artículo?"
+description: "Cómo elegir revista para publicar tu tesis o tu investigación en salud: las cuatro preguntas antes de enviar, qué significa de verdad \"indizada\", cómo leer el factor de impacto y los cuartiles, y un semáforo para detectar revistas depredadoras."
+date: 2026-12-17
+draft: true
+lang: es
+image: portada.png
+categories: [Investigación y publicación, Publicación científica, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - semaforo.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - text: |
+          <script src="semaforo.js"></script>
+resources:
+  - semaforo.js
+  - semaforo.css
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigación y publicación</em></span>](../../blog.qmd){.sello}
+
+Cuando refieres a un paciente no eliges el hospital más famoso de la ciudad: eliges el servicio que atiende su problema, confirmas que ese servicio exista de verdad y recién después piensas en el prestigio. Con un manuscrito pasa lo mismo. Es fácil elegir la revista al revés: empezar por el ranking, o por el correo que ofrece "publicación rápida", y terminar con rechazos que se pudieron evitar o, peor, con el trabajo publicado en una revista que no es lo que dice ser.
+
+::: {.en-una-frase}
+Primero **¿quién leería tu artículo?**, después **¿la revista es legítima?** y recién al final **¿cuánto pesa su nombre?**
+:::
+
+## Las cuatro preguntas antes de enviar
+
+::: {.tarjetas}
+<div>
+
+**¿Quién leería tu artículo?**
+
+Lee el alcance de la revista ("Aims and scope") y sus últimos números. ¿Publica estudios con tu diseño, tu población y tu tema? Si no ha publicado nada parecido en años, probablemente no es tu revista.
+
+</div>
+<div>
+
+**¿Es una revista legítima?**
+
+Que exista, que tenga un proceso editorial real y que no te engañe con su nombre, sus métricas o sus cobros. Más abajo tienes un semáforo para revisarlo.
+
+</div>
+<div>
+
+**¿Dónde está indizada, de verdad?**
+
+No basta con lo que dice su web: verifícalo en la base de datos. Y averigua qué base te piden tu universidad, tu programa o la convocatoria a la que postulas.
+
+</div>
+<div>
+
+**¿Qué te pide y qué te cuesta?**
+
+Tipos de artículo, extensión, idioma, guía de reporte, cobro por publicar (APC) y tiempos de respuesta. Todo eso está en las instrucciones para autores.
+
+</div>
+:::
+
+## Arma tu lista corta
+
+1. **Empieza por tus referencias.** ¿Dónde se publicaron los estudios que citas en tu introducción y tu discusión? Ahí ya hay revistas que publican tu tema y cuyos lectores conocen el problema.
+2. **Usa un buscador de revistas por resumen.** Pegas el título y el resumen y te sugiere revistas con artículos parecidos. [JANE](https://jane.biosemantics.org/) compara tu texto con los artículos de PubMed (y advierte que PubMed puede contener artículos de revistas depredadoras); el [Manuscript Matcher](https://mjl.clarivate.com/home) del Master Journal List usa la Web of Science; [JournalFinder](https://journalfinder.elsevier.com/) de Elsevier y el [Journal Suggester](https://journalsuggester.springer.com/) de Springer Nature solo sugieren revistas de su propia editorial.
+3. **Revisa los últimos números de cada candidata.** No el título de la revista: los artículos. ¿Hay estudios como el tuyo?
+4. **Lee las instrucciones para autores antes de escribir la versión final.** Una tesis no se envía tal cual: casi siempre hay que recortarla y adaptarla al formato, la extensión y la guía de reporte que pide la revista.
+5. **Ordena tres opciones.** Una primera opción ambiciosa pero realista, una segunda y una tercera. Si la primera te rechaza, ya sabes a dónde ir y qué ajustar.
+
+## "Indizada", ¿en qué?
+
+"Revista indizada" es una de las frases más ambiguas del mundo académico. Puede significar que está en una base muy selectiva o solo que figura en un directorio. Esta tabla resume las que más vas a escuchar y cómo verificar cada una gratis.
+
+```{=html}
+<div style="overflow-x:auto">
+<table class="mapa">
+<thead><tr><th>Base</th><th>Descripción</th><th>Verificación</th></tr></thead>
+<tbody>
+<tr><th>MEDLINE</th><td>Índice selectivo de la Biblioteca Nacional de Medicina de EE. UU. (NLM). Es la parte más grande de PubMed.</td><td><a href="https://www.ncbi.nlm.nih.gov/nlmcatalog/">NLM Catalog</a>: en la ficha de la revista, "Current Indexing Status: Currently indexed for MEDLINE".</td></tr>
+<tr><th>PubMed</th><td>Buscador que incluye MEDLINE y otras citas, por ejemplo de revistas que depositan sus artículos en PubMed Central (PMC).</td><td>Que un artículo aparezca en PubMed no significa que la revista esté en MEDLINE ni que la NLM respalde su contenido.</td></tr>
+<tr><th>Web of Science</th><td>Base de Clarivate. Su colección principal (Core Collection) es la que da el factor de impacto.</td><td><a href="https://mjl.clarivate.com/home">Master Journal List</a>, gratuito. El factor de impacto está en el Journal Citation Reports (JCR), que es de suscripción.</td></tr>
+<tr><th>Scopus</th><td>Base de Elsevier. Da el CiteScore; con sus datos, SCImago calcula el SJR.</td><td><a href="https://www.scopus.com/sources">Scopus Sources</a> y <a href="https://www.scimagojr.com/">SCImago Journal Rank</a>, gratuitos.</td></tr>
+<tr><th>SciELO</th><td>Red de colecciones de revistas de acceso abierto con criterios de admisión y permanencia. En el Perú la gestiona el CONCYTEC.</td><td><a href="https://www.scielo.org.pe/">SciELO Perú</a> y el <a href="https://www.scielo.org/">portal regional</a>.</td></tr>
+<tr><th>DOAJ</th><td>Directorio de revistas de acceso abierto que cumplen sus criterios de calidad y transparencia.</td><td><a href="https://doaj.org/">doaj.org</a></td></tr>
+<tr><th>Latindex</th><td>Tiene dos productos: el Directorio (un registro de revistas) y el Catálogo (las que cumplen sus criterios de calidad editorial).</td><td><a href="https://www.latindex.org/latindex/">latindex.org</a>: fíjate si figura en el Catálogo o solo en el Directorio.</td></tr>
+<tr><th>Google Académico</th><td>Un buscador, no un índice: no evalúa revistas.</td><td>Aparecer ahí no dice nada sobre la calidad de la revista.</td></tr>
+</tbody></table>
+</div>
+```
+
+Si tu universidad, tu programa o una convocatoria te pide publicar en una "revista indizada" o "Q1", pregunta exactamente **en qué base y con qué edición** lo van a verificar. No es lo mismo estar en el Directorio de Latindex que en MEDLINE, ni el cuartil del JCR que el de SJR.
+
+## Las métricas, en su lugar
+
+- **Factor de impacto** (Clarivate, en el JCR): las citas que recibió la revista en un año a lo que publicó en los dos años anteriores, divididas entre el número de artículos y revisiones que publicó en esos dos años.
+- **CiteScore** (Scopus) y **SJR** (SCImago, con datos de Scopus): otras métricas de la revista, de consulta gratuita.
+- **Cuartiles (Q1 a Q4):** se calculan dentro de cada categoría temática. Una misma revista puede ser Q1 en una categoría y Q2 en otra, y tener un cuartil distinto en el JCR y en SJR.
+
+Todas miden a la **revista**, no a tu artículo. La Declaración de San Francisco sobre la Evaluación de la Investigación (DORA) recomienda no usar métricas de revista, como el factor de impacto, para juzgar la calidad de un artículo individual ni a un investigador. Úsalas para comparar revistas que ya pasaron las dos primeras preguntas, no para elegir a ciegas.
+
+## Revistas depredadoras y secuestradas
+
+Un grupo de 43 expertos de 10 países acordó en 2019 una definición: las revistas y editoriales depredadoras son entidades que ponen su propio interés por encima de la ciencia, y se caracterizan por información falsa o engañosa, por apartarse de las buenas prácticas editoriales, por falta de transparencia o por solicitar manuscritos de forma agresiva e indiscriminada (Grudniewicz et al., 2019). El ICMJE describe que aceptan y publican casi todo lo que reciben, que cobran por publicar y a menudo lo avisan recién después de aceptar, y que pueden decir que siguen las recomendaciones del ICMJE, COPE o WAME sin hacerlo.
+
+Las **revistas secuestradas** son otra trampa: copian el título, el ISSN y la apariencia de una revista legítima, con una web distinta, para recibir manuscritos y cobros en su nombre. Si dudas, busca la revista en el [verificador de revistas secuestradas de Retraction Watch](https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/) y entra siempre a la revista desde la base de datos, no desde el enlace de un correo.
+
+Un estudio comparó 93 revistas potencialmente depredadoras con 99 revistas legítimas de acceso abierto y 100 por suscripción. En las depredadoras fueron mucho más frecuentes los errores ortográficos en la página principal (66% frente a 6% y 3%), la promoción de una métrica de impacto falsa, el Index Copernicus Value (33% frente a 3% y 0%), y los editores cuya afiliación con la revista no se podía verificar (73% frente a 2% y 1%). Además cobraban menos: una mediana de 100 dólares, frente a 1865 en las de acceso abierto y 3000 en las híbridas (Shamseer et al., 2017). Esos datos son de 2014 y, como advierte el ICMJE, estas revistas imitan el nombre y el diseño de revistas reconocidas: una web pulcra no basta como garantía.
+
+No existe una lista completa y confiable de revistas depredadoras. La más conocida, la lista de Beall, dejó de estar disponible en enero de 2017. Por eso el ICMJE recomienda conocer las características de una revista seria y evaluar las prácticas de cada una en lugar de depender de una lista, usar guías como las preguntas de la WAME y pedir consejo a asesores, colegas con experiencia y bibliotecarios (Laine y Winker, 2017; Laine et al., 2025). Publicar en una de estas revistas puede costarte dinero y prestigio, y dificultar que luego publiques en revistas legítimas.
+
+## El semáforo de tu revista
+
+Responde pensando en una revista concreta. Las preguntas se basan en la lista de [Think. Check. Submit.](https://thinkchecksubmit.org/journals-spanish/) (disponible en español), en las recomendaciones del ICMJE y de la WAME y en los hallazgos de Shamseer et al.
+
+```{=html}
+<div id="semaforo" class="semaforo"><noscript>Activa JavaScript para usar el semáforo. Mientras tanto, usa la lista de Think. Check. Submit.</noscript></div>
+```
+
+::: {.sem-aviso}
+El semáforo orienta, pero no reemplaza tu criterio científico ni el de tu asesor. Revisa la legitimidad de la revista; si tu artículo encaja en ella lo responden la primera pregunta y tu lista corta.
+:::
+
+## Seis mitos sobre revistas
+
+::: {.mitos}
+<div class="mito"><div>
+<p class="et">Mito 1</p>
+<p>"Si la encuentro en Google Académico, está indizada".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>Google Académico es un buscador: recoge casi todo lo que está en línea y no evalúa revistas. La indización se verifica en cada base de datos.</p>
+</div></div>
+
+<div class="mito"><div>
+<p class="et">Mito 2</p>
+<p>"Si sale en PubMed, está en MEDLINE y es confiable".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>La NLM aclara que un artículo en PubMed no implica que su revista esté en MEDLINE ni que la NLM respalde su contenido. Se han documentado artículos de revistas depredadoras en PubMed (Manca et al., 2018). Verifica el estado de la revista en el NLM Catalog.</p>
+</div></div>
+
+<div class="mito"><div>
+<p class="et">Mito 3</p>
+<p>"Si cobra por publicar, es depredadora".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>Muchas revistas legítimas de acceso abierto cobran por publicar (APC). La señal de alarma no es el cobro, sino que no esté claro cuánto, por qué y cuándo se cobra. Revisa también si la revista ofrece exoneraciones.</p>
+</div></div>
+
+<div class="mito"><div>
+<p class="et">Mito 4</p>
+<p>"Si muestra un factor de impacto en su web, es seria".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>Existen métricas con nombres parecidos al factor de impacto, y una revista puede mostrar cifras que no son ciertas. El factor de impacto solo se verifica en el JCR; la inclusión en la Web of Science, en el Master Journal List.</p>
+</div></div>
+
+<div class="mito"><div>
+<p class="et">Mito 5</p>
+<p>"Lo envío a dos revistas a la vez para ganar tiempo".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>El ICMJE indica que un manuscrito no debe enviarse a más de una revista al mismo tiempo, ni en el mismo idioma ni en otro. Espera la decisión o retira formalmente el manuscrito antes de enviarlo a otra.</p>
+</div></div>
+
+<div class="mito"><div>
+<p class="et">Mito 6</p>
+<p>"Siempre conviene la revista con mayor factor de impacto".</p>
+</div><div>
+<p class="et">Realidad</p>
+<p>Si tu artículo no encaja en su alcance, el rechazo llega rápido y pierdes tiempo. Apunta alto cuando tu estudio responde una pregunta que interesa a los lectores de esa revista, no solo por su cifra.</p>
+</div></div>
+:::
+
+## Errores frecuentes al convertir la tesis en artículo
+
+1. **Enviar la tesis casi sin cambios:** con su extensión, sus capítulos y un marco teórico que ninguna revista pide.
+2. **No leer las instrucciones para autores** hasta que el manuscrito vuelve observado por formato, extensión o número de referencias.
+3. **No seguir la guía de reporte** que corresponde a tu diseño: STROBE para estudios observacionales (lo explica la entrada del [estudio transversal](../../disenos/transversal/index.qmd)) o CONSORT para ensayos clínicos (en [El ensayo clínico](../../disenos/ensayo-clinico/index.qmd)).
+4. **Responder a un correo de invitación** sin verificar la revista por tu cuenta.
+5. **Publicar un preprint sin revisar la política de la revista.** El ICMJE pide revisar esa política antes de publicarlo y avisar a la revista al enviar el manuscrito.
+6. **Enviar una carta de presentación genérica,** que no explica por qué tu artículo interesa a los lectores de esa revista.
+
+## Cómo justificarlo en tu carta al editor
+
+La carta de presentación es el lugar para mostrar que elegiste la revista por su alcance y no al azar. Por ejemplo:
+
+::: {.reporte}
+> Presentamos el artículo original "[título]" para su evaluación en [nombre de la revista]. Se trata de un estudio [diseño] en [población y lugar] que encontró [hallazgo principal en una frase]. Consideramos que encaja en el alcance de la revista porque [razón concreta: por ejemplo, la revista publica estudios sobre este problema en atención primaria de América Latina]. El manuscrito sigue la guía [STROBE/CONSORT], no ha sido publicado ni está en evaluación en otra revista, y todos los autores aprobamos la versión enviada.
+:::
+
+Completa cada corchete con datos de tu estudio y revisa si la revista pide declaraciones adicionales (conflictos de interés, financiamiento, datos, uso de inteligencia artificial).
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Una revista te escribe: "Publicación en 7 días, indexada en Google Scholar, factor de impacto 5,2". El cobro no aparece en su web. ¿Qué haces?
+
+<details><summary>Ver respuesta</summary>
+No envías nada todavía. Hay varias señales de riesgo: promete un plazo que no permite una revisión por pares real, presenta Google Académico como si fuera una indización, el factor de impacto no se puede creer sin buscarlo en el JCR y los cobros no son transparentes. Verifica la revista en las bases de datos y en el verificador de Retraction Watch, o descártala.
+</details>
+:::
+
+::: {.pregunta}
+Tu programa de posgrado te pide publicar en una revista "indizada en Scopus". Una revista dice en su web que está en Scopus. ¿Basta?
+
+<details><summary>Ver respuesta</summary>
+No. Búscala por su título y su ISSN en Scopus Sources y confirma que siga incluida hoy: las bases agregan y retiran revistas. Comprueba además que la dirección web coincida con la que figura en Scopus, para descartar una revista secuestrada.
+</details>
+:::
+
+::: {.pregunta}
+Una revista te rechazó y quieres ganar tiempo: ¿puedes enviar el mismo manuscrito a dos revistas nuevas a la vez?
+
+<details><summary>Ver respuesta</summary>
+No. El ICMJE indica que un manuscrito no se envía a más de una revista al mismo tiempo. Usa tu lista corta: envíalo a la siguiente opción, después de adaptarlo a sus instrucciones para autores.
+</details>
+:::
+:::
+
+## Referencias
+
+Herramientas y enlaces revisados el 9 de diciembre de 2026.
+
+- Grudniewicz A, Moher D, Cobey KD, Bryson GL, Cukier S, Allen K, et al. Predatory journals: no definition, no defence. *Nature*. 2019;576(7786):210-2. doi:10.1038/d41586-019-03759-y
+- Shamseer L, Moher D, Maduekwe O, Turner L, Barbour V, Burch R, et al. Potential predatory and legitimate biomedical journals: can you tell the difference? A cross-sectional comparison. *BMC Med*. 2017;15(1):28. doi:10.1186/s12916-017-0785-9
+- Laine C, Winker MA. Identifying predatory or pseudo-journals. *Biochem Med (Zagreb)*. 2017;27(2):285-91. doi:10.11613/BM.2017.031
+- Laine C, Babski D, Bachelet VC, Bärnighausen TW, Baethge C, Bibbins-Domingo K, et al. Predatory journals - what can we do to protect their prey? *N Engl J Med*. 2025;392(3):283-5. doi:10.1056/NEJMe2415937
+- Manca A, Moher D, Cugusi L, Dvir Z, Deriu F. How predatory journals leak into PubMed. *CMAJ*. 2018;190(35):E1042-5. doi:10.1503/cmaj.180154
+- International Committee of Medical Journal Editors. Recommendations for the conduct, reporting, editing, and publication of scholarly work in medical journals [Internet]. Actualizado en enero de 2026. Disponible en: [icmje.org](https://www.icmje.org/recommendations/)
+- COPE, DOAJ, OASPA, WAME. Principles of transparency and best practice in scholarly publishing. Versión 4; 2022. doi:10.24318/cope.2019.1.12
+- San Francisco Declaration on Research Assessment (DORA) [Internet]. 2012. Disponible en: [sfdora.org](https://sfdora.org/read/read-the-declaration-espanol/)
+- Think. Check. Submit. Lista de verificación para revistas [Internet]. Disponible en: [thinkchecksubmit.org](https://thinkchecksubmit.org/journals-spanish/)
+- National Library of Medicine. MEDLINE FAQs [Internet]. Disponible en: [nlm.nih.gov](https://www.nlm.nih.gov/medline/medline_faq.html)
+
+::: {.cta}
+**¿Quieres convertir tu tesis en artículo?**
+
+Te ayudo a armar tu lista de revistas, adaptar el manuscrito a sus instrucciones y revisar el análisis antes de enviarlo.
+
+[Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20c%C3%B3mo%20elegir%20revista%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20publicar%20mi%20art%C3%ADculo)
+:::

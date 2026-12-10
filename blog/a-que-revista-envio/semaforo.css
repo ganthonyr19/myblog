@@ -1,0 +1,29 @@
+/* Semáforo de la revista (solo esta entrada). Usa las variables de prospecto.css. */
+.semaforo{border:1px solid var(--pr-borde);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0 2rem;background:var(--bs-body-bg)}
+.sem-lista{list-style:none;counter-reset:sem;margin:0;padding:0;display:grid;gap:.9rem}
+.sem-item{counter-increment:sem;border-bottom:1px solid var(--pr-borde);padding-bottom:.9rem}
+.sem-item:last-child{border-bottom:none}
+.sem-preg{margin:0 0 .55rem;font-weight:600;text-align:left !important;line-height:1.55}
+.sem-preg::before{content:counter(sem) ". ";color:var(--pr-acento)}
+.sem-ops{display:flex;gap:.5rem;flex-wrap:wrap}
+.sem-op{border:1.5px solid var(--pr-borde);border-radius:999px;padding:.35rem 1rem;background:transparent;color:var(--pr-texto);
+  font:inherit;font-size:.92rem;cursor:pointer;min-width:4.2rem}
+.sem-op:hover,.sem-op:focus-visible{border-color:var(--pr-turquesa);outline:none}
+.sem-op[aria-pressed="true"]{background:var(--pr-navy);border-color:var(--pr-navy);color:#fff}
+body.quarto-dark .sem-op[aria-pressed="true"]{background:var(--pr-turquesa);border-color:var(--pr-turquesa)}
+.sem-resultado{margin-top:1.1rem;border-radius:14px;padding:1rem 1.1rem;border-left:6px solid var(--pr-suave);background:var(--pr-fondo-sal)}
+.sem-resultado p{margin:.2rem 0;text-align:left !important}
+.sem-resultado ul{margin:.5rem 0 0;padding-left:1.2rem}
+.sem-resultado li{margin:.25rem 0;line-height:1.55}
+.sem-titulo{font-weight:700;font-size:1.08rem}
+.sem-rojo{border-left-color:#B23A48}
+.sem-rojo .sem-titulo{color:#B23A48}
+.sem-ambar{border-left-color:#D98A1F}
+.sem-ambar .sem-titulo{color:#B87414}
+.sem-verde{border-left-color:#3B8B4F}
+.sem-verde .sem-titulo{color:#3B8B4F}
+body.quarto-dark .sem-rojo .sem-titulo{color:#F08A96}
+body.quarto-dark .sem-ambar .sem-titulo{color:#F2B65A}
+body.quarto-dark .sem-verde .sem-titulo{color:#7CC98F}
+.sem-reinicio{margin-top:.8rem;border:none;background:transparent;color:var(--pr-turquesa);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;padding:0}
+.sem-aviso{font-size:.9rem;color:var(--pr-suave)}
