@@ -43,4 +43,21 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 | 2027-03-10 | Vademécum, ficha n.º 10 | Concordancia: kappa de Cohen y coeficiente de correlación intraclase (temario A5; Gordis 5, Szklo 8) | pendiente |
 | 2027-03-17 | Prospecto R, n.º 6 | La tercera variable: confusor, mediador, modificador de efecto y colisionador, con la ENDES. Análisis estratificado, Mantel-Haenszel, prueba de homogeneidad y término de interacción; cómo se distingue cada papel en los números (confusor: el crudo cambia al ajustar y los estratos se parecen; modificador: los estratos difieren y se reportan por separado; mediador y colisionador: por su lugar en el DAG). Datos y pregunta: proponer a Anthony antes del 09/03. Enlaza al Blog de DAGs y al Prospecto R n.º 3 | pendiente |
 
+## Entradas extra (fuera de la cola)
+
+Decisión de Anthony (09/12/2026): el ritmo de arriba es la base, pero no es rígido. Se puede publicar algo extra otro día: una idea de último momento o una entrada que no espera turno. Lo extra no cambia la cola de los miércoles ni las fechas de los casos.
+
+Cómo funciona:
+
+- Las extras **no van en la tabla de la cola** (la tarea del jueves tomaría la fila). Van en la tabla de abajo.
+- Con fecha programada: la entrada lleva `date:` y `draft: true` como las demás. La tarea "Web: PR de publicación" corre lunes, miércoles y viernes, así que una extra con fecha de martes, jueves o fin de semana sale en la siguiente corrida (la entrada muestra su fecha). Para que salga el mismo día, ponerle fecha de lunes, miércoles o viernes.
+- De último momento: se escribe con la fecha del día, sin `draft`, y se abre su propia PR; sale cuando Anthony la une.
+- Evitar dos entradas largas el mismo día; preferir días sin caso ni miércoles.
+
+| Fecha | Serie | Entrada | Estado |
+|---|---|---|---|
+| por decidir | Blog | Cómo elegir revista para publicar (temario C1) | pendiente |
+| por decidir | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
+| por decidir | Blog, miniserie | Redacción científica por secciones, 6 entregas (temario C3). Si "Cómo redactar la sección de resultados" se publica como respaldo, es la entrega 5 | pendiente |
+
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: Blog sobre lectura crítica y STROBE/CONSORT, y la calculadora 2 × 2 del Consultorio.

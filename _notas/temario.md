@@ -64,6 +64,18 @@ Lo verificado es el título de cada capítulo, que se cita traducido y con su n�
 | B16 | Teoría del muestreo: aleatorio simple, estratificado, por conglomerados, sistemático | Pagano 21 | Parcial: diseño muestral en Prospecto R; caso `muestreo-por-conveniencia` | Blog o Diseños: "Tipos de muestreo" |
 | B17 | Tamaño de muestra y potencia | Pagano 9 a 11; Rosner 7 y 8 | Cubierto: calculadora `herramientas/muestra`, caso `tamano-de-muestra` | — |
 
+## C. Investigación y publicación
+
+Agregada el 09/12/2026 a pedido de Anthony. No sale de los libros de referencia de arriba: son temas del proceso de investigar, escribir y publicar. Van al Blog, en general como entradas extra fuera de la cola de los miércoles (ver "Entradas extra" en `_notas/calendario-editorial.md`). Todo dato que cambia con el tiempo (indexación, cobros, políticas, enlaces) se verifica en su fuente primaria el día que se escribe y la entrada lleva la fecha de revisión.
+
+| # | Tema | Estado en la web | Propuesta |
+|---|---|---|---|
+| C1 | Cómo elegir revista para publicar: alcance y lector de la revista, indexación, acceso abierto y cobros por publicar (APC), tiempos de revisión, revistas depredadoras | Pendiente | Blog con lista de verificación antes de enviar. Fuentes a verificar al escribir: Think. Check. Submit., DOAJ, Master Journal List (Web of Science), Scopus/SJR, SciELO Perú, buscadores de revistas por resumen (p. ej., JANE) |
+| C2 | Uso ético de la IA en investigación: qué está permitido, autoría, declaración de uso, datos confidenciales, citas y referencias inventadas | Pendiente | Blog. Fuentes primarias vigentes a verificar al escribir: recomendaciones del ICMJE, posición de COPE, recomendaciones de WAME, políticas de editoriales y revistas y, si existen, normas de universidades peruanas o de CONCYTEC (no asumir que existen). Fecha de revisión visible; actualizar cada cierto tiempo |
+| C3 | Redacción científica por secciones (miniserie): (1) principios generales e IMRyD; (2) título y resumen; (3) introducción: problema, justificación y objetivo; (4) métodos; (5) resultados; (6) discusión y conclusiones | Parcial: sección "Cómo reportarlo" de Prospecto R y de los Diseños; respaldo: Blog "Cómo redactar la sección de resultados" | Miniserie del Blog. Si el respaldo "Cómo redactar la sección de resultados" llega a publicarse, es la entrega (5). Coordinar con A17 (STROBE/CONSORT) y no repetir los capítulos del libro "Errores frecuentes": enlazarlos cuando esté publicado |
+
+Descartado por ahora (09/12/2026): entrada de recomendación de cursos sobre IA en investigación.
+
 ## Prioridades
 
 Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.
