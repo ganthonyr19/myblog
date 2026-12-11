@@ -84,8 +84,8 @@ body.quarto-dark{
 .ini-yo{display:flex;flex-wrap:wrap;gap:36px;align-items:center}
 .ini-yo img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:35% 30%}
 .ini-yo div{flex:1 1 420px;min-width:0}
-.ini-yo p{margin:0;font-size:18px;line-height:1.6;max-width:720px;color:var(--ini-texto)}
-.ini-redes{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:500}
+.ini-yo p{margin:0 0 14px;font-size:18px;line-height:1.6;max-width:720px;color:var(--ini-texto)}
+.ini-redes{margin-top:6px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:500}
 .ini-redes a{color:var(--ini-tinta);text-decoration:underline!important;text-underline-offset:3px}
 
 @media (max-width:640px){
@@ -100,24 +100,6 @@ body.quarto-dark{
   .ini-libro{padding:28px 22px;gap:24px}
   .ini-libro img{width:150px}
 }
-
-/* Opción A (editorial): solo para comparar en la vista previa */
-.ini-a-portada{padding-top:88px;padding-bottom:72px}
-.ini-a-portada h1{font-size:clamp(42px,6.2vw,76px);max-width:900px}
-.ini-a-portada .ini-lema{font-size:clamp(17px,1.8vw,21px);max-width:700px}
-.ini-a-num{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 32px;border-top:2px solid var(--ini-tinta);padding-top:26px}
-.ini-a-num p{margin:0;font-size:15px;line-height:1.5;color:var(--ini-suave)}
-.ini-a-num i{display:block;font-family:Fraunces,Georgia,serif;font-style:normal;font-size:15px;color:var(--ini-dorado-txt)}
-.ini-a-num b{display:block;margin:6px 0;font-size:17px;font-weight:600;color:var(--ini-tinta)}
-.ini-a-org{display:flex;flex-wrap:wrap;gap:40px}
-.ini-a-org > div:first-child{flex:1 1 280px}
-.ini-a-org > div:first-child p{margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--ini-suave)}
-.ini-a-lista{flex:2 1 520px;min-width:0}
-.ini-a-lista a{display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px 0;border-top:1px solid var(--ini-linea);color:var(--ini-suave)!important}
-.ini-a-lista a:last-child{border-bottom:1px solid var(--ini-linea)}
-.ini-a-lista a b{flex:0 0 210px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;color:var(--ini-tinta)}
-.ini-a-lista a span{flex:1 1 260px;font-size:16px;line-height:1.5}
-.ini-a-lista a:hover b{color:var(--ini-verde)}
 
 /* Ajustes de integración con el tema del sitio (esta hoja solo se carga en el inicio) */
 .ini p,.ini h1,.ini h2,.ini small,.ini span{text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
