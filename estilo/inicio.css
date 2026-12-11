@@ -1,0 +1,119 @@
+/* Página de inicio: portada con la filosofía del proyecto, directorio clínico, libro, lo más reciente y presentación.
+   Fuentes alojadas en el propio sitio (Fraunces 400 aquí; Fraunces 600 e Inter, de Prospecto R). */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fraunces-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/fraunces-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fuentes/fraunces-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fuentes/fraunces-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(../prospecto/estilo/fuentes/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../prospecto/estilo/fuentes/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../prospecto/estilo/fuentes/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../prospecto/estilo/fuentes/inter-latin-600-normal.woff2) format('woff2')}
+
+:root{
+  --ini-tinta:#0B1F3A; --ini-tinta2:#12305A; --ini-texto:#2B3A4F; --ini-suave:#44546A; --ini-etiqueta:#3E5F80;
+  --ini-papel:#F7F3EA; --ini-blanco:#FFFFFF; --ini-linea:#E3DCCB;
+  --ini-verde:#2A7F7A; --ini-dorado:#E9B44C; --ini-dorado-txt:#9A6E1E; --ini-coral:#E5636F;
+  --ini-panel:#0B1F3A; --ini-panel-linea:#1E3757; --ini-panel-txt:#F7F3EA; --ini-panel-suave:#B5C4D6;
+}
+body.quarto-dark{
+  --ini-tinta:#F2EEE4; --ini-texto:#D6DEE8; --ini-suave:#AEBBCB; --ini-etiqueta:#9FB3CC;
+  --ini-papel:#14202F; --ini-blanco:#1A2838; --ini-linea:#2C3D52;
+  --ini-verde:#5FC2BB; --ini-dorado-txt:#E9B44C;
+  --ini-panel:#0B1F3A; --ini-panel-linea:#24405F;
+}
+
+.ini{font-family:Inter,system-ui,sans-serif;color:var(--ini-texto)}
+.ini a{text-decoration:none}
+.ini-banda{padding:0;margin:0}
+.ini-caja{max-width:1200px;margin:0 auto;padding:72px 32px;box-sizing:border-box}
+.ini-papel{background:var(--ini-papel)}
+.ini-blanco{background:var(--ini-blanco);border-top:1px solid var(--ini-linea);border-bottom:1px solid var(--ini-linea)}
+.ini h1,.ini h2{font-family:Fraunces,Georgia,serif;font-weight:400;color:var(--ini-tinta);border:0;margin:0}
+.ini h2{font-size:clamp(30px,3.4vw,40px);line-height:1.15}
+.ini h2 .anchorjs-link{display:none}
+.ini-etiq{margin:0 0 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ini-etiqueta);font-weight:600}
+
+/* Portada */
+.ini-portada{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+.ini-portada-texto{flex:1 1 420px;min-width:0}
+.ini h1{font-size:clamp(40px,5.2vw,62px);line-height:1.06;letter-spacing:-.005em}
+.ini h1 em{font-style:italic;color:var(--ini-verde)}
+.ini-lema{margin:26px 0 0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;max-width:560px}
+.ini-firma{margin:32px 0 0;font-size:15px;line-height:1.6;color:var(--ini-suave)}
+.ini-firma strong{color:var(--ini-tinta);font-weight:600}
+
+/* Directorio */
+.ini-directorio{flex:1 1 440px;min-width:0;background:var(--ini-panel);color:var(--ini-panel-txt);border-radius:14px;padding:24px 26px 8px;box-sizing:border-box}
+.ini-dir-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--ini-dorado)}
+.ini-dir-cab b{font-size:13px;letter-spacing:.2em;font-weight:600}
+.ini-dir-cab span{font-size:13px;color:#9FB3CC}
+.ini-dir-fila{display:flex;gap:16px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--ini-panel-linea);color:var(--ini-panel-txt)!important;border-radius:6px}
+.ini-dir-fila:last-child{border-bottom:0}
+.ini-dir-fila:hover,.ini-dir-fila:focus-visible{background:#12305A}
+.ini-dir-fila img{width:44px;height:44px;flex:0 0 44px}
+.ini-dir-fila span{flex:1;min-width:0}
+.ini-dir-fila b{display:block;font-weight:600;font-size:17px}
+.ini-dir-fila small{display:block;font-size:14px;color:var(--ini-panel-suave);margin-top:2px}
+.ini-dir-fila svg{flex:0 0 20px}
+
+/* Principios */
+.ini-principios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px;padding-top:44px;padding-bottom:44px}
+.ini-principios p{margin:0;font-size:15px;line-height:1.5;color:var(--ini-suave)}
+.ini-principios p b{display:block;margin-bottom:6px;font-size:17px;font-weight:600;color:var(--ini-tinta)}
+
+/* Lo más reciente (listado de Quarto) */
+.ini-recientes h2{margin-bottom:28px}
+.ini-recientes .quarto-listing{margin:0}
+.ini-recientes .card{border:0;background:transparent;box-shadow:none}
+.ini-recientes .card img,.ini-recientes .card .card-img-top{border-radius:8px}
+.ini-recientes .card-title{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px;line-height:1.25;color:var(--ini-tinta)}
+.ini-recientes .listing-date{color:var(--ini-etiqueta)}
+.ini-mas{margin:28px 0 0;font-size:15px;font-weight:500}
+.ini-mas a{color:var(--ini-verde)}
+
+/* Libro */
+.ini-libro{background:#0B1F3A;color:#F7F3EA;border-radius:14px;padding:44px;display:flex;flex-wrap:wrap;gap:44px;align-items:center}
+.ini-libro img{width:200px;max-width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ini-libro div{flex:1 1 360px;min-width:0}
+.ini-libro .ini-etiq{color:#E9B44C;margin-bottom:14px}
+.ini-libro h2{color:#F7F3EA}
+.ini-libro .sub{margin:10px 0 0;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;color:#C9D4E3}
+.ini-libro p.txt{margin:18px 0 0;font-size:16px;line-height:1.6;color:#C9D4E3;max-width:560px}
+
+/* Presentación */
+.ini-yo{display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+.ini-yo img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:35% 30%}
+.ini-yo div{flex:1 1 420px;min-width:0}
+.ini-yo p{margin:0 0 14px;font-size:18px;line-height:1.6;max-width:720px;color:var(--ini-texto)}
+.ini-redes{margin-top:6px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:500}
+.ini-redes a{color:var(--ini-tinta);text-decoration:underline!important;text-underline-offset:3px}
+
+@media (max-width:640px){
+  .ini-caja{padding:48px 20px}
+  .ini-portada{padding-top:36px;padding-bottom:44px;gap:28px}
+  .ini-directorio{padding:16px 16px 4px}
+  .ini-dir-fila{gap:12px;padding:10px 2px}
+  .ini-dir-fila img{width:36px;height:36px;flex-basis:36px}
+  .ini-dir-fila b{font-size:15px}
+  .ini-dir-fila small{font-size:13px}
+  .ini-dir-fila svg{display:none}
+  .ini-libro{padding:28px 22px;gap:24px}
+  .ini-libro img{width:150px}
+}
+
+/* Ajustes de integración con el tema del sitio (esta hoja solo se carga en el inicio) */
+.ini p,.ini h1,.ini h2,.ini small,.ini span{text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+main.content,#quarto-document-content{margin-top:0!important;padding-top:0!important;margin-bottom:0!important;padding-bottom:0!important}
+#quarto-content{padding-top:0!important}
+.nav-footer{margin-top:0}
+body.quarto-dark .ini-directorio{border:1px solid #2C3D52}
+.ini-recientes .listing-date{text-align:left}
+/* Párrafos justificados (pedido de Anthony); la firma, los títulos y el directorio siguen alineados a la izquierda */
+.ini .ini-lema,.ini .ini-principios p,.ini .ini-libro p.txt,.ini .ini-yo p{text-align:justify!important;hyphens:auto!important;-webkit-hyphens:auto!important}
+/* Libro publicado (11/12/2026): portada y botón enlazados al libro */
+.ini-libro-portada{flex:0 0 auto;line-height:0}
+.ini-libro-portada:hover img{transform:translateY(-3px)}
+.ini-libro-portada img{transition:transform .2s}
+.ini .ini-libro p.ini-libro-boton{margin:24px 0 0}
+.ini-libro-boton a{display:inline-block;background:#E9B44C;color:#0B1F3A!important;font-weight:600;font-size:16px;padding:12px 22px;border-radius:8px;min-height:44px;box-sizing:border-box}
+.ini-libro-boton a:hover,.ini-libro-boton a:focus-visible{background:#F2C76A}
