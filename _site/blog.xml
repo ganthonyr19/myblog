@@ -10,7 +10,227 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Wed, 09 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Y si cada paciente es su propio control?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/ensayo-cruzado/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 14</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: ensayo PATH-BP, publicado en 2022.</em></p>
+<p>El paracetamol se recomienda a menudo como el analgésico más seguro para personas con hipertensión. Un ensayo en el Reino Unido puso a prueba esa idea con un <strong><a href="../../prospecto/diccionario.html#ensayo-cruzado" class="dic">diseño cruzado</a></strong>, doble ciego y controlado con placebo.</p>
+<p>Se incluyeron 110 personas con hipertensión. Cada una recibió dos tratamientos, en orden asignado al azar:</p>
+<ul>
+<li><strong>Paracetamol:</strong> 1 g cuatro veces al día durante 2 semanas.</li>
+<li><strong>Placebo:</strong> tabletas idénticas durante 2 semanas.</li>
+</ul>
+<p>Entre ambos periodos hubo un <strong>lavado</strong> de 2 semanas sin tratamiento. El desenlace principal fue la presión arterial sistólica (PAS) diurna medida con monitoreo ambulatorio.</p>
+<p>Completaron ambos periodos 103 participantes. Con paracetamol, la PAS diurna fue <strong>4,7 mmHg más alta</strong> que con placebo (IC 95%: 2,9 a 6,6; p &lt; 0,0001).</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>Un diseño cruzado necesita más participantes que un ensayo con grupos paralelos para lograr la misma precisión.</p></li>
+<li><p>El periodo de lavado busca que el efecto del primer tratamiento no persista durante el segundo.</p></li>
+<li><p>Los datos deben analizarse como si fueran dos grupos independientes, con una prueba t para muestras independientes.</p></li>
+<li><p>Este diseño sería igual de adecuado para comparar dos antibióticos en el tratamiento de la neumonía.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) Un diseño cruzado necesita más participantes que un ensayo con grupos paralelos para lograr la misma precisión.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> Es al revés. Como cada participante recibe ambos tratamientos, la comparación se hace dentro de la misma persona, y desaparece la variabilidad entre personas: su edad, su presión basal o su sensibilidad a la sal. La <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a> de las diferencias suele ser mucho menor que la de las mediciones, así que el mismo efecto se detecta con menos participantes.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) El periodo de lavado busca que el efecto del primer tratamiento no persista durante el segundo.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Si el efecto del paracetamol durara más que su administración, quienes lo recibieron primero empezarían el periodo de placebo con la presión aún elevada. Ese <strong>efecto de arrastre</strong> reduciría la diferencia entre tratamientos. El lavado debe durar lo suficiente para que el organismo vuelva a su estado basal.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) Los datos deben analizarse como si fueran dos grupos independientes, con una prueba t para muestras independientes.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> Las dos mediciones de cada participante están relacionadas, y tratarlas como independientes desperdicia la ventaja del diseño. Se analiza la diferencia dentro de cada persona: una prueba t para muestras relacionadas o, mejor, un modelo que además incluya el periodo y el orden de los tratamientos. Tratar los datos como grupos independientes infla el error estándar y ensancha el intervalo de confianza.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) Este diseño sería igual de adecuado para comparar dos antibióticos en el tratamiento de la neumonía.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El diseño cruzado exige una enfermedad crónica y estable, que vuelva a su estado basal después de cada tratamiento. La neumonía se cura o empeora con el primer tratamiento: en el segundo periodo, el paciente ya no es comparable consigo mismo. Para enfermedades agudas o desenlaces irreversibles, como la muerte, se usa un ensayo con grupos paralelos.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>El ensayo cruzado ahorra participantes porque compara a cada persona consigo misma: úsalo solo en enfermedades estables y analízalo como datos pareados.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Diseño antes y después sin control.</strong> También mide dos veces a la misma persona, pero sin placebo ni orden aleatorio no separa el efecto del tratamiento del paso del tiempo.</li>
+<li><strong>Efecto del periodo.</strong> La enfermedad o las condiciones pueden cambiar entre el primer y el segundo periodo. Asignar el orden al azar y modelar el periodo lo controla.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<p>Una simulación con 103 personas reproduce el efecto y el IC del ensayo, y muestra qué pasa si se ignora el pareamiento:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2022</span>)</span>
+<span id="cb1-2">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">103</span></span>
+<span id="cb1-3">pas_placebo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">133</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>)              <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># PAS diurna con placebo</span></span>
+<span id="cb1-4">dif         <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.numeric</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(n))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9.47</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.7</span>   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># diferencia intrapersonal</span></span>
+<span id="cb1-5">pas_parac   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> pas_placebo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> dif                          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># PAS con paracetamol</span></span>
+<span id="cb1-6"></span>
+<span id="cb1-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Correcto: muestras relacionadas</span></span>
+<span id="cb1-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(pas_parac, pas_placebo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">paired =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.849187 6.550813
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Incorrecto: como si fueran grupos independientes</span></span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(pas_parac, pas_placebo)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9961823 8.4038177
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>2.849187 6.550813</code> Es el IC 95% del análisis pareado: el paracetamol aumentó la PAS entre 2,8 y 6,6 mmHg. <code>$conf.int</code> extrae solo el intervalo de toda la salida de <code>t.test()</code>.</li>
+<li><code>attr(,"conf.level")</code> No es un resultado: R recuerda que el intervalo es al 95%.</li>
+<li><code>0.9961823 8.4038177</code> Es el IC 95% si se ignora el pareamiento: de 1,0 a 8,4 mmHg, el doble de ancho con los mismos datos. Al tratar a cada persona como si fuera otra, la variabilidad entre personas infla el error.</li>
+</ol>
+<p><strong>En una frase:</strong> con los mismos datos, el análisis pareado estima el aumento de la PAS con mucha más precisión (IC 95%: 2,8 a 6,6 mmHg) que el no pareado (1,0 a 8,4 mmHg).</p>
+</div>
+<p>La media de 133 mmHg y la DE de 12 mmHg son supuestos de la simulación, no datos del ensayo.</p>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li>¿Muestras independientes o relacionadas? Resuélvelo en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</li>
+<li>Caso n.º 2: <a href="../../casos/ic-vs-valor-p/index.html">p = 0,07: ¿la intervención no sirve?</a>, con una prueba t para muestras independientes.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>MacIntyre IM, Turtle EJ, Farrah TE, Graham C, Dear JW, Webb DJ; PATH-BP Investigators. Regular acetaminophen use and blood pressure in people with hypertension: the PATH-BP trial. <em>Circulation</em>. 2022;145(6):416-23.</li>
+<li>Mills EJ, Chan AW, Wu P, Vail A, Guyatt GH, Altman DG. Design, analysis, and presentation of crossover trials. <em>Trials</em>. 2009;10:27.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Diseños de estudio</category>
+  <category>Pruebas estadísticas</category>
+  <guid>https://anthonyromero.netlify.app/casos/ensayo-cruzado/</guid>
+  <pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/ensayo-cruzado/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>El ensayo clínico</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5305,291 +5525,6 @@ OR     2.45 1.68 3.60</code></pre>
   <guid>https://anthonyromero.netlify.app/casos/rr-vs-or/</guid>
   <pubDate>Tue, 20 Oct 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/casos/rr-vs-or/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>El estudio de cohortes</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/disenos/cohortes/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../disenos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/disenos.svg" class="img-fluid"><span><b>Diseños de estudio</b><em>Diseño n.º 3</em></span></a></p>
-<div class="en-una-frase">
-<p>Un estudio de cohortes sigue a personas <strong>sin el desenlace</strong>, expuestas y no expuestas, para ver en cuál de los grupos aparece más.</p>
-</div>
-<p>Es el diseño observacional que mejor respeta el orden de los hechos: primero la exposición y después el desenlace. Algunas de las cohortes más conocidas son el estudio de Framingham, que desde 1948 sigue a los habitantes de esa ciudad de Estados Unidos para entender la enfermedad cardiovascular, y la cohorte de médicos británicos de Doll y Hill, que siguió durante 50 años la mortalidad según el hábito de fumar (Doll et al., 2004).</p>
-<section id="cómo-se-ve" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-ve">Cómo se ve</h2>
-<div class="diagrama">
-<svg viewbox="0 0 760 290" aria-label="Esquema del estudio de cohortes">
-  <defs><marker id="fo" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"></path></marker></defs>
-  <g font-size="13">
-    <rect x="20" y="95" width="150" height="70" rx="14" fill="#0B1F3A"></rect>
-    <text x="95" y="125" text-anchor="middle" fill="#fff" font-weight="700">Personas sin</text>
-    <text x="95" y="143" text-anchor="middle" fill="#fff" font-weight="700">el desenlace</text>
-    <path d="M170 115 L230 70" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fo)"></path>
-    <path d="M170 145 L230 190" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fo)"></path>
-    <rect x="235" y="40" width="150" height="56" rx="12" fill="#E5636F"></rect>
-    <text x="310" y="73" text-anchor="middle" fill="#fff" font-weight="700">Expuestos</text>
-    <rect x="235" y="165" width="150" height="56" rx="12" fill="#2A9DA3"></rect>
-    <text x="310" y="198" text-anchor="middle" fill="#fff" font-weight="700">No expuestos</text>
-    <path d="M390 68 L560 68" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fo)"></path>
-    <path d="M390 193 L560 193" stroke="#5B6B80" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fo)"></path>
-    <text x="475" y="58" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
-    <text x="475" y="183" text-anchor="middle" class="dg-s" font-size="12">seguimiento</text>
-    <rect x="570" y="40" width="170" height="56" rx="12" fill="none" stroke="#E5636F" stroke-width="2"></rect>
-    <text x="655" y="64" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 6%</text>
-    <text x="655" y="83" text-anchor="middle" class="dg-s" font-size="12">60 de 1000</text>
-    <rect x="570" y="165" width="170" height="56" rx="12" fill="none" stroke="#2A9DA3" stroke-width="2"></rect>
-    <text x="655" y="189" text-anchor="middle" class="dg-t" font-weight="700">Enferman: 3%</text>
-    <text x="655" y="208" text-anchor="middle" class="dg-s" font-size="12">60 de 2000</text>
-    <line x1="20" y1="252" x2="740" y2="252" class="dg-l" stroke-width="1.5" marker-end="url(#fo)"></line>
-    <text x="20" y="276" class="dg-s" font-size="12">Inicio: se mide la exposición</text>
-    <text x="740" y="276" text-anchor="end" class="dg-s" font-size="12">Final: aparecen los desenlaces</text>
-  </g>
-</svg>
-<p class="cap">Datos ilustrativos. La comparación de la incidencia entre ambos grupos da el riesgo relativo: 6% / 3% = 2,0.</p>
-</div>
-</section>
-<section id="prospectiva-o-retrospectiva" class="level2">
-<h2 class="anchored" data-anchor-id="prospectiva-o-retrospectiva">Prospectiva o retrospectiva</h2>
-<p>La diferencia no es la dirección de la mirada, que siempre va de la exposición al desenlace, sino <strong>cuándo</strong> ocurre el seguimiento respecto al momento en que se hace el estudio.</p>
-<ul>
-<li><strong>Cohorte prospectiva (concurrente):</strong> se mide la exposición hoy y se sigue a las personas hacia el futuro. Se controla mejor la calidad de los datos, pero toma tiempo.</li>
-<li><strong>Cohorte retrospectiva (histórica):</strong> se reconstruye con registros del pasado una exposición medida antes del desenlace, y se sigue en esos registros hasta hoy. Es rápida, pero depende de la calidad de las historias clínicas.</li>
-</ul>
-<p>En ambos casos debe existir un <strong>seguimiento real</strong>: un punto de partida en el que las personas no tenían el desenlace y un periodo durante el cual podía aparecer.</p>
-</section>
-<section id="cuándo-elegirlo" class="level2">
-<h2 class="anchored" data-anchor-id="cuándo-elegirlo">Cuándo elegirlo</h2>
-<ul>
-<li>Quieres medir la <strong>incidencia</strong> (cuántos enferman) y el <strong>riesgo</strong>.</li>
-<li>La <strong>exposición es rara</strong>: puedes seleccionar a los expuestos a propósito (trabajadores de una mina, por ejemplo).</li>
-<li>Quieres estudiar <strong>varios desenlaces</strong> de una misma exposición.</li>
-<li>Necesitas que la secuencia temporal sea clara.</li>
-</ul>
-<p>No es el diseño adecuado para enfermedades muy raras o de latencia muy larga: tendrías que seguir a demasiadas personas durante demasiado tiempo.</p>
-</section>
-<section id="cómo-se-analiza" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-analiza">Cómo se analiza</h2>
-<p>Si todos tienen el mismo tiempo de seguimiento, se compara la <strong>incidencia acumulada</strong> (el riesgo) con el <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> (RR):</p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Enferman</th>
-<th data-quarto-table-cell-role="th">No enferman</th>
-<th data-quarto-table-cell-role="th">Total</th>
-<th data-quarto-table-cell-role="th">Incidencia</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Expuestos</th>
-<td><strong>a</strong> = 60</td>
-<td><strong>b</strong> = 940</td>
-<td>1000</td>
-<td>6%</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">No expuestos</th>
-<td><strong>c</strong> = 60</td>
-<td><strong>d</strong> = 1940</td>
-<td>2000</td>
-<td>3%</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-<p><img src="https://latex.codecogs.com/png.latex?RR%20=%20%5Cfrac%7Ba/(a+b)%7D%7Bc/(c+d)%7D%20=%20%5Cfrac%7B60/1000%7D%7B60/2000%7D%20=%202%7B,%7D0"></p>
-<p>Si el seguimiento difiere entre las personas (unas entran o salen antes que otras), se usa la <strong>tasa de incidencia</strong>, que divide los eventos entre la suma de <a href="../../prospecto/diccionario.html#persona-tiempo" class="dic">persona-tiempo</a>. Por ejemplo, 60 eventos en 2800 persona-años en los expuestos (21,4 por 1000 persona-años) y 60 en 5800 persona-años en los no expuestos (10,3 por 1000) dan una <strong>razón de tasas</strong> de 2,07. Cuando interesa el tiempo hasta el evento, se usan curvas de <strong>Kaplan-Meier</strong> y la <strong><a href="../../prospecto/diccionario.html#regresion-de-cox" class="dic">regresión de Cox</a></strong>, que estima el <em>hazard ratio</em> aprovechando a quienes no tuvieron el evento (datos censurados).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># RR ajustado (seguimiento fijo): Poisson con varianza robusta</span></span>
-<span id="cb1-2">m <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">glm</span>(evento <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> exposicion <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> edad <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">family =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">poisson</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">link =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"log"</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> datos)</span>
-<span id="cb1-3">lmtest<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coeftest</span>(m, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">vcov =</span> sandwich<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">vcovHC</span>(m, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"HC0"</span>))</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Tiempo hasta el evento: Kaplan-Meier y Cox</span></span>
-<span id="cb1-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-7"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">survfit</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(tiempo, evento) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> exposicion, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> datos)</span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coxph</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(tiempo, evento) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> exposicion <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> edad <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
-<p>¿Dudas sobre qué prueba corresponde a tu objetivo? Pásalo por el <a href="../../blog/que-prueba-estadistica/index.html">Triaje estadístico</a>.</p>
-</section>
-<section id="fortalezas-y-límites" class="level2">
-<h2 class="anchored" data-anchor-id="fortalezas-y-límites">Fortalezas y límites</h2>
-<div class="pros-contras">
-<div>
-<p><strong>Fortalezas</strong></p>
-<ul>
-<li>La exposición se mide antes del desenlace: secuencia temporal clara.</li>
-<li>Mide incidencia y riesgo directamente.</li>
-<li>Permite estudiar varios desenlaces.</li>
-<li>Menos sesgo de recuerdo que casos y controles.</li>
-</ul>
-</div>
-<div>
-<p><strong>Límites</strong></p>
-<ul>
-<li>Costosa y lenta, sobre todo si es prospectiva.</li>
-<li>Poco eficiente para desenlaces raros.</li>
-<li>Las pérdidas en el seguimiento pueden sesgar los resultados.</li>
-<li>La exposición puede cambiar con el tiempo.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="los-sesgos-que-más-se-observan" class="level2">
-<h2 class="anchored" data-anchor-id="los-sesgos-que-más-se-observan">Los sesgos que más se observan</h2>
-<ul>
-<li><strong>Pérdidas en el seguimiento.</strong> Si quienes se pierden son distintos de quienes se quedan (por ejemplo, los más enfermos), el riesgo queda sesgado. Reporta cuántos se perdieron en cada grupo.</li>
-<li><strong><a href="../../prospecto/diccionario.html#confusion" class="dic">Confusión</a>.</strong> Expuestos y no expuestos pueden diferir en otras características: controla los confusores en el análisis.</li>
-<li><strong>Sesgo de información.</strong> Si los desenlaces se buscan con más cuidado en los expuestos, se encuentran más. Lo ideal es que quien evalúa el desenlace no conozca la exposición.</li>
-<li><strong>Desenlace presente al inicio.</strong> Si se incluye a personas que ya tenían la enfermedad, se mezcla prevalencia con incidencia.</li>
-</ul>
-</section>
-<section id="errores-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
-<ol type="1">
-<li><strong>Llamar “cohorte retrospectiva” a una revisión de historias</strong> en la que la exposición y el desenlace se registraron al mismo tiempo. Sin seguimiento desde la exposición, el estudio es transversal.</li>
-<li><strong>No verificar que nadie tenía el desenlace al inicio.</strong></li>
-<li><strong>No reportar el tiempo de seguimiento ni las pérdidas</strong> de cada grupo.</li>
-<li><strong>Usar el RR con seguimientos muy distintos</strong> entre personas, en lugar de tasas o regresión de Cox.</li>
-<li><strong>Reportar solo el OR de una regresión logística</strong> cuando el desenlace es frecuente: en una cohorte puedes estimar directamente el RR.</li>
-</ol>
-</section>
-<section id="tu-tamaño-de-muestra" class="level2">
-<h2 class="anchored" data-anchor-id="tu-tamaño-de-muestra">Tu tamaño de muestra</h2>
-<p>Necesitas la incidencia esperada en los no expuestos, el RR mínimo que quieres detectar y cuántos no expuestos tendrás por cada expuesto.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: <a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=co">tamaño de muestra para una cohorte</a>.</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<p>Sigue la guía <strong>STROBE</strong> (von Elm et al., 2007): describe cómo se definió la cohorte, cómo y cuándo se midió la exposición, la duración del seguimiento, las pérdidas en cada grupo y cómo se confirmó el desenlace. Reporta las medidas de asociación crudas y ajustadas con su intervalo de confianza al 95%.</p>
-</section>
-<section id="autoevaluación" class="level2">
-<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p>Seleccionas gestantes atendidas en 2023 según tuvieran o no anemia en el primer trimestre, y revisas en sus historias si sus recién nacidos tuvieron bajo peso al nacer. ¿Qué diseño es?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Una cohorte retrospectiva: la exposición (anemia en el primer trimestre) se registró antes del desenlace (bajo peso al nacer), y se sigue en los registros hasta el parto.
-</details>
-</div>
-<div class="pregunta">
-<p>En tu cohorte, unos pacientes fueron seguidos 2 meses y otros 24. ¿Por qué no basta con comparar el porcentaje de eventos?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Porque quien fue seguido más tiempo tuvo más oportunidad de presentar el evento. Hay que usar tasas por persona-tiempo o métodos de supervivencia (Kaplan-Meier, regresión de Cox).
-</details>
-</div>
-<div class="pregunta">
-<p>El 25% de los expuestos y el 5% de los no expuestos abandonaron el seguimiento. ¿Qué problema puede haber?</p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-Un sesgo por pérdidas diferenciales: si quienes se fueron tenían un riesgo distinto, la comparación queda sesgada. Hay que reportarlo y, si es posible, comparar las características de quienes se perdieron.
-</details>
-</div>
-</div>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ul>
-<li>Doll R, Peto R, Boreham J, Sutherland I. Mortality in relation to smoking: 50 years’ observations on male British doctors. <em>BMJ</em>. 2004;328(7455):1519.</li>
-<li>Rothman KJ, Greenland S, Lash TL. <em>Modern Epidemiology</em>. 3.ª ed.&nbsp;Filadelfia: Lippincott Williams &amp; Wilkins; 2008.</li>
-<li>Grimes DA, Schulz KF. Cohort studies: marching towards outcomes. <em>Lancet</em>. 2002;359(9303):341-5.</li>
-<li>von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. <em>Lancet</em>. 2007;370(9596):1453-7.</li>
-</ul>
-<div class="cta">
-<p><strong>¿Tu tesis es una cohorte?</strong></p>
-<p>Te ayudo con el diseño, el seguimiento y el análisis de supervivencia.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20estudios%20de%20cohortes%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Diseños de estudio</category>
-  <category>Epidemiología</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/disenos/cohortes/</guid>
-  <pubDate>Thu, 08 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/disenos/cohortes/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
