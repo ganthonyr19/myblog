@@ -59,5 +59,9 @@ Cómo funciona:
 | 2026-12-17 (jueves; sale en la corrida del viernes 18/12) | Blog | "¿A qué revista envío mi artículo?" (`blog/a-que-revista-envio/`, temario C1) | PR #52 |
 | por decidir | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
 | por decidir | Blog, miniserie | Redacción científica por secciones, 6 entregas (temario C3). Si "Cómo redactar la sección de resultados" se publica como respaldo, es la entrega 5 | pendiente |
+| después del 04/01 | Blog | Riesgo, tasa y odds (temario C4.1) | pendiente |
+| antes del 20/01 o junto al 17/02 | Blog | OR vs RR vs RP vs HR (temario C4.2) | pendiente |
+| después del 10/03 | Blog | Correlación vs regresión (temario C4.3) | pendiente |
+| por decidir | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: Blog sobre lectura crítica y STROBE/CONSORT, y la calculadora 2 × 2 del Consultorio.
