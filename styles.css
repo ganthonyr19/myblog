@@ -529,3 +529,8 @@
 .lee-salida > p:last-child{background:#0B1F3A;color:#F5F7FA;border-radius:8px;padding:.55rem .8rem}
 .lee-salida > p:last-child strong{color:#E9B44C}
 .lee-n{display:inline-flex;align-items:center;justify-content:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;background:#E5636F;color:#fff;font:700 .7rem/1 'Source Sans 3',sans-serif;vertical-align:.1em}
+
+/* Libro propio (Recursos y Sobre mí): portada real en lugar de la tapa ilustrada */
+.libro .tapa.tapa-img{padding:0;background:none;overflow:hidden;box-shadow:0 6px 18px rgba(11,31,58,.25)}
+.libro .tapa.tapa-img img{width:100%;height:100%;object-fit:cover;display:block}
+.libro-propio{border-color:#E9B44C}

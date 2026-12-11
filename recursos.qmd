@@ -56,6 +56,26 @@ Traducciones de cheatsheets publicados en el repositorio de Posit, hechas junto 
 ::: {#cs-traducidos}
 :::
 
+## Mi libro
+
+```{=html}
+<div class="libros">
+  <article class="libro libro-propio">
+    <a class="tapa tapa-img" href="https://errores-frecuentes-bioepi.netlify.app/" aria-label="Abrir Errores frecuentes en epidemiología y bioestadística">
+      <img src="images/libro-portada.jpg" alt="Portada del libro Errores frecuentes en epidemiología y bioestadística">
+    </a>
+    <div class="info">
+      <h3><a href="https://errores-frecuentes-bioepi.netlify.app/">Errores frecuentes en epidemiología y bioestadística</a></h3>
+      <p class="autor">Cómo diagnosticarlos, tratarlos y prevenirlos · Anthony Romero-Cerdán, MD</p>
+      <p>Un libro gratuito que enseña epidemiología y bioestadística a partir de los errores más frecuentes en tesis e investigaciones de ciencias de la salud: cómo se ven, por qué están mal y cómo hacerlo bien.</p>
+      <p><b>Para quién:</b> Tesistas de pre y posgrado, asesores, revisores e investigadores de ciencias de la salud con poca experiencia en epidemiología y bioestadística.</p>
+      <p><b>Cómo se publica:</b> Por capítulos, desde el 11 de diciembre de 2026 (60 en total). Acceso gratuito con licencia CC BY-NC-SA 4.0.</p>
+      <p class="comp"><a href="https://errores-frecuentes-bioepi.netlify.app/">Leer el libro →</a></p>
+    </div>
+  </article>
+</div>
+```
+
 ## Libros recomendados
 
 Libros gratuitos en línea, en inglés, para seguir aprendiendo R aplicado a la salud. Para cada uno, a quién le sirve, qué leer primero y con qué entrada de esta web se complementa.

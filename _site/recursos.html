@@ -419,6 +419,10 @@ window.Quarto = {
 <span class="menu-text">Consultorio</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="https://errores-frecuentes-bioepi.netlify.app/"> 
+<span class="menu-text">Libro</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./recursos.html" aria-current="page"> 
 <span class="menu-text">Recursos</span></a>
   </li>  
@@ -449,7 +453,7 @@ window.Quarto = {
     <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
 </i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
 </i> 
@@ -509,6 +513,7 @@ window.Quarto = {
   <li><a href="#creados-por-mí" id="toc-creados-por-mí" class="nav-link" data-scroll-target="#creados-por-mí">Creados por mí</a></li>
   <li><a href="#traducidos-al-español" id="toc-traducidos-al-español" class="nav-link" data-scroll-target="#traducidos-al-español">Traducidos al español</a></li>
   </ul></li>
+  <li><a href="#mi-libro" id="toc-mi-libro" class="nav-link" data-scroll-target="#mi-libro">Mi libro</a></li>
   <li><a href="#libros-recomendados" id="toc-libros-recomendados" class="nav-link" data-scroll-target="#libros-recomendados">Libros recomendados</a></li>
   <li><a href="#manuales" id="toc-manuales" class="nav-link" data-scroll-target="#manuales">Manuales</a></li>
   </ul>
@@ -703,6 +708,24 @@ window.Quarto = {
 </div>
 </section>
 </section>
+<section id="mi-libro" class="level2">
+<h2 class="anchored" data-anchor-id="mi-libro">Mi libro</h2>
+<div class="libros">
+  <article class="libro libro-propio">
+    <a class="tapa tapa-img" href="https://errores-frecuentes-bioepi.netlify.app/" aria-label="Abrir Errores frecuentes en epidemiología y bioestadística">
+      <img src="images/libro-portada.jpg" alt="Portada del libro Errores frecuentes en epidemiología y bioestadística">
+    </a>
+    <div class="info">
+      <h3 class="anchored"><a href="https://errores-frecuentes-bioepi.netlify.app/">Errores frecuentes en epidemiología y bioestadística</a></h3>
+      <p class="autor">Cómo diagnosticarlos, tratarlos y prevenirlos · Anthony Romero-Cerdán, MD</p>
+      <p>Un libro gratuito que enseña epidemiología y bioestadística a partir de los errores más frecuentes en tesis e investigaciones de ciencias de la salud: cómo se ven, por qué están mal y cómo hacerlo bien.</p>
+      <p><b>Para quién:</b> Tesistas de pre y posgrado, asesores, revisores e investigadores de ciencias de la salud con poca experiencia en epidemiología y bioestadística.</p>
+      <p><b>Cómo se publica:</b> Por capítulos, desde el 11 de diciembre de 2026 (60 en total). Acceso gratuito con licencia CC BY-NC-SA 4.0.</p>
+      <p class="comp"><a href="https://errores-frecuentes-bioepi.netlify.app/">Leer el libro →</a></p>
+    </div>
+  </article>
+</div>
+</section>
 <section id="libros-recomendados" class="level2">
 <h2 class="anchored" data-anchor-id="libros-recomendados">Libros recomendados</h2>
 <p>Libros gratuitos en línea, en inglés, para seguir aprendiendo R aplicado a la salud. Para cada uno, a quién le sirve, qué leer primero y con qué entrada de esta web se complementa.</p>
@@ -782,7 +805,7 @@ window.Quarto = {
 
 </main> <!-- /main -->
 <script>
-/* Cierre de cada entrada: tarjeta «Síguenos en Instagram y TikTok» (no en listados ni en el inicio).
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
    muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
 (function () {
@@ -866,7 +889,7 @@ window.Quarto = {
     var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
     titulo.querySelectorAll(".quarto-category").forEach(function (c) {
       c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
-      c.title = "Ver todas las entradas sobre «" + c.textContent.trim() + "»";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
     });
     document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
@@ -879,6 +902,59 @@ window.Quarto = {
     }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+</script>
+<script>
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1319,17 +1395,4 @@ License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA
 
 
 
-<script>
-/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
-   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
-   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
-(function () {
-  if (location.hostname !== "anthonyromero.netlify.app") return;
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "//gc.zgo.at/count.js";
-  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>
