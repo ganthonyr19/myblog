@@ -108,3 +108,5 @@ main.content,#quarto-document-content{margin-top:0!important;padding-top:0!impor
 .nav-footer{margin-top:0}
 body.quarto-dark .ini-directorio{border:1px solid #2C3D52}
 .ini-recientes .listing-date{text-align:left}
+/* Párrafos justificados (pedido de Anthony); la firma, los títulos y el directorio siguen alineados a la izquierda */
+.ini .ini-lema,.ini .ini-principios p,.ini .ini-libro p.txt,.ini .ini-yo p{text-align:justify!important;hyphens:auto!important;-webkit-hyphens:auto!important}
