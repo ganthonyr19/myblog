@@ -113,5 +113,37 @@
       "/prospecto/or-vs-rp/inicial.html",
       "/posts/Manual/index.html"
     ]
+  },
+  {
+    "listing": "/inicio-a.html",
+    "items": [
+      "/casos/ensayo-cruzado/index.html",
+      "/disenos/ensayo-clinico/index.html",
+      "/casos/efecto-hawthorne/index.html",
+      "/casos/sesgo-de-publicacion/index.html",
+      "/vademecum/anova-y-kruskal-wallis/index.html",
+      "/casos/cegamiento/index.html",
+      "/casos/curva-roc/index.html",
+      "/casos/falacia-ecologica/index.html",
+      "/casos/itt-vs-protocolo/index.html",
+      "/casos/error-tipo-i-y-ii/index.html",
+      "/casos/de-vs-ee/index.html",
+      "/casos/sesgos-por-diseno/index.html",
+      "/vademecum/correlacion/index.html",
+      "/casos/nnt-y-nnh/index.html",
+      "/vademecum/u-de-mann-whitney/index.html",
+      "/casos/kaplan-meier/index.html",
+      "/vademecum/t-de-welch/index.html",
+      "/casos/ic-vs-valor-p/index.html",
+      "/vademecum/chi-cuadrado/index.html",
+      "/casos/rr-vs-or/index.html",
+      "/disenos/cohortes/index.html",
+      "/disenos/casos-y-controles/index.html",
+      "/disenos/transversal/index.html",
+      "/prospecto/tabla-1/inicial.html",
+      "/blog/que-prueba-estadistica/index.html",
+      "/prospecto/or-vs-rp/inicial.html",
+      "/posts/Manual/index.html"
+    ]
   }
 ]

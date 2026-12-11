@@ -1,30 +1,10 @@
 ---
-title: "¡Hola! 👋"
-pagetitle: "Mi blog"
-image: images/myphoto.jpg
-about:
-  template: jolla
-  image-shape: rounded
-  image-width: 15em
-  links:
-    - icon: instagram
-      text: Instagram
-      href: https://www.instagram.com/bioestadisticaenlinea/
-    - icon: tiktok
-      text: TikTok
-      href: https://www.tiktok.com/@bioestadisticaenlinea
-    - icon: twitter
-      text: Twitter
-      href: https://x.com/ganthonyrc
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/garomeroc/
-    - icon: github
-      text: GitHub
-      href: https://github.com/ganthonyr19
-    - icon: envelope 
-      text: Email
-      href: mailto:anthony.romeromh@gmail.com
+pagetitle: "Anthony Romero · Bioestadística en línea"
+description: "Bioestadística para entender, no para memorizar. Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud, en español, con rigor y gratis."
+image: images/inicio-tarjeta.png
+image-alt: "Bioestadística para entender, no para memorizar. Anthony Romero-Cerdán, MD."
+css: estilo/inicio.css
+toc: false
 listing:
   id: recientes
   contents:
@@ -38,25 +18,100 @@ listing:
   sort: "date desc"
   type: grid
   max-items: 3
-  fields: [image, date, title, categories]
+  fields: [image, date, title]
   date-format: "D MMM YYYY"
-link-external-newwindow: TRUE
 format:
   html:
     page-layout: full
 ---
 
-::: {.presentation}
--  Soy Anthony Romero, 🇵🇪 **médico cirujano colegiado**, egresado de la Universidad Nacional Mayor de San Marcos.  
--  Desde hace más de 5 años asesoro tesis de ciencias de la salud en **metodología de la investigación** y **bioestadística**, y he participado en más de 10 publicaciones científicas.  
--  Disfruto experimentando con nuevas tecnologías y participando en proyectos con **R**, **Stata** y **HTML/CSS** aplicados a la **_Salud_**, así como en **_investigación médica_**, **_bioestadística_** y **_Epidemiología clínica y de salud pública_**.  
--  En este sitio comparto **tutoriales**, **recursos** y **novedades** sobre R, RStudio y ciencia de datos aplicada a la investigación en salud.
-:::
+::::::: {.ini .column-screen}
 
-## Lo más reciente
+:::::: {.ini-banda .ini-papel}
+```{=html}
+<div class="ini-caja ini-portada">
+  <div class="ini-portada-texto">
+    <p class="ini-etiq">Bioestadística en línea</p>
+    <h1>Bioestadística para <em>entender</em>, no para memorizar.</h1>
+    <p class="ini-lema">Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud. En español, con rigor y gratis.</p>
+    <p class="ini-firma"><strong>Anthony Romero-Cerdán, MD</strong><br>Médico cirujano (UNMSM) · @bioestadisticaenlinea</p>
+  </div>
+  <nav class="ini-directorio" aria-label="Directorio del sitio">
+    <div class="ini-dir-cab"><b>DIRECTORIO</b><span>¿A dónde vas hoy?</span></div>
+    <a class="ini-dir-fila" href="blog/que-prueba-estadistica/index.html#haz-tu-triaje"><img src="images/marcas/triaje.svg" alt=""><span><b>Triaje</b><small>¿Qué prueba estadística uso?</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="ini-dir-fila" href="herramientas/index.html"><img src="images/marcas/consultorio.svg" alt=""><span><b>Consultorio</b><small>¿Cuántos participantes necesito?</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="ini-dir-fila" href="casos/index.html"><img src="images/marcas/casos.svg" alt=""><span><b>Casos clínicos</b><small>¿Cuál de estas lecturas es la correcta?</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="ini-dir-fila" href="vademecum/index.html"><img src="images/marcas/vademecum.svg" alt=""><span><b>Vademécum</b><small>¿Cómo se hace y cómo se lee esta prueba?</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="ini-dir-fila" href="disenos/index.html"><img src="images/marcas/disenos.svg" alt=""><span><b>Diseños de estudio</b><small>¿Qué diseño le conviene a mi pregunta?</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="ini-dir-fila" href="prospecto/index.html"><img src="images/marcas/prospecto.svg" alt=""><span><b>Prospecto R</b><small>Un análisis completo con la ENDES, paso a paso</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</div>
+```
+::::::
+
+:::::: {.ini-banda .ini-blanco}
+```{=html}
+<div class="ini-caja ini-principios">
+  <p><b>Entender antes que aplicar</b>Primero qué significa un resultado; después, cómo se calcula.</p>
+  <p><b>Cada cifra, verificable</b>Nada inventado: datos y referencias que puedes revisar.</p>
+  <p><b>Con datos del Perú</b>Prospecto R analiza la ENDES paso a paso, con código que puedes repetir.</p>
+  <p><b>En español y gratis</b>Para quien hace su tesis, la asesora o la revisa.</p>
+</div>
+```
+::::::
+
+:::::: {.ini-banda .ini-papel}
+::::: {.ini-caja .ini-recientes}
+```{=html}
+<h2>Lo más reciente</h2>
+```
 
 ::: {#recientes}
 :::
+
+```{=html}
+<p class="ini-mas"><a href="blog.html">Ver todas las entradas →</a></p>
+```
+:::::
+::::::
+
+:::::: {.ini-banda .ini-papel}
+```{=html}
+<div class="ini-caja" style="padding-top:0">
+  <div class="ini-libro">
+    <img src="images/libro-portada.jpg" alt="Portada del libro Errores frecuentes en epidemiología y bioestadística: una placa de negatoscopio con una curva normal fracturada">
+    <div>
+      <p class="ini-etiq">Próximamente · Libro gratuito</p>
+      <h2>Errores frecuentes en epidemiología y bioestadística</h2>
+      <p class="sub">Cómo diagnosticarlos, tratarlos y prevenirlos</p>
+      <p class="txt">Cada capítulo parte de un error común en tesis y artículos, y muestra cómo reconocerlo, corregirlo y evitar que vuelva a aparecer.</p>
+    </div>
+  </div>
+</div>
+```
+::::::
+
+:::::: {.ini-banda .ini-blanco}
+```{=html}
+<div class="ini-caja ini-yo">
+  <img src="images/myphoto.jpg" alt="Anthony Romero-Cerdán">
+  <div>
+    <p>Soy Anthony Romero-Cerdán, médico cirujano colegiado de la Universidad Nacional Mayor de San Marcos. Desde hace más de 5 años asesoro tesis de ciencias de la salud en metodología y bioestadística, y he participado en más de 10 publicaciones científicas.</p>
+    <div class="ini-redes">
+      <a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a>
+      <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a>
+      <a href="https://www.linkedin.com/in/garomeroc/">LinkedIn</a>
+      <a href="https://x.com/ganthonyrc">X</a>
+      <a href="https://github.com/ganthonyr19">GitHub</a>
+      <a href="mailto:anthony.romeromh@gmail.com">Correo</a>
+      <a href="about.html">Más sobre mí</a>
+    </div>
+  </div>
+</div>
+```
+::::::
+
+:::::::
 
 ```{=html}
 <script>

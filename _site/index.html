@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Bioestadística para entender, no para memorizar. Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud, en español, con rigor y gratis.">
 
-<title>Mi blog – Anthony Romero</title>
+<title>Anthony Romero · Bioestadística en línea – Anthony Romero</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,6 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
@@ -89,7 +91,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       page: 18,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
       searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
@@ -158,11 +160,20 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="Mi blog">
-<meta property="og:image" content="https://anthonyromero.netlify.app/images/myphoto.jpg">
+<link rel="stylesheet" href="estilo/inicio.css">
+<meta property="og:title" content="Anthony Romero · Bioestadística en línea">
+<meta property="og:description" content="Bioestadística para entender, no para memorizar. Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud, en español, con rigor y gratis.">
+<meta property="og:image" content="https://anthonyromero.netlify.app/images/inicio-tarjeta.png">
 <meta property="og:site_name" content="Anthony Romero">
-<meta name="twitter:title" content="Mi blog">
-<meta name="twitter:image" content="https://anthonyromero.netlify.app/images/myphoto.jpg">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Bioestadística para entender, no para memorizar. Anthony Romero-Cerdán, MD.">
+<meta name="twitter:title" content="Anthony Romero · Bioestadística en línea">
+<meta name="twitter:description" content="Bioestadística para entender, no para memorizar. Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud, en español, con rigor y gratis.">
+<meta name="twitter:image" content="https://anthonyromero.netlify.app/images/inicio-tarjeta.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:image:alt" content="Bioestadística para entender, no para memorizar. Anthony Romero-Cerdán, MD.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -444,43 +455,48 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
-  <ul>
-  <li><a href="#lo-más-reciente" id="toc-lo-más-reciente" class="nav-link active" data-scroll-target="#lo-más-reciente">Lo más reciente</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<div class="quarto-about-jolla column-page-left">
-  <img src="images/myphoto.jpg" class="about-image
-  rounded " style="width: 15em;">
- <header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">¡Hola! 👋</h1>
-</div>
-<div class="quarto-title-meta column-page-left">
+<main class="content page-columns page-full column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<div class="ini column-screen">
+<div class="ini-banda ini-papel">
+<div class="ini-caja ini-portada">
+  <div class="ini-portada-texto">
+    <p class="ini-etiq">Bioestadística en línea</p>
+    <h1>Bioestadística para <em>entender</em>, no para memorizar.</h1>
+    <p class="ini-lema">Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud. En español, con rigor y gratis.</p>
+    <p class="ini-firma"><strong>Anthony Romero-Cerdán, MD</strong><br>Médico cirujano (UNMSM) · @bioestadisticaenlinea</p>
   </div>
-</header><main class="content column-page-left" id="quarto-document-content">
-
-
-<div class="presentation">
-<ul>
-<li>Soy Anthony Romero, 🇵🇪 <strong>médico cirujano colegiado</strong>, egresado de la Universidad Nacional Mayor de San Marcos.<br>
-</li>
-<li>Desde hace más de 5 años asesoro tesis de ciencias de la salud en <strong>metodología de la investigación</strong> y <strong>bioestadística</strong>, y he participado en más de 10 publicaciones científicas.<br>
-</li>
-<li>Disfruto experimentando con nuevas tecnologías y participando en proyectos con <strong>R</strong>, <strong>Stata</strong> y <strong>HTML/CSS</strong> aplicados a la <strong><em>Salud</em></strong>, así como en <strong><em>investigación médica</em></strong>, <strong><em>bioestadística</em></strong> y <strong><em>Epidemiología clínica y de salud pública</em></strong>.<br>
-</li>
-<li>En este sitio comparto <strong>tutoriales</strong>, <strong>recursos</strong> y <strong>novedades</strong> sobre R, RStudio y ciencia de datos aplicada a la investigación en salud.</li>
-</ul>
+  <nav class="ini-directorio" aria-label="Directorio del sitio">
+    <div class="ini-dir-cab"><b>DIRECTORIO</b><span>¿A dónde vas hoy?</span></div>
+    <a class="ini-dir-fila" href="blog/que-prueba-estadistica/index.html#haz-tu-triaje"><img src="images/marcas/triaje.svg" alt=""><span><b>Triaje</b><small>¿Qué prueba estadística uso?</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ini-dir-fila" href="herramientas/index.html"><img src="images/marcas/consultorio.svg" alt=""><span><b>Consultorio</b><small>¿Cuántos participantes necesito?</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ini-dir-fila" href="casos/index.html"><img src="images/marcas/casos.svg" alt=""><span><b>Casos clínicos</b><small>¿Cuál de estas lecturas es la correcta?</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ini-dir-fila" href="vademecum/index.html"><img src="images/marcas/vademecum.svg" alt=""><span><b>Vademécum</b><small>¿Cómo se hace y cómo se lee esta prueba?</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ini-dir-fila" href="disenos/index.html"><img src="images/marcas/disenos.svg" alt=""><span><b>Diseños de estudio</b><small>¿Qué diseño le conviene a mi pregunta?</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ini-dir-fila" href="prospecto/index.html"><img src="images/marcas/prospecto.svg" alt=""><span><b>Prospecto R</b><small>Un análisis completo con la ENDES, paso a paso</small></span><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#E5636F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </nav>
 </div>
-<section id="lo-más-reciente" class="level2">
-<h2 data-anchor-id="lo-más-reciente">Lo más reciente</h2>
+</div>
+<div class="ini-banda ini-blanco">
+<div class="ini-caja ini-principios">
+  <p><b>Entender antes que aplicar</b>Primero qué significa un resultado; después, cómo se calcula.</p>
+  <p><b>Cada cifra, verificable</b>Nada inventado: datos y referencias que puedes revisar.</p>
+  <p><b>Con datos del Perú</b>Prospecto R analiza la ENDES paso a paso, con código que puedes repetir.</p>
+  <p><b>En español y gratis</b>Para quien hace su tesis, la asesora o la revisa.</p>
+</div>
+</div>
+<div class="ini-banda ini-papel">
+<div class="ini-caja ini-recientes">
+<h2 class="anchored">Lo más reciente</h2>
 <div id="listing-recientes" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXM=" data-listing-date-sort="1796965200000" data-listing-file-modified-sort="1796987663323" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="940">
+<div class="g-col-1" data-index="0" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNQcnVlYmFzJTIwZXN0YWQlQzMlQURzdGljYXM=" data-listing-date-sort="1796965200000" data-listing-file-modified-sort="1797021144026" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="940">
 <a href="./casos/ensayo-cruzado/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -490,11 +506,6 @@ window.Quarto = {
 <h5 class="no-anchor card-title listing-title">
 ¿Y si cada paciente es su propio control?
 </h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28='); return false;">Caso clínico estadístico</div>
-<div class="listing-category" onclick="window.quartoListingCategory('RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlv'); return false;">Diseños de estudio</div>
-<div class="listing-category" onclick="window.quartoListingCategory('UHJ1ZWJhcyUyMGVzdGFkJUMzJUFEc3RpY2Fz'); return false;">Pruebas estadísticas</div>
-</div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
 11 dic 2026
@@ -503,7 +514,7 @@ window.Quarto = {
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1796792400000" data-listing-file-modified-sort="1796902413783" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2196">
+<div class="g-col-1" data-index="1" data-categories="RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlvJTJDRXBpZGVtaW9sb2clQzMlQURhJTJDVGVzaXM=" data-listing-date-sort="1796792400000" data-listing-file-modified-sort="1796928632774" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2196">
 <a href="./disenos/ensayo-clinico/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -513,11 +524,6 @@ window.Quarto = {
 <h5 class="no-anchor card-title listing-title">
 El ensayo clínico
 </h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlv'); return false;">Diseños de estudio</div>
-<div class="listing-category" onclick="window.quartoListingCategory('RXBpZGVtaW9sb2clQzMlQURh'); return false;">Epidemiología</div>
-<div class="listing-category" onclick="window.quartoListingCategory('VGVzaXM='); return false;">Tesis</div>
-</div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
 9 dic 2026
@@ -526,7 +532,7 @@ El ensayo clínico
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGE=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796902413762" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="864">
+<div class="g-col-1" data-index="2" data-categories="Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28lMkNEaXNlJUMzJUIxb3MlMjBkZSUyMGVzdHVkaW8lMkNFcGlkZW1pb2xvZyVDMyVBRGE=" data-listing-date-sort="1796619600000" data-listing-file-modified-sort="1796928632774" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="864">
 <a href="./casos/efecto-hawthorne/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -536,11 +542,6 @@ El ensayo clínico
 <h5 class="no-anchor card-title listing-title">
 ¿Nos lavamos más las manos cuando nos miran?
 </h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('Q2FzbyUyMGNsJUMzJUFEbmljbyUyMGVzdGFkJUMzJUFEc3RpY28='); return false;">Caso clínico estadístico</div>
-<div class="listing-category" onclick="window.quartoListingCategory('RGlzZSVDMyVCMW9zJTIwZGUlMjBlc3R1ZGlv'); return false;">Diseños de estudio</div>
-<div class="listing-category" onclick="window.quartoListingCategory('RXBpZGVtaW9sb2clQzMlQURh'); return false;">Epidemiología</div>
-</div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
 7 dic 2026
@@ -551,6 +552,40 @@ El ensayo clínico
 </div>
 </div>
 <div class="listing-no-matching d-none">No hay resultados</div>
+</div>
+<p class="ini-mas"><a href="blog.html">Ver todas las entradas →</a></p>
+</div>
+</div>
+<div class="ini-banda ini-papel">
+<div class="ini-caja" style="padding-top:0">
+  <div class="ini-libro">
+    <img src="images/libro-portada.jpg" alt="Portada del libro Errores frecuentes en epidemiología y bioestadística: una placa de negatoscopio con una curva normal fracturada">
+    <div>
+      <p class="ini-etiq">Próximamente · Libro gratuito</p>
+      <h2 class="anchored">Errores frecuentes en epidemiología y bioestadística</h2>
+      <p class="sub">Cómo diagnosticarlos, tratarlos y prevenirlos</p>
+      <p class="txt">Cada capítulo parte de un error común en tesis y artículos, y muestra cómo reconocerlo, corregirlo y evitar que vuelva a aparecer.</p>
+    </div>
+  </div>
+</div>
+</div>
+<div class="ini-banda ini-blanco">
+<div class="ini-caja ini-yo">
+  <img src="images/myphoto.jpg" alt="Anthony Romero-Cerdán">
+  <div>
+    <p>Soy Anthony Romero-Cerdán, médico cirujano colegiado de la Universidad Nacional Mayor de San Marcos. Desde hace más de 5 años asesoro tesis de ciencias de la salud en metodología y bioestadística, y he participado en más de 10 publicaciones científicas.</p>
+    <div class="ini-redes">
+      <a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a>
+      <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a>
+      <a href="https://www.linkedin.com/in/garomeroc/">LinkedIn</a>
+      <a href="https://x.com/ganthonyrc">X</a>
+      <a href="https://github.com/ganthonyr19">GitHub</a>
+      <a href="mailto:anthony.romeromh@gmail.com">Correo</a>
+      <a href="about.html">Más sobre mí</a>
+    </div>
+  </div>
+</div>
+</div>
 </div>
 <script>
 /* Quarto omite la lista de paginación cuando el listado tiene max-items, pero list.js la busca
@@ -568,37 +603,9 @@ El ensayo clínico
 </script>
 
 
-</section>
-</main> 
-  <hr class="about-sep">
-   <div class="about-links">
-  <a href="https://www.instagram.com/bioestadisticaenlinea/" class="about-link" rel="" target="">
-    <i class="bi bi-instagram"></i>
-     <span class="about-link-text">Instagram</span>
-  </a>
-  <a href="https://www.tiktok.com/@bioestadisticaenlinea" class="about-link" rel="" target="">
-    <i class="bi bi-tiktok"></i>
-     <span class="about-link-text">TikTok</span>
-  </a>
-  <a href="https://x.com/ganthonyrc" class="about-link" rel="" target="">
-    <i class="bi bi-twitter"></i>
-     <span class="about-link-text">Twitter</span>
-  </a>
-  <a href="https://www.linkedin.com/in/garomeroc/" class="about-link" rel="" target="">
-    <i class="bi bi-linkedin"></i>
-     <span class="about-link-text">LinkedIn</span>
-  </a>
-  <a href="https://github.com/ganthonyr19" class="about-link" rel="" target="">
-    <i class="bi bi-github"></i>
-     <span class="about-link-text">GitHub</span>
-  </a>
-  <a href="mailto:anthony.romeromh@gmail.com" class="about-link" rel="" target="">
-    <i class="bi bi-envelope"></i>
-     <span class="about-link-text">Email</span>
-  </a>
-</div>
-</div>
- <!-- /main -->
+
+
+</main> <!-- /main -->
 <script>
 /* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
    Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
@@ -767,6 +774,13 @@ El ensayo clínico
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
