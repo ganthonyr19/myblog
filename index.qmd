@@ -31,9 +31,9 @@ format:
 ```{=html}
 <div class="ini-caja ini-portada">
   <div class="ini-portada-texto">
-    <p class="ini-etiq">Bioestadística en línea</p>
+    <p class="ini-etiq">Bienvenido a Bioestadística en línea</p>
     <h1>Bioestadística para <em>entender</em>, no para memorizar.</h1>
-    <p class="ini-lema">Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud. En español, con rigor y gratis.</p>
+    <p class="ini-lema">Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud. En español, con rigor y <span style="white-space:nowrap">¡gratis! 🙂</span></p>
     <p class="ini-firma"><strong>Anthony Romero-Cerdán, MD</strong><br>Médico cirujano (UNMSM) · @bioestadisticaenlinea</p>
   </div>
   <nav class="ini-directorio" aria-label="Directorio del sitio">
@@ -97,6 +97,7 @@ format:
   <img src="images/myphoto.jpg" alt="Anthony Romero-Cerdán">
   <div>
     <p>Soy Anthony Romero-Cerdán, médico cirujano colegiado de la Universidad Nacional Mayor de San Marcos. Desde hace más de 5 años asesoro tesis de ciencias de la salud en metodología y bioestadística, y he participado en más de 10 publicaciones científicas.</p>
+    <p>Fuera de la estadística, la música ocupa buena parte de mi tiempo: toco guitarra, ukulele y kalimba, y soy aprendiz de armónica. Soy fanático de Hans Zimmer, Radiohead y Airbag, una combinación rara, pero que cubre todas las emociones que uno puede sentir. También me gustan los cubos de Rubik, la lectura relajante y la policiaca, y correr: hago running y trail running, donde todavía soy un competidor novato.</p>
     <div class="ini-redes">
       <a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a>
       <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a>
