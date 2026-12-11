@@ -117,3 +117,4 @@ body.quarto-dark .ini-directorio{border:1px solid #2C3D52}
 .ini .ini-libro p.ini-libro-boton{margin:24px 0 0}
 .ini-libro-boton a{display:inline-block;background:#E9B44C;color:#0B1F3A!important;font-weight:600;font-size:16px;padding:12px 22px;border-radius:8px;min-height:44px;box-sizing:border-box}
 .ini-libro-boton a:hover,.ini-libro-boton a:focus-visible{background:#F2C76A}
+.ini .ini-libro p.ini-libro-dato{margin:12px 0 0;font-size:14px;color:#9FB3CC;text-align:left!important}

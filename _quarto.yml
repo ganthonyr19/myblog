@@ -34,6 +34,8 @@ website:
             href: blog.qmd
       - text: Consultorio
         href: herramientas/index.qmd
+      - text: Libro
+        href: https://errores-frecuentes-bioepi.netlify.app/
       - text: Recursos
         href: recursos.qmd
       - text: Sobre mí

@@ -60,6 +60,7 @@ pacman::p_load(tinytex, tidyverse, scholar, knitr)
 ::: {.intro}
 -   Médico cirujano colegiado, egresado de la Universidad Nacional Mayor de San Marcos.<br>
 -   Investigador [RENACYT](https://servicio-renacyt.concytec.gob.pe/ficha-renacyt/?idInvestigador=138155).<br>
+-   Autor del libro gratuito [*Errores frecuentes en epidemiología y bioestadística*](https://errores-frecuentes-bioepi.netlify.app/) (2026).<br>
 -   Colaboré en proyectos de investigación con el Instituto de
     Evaluación de Tecnologías en Salud e Investigación - EsSalud entre 2020 y 2025.<br>
 -   Más de 5 años de experiencia en análisis estadístico con R y Stata
@@ -427,6 +428,25 @@ Investigador asociado
 
 
 ## Colaboraciones y publicaciones
+
+### Libro
+
+```{=html}
+<div class="libros">
+  <article class="libro libro-propio">
+    <a class="tapa tapa-img" href="https://errores-frecuentes-bioepi.netlify.app/" aria-label="Abrir Errores frecuentes en epidemiología y bioestadística">
+      <img src="images/libro-portada.jpg" alt="Portada del libro Errores frecuentes en epidemiología y bioestadística">
+    </a>
+    <div class="info">
+      <h3><a href="https://errores-frecuentes-bioepi.netlify.app/">Errores frecuentes en epidemiología y bioestadística</a></h3>
+      <p class="autor">Cómo diagnosticarlos, tratarlos y prevenirlos · 2026</p>
+      <p>Un libro gratuito que enseña epidemiología y bioestadística a partir de los errores más frecuentes en tesis e investigaciones de ciencias de la salud: cómo se ven, por qué están mal y cómo hacerlo bien.</p>
+      <p>Se publica por capítulos (60 en total). Acceso gratuito con licencia CC BY-NC-SA 4.0.</p>
+      <p class="comp"><a href="https://errores-frecuentes-bioepi.netlify.app/">Leer el libro →</a></p>
+    </div>
+  </article>
+</div>
+```
 
 ### Colaboraciones con instituciones
 
