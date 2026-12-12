@@ -1,5 +1,5 @@
 ---
-pagetitle: "Anthony Romero · Bioestadística en línea"
+pagetitle: "Bioestadística en línea"
 description: "Bioestadística para entender, no para memorizar. Lecturas cortas, casos y herramientas para tesistas y profesionales de la salud, en español, con rigor y gratis."
 image: images/inicio-tarjeta.png
 image-alt: "Bioestadística para entender, no para memorizar. Anthony Romero-Cerdán, MD."
