@@ -1,6 +1,6 @@
 # Anthony Romero, MD · Bioestadística en línea
 
-Código fuente de la web personal de **Anthony Romero Cerdán**, médico cirujano (UNMSM): tutoriales, recursos y novedades sobre R y análisis de datos aplicados a la investigación en salud.
+Código fuente de mi web personal donde comparto tips, recursos, herramientas para investigación, además de tutoriales y novedades sobre R y análisis de datos aplicados a la investigación en salud.
 
 🌐 **Sitio:** <https://anthonyromero.netlify.app>
 
