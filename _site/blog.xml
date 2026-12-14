@@ -10,7 +10,219 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Quién acepta participar?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/sesgo-de-respuesta/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 15</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: Fry y colaboradores, publicado en 2017.</em></p>
+<p>El UK Biobank es una de las cohortes más grandes del mundo. Para formarla se invitó por carta a 9,2 millones de personas de 40 a 69 años en el Reino Unido. Aceptaron y acudieron a la evaluación 503 317: una tasa de respuesta del <strong>5,45%</strong>.</p>
+<p>Años después, los investigadores compararon a los participantes con la población general de la misma edad, usando encuestas y registros nacionales. En el grupo de 45 a 54 años:</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">UK Biobank</th>
+<th data-quarto-table-cell-role="th">Población general</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Obesidad, varones</th>
+<td>25,6%</td>
+<td>31,5%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Obesidad, mujeres</th>
+<td>23,0%</td>
+<td>32,2%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fumadores actuales, varones</th>
+<td>15%</td>
+<td>22%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fumadoras actuales, mujeres</th>
+<td>11%</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p>Además, entre los 70 y 74 años, la mortalidad por todas las causas de los participantes fue un 46,2% menor que la nacional en los varones y un 55,5% menor en las mujeres.</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>Con más de 500 000 participantes, el tamaño de la muestra compensa la baja tasa de respuesta.</p></li>
+<li><p>Los participantes del UK Biobank son, en promedio, más sanos que la población general de su edad.</p></li>
+<li><p>La prevalencia de obesidad del UK Biobank no debe usarse para estimar la prevalencia de obesidad del Reino Unido.</p></li>
+<li><p>La baja tasa de respuesta invalida necesariamente cualquier asociación entre una exposición y un desenlace estudiada en esta cohorte.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) Con más de 500 000 participantes, el tamaño de la muestra compensa la baja tasa de respuesta.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El tamaño de la muestra reduce el error aleatorio, no el error sistemático. Con 500 000 participantes, la prevalencia de obesidad se estima con un IC 95% estrechísimo, pero alrededor de un valor que no corresponde a la población. Una muestra más grande de las mismas personas que aceptan participar no las vuelve representativas.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) Los participantes del UK Biobank son, en promedio, más sanos que la población general de su edad.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Fuman menos, tienen menos obesidad y mueren mucho menos que la población de su edad. Es el <strong>efecto del voluntario sano</strong>: quienes aceptan participar en un estudio de salud suelen tener más educación, más recursos y mejores hábitos que quienes no responden. Es una forma de <a href="../../prospecto/diccionario.html#sesgo-de-seleccion" class="dic">sesgo de respuesta</a> o de no respuesta.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) La prevalencia de obesidad del UK Biobank no debe usarse para estimar la prevalencia de obesidad del Reino Unido.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Cuando el objetivo es describir a la población (una <a href="../../prospecto/diccionario.html#prevalencia" class="dic">prevalencia</a>, una media), la muestra debe parecerse a ella. Aquí, la obesidad en mujeres de 45 a 54 años sería 23,0% según la cohorte y 32,2% según los datos nacionales. Para estimar prevalencias se necesita un muestreo probabilístico con buena respuesta, como el de la ENDES, y ponderar los resultados con su <a href="../../prospecto/diccionario.html#factor-de-expansion" class="dic">factor de expansión</a>.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) La baja tasa de respuesta invalida necesariamente cualquier asociación entre una exposición y un desenlace estudiada en esta cohorte.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> Una muestra no representativa sesga las prevalencias, pero las asociaciones pueden mantenerse si la relación entre exposición y desenlace es la misma en quienes participan y en quienes no. Un análisis posterior encontró que las asociaciones de varios factores de riesgo con la mortalidad en el UK Biobank eran, en general, parecidas a las de estudios con mejor tasa de respuesta. Pero no es automático: hay que discutirlo en cada caso.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>Una tasa de respuesta baja amenaza sobre todo a las prevalencias: reporta cuántos invitaste, cuántos aceptaron y en qué se diferencian.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Sesgo de deseabilidad social.</strong> También se llama a veces sesgo de respuesta, pero se refiere a <strong>qué</strong> contestan los que participan, no a <strong>quiénes</strong> participan. Por ejemplo, declarar menos alcohol del que se consume.</li>
+<li><strong><a href="../../prospecto/diccionario.html#perdidas" class="dic">Pérdidas</a> en el seguimiento.</strong> Ocurren después de entrar al estudio. La no respuesta ocurre antes, al momento de reclutar.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">invitados      <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9238453</span></span>
+<span id="cb1-2">participantes  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">503317</span></span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> participantes <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> invitados, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># tasa de respuesta (%)</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.45</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Obesidad en mujeres de 45 a 54 años: precisión alta no es ausencia de sesgo</span></span>
+<span id="cb3-2">p_biobank   <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.230</span></span>
+<span id="cb3-3">p_nacional  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.322</span></span>
+<span id="cb3-4">p_biobank <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> p_nacional                      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># sesgo absoluto: -9,2 puntos</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.092</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>5.45</code> Es la tasa de respuesta: solo el 5,45% de los invitados participó.</li>
+<li><code>-0.092</code> Es el sesgo absoluto en la obesidad de mujeres de 45 a 54 años: 23,0% en el UK Biobank frente a 32,2% en la población nacional, 9,2 puntos porcentuales menos. Con medio millón de participantes la estimación es muy precisa, pero precisa no es lo mismo que correcta.</li>
+</ol>
+<p><strong>En una frase:</strong> solo participó el 5,45% de los invitados y, aunque la muestra es enorme, subestima la obesidad en 9,2 puntos porcentuales.</p>
+</div>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li><a href="../../disenos/transversal/index.html">El estudio transversal</a>, en Diseños de estudio: cuándo la representatividad es imprescindible.</li>
+<li><a href="../../herramientas/muestra/index.html#mod=prop">Calcula el tamaño de muestra para estimar una prevalencia</a>, incluyendo las pérdidas esperadas.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Fry A, Littlejohns TJ, Sudlow C, Doherty N, Adamska L, Sprosen T, et al.&nbsp;Comparison of sociodemographic and health-related characteristics of UK Biobank participants with those of the general population. <em>Am J Epidemiol</em>. 2017;186(9):1026-34.</li>
+<li>Batty GD, Gale CR, Kivimäki M, Deary IJ, Bell S. Comparison of risk factor associations in UK Biobank against representative, general population based studies with conventional response rates: prospective cohort study and individual participant meta-analysis. <em>BMJ</em>. 2020;368:m131.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Epidemiología</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/casos/sesgo-de-respuesta/</guid>
+  <pubDate>Mon, 14 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/sesgo-de-respuesta/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Y si cada paciente es su propio control?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5170,361 +5382,6 @@ odds ratio
   <guid>https://anthonyromero.netlify.app/vademecum/chi-cuadrado/</guid>
   <pubDate>Thu, 22 Oct 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/vademecum/chi-cuadrado/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿El odds ratio es un riesgo relativo?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/rr-vs-or/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 1</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Una tesista quiere saber si la inducción del trabajo de parto se asocia con terminar en cesárea. Para responderlo, diseña una cohorte retrospectiva en un hospital regional del Perú. Revisa las historias clínicas de 500 gestantes nulíparas a término, con feto único en presentación cefálica, atendidas durante un año.</p>
-<p>La exposición es el inicio del trabajo de parto: inducido (200 gestantes) o espontáneo (300). El desenlace es el parto por cesárea.</p>
-<p>Terminaron en cesárea 90 de las 200 gestantes inducidas (45%) y 75 de las 300 con inicio espontáneo (25%). En su borrador, la tesista reporta dos cifras:</p>
-<ul>
-<li><strong>RR = 1,80</strong> (IC 95%: 1,40 a 2,31)</li>
-<li><strong>OR = 2,45</strong> (IC 95%: 1,68 a 3,60)</li>
-</ul>
-<p>Su conclusión es que “las gestantes inducidas tienen 2,45 veces más riesgo de cesárea”.</p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Cesárea</th>
-<th data-quarto-table-cell-role="th">Parto vaginal</th>
-<th data-quarto-table-cell-role="th">Total</th>
-<th data-quarto-table-cell-role="th">Riesgo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Inducido</th>
-<td><strong>a</strong> = 90</td>
-<td><strong>b</strong> = 110</td>
-<td>200</td>
-<td>45%</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Espontáneo</th>
-<td><strong>c</strong> = 75</td>
-<td><strong>d</strong> = 225</td>
-<td>300</td>
-<td>25%</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.</p></li>
-<li><p>La conclusión de la tesista es correcta: el OR de 2,45 indica que el riesgo de cesárea es 2,45 veces mayor con la inducción.</p></li>
-<li><p>Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.</p></li>
-<li><p>Si la misma pregunta se estudiara con un diseño de casos y controles, el RR podría calcularse directamente de la tabla 2 × 2.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) El riesgo de cesárea fue 80% mayor en las gestantes inducidas que en las de inicio espontáneo.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> En una cohorte se mide directamente el riesgo (la incidencia acumulada) en cada grupo: 90/200 = 0,45 y 75/300 = 0,25. El <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> es 0,45/0,25 = 1,80, es decir, un riesgo 80% mayor. El IC 95% (1,40 a 2,31) no incluye el 1, así que el resultado es compatible con un aumento real del riesgo.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) La conclusión de la tesista es correcta: el OR de 2,45 indica que el riesgo de cesárea es 2,45 veces mayor con la inducción.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> El <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a> compara <a href="../../prospecto/diccionario.html#odds" class="dic">odds</a>, no riesgos. La odds de cesárea fue 90/110 = 0,82 en las inducidas y 75/225 = 0,33 en las de inicio espontáneo; su cociente es 2,45. Leerlo como “2,45 veces más riesgo” exagera la asociación, porque el riesgo en realidad fue 1,8 veces mayor. Un jurado atento lo va a observar.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Si la cesárea hubiera sido rara (por ejemplo, 2% frente a 1%), el OR y el RR habrían sido casi iguales.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> Cuando el desenlace es raro, casi todas las personas quedan en la columna “sin desenlace”, y la odds (a/b) se parece mucho al riesgo (a/[a + b]). Con 4 cesáreas de 200 inducidas y 3 de 300 espontáneas, el RR sería 2,00 y el OR 2,02. Con un desenlace del 25% al 45%, como en este caso, la diferencia es grande. El OR siempre queda más lejos de 1 que el RR.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) Si la misma pregunta se estudiara con un diseño de casos y controles, el RR podría calcularse directamente de la tabla 2 × 2.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> En un estudio de <a href="../../disenos/casos-y-controles/index.html">casos y controles</a>, el investigador fija cuántos casos y cuántos controles incluye. Por eso, la proporción de cesáreas en la tabla refleja esa decisión, no el riesgo real de la población, y el RR calculado con esa tabla no tiene sentido. Lo que sí se puede estimar es el OR, que no depende de esa proporción.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>Si tu diseño te permite medir el riesgo, reporta el RR; el OR solo se parece al RR cuando el desenlace es raro.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong><a href="../../prospecto/diccionario.html#razon-de-prevalencias" class="dic">Razón de prevalencias</a>.</strong> Es la medida equivalente al RR en un <a href="../../prospecto/diccionario.html#estudio-transversal" class="dic">estudio transversal</a>. Compara prevalencias, no incidencias.</li>
-<li><strong>OR de una <a href="../../prospecto/diccionario.html#regresion-logistica" class="dic">regresión logística</a>.</strong> Cuando ajustas por confusores en una cohorte con un desenlace frecuente, el OR ajustado tiene el mismo problema. Para obtener el RR ajustado se usa la <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">regresión de Poisson</a> con <a href="../../prospecto/diccionario.html#varianza-robusta" class="dic">varianza robusta</a> o un <a href="../../prospecto/diccionario.html#modelo-log-binomial" class="dic">modelo log-binomial</a>.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Tabla 2 × 2 del caso</span></span>
-<span id="cb1-2">a <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">90</span>; b <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">110</span>   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># inducido: cesárea, parto vaginal</span></span>
-<span id="cb1-3">c <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">75</span>; d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">225</span>   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># espontáneo: cesárea, parto vaginal</span></span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Riesgo relativo con IC 95% (método log)</span></span>
-<span id="cb1-6">rr    <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> (a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> d))</span>
-<span id="cb1-7">se_rr <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>(a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>(c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> d))</span>
-<span id="cb1-8"></span>
-<span id="cb1-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Odds ratio con IC 95% (método de Woolf)</span></span>
-<span id="cb1-10">or    <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> (a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> d) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (b <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> c)</span>
-<span id="cb1-11">se_or <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>b <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>d)</span>
-<span id="cb1-12"></span>
-<span id="cb1-13"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rbind</span>(</span>
-<span id="cb1-14">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">RR =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">estimado =</span> rr, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">li =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(rr) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se_rr), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ls =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(rr) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se_rr)),</span>
-<span id="cb1-15">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">OR =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">estimado =</span> or, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">li =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(or) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se_or), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ls =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(or) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se_or))</span>
-<span id="cb1-16">), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>   estimado   li   ls
-RR     1.80 1.40 2.31
-OR     2.45 1.68 3.60</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>estimado</code> Es la estimación puntual; <code>li</code> y <code>ls</code> son los límites inferior y superior del IC 95%.</li>
-<li><code>1.80</code> Es el RR: el riesgo de cesárea fue 1,8 veces mayor (80% mayor) en las gestantes inducidas, con IC 95% de 1,40 a 2,31.</li>
-<li><code>2.45</code> Es el OR: 2,45 (IC 95%: 1,68 a 3,60). Está más lejos de 1 que el RR porque la cesárea es frecuente (25% a 45%). No se lee como “2,45 veces más riesgo”.</li>
-</ol>
-<p><strong>En una frase:</strong> el riesgo de cesárea fue 80% mayor con la inducción (RR 1,80; IC 95%: 1,40 a 2,31); el OR de 2,45 exagera la asociación porque el desenlace es frecuente.</p>
-</div>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li><a href="../../prospecto/or-vs-rp/inicial.html">¿OR o RP?</a>, en Prospecto R: qué medida reportar en tu estudio transversal.</li>
-<li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a> y <a href="../../disenos/casos-y-controles/index.html">El estudio de casos y controles</a>, en Diseños de estudio.</li>
-<li><a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=co">Calcula el tamaño de muestra de tu cohorte</a> en el Consultorio estadístico.</li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Zhang J, Yu KF. What’s the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. <em>JAMA</em>. 1998;280(19):1690-1.</li>
-<li>Davies HT, Crombie IK, Tavakoli M. When can odds ratios mislead? <em>BMJ</em>. 1998;316(7136):989-91.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>medidas de asociación</category>
-  <category>Epidemiología</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/casos/rr-vs-or/</guid>
-  <pubDate>Tue, 20 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/rr-vs-or/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
