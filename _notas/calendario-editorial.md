@@ -63,5 +63,6 @@ Cómo funciona:
 | antes del 20/01 o junto al 17/02 | Blog | OR vs RR vs RP vs HR (temario C4.2) | pendiente |
 | después del 10/03 | Blog | Correlación vs regresión (temario C4.3) | pendiente |
 | por decidir | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
+| entre el 10/02 y el 17/03 | Blog | Confusión vs modificación de efecto (temario C4.5) | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: Blog sobre lectura crítica y STROBE/CONSORT, y la calculadora 2 × 2 del Consultorio.
