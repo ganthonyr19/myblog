@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
       "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",
@@ -46,6 +47,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
       "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",
@@ -82,6 +84,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
       "/disenos/ensayo-clinico/index.html",
       "/casos/efecto-hawthorne/index.html",

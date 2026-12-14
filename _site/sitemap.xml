@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/blog.html</loc>
-    <lastmod>2026-12-10T11:33:33.757Z</lastmod>
+    <lastmod>2026-12-14T11:13:41.517Z</lastmod>
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/about.html</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/index.html</loc>
-    <lastmod>2026-12-12T13:07:21.944Z</lastmod>
+    <lastmod>2026-12-14T11:13:41.557Z</lastmod>
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/prospecto/diccionario.html</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/temas.html</loc>
-    <lastmod>2026-12-10T11:33:33.853Z</lastmod>
+    <lastmod>2026-12-14T11:13:41.603Z</lastmod>
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/casos/rr-vs-or/index.html</loc>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/casos/index.html</loc>
-    <lastmod>2026-12-11T11:14:23.325Z</lastmod>
+    <lastmod>2026-12-14T11:14:45.353Z</lastmod>
   </url>
   <url>
     <loc>https://anthonyromero.netlify.app/vademecum/index.html</loc>
@@ -167,5 +167,9 @@
   <url>
     <loc>https://anthonyromero.netlify.app/casos/ensayo-cruzado/index.html</loc>
     <lastmod>2026-12-11T11:14:23.323Z</lastmod>
+  </url>
+  <url>
+    <loc>https://anthonyromero.netlify.app/casos/sesgo-de-respuesta/index.html</loc>
+    <lastmod>2026-12-14T11:14:45.350Z</lastmod>
   </url>
 </urlset>
