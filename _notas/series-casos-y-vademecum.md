@@ -371,7 +371,7 @@ Las piezas para Instagram y el Recetario **no van al repositorio**: están en un
 
 ## 13. Los 29 casos
 
-En la columna V/F, V es verdadera y F es falsa, en el orden a), b), c), d). Los temas usan la numeración de la sección 8.
+En la columna V/F, V es verdadera y F es falsa, en el orden a), b), c), d). Los temas usan la numeración de la sección 8. **Las fechas de esta tabla son las de la planificación original y ya no rigen:** las vigentes están en `_notas/calendario-editorial.md` (desde el 08/01/2027, un caso por semana, los viernes; decisión de Anthony, 15/12/2026). Ojo: desde que entra el caso del colisionador (n.º 29), `sesgos-transversales-y-cohortes` es el n.º 30.
 
 | N.º | Slug | Título | Fecha | Temas | Fuente | V/F |
 |---|---|---|---|---|---|---|
