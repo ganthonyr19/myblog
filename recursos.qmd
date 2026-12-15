@@ -147,6 +147,30 @@ Libros gratuitos en línea, en inglés, para seguir aprendiendo R aplicado a la 
 
 Las portadas son ilustraciones propias; cada libro se lee gratis en su sitio oficial.
 
+### Para entender los conceptos
+
+Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de quedar claro. No usa R ni ejemplos de salud: su fuerte es cómo explica.
+
+```{=html}
+<div class="libros">
+  <article class="libro">
+    <a class="tapa" href="https://www.book2look.com/book/9781119272038" target="_blank" rel="noopener" style="--c1:#3E5F80;--c2:#E9B44C" aria-label="Ver la vista previa de Statistics from A to Z">
+      <span class="lomo"></span><span class="t">Statistics from A to Z</span><span class="a">Andrew A. Jawlik</span><span class="r">A–Z</span>
+    </a>
+    <div class="info">
+      <h3><a href="https://www.book2look.com/book/9781119272038" target="_blank" rel="noopener">Statistics from A to Z: Confusing Concepts Clarified</a></h3>
+      <p class="autor">Andrew A. Jawlik · Wiley, 2016</p>
+      <p><b>Para quién:</b> Tesistas e investigadores que confunden conceptos estadísticos y quieren entenderlos sin fórmulas de más.</p>
+      <p><b>Cómo está hecho:</b> Más de 60 conceptos en artículos cortos, ordenados de la A a la Z. Cada uno empieza con unas cinco claves para entender y usa tablas de comparación, diagramas y caricaturas.</p>
+      <p><b>Qué leer primero:</b> "How to Use This Book", "Alpha, p, Critical Value, and Test Statistic: How They Work Together", "Alpha and Beta Errors" y "Which Statistical Tool to Use to Solve Some Common Problems". Trae además temas de control de calidad (Six Sigma) que puedes saltar.</p>
+      <p class="comp"><b>Complétalo con:</b> <a href="casos/ic-vs-valor-p/index.html">p = 0,07: ¿la intervención no sirve?</a> · <a href="casos/error-tipo-i-y-ii/index.html">¿La aspirina no sirve si eres Géminis?</a> · <a href="blog/que-prueba-estadistica/index.html">¿Qué prueba estadística uso?</a></p>
+    </div>
+  </article>
+</div>
+```
+
+La portada es una ilustración propia; el enlace lleva a la vista previa del libro.
+
 ## Manuales
 
 - [Manual de instalación de R, RStudio y Rtools](posts/Manual/index.qmd): guía paso a paso para dejar listo tu equipo.
