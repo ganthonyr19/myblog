@@ -196,6 +196,9 @@ Están definidos en `prospecto/estilo/prospecto.css` y `estilo/editorial.css`; n
 
 ## 6. Enlaces internos (úsalos siempre que correspondan)
 
+**Regla de Anthony (15/12/2026): enlaces cruzados en ambos sentidos.** Si una publicación coincide en algún punto con otra (de la misma serie o de otra: caso, Vademécum, Diseños, Prospecto R, Blog, Tutoriales, Consultorio, diccionario o el libro), se citan o enlazan entre sí. Al escribir una entrada nueva se enlaza a las anteriores relacionadas y, en la misma PR, se agrega el enlace de vuelta en esas anteriores: si están en borrador basta editar su `.qmd`; si ya están publicadas, se edita y se vuelve a renderizar ese archivo. Una entrada que todavía no se publica se menciona sin enlace (o con el enlace comentado) hasta su fecha, como ya se hace con `u-de-mann-whitney` y `distribuciones-sesgadas`.
+
+
 ### Diccionario
 
 `../../prospecto/diccionario.qmd#<id>` con la clase `{.dic}`:

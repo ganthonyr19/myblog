@@ -8,6 +8,8 @@ Decisión de Anthony (01/12/2026): DAGs en tres piezas (versión aplicada en el 
 
 Pendiente de escribir (no lo hace ninguna tarea programada): caso n.º 29 "sesgo de colisionador" para el lunes 08/02/2027, con la paradoja del peso al nacer (Hernández-Díaz S, Schisterman EF, Hernán MA. The birth weight "paradox" uncovered? Am J Epidemiol. 2006;164(11):1115-20; verificar el artículo y sus cifras antes de escribir). Al escribirlo, el caso de `sesgos-transversales-y-cohortes` pasa a ser el n.º 30 (y su copia en ig_asesorias/web/casos de p29 a p30).
 
+**Regla de Anthony (15/12/2026): enlaces cruzados en ambos sentidos.** Si una publicación coincide en algún punto con otra (de la misma serie o de otra: caso, Vademécum, Diseños, Prospecto R, Blog, Tutoriales, Consultorio, diccionario o el libro), se citan o enlazan entre sí. Al escribir una entrada nueva se enlaza a las anteriores relacionadas y, en la misma PR, se agrega el enlace de vuelta en esas anteriores: si están en borrador basta editar su `.qmd`; si ya están publicadas, se edita y se vuelve a renderizar ese archivo. Una entrada que todavía no se publica se menciona sin enlace (o con el enlace comentado) hasta su fecha, como ya se hace con `u-de-mann-whitney` y `distribuciones-sesgadas`.
+
 ## Ritmo semanal
 
 | Día | Qué se publica | Quién lo prepara |
