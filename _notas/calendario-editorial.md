@@ -44,8 +44,79 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 | 2027-03-03 | Blog | ¿Asociación o causa? Los criterios de Bradford Hill y sus límites (temario A11; Gordis 14). Referencia primaria: Hill AB, 1965 (verificar antes de citar) | pendiente |
 | 2027-03-10 | Vademécum, ficha n.º 10 | Concordancia: kappa de Cohen y coeficiente de correlación intraclase (temario A5; Gordis 5, Szklo 8) | pendiente |
 | 2027-03-17 | Prospecto R, n.º 6 | La tercera variable: confusor, mediador, modificador de efecto y colisionador, con la ENDES. Análisis estratificado, Mantel-Haenszel, prueba de homogeneidad y término de interacción; cómo se distingue cada papel en los números (confusor: el crudo cambia al ajustar y los estratos se parecen; modificador: los estratos difieren y se reportan por separado; mediador y colisionador: por su lugar en el DAG). Datos y pregunta: proponer a Anthony antes del 09/03. Enlaza al Blog de DAGs y al Prospecto R n.º 3 | pendiente |
+| 2027-03-24 | Vademécum, ficha n.º 11 | Regresión de Cox y log-rank (temario B14). Enlaza los casos `kaplan-meier` y `hazard-ratio` | pendiente |
+| 2027-03-31 | Diseños, n.º 8 | Estudios de validación de instrumentos: validez de contenido, de constructo y confiabilidad (temario A20). Enlaza el Vademécum n.º 10 (kappa y CCI) y el n.º 13 | pendiente |
+| 2027-04-07 | Vademécum, ficha n.º 12 | Comparaciones múltiples (Bonferroni, Holm, Tukey) y tamaño del efecto (temario B7 y B18) | pendiente |
+| 2027-04-14 | Diseños, n.º 9 | El estudio cuasiexperimental (antes y después, con y sin grupo control) (temario A22) | pendiente |
+| 2027-04-21 | Prospecto R, n.º 7 | El diseño muestral de la ENDES con `survey`: estratos, conglomerados y factores de expansión (temario B16) | pendiente |
+| 2027-04-28 | Vademécum, ficha n.º 13 | Alfa de Cronbach, omega y análisis factorial exploratorio (temario A20) | pendiente |
+| 2027-05-05 | Diseños, n.º 10 | Revisiones sistemáticas y metaanálisis (temario A23). Enlaza el caso `forest-plot` y el caso `sesgo-de-publicacion` | pendiente |
+| 2027-05-12 | Vademécum, ficha n.º 14 | Regresión logística (ficha; temario B13). Enlaza el Prospecto R n.º 3 | pendiente |
+| 2027-05-19 | Prospecto R, n.º 8 | Datos faltantes con la ENDES: cómo describirlos y cuándo imputar (temario B19) | pendiente |
+| 2027-05-26 | Diseños, n.º 11 | Investigación de un brote: curva epidémica, tasa de ataque y R0 (temario A1). Enlaza el caso de brotes (09/04) | pendiente |
+| 2027-06-02 | Vademécum, ficha n.º 15 | Regresión de Poisson con desplazamiento (offset) para tasas (temario B15). Enlaza el caso `tasa-de-incidencia` y el Vademécum n.º 8 | pendiente |
+| 2027-06-09 | Diseños, n.º 12 | Por definir desde el banco de temas | pendiente |
+| 2027-06-16 | Prospecto R, n.º 9 | Mapas del Perú por departamento con la ENDES (idea del archivo de ideas de Anthony, 15/10) | pendiente |
+| 2027-06-23 | Vademécum, ficha n.º 16 | ¿Mis datos son normales? Pruebas de normalidad, gráficos y transformaciones (temario B20). Enlaza el capítulo 28 del libro, sin repetirlo | pendiente |
+| 2027-06-30 | Diseños, n.º 13 | Por definir desde el banco de temas | pendiente |
+
+## Lunes y viernes desde el 15/02/2027 (decisión de Anthony, 15/12/2026)
+
+Los casos ya escritos terminan el 12/02. Para no bajar de tres publicaciones por semana y equilibrar las series:
+
+- **Lunes:** Blog (las extras pasan a tener fecha aquí).
+- **Viernes:** se alternan una tanda nueva de casos clínicos y, el otro viernes, Tutoriales o Consultorio (estos dos también alternados).
+- **Miércoles:** sigue la cola de arriba (Vademécum y Diseños alternados; Prospecto R el tercer miércoles de cada mes).
+- Se salta el viernes 26/03/2027 (Viernes Santo).
+
+**Quién lo escribe:** ninguna tarea programada escribe lunes ni viernes; lo prepara el chat "Web: contenido" con al menos una semana de anticipación, en borrador con su fecha. **Ojo (para "Web: operación"):** `_notas/publicar-por-fecha.py` publica por fecha solo casos, vademecum, disenos, blog y Prospecto R; Tutoriales (`tutoriales/`) y Consultorio (`herramientas/`) no están incluidos. Hasta que se amplíe el script, esas entradas salen con su propia PR el día que toca.
+
+Regla de enlaces: cada entrada enlaza a las anteriores relacionadas y se agrega el enlace de vuelta (ver la regla del 15/12 arriba).
+
+| Fecha | Día | Serie | Entrada | Estado |
+|---|---|---|---|---|
+| 2027-02-15 | lunes | Blog | Riesgo, tasa y odds (temario C4.1) | pendiente |
+| 2027-02-19 | viernes | Caso | Clasificación errónea no diferencial: el sesgo hacia el nulo (temario A12) | pendiente |
+| 2027-02-22 | lunes | Blog | OR vs RR vs RP vs HR (temario C4.2). Enlaza el Prospecto R n.º 1 y el n.º 5 (17/02) | pendiente |
+| 2027-02-26 | viernes | Tutoriales | Tu primer proyecto en RStudio: proyectos, carpetas, `here()` y scripts (temario D1) | pendiente |
+| 2027-03-01 | lunes | Blog | Sesgos en epidemiología: el mapa completo (temario A12) | pendiente |
+| 2027-03-05 | viernes | Caso | Tamizaje: adelanto diagnóstico, duración y sobrediagnóstico (temario A18) | pendiente |
+| 2027-03-08 | lunes | Blog | Redacción científica 1: principios generales e IMRyD (temario C3) | pendiente |
+| 2027-03-12 | viernes | Consultorio | Calculadora 2×2: RP, OR, RR, sensibilidad y VPP con sus IC (temario D7) | pendiente |
+| 2027-03-15 | lunes | Blog | Correlación vs regresión (temario C4.3) | pendiente |
+| 2027-03-19 | viernes | Caso | Regresión a la media (temario B21) | pendiente |
+| 2027-03-22 | lunes | Blog | Redacción científica 2: título y resumen (temario C3) | pendiente |
+| 2027-03-29 | lunes | Blog | Confusión vs modificación de efecto (temario C4.5). Enlaza el caso `confusion` y el Prospecto R n.º 6 | pendiente |
+| 2027-04-02 | viernes | Tutoriales | Importa los datos de tu tesis: Excel, SPSS, Stata y CSV (temario D2) | pendiente |
+| 2027-04-05 | lunes | Blog | Redacción científica 3: introducción, problema, justificación y objetivo (temario C3) | pendiente |
+| 2027-04-09 | viernes | Caso | Brotes, tasa de ataque y R0 (temario A1) | pendiente |
+| 2027-04-12 | lunes | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
+| 2027-04-16 | viernes | Consultorio | Interpretador de resultados: OR o RP con su IC, frase para la tesis y advertencias (temario D8) | pendiente |
+| 2027-04-19 | lunes | Blog | Redacción científica 4: métodos (temario C3) | pendiente |
+| 2027-04-23 | viernes | Caso | Escala de Likert: ¿media o mediana? (temario A21) | pendiente |
+| 2027-04-26 | lunes | Blog | Operacionalización de variables y matriz de consistencia (temario C5) | pendiente |
+| 2027-04-30 | viernes | Tutoriales | Quarto para tu tesis (temario D3) | pendiente |
+| 2027-05-03 | lunes | Blog | Redacción científica 5: resultados (temario C3; si el respaldo "Cómo redactar la sección de resultados" ya salió, esta fecha pasa al banco) | pendiente |
+| 2027-05-07 | viernes | Caso | La paradoja de Simpson (temario B22). Enlaza confusión y el Prospecto R n.º 6 | pendiente |
+| 2027-05-10 | lunes | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
+| 2027-05-14 | viernes | Consultorio | Potencia alcanzada: "ya tengo n = 150, ¿qué diferencia puedo detectar?" (temario D9) | pendiente |
+| 2027-05-17 | lunes | Blog | Redacción científica 6: discusión y conclusiones (temario C3) | pendiente |
+| 2027-05-21 | viernes | Caso | p-hacking: cuando se busca hasta encontrar (temario B23). Enlaza el Vademécum n.º 12 | pendiente |
+| 2027-05-24 | lunes | Blog | Ética en la tesis: consentimiento informado y comité de ética (temario A19) | pendiente |
+| 2027-05-28 | viernes | Tutoriales | Zotero y Quarto: citas Vancouver automáticas (temario D4) | pendiente |
+| 2027-05-31 | lunes | Blog | Estandarización de tasas y años de vida potencialmente perdidos (temario A3) | pendiente |
+| 2027-06-04 | viernes | Caso | ¿Cuántas variables admite mi regresión? Eventos por variable y sobreajuste (temario B24) | pendiente |
+| 2027-06-07 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-11 | viernes | Consultorio | Eventos por variable: cuántas variables admite tu regresión (temario D10). Enlaza el caso del 04/06 | pendiente |
+| 2027-06-14 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-18 | viernes | Caso | Por definir (banco de temas) | pendiente |
+| 2027-06-21 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-25 | viernes | Tutoriales | Cómo pedir ayuda: reprex y errores típicos de R (temario D5) | pendiente |
+| 2027-06-28 | lunes | Blog | Por definir (banco de temas) | pendiente |
 
 ## Entradas extra (fuera de la cola)
+
+15/12/2026: las extras que estaban aquí sin fecha (C2, C3, C4 y el mapa de sesgos) pasaron a los lunes de la tabla anterior. Esta tabla queda para ideas de último momento.
 
 Decisión de Anthony (09/12/2026): el ritmo de arriba es la base, pero no es rígido. Se puede publicar algo extra otro día: una idea de último momento o una entrada que no espera turno. Lo extra no cambia la cola de los miércoles ni las fechas de los casos.
 
@@ -59,13 +130,5 @@ Cómo funciona:
 | Fecha | Serie | Entrada | Estado |
 |---|---|---|---|
 | 2026-12-17 (jueves; sale en la corrida del viernes 18/12) | Blog | "¿A qué revista envío mi artículo?" (`blog/a-que-revista-envio/`, temario C1) | PR #52 |
-| por decidir | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
-| por decidir | Blog, miniserie | Redacción científica por secciones, 6 entregas (temario C3). Si "Cómo redactar la sección de resultados" se publica como respaldo, es la entrega 5 | pendiente |
-| después del 04/01 | Blog | Riesgo, tasa y odds (temario C4.1) | pendiente |
-| antes del 20/01 o junto al 17/02 | Blog | OR vs RR vs RP vs HR (temario C4.2) | pendiente |
-| después del 10/03 | Blog | Correlación vs regresión (temario C4.3) | pendiente |
-| por decidir | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
-| entre el 10/02 y el 17/03 | Blog | Confusión vs modificación de efecto (temario C4.5) | pendiente |
-| después del 12/02 | Blog | Sesgos en epidemiología: el mapa completo (temario A12) | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: Blog sobre lectura crítica y STROBE/CONSORT, y la calculadora 2 × 2 del Consultorio.
