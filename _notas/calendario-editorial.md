@@ -68,6 +68,7 @@ Los casos ya escritos terminan el 12/02. Para no bajar de tres publicaciones por
 - **Viernes:** se alternan una tanda nueva de casos clínicos y, el otro viernes, Tutoriales o Consultorio (estos dos también alternados).
 - **Miércoles:** sigue la cola de arriba (Vademécum y Diseños alternados; Prospecto R el tercer miércoles de cada mes).
 - Se salta el viernes 26/03/2027 (Viernes Santo).
+- 15/12/2026 (pedido de Anthony): se suman cinco guías "¿Cómo se lee…?" (tabla 2×2, curva ROC, Kaplan-Meier, funnel plot e histograma), cada una el lunes anterior a la entrada con la que hace pareja; el resto de los lunes conserva su orden y el último pasa al 05/07/2027. El forest plot no lleva guía porque ya tiene su caso ("¿Cómo se lee un forest plot?", 05/02).
 
 **Quién lo escribe:** ninguna tarea programada escribe lunes ni viernes; lo prepara el chat "Web: contenido" con al menos una semana de anticipación, en borrador con su fecha. **Ojo (para "Web: operación"):** `_notas/publicar-por-fecha.py` publica por fecha solo casos, vademecum, disenos, blog y Prospecto R; Tutoriales (`tutoriales/`) y Consultorio (`herramientas/`) no están incluidos. Hasta que se amplíe el script, esas entradas salen con su propia PR el día que toca.
 
@@ -75,44 +76,45 @@ Regla de enlaces: cada entrada enlaza a las anteriores relacionadas y se agrega 
 
 | Fecha | Día | Serie | Entrada | Estado |
 |---|---|---|---|---|
-| 2027-02-15 | lunes | Blog | Riesgo, tasa y odds (temario C4.1) | pendiente |
+| 2027-02-15 | lunes | Blog | ¿Cómo se lee una tabla 2×2? (temario C6.1). Base de las comparaciones "vs" y de la calculadora 2×2 (12/03) | pendiente |
 | 2027-02-19 | viernes | Caso | Clasificación errónea no diferencial: el sesgo hacia el nulo (temario A12) | pendiente |
-| 2027-02-22 | lunes | Blog | OR vs RR vs RP vs HR (temario C4.2). Enlaza el Prospecto R n.º 1 y el n.º 5 (17/02) | pendiente |
+| 2027-02-22 | lunes | Blog | Riesgo, tasa y odds (temario C4.1) | pendiente |
 | 2027-02-26 | viernes | Tutoriales | Tu primer proyecto en RStudio: proyectos, carpetas, `here()` y scripts (temario D1) | pendiente |
-| 2027-03-01 | lunes | Blog | Sesgos en epidemiología: el mapa completo (temario A12) | pendiente |
+| 2027-03-01 | lunes | Blog | OR vs RR vs RP vs HR (temario C4.2). Enlaza el Prospecto R n.º 1 y el n.º 5 (17/02) | pendiente |
 | 2027-03-05 | viernes | Caso | Tamizaje: adelanto diagnóstico, duración y sobrediagnóstico (temario A18) | pendiente |
-| 2027-03-08 | lunes | Blog | Redacción científica 1: principios generales e IMRyD (temario C3) | pendiente |
+| 2027-03-08 | lunes | Blog | ¿Cómo se lee una curva ROC? (temario C6.2). Enlaza el caso `curva-roc`, Diseños n.º 5 y la calculadora 2×2 (12/03) | pendiente |
 | 2027-03-12 | viernes | Consultorio | Calculadora 2×2: RP, OR, RR, sensibilidad y VPP con sus IC (temario D7) | pendiente |
-| 2027-03-15 | lunes | Blog | Correlación vs regresión (temario C4.3) | pendiente |
+| 2027-03-15 | lunes | Blog | Sesgos en epidemiología: el mapa completo (temario A12) | pendiente |
 | 2027-03-19 | viernes | Caso | Regresión a la media (temario B21) | pendiente |
-| 2027-03-22 | lunes | Blog | Redacción científica 2: título y resumen (temario C3) | pendiente |
-| 2027-03-29 | lunes | Blog | Confusión vs modificación de efecto (temario C4.5). Enlaza el caso `confusion` y el Prospecto R n.º 6 | pendiente |
+| 2027-03-22 | lunes | Blog | ¿Cómo se lee una curva de Kaplan-Meier? (temario C6.3). Enlaza los casos `kaplan-meier` y `hazard-ratio` y el Vademécum de Cox (24/03) | pendiente |
+| 2027-03-29 | lunes | Blog | Redacción científica 1: principios generales e IMRyD (temario C3) | pendiente |
 | 2027-04-02 | viernes | Tutoriales | Importa los datos de tu tesis: Excel, SPSS, Stata y CSV (temario D2) | pendiente |
-| 2027-04-05 | lunes | Blog | Redacción científica 3: introducción, problema, justificación y objetivo (temario C3) | pendiente |
+| 2027-04-05 | lunes | Blog | Correlación vs regresión (temario C4.3) | pendiente |
 | 2027-04-09 | viernes | Caso | Brotes, tasa de ataque y R0 (temario A1) | pendiente |
-| 2027-04-12 | lunes | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
+| 2027-04-12 | lunes | Blog | Redacción científica 2: título y resumen (temario C3) | pendiente |
 | 2027-04-16 | viernes | Consultorio | Interpretador de resultados: OR o RP con su IC, frase para la tesis y advertencias (temario D8) | pendiente |
-| 2027-04-19 | lunes | Blog | Redacción científica 4: métodos (temario C3) | pendiente |
+| 2027-04-19 | lunes | Blog | Confusión vs modificación de efecto (temario C4.5). Enlaza el caso `confusion` y el Prospecto R n.º 6 | pendiente |
 | 2027-04-23 | viernes | Caso | Escala de Likert: ¿media o mediana? (temario A21) | pendiente |
-| 2027-04-26 | lunes | Blog | Operacionalización de variables y matriz de consistencia (temario C5) | pendiente |
+| 2027-04-26 | lunes | Blog | Redacción científica 3: introducción, problema, justificación y objetivo (temario C3) | pendiente |
 | 2027-04-30 | viernes | Tutoriales | Quarto para tu tesis (temario D3) | pendiente |
-| 2027-05-03 | lunes | Blog | Redacción científica 5: resultados (temario C3; si el respaldo "Cómo redactar la sección de resultados" ya salió, esta fecha pasa al banco) | pendiente |
+| 2027-05-03 | lunes | Blog | ¿Cómo se lee un funnel plot? (temario C6.4). Enlaza los casos `sesgo-de-publicacion` y `forest-plot` y Diseños n.º 10 (05/05) | pendiente |
 | 2027-05-07 | viernes | Caso | La paradoja de Simpson (temario B22). Enlaza confusión y el Prospecto R n.º 6 | pendiente |
-| 2027-05-10 | lunes | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
+| 2027-05-10 | lunes | Blog | Uso ético de la IA en investigación (temario C2) | pendiente |
 | 2027-05-14 | viernes | Consultorio | Potencia alcanzada: "ya tengo n = 150, ¿qué diferencia puedo detectar?" (temario D9) | pendiente |
-| 2027-05-17 | lunes | Blog | Redacción científica 6: discusión y conclusiones (temario C3) | pendiente |
+| 2027-05-17 | lunes | Blog | Redacción científica 4: métodos (temario C3) | pendiente |
 | 2027-05-21 | viernes | Caso | p-hacking: cuando se busca hasta encontrar (temario B23). Enlaza el Vademécum n.º 12 | pendiente |
-| 2027-05-24 | lunes | Blog | Ética en la tesis: consentimiento informado y comité de ética (temario A19) | pendiente |
+| 2027-05-24 | lunes | Blog | Operacionalización de variables y matriz de consistencia (temario C5) | pendiente |
 | 2027-05-28 | viernes | Tutoriales | Zotero y Quarto: citas Vancouver automáticas (temario D4) | pendiente |
-| 2027-05-31 | lunes | Blog | Estandarización de tasas y años de vida potencialmente perdidos (temario A3) | pendiente |
+| 2027-05-31 | lunes | Blog | Redacción científica 5: resultados (temario C3; si el respaldo "Cómo redactar la sección de resultados" ya salió, esta fecha pasa al banco) | pendiente |
 | 2027-06-04 | viernes | Caso | ¿Cuántas variables admite mi regresión? Eventos por variable y sobreajuste (temario B24) | pendiente |
-| 2027-06-07 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-07 | lunes | Blog | Prevalencia vs incidencia (temario C4.4) | pendiente |
 | 2027-06-11 | viernes | Consultorio | Eventos por variable: cuántas variables admite tu regresión (temario D10). Enlaza el caso del 04/06 | pendiente |
-| 2027-06-14 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-14 | lunes | Blog | Redacción científica 6: discusión y conclusiones (temario C3) | pendiente |
 | 2027-06-18 | viernes | Caso | Por definir (banco de temas) | pendiente |
-| 2027-06-21 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-21 | lunes | Blog | ¿Cómo se lee un histograma? (temario C6.5). Enlaza el caso `distribuciones-sesgadas` y el Vademécum de normalidad (23/06) | pendiente |
 | 2027-06-25 | viernes | Tutoriales | Cómo pedir ayuda: reprex y errores típicos de R (temario D5) | pendiente |
-| 2027-06-28 | lunes | Blog | Por definir (banco de temas) | pendiente |
+| 2027-06-28 | lunes | Blog | Ética en la tesis: consentimiento informado y comité de ética (temario A19) | pendiente |
+| 2027-07-05 | lunes | Blog | Estandarización de tasas y años de vida potencialmente perdidos (temario A3) | pendiente |
 
 ## Entradas extra (fuera de la cola)
 
