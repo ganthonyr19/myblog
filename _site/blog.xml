@@ -10,7 +10,491 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Prueba t pareada y Wilcoxon de rangos con signo</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/vademecum/t-pareada-y-wilcoxon/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 6</em></span></a></p>
+<div class="en-una-frase">
+<p>Comparan una variable numérica medida <strong>dos veces en las mismas personas</strong>. No analizan cada medición por separado, sino la <strong>diferencia</strong> de cada persona: la t pareada estima la media de esas diferencias; Wilcoxon, si tienden a ser positivas o negativas.</p>
+</div>
+<section id="indicación" class="level2">
+<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
+<p>Comparar dos mediciones de una variable numérica cuando cada valor de una tiene su pareja en la otra: la presión arterial antes y después de una intervención, la hemoglobina al ingreso y al alta, el puntaje de dolor con dos analgésicos en un <a href="../../prospecto/diccionario.html#ensayo-cruzado" class="dic">ensayo cruzado</a> o el ojo derecho frente al izquierdo de cada paciente. También sirven para pares emparejados por diseño, como gemelos.</p>
+<p>Usa la t pareada si las diferencias son razonablemente simétricas o hay muchos pares, y Wilcoxon de rangos con signo si la variable es ordinal o las diferencias tienen valores extremos con pocos pares.</p>
+</section>
+<section id="mecanismo-de-acción" class="level2">
+<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
+<p>Ambas pruebas empiezan igual: restan, para cada persona, la segunda medición menos la primera. Desde ese momento, los datos ya no son dos columnas, sino <strong>una sola columna de diferencias</strong>, y la pregunta es si esas diferencias se centran en 0.</p>
+<p>La t pareada divide la media de las diferencias entre su <a href="../../prospecto/diccionario.html#error-estandar" class="dic">error estándar</a>. Lo que importa reportar es esa media con su <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a>.</p>
+<p>Por qué gana precisión: cada persona es su propio control. Lo que hace a una persona distinta de otra (su edad, su peso, su fisiología) está en ambas mediciones y se cancela al restar. Por eso la <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a> de las diferencias suele ser menor que la de cada medición, siempre que las dos mediciones estén correlacionadas positivamente.</p>
+<p>Wilcoxon (1945) ordena las diferencias según su valor absoluto, les asigna rangos y suma los rangos de las diferencias positivas. Su hipótesis nula es que las diferencias se distribuyen de forma simétrica alrededor de 0. Es la versión pareada de la <a href="../../vademecum/u-de-mann-whitney/index.html">U de Mann-Whitney</a>, que sirve para grupos independientes.</p>
+</section>
+<section id="contraindicaciones" class="level2">
+<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
+<ul>
+<li><strong>Grupos de personas distintas.</strong> Si cada persona se mide una sola vez, corresponden la <a href="../../vademecum/t-de-welch/index.html">prueba t de Welch</a> o la U de Mann-Whitney.</li>
+<li><strong>Tres o más mediciones.</strong> Corresponden el ANOVA de medidas repetidas o la prueba de Friedman, no varias pruebas pareadas.</li>
+<li><strong>t pareada con diferencias muy asimétricas y pocos pares.</strong> El supuesto es que las <strong>diferencias</strong> tienen una distribución aproximadamente normal, no cada medición por separado. Con muchos pares, la prueba es robusta a desviaciones moderadas.</li>
+<li><strong>Leer Wilcoxon como comparación de medianas sin revisar la simetría.</strong> La prueba se refiere a la pseudomediana de las diferencias (ver más abajo). Solo si las diferencias son simétricas coincide con su mediana. Y nunca es la diferencia entre la mediana del antes y la del después.</li>
+</ul>
+</section>
+<section id="posología" class="level2">
+<h2 class="anchored" data-anchor-id="posología">Posología</h2>
+<p>Necesitas la diferencia media que sería clínicamente importante y la desviación estándar <strong>de las diferencias</strong>, no la de cada medición. Búscala en un estudio previo con el mismo diseño o en un piloto. En R, <code>power.t.test(type = "paired")</code> calcula el número de pares con esos dos datos.</p>
+<p>La calculadora del Consultorio es para grupos independientes. Si le das la desviación estándar de una sola medición, el número “por grupo” que entrega se acerca al número de pares que necesitarías si las dos mediciones no estuvieran correlacionadas. Como en la práctica suelen estarlo positivamente, es una estimación prudente, por exceso:</p>
+<div class="usa-calc">
+<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
+<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
+</div>
+<p>Para Wilcoxon vale la misma regla prudente que para la U de Mann-Whitney: calcula el tamaño de la t pareada y auméntalo alrededor de un 15%.</p>
+</section>
+<section id="interacciones" class="level2">
+<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
+<ul>
+<li><strong>Antes y después sin grupo control.</strong> La prueba dice si la variable cambió, no por qué. Sin un grupo de comparación, el cambio puede deberse a la evolución natural, al <a href="../../prospecto/diccionario.html#efecto-placebo" class="dic">efecto placebo</a> o a la <a href="../../prospecto/diccionario.html#regresion-a-la-media" class="dic">regresión a la media</a>, sobre todo si elegiste a los participantes por tener valores extremos al inicio.</li>
+<li><strong>Empates y ceros en Wilcoxon.</strong> Si dos diferencias son iguales (empate), reciben el rango promedio. Si una diferencia es 0, R la descarta y la prueba trabaja con los pares restantes; Pratt (1959) propuso otra forma de tratarlos. Con empates o ceros, R no puede calcular el valor p exacto y usa una aproximación.</li>
+<li><strong>Tamaño del efecto.</strong> En la t pareada, el <a href="../../prospecto/diccionario.html#tamano-del-efecto" class="dic">tamaño del efecto</a> principal es la diferencia media en las unidades de la variable, con su IC 95%. Si además reportas una diferencia estandarizada (la media de las diferencias dividida entre su desviación estándar), aclara cómo se calculó: no es comparable con la d de Cohen de dos grupos independientes, porque depende de la correlación entre las mediciones.</li>
+<li><strong>Pérdidas.</strong> Si una persona no tiene la segunda medición, sale del análisis pareado. Reporta cuántos pares completos analizaste y por qué faltan los demás.</li>
+</ul>
+</section>
+<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
+<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
+<ul>
+<li><strong>Analizar el antes y el después como dos grupos independientes.</strong> Se desperdicia el emparejamiento: el IC se ensancha y el valor p sube. En el ejemplo de abajo, la misma diferencia pasa de p = 0,003 a p = 0,08.</li>
+<li><strong>Evaluar la normalidad de cada medición.</strong> Lo que debe ser aproximadamente normal es la columna de diferencias. Mira su gráfico.</li>
+<li><strong>Reportar solo el valor p.</strong> Falta la diferencia media (o la pseudomediana) con su IC 95%.</li>
+<li><strong>Describir con medias y comparar con Wilcoxon.</strong> Si usas Wilcoxon, describe las diferencias con <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y RIC</a>.</li>
+</ul>
+</section>
+<section id="presentación-en-r" class="level2">
+<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
+<p>Usamos la base <code>sleep</code>, que viene con R: los datos con los que Student (1908) ilustró su prueba t, tomados de un estudio de Cushny y Peebles (1905). Para cada uno de 10 pacientes registra cuántas horas de sueño ganó, respecto de un control, con cada uno de dos somníferos. La ayuda de R (<code>?sleep</code>) advierte que la variable <code>group</code> no son grupos: son 10 personas medidas dos veces.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Una fila por paciente: horas de sueño ganadas con cada droga</span></span>
+<span id="cb1-2">s <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reshape</span>(sleep, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">idvar =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ID"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">timevar =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"group"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">direction =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"wide"</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">names</span>(s) <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"paciente"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"droga1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"droga2"</span>)</span>
+<span id="cb1-4">s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dif <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga2 <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga1                   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># diferencia de cada paciente</span></span>
+<span id="cb1-5">s</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   paciente droga1 droga2 dif
+1         1    0.7    1.9 1.2
+2         2   -1.6    0.8 2.4
+3         3   -0.2    1.1 1.3
+4         4   -1.2    0.1 1.3
+5         5   -0.1   -0.1 0.0
+6         6    3.4    4.4 1.0
+7         7    3.7    5.5 1.8
+8         8    0.8    1.6 0.8
+9         9    0.0    4.6 4.6
+10       10    2.0    3.4 1.4</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>droga1 droga2 dif</code> Cada fila es un paciente con sus dos mediciones (horas de sueño ganadas con cada droga) y la diferencia: droga 2 menos droga 1. Las pruebas pareadas analizan solo esta última columna.</li>
+<li><code>1.3</code> Los pacientes 3 y 4 tienen la misma diferencia (1,3 h): es un empate. Wilcoxon les dará el mismo rango.</li>
+<li><code>0.0</code> El paciente 5 ganó lo mismo con ambas drogas: su diferencia es 0. Wilcoxon lo descartará.</li>
+<li><code>4.6</code> El paciente 9 ganó 4,6 h más con la droga 2: es la diferencia más grande, muy alejada de las demás.</li>
+</ol>
+<p><strong>En una frase:</strong> los 10 pacientes recibieron ambas drogas; 9 ganaron más horas de sueño con la droga 2 y 1 ganó lo mismo con las dos.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Media y desviación estándar de cada medición y de las diferencias</span></span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(s[, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"droga1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"droga2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dif"</span>)],</span>
+<span id="cb3-3">             <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">media =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(x), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">de =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sd</span>(x))), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      droga1 droga2  dif
+media   0.75   2.33 1.58
+de      1.79   2.00 1.23</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>0.75</code> Con la droga 1, los pacientes ganaron en promedio 0,75 h de sueño; con la droga 2, 2,33 h.</li>
+<li><code>1.58</code> Es la media de las diferencias: 1,58 h. Coincide con la diferencia de las medias (2,33 − 0,75): lo que cambia entre la prueba pareada y la independiente no es la estimación, sino su precisión.</li>
+<li><code>1.79</code> Es la desviación estándar de la droga 1 (1,79 h); la de la droga 2 es 2,00 h. Reflejan cuánto difieren los pacientes entre sí.</li>
+<li><code>1.23</code> Es la desviación estándar de las diferencias: 1,23 h, menor que la de cada medición. Al restar se cancela buena parte de lo que hace distinto a cada paciente.</li>
+</ol>
+<p><strong>En una frase:</strong> los pacientes ganaron en promedio 0,75 h de sueño (DE 1,79) con la droga 1 y 2,33 h (DE 2,00) con la droga 2; la diferencia media fue de 1,58 h (DE 1,23).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cor</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga1, s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga2)                        <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ¿se parecen las dos mediciones?</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7951702</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>0.7951702</code> Es la correlación entre las dos mediciones: r = 0,80. Los pacientes que ganaron más sueño con una droga también tendieron a ganar más con la otra. Esa correlación positiva es la que hace más precisa la prueba pareada.</li>
+</ol>
+<p><strong>En una frase:</strong> las horas ganadas con ambas drogas estuvieron muy correlacionadas (r = 0,80), por lo que el análisis debe respetar el emparejamiento.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Las diferencias: ¿razonablemente simétricas?</span></span>
+<span id="cb7-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stripchart</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dif, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"stack"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pch =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">19</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Droga 2 − droga 1 (horas)"</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://anthonyromero.netlify.app/vademecum/t-pareada-y-wilcoxon/index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dif, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.75</span>))            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># mediana y RIC de las diferencias</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> 25%  50%  75% 
+1.05 1.30 1.70 </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>25%  50%  75%</code> Son los percentiles 25, 50 (la mediana) y 75 de las diferencias.</li>
+<li><code>1.05</code> El percentil 25 es 1,05 h.</li>
+<li><code>1.30</code> La mediana de las diferencias es 1,30 h, menor que su media (1,58 h): el paciente 9, con 4,6 h, alarga la cola derecha.</li>
+<li><code>1.70</code> El percentil 75 es 1,70 h. El RIC va de 1,05 a 1,70 h.</li>
+</ol>
+<p><strong>En una frase:</strong> la mediana de las diferencias fue de 1,30 h (RIC: 1,05 a 1,70).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga2, s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga1, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">paired =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># t pareada: droga 2 − droga 1</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  s$droga2 and s$droga1
+t = 4.0621, df = 9, p-value = 0.002833
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.7001142 2.4598858
+sample estimates:
+mean difference 
+           1.58 </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Paired t-test</code> Es la prueba t pareada. Equivale a aplicar una prueba t de una muestra a la columna de diferencias.</li>
+<li><code>t = 4.0621, df = 9</code> Es el estadístico t y sus grados de libertad: número de pares menos 1 (10 − 1). No hace falta reportarlos.</li>
+<li><code>p-value = 0.002833</code> p = 0,003: si la diferencia media real fuera 0, una diferencia como esta o mayor sería muy rara.</li>
+<li><code>0.7001142 2.4598858</code> Es el IC 95% de la diferencia media: de 0,70 a 2,46 h. No incluye el 0.</li>
+<li><code>1.58</code> Es la diferencia media (droga 2 menos droga 1): 1,58 h. El orden de la resta lo da el orden de los argumentos de <code>t.test()</code>.</li>
+</ol>
+<p><strong>En una frase:</strong> con la droga 2, los pacientes ganaron en promedio 1,58 h más de sueño que con la droga 1 (IC 95%: 0,70 a 2,46; p = 0,003; prueba t pareada).</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># El error frecuente: tratar las dos mediciones como grupos independientes</span></span>
+<span id="cb12-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga2, s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga1)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  s$droga2 and s$droga1
+t = 1.8608, df = 17.776, p-value = 0.07939
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -0.2054832  3.3654832
+sample estimates:
+mean of x mean of y 
+     2.33      0.75 </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Welch Two Sample t-test</code> Sin <code>paired = TRUE</code>, R hace una t de Welch para grupos independientes: trata a los 10 pacientes como si fueran 20 personas distintas.</li>
+<li><code>p-value = 0.07939</code> p = 0,08, frente a 0,003 de la prueba pareada.</li>
+<li><code>-0.2054832  3.3654832</code> El IC 95% va de −0,21 a 3,37 h: es mucho más ancho que el pareado (0,70 a 2,46) e incluye el 0. La diferencia estimada es la misma (2,33 − 0,75 = 1,58 h); lo que cambia es que ahora se mezcla con la variabilidad entre pacientes.</li>
+</ol>
+<p><strong>En una frase:</strong> este análisis es incorrecto para datos pareados; ignora el emparejamiento y pierde precisión.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dif) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sd</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>dif), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)              <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># diferencia estandarizada (pareada)</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.28</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>1.28</code> Es la diferencia media dividida entre la desviación estándar de las diferencias: 1,28. Como depende de la correlación entre las mediciones, no se compara con la d de Cohen de grupos independientes. Para la tesis, la medida principal sigue siendo la diferencia en horas.</li>
+</ol>
+<p><strong>En una frase:</strong> la diferencia media equivalió a 1,28 desviaciones estándar de las diferencias.</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Rangos con signo de Wilcoxon, con la pseudomediana y su IC 95%</span></span>
+<span id="cb16-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">wilcox.test</span>(s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga2, s<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>droga1, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">paired =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">exact =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">conf.int =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon signed rank test with continuity correction
+
+data:  s$droga2 and s$droga1
+V = 45, p-value = 0.009091
+alternative hypothesis: true location shift is not equal to 0
+95 percent confidence interval:
+ 1.050018 2.949921
+sample estimates:
+(pseudo)median 
+      1.400021 </code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>Wilcoxon signed rank test with continuity correction</code> Es la prueba de rangos con signo de Wilcoxon. Pedimos <code>exact = FALSE</code> porque, con un empate y un cero, R no puede calcular el valor p exacto (si no lo pides, te lo avisa); usa una aproximación con corrección de continuidad.</li>
+<li><code>V = 45</code> Es la suma de los rangos de las diferencias positivas. R descartó el cero y quedaron 9 pares; como las 9 diferencias son positivas, V alcanza el máximo posible: 9 × 10 ÷ 2 = 45.</li>
+<li><code>p-value = 0.009091</code> p = 0,009: las diferencias tienden a ser positivas.</li>
+<li><code>1.050018 2.949921</code> Es el IC 95% de la pseudomediana: de 1,05 a 2,95 h.</li>
+<li><code>1.400021</code> Es la pseudomediana estimada de las diferencias: 1,40 h. Se calcula a partir de los promedios de todos los pares posibles de diferencias y coincide con la mediana solo si las diferencias son simétricas. No es la mediana de las diferencias (1,30 h) ni la resta de las medianas de cada droga.</li>
+</ol>
+<p><strong>En una frase:</strong> el aumento de horas de sueño con la droga 2 frente a la droga 1 se confirmó con la prueba de rangos con signo de Wilcoxon (pseudomediana: 1,40 h; IC 95%: 1,05 a 2,95; p = 0,009).</p>
+</div>
+<p>Las dos pruebas llevan a la misma conclusión. Con solo 10 pares y una diferencia alejada de las demás, mostrar ambas es una forma transparente de decirle al jurado que el resultado no depende de un solo paciente ni del supuesto de normalidad.</p>
+</section>
+<section id="cómo-reportarlo" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
+<div class="reporte">
+<blockquote class="blockquote">
+<p>Los 10 pacientes recibieron ambos fármacos. Con la droga 2 ganaron en promedio 1,58 h más de sueño que con la droga 1 (IC 95%: 0,70 a 2,46; p = 0,003; prueba t pareada); 9 de los 10 ganaron más con la droga 2 y 1 ganó lo mismo con ambas. La mediana de las diferencias fue de 1,30 h (RIC: 1,05 a 1,70), y el resultado se mantuvo con la prueba de rangos con signo de Wilcoxon (p = 0,009).</p>
+</blockquote>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Prueba t de Welch y U de Mann-Whitney.</strong> Para dos grupos de personas distintas (ver las fichas <a href="../../vademecum/t-de-welch/index.html">n.º 2</a> y <a href="../../vademecum/u-de-mann-whitney/index.html">n.º 3</a>). La pregunta que distingue: ¿cada valor de un grupo tiene una pareja en el otro?</li>
+<li><strong>ANOVA de medidas repetidas y prueba de Friedman.</strong> Para tres o más mediciones en las mismas personas. Con grupos independientes, el <a href="../../vademecum/anova-y-kruskal-wallis/index.html">ANOVA y Kruskal-Wallis</a>.</li>
+<li><strong>Prueba de McNemar.</strong> Para un desenlace categórico (sí o no) medido dos veces en las mismas personas.</li>
+<li><strong>Regresión lineal del valor final ajustada por el valor inicial.</strong> Si comparas el cambio entre dos grupos (intervención y control), no basta una t pareada en cada grupo: compara los grupos directamente.</li>
+</ul>
+<p>En el <a href="../../casos/ensayo-cruzado/index.html">caso n.º 14</a> puedes ver un ensayo cruzado real analizado de forma pareada. Revisa también la receta corta de estas pruebas en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
+<li>Student. The probable error of a mean. <em>Biometrika</em>. 1908;6(1):1-25. doi:10.2307/2331554</li>
+<li>Cushny AR, Peebles AR. The action of optical isomers. II. Hyoscines. <em>J Physiol</em>. 1905;32:501-10.</li>
+<li>Wilcoxon F. Individual comparisons by ranking methods. <em>Biometrics Bulletin</em>. 1945;1(6):80-3. doi:10.2307/3001968</li>
+<li>Pratt JW. Remarks on zeros and ties in the Wilcoxon signed rank procedures. <em>J Am Stat Assoc</em>. 1959;54(287):655-67. doi:10.1080/01621459.1959.10501526</li>
+</ol>
+<div class="cta">
+<p><strong>¿Mediste a las mismas personas dos veces?</strong></p>
+<p>Te ayudo a elegir, ejecutar y reportar la prueba pareada correcta para tu tesis.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Vademécum estadístico</category>
+  <category>Pruebas estadísticas</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/vademecum/t-pareada-y-wilcoxon/</guid>
+  <pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/vademecum/t-pareada-y-wilcoxon/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Quién acepta participar?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5054,336 +5538,6 @@ mean of x mean of y
   <guid>https://anthonyromero.netlify.app/casos/ic-vs-valor-p/</guid>
   <pubDate>Tue, 27 Oct 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/casos/ic-vs-valor-p/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Chi cuadrado y prueba exacta de Fisher</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/vademecum/chi-cuadrado/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 1</em></span></a></p>
-<div class="en-una-frase">
-<p>Compara la distribución de una variable categórica entre grupos de personas distintas; si las frecuencias <strong>esperadas</strong> son pequeñas, se cambia por la prueba exacta de Fisher.</p>
-</div>
-<section id="indicación" class="level2">
-<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
-<p>Evaluar si dos variables categóricas están asociadas cuando cada persona aparece una sola vez en la tabla. Es la prueba habitual para comparar proporciones entre dos o más grupos independientes: el porcentaje de anemia según el sexo, de complicaciones según el tipo de cirugía o de adherencia según el nivel educativo.</p>
-</section>
-<section id="mecanismo-de-acción" class="level2">
-<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
-<p>Construye la <a href="../../prospecto/diccionario.html#tabla-2x2" class="dic">tabla de contingencia</a> y calcula, para cada celda, la frecuencia que se esperaría si las variables no estuvieran asociadas: total de la fila × total de la columna / total general. El estadístico suma las diferencias al cuadrado entre lo observado y lo esperado, divididas entre lo esperado. Cuanto mayor es, más se alejan los datos de la hipótesis nula de independencia.</p>
-<p>La prueba exacta de Fisher no usa esa aproximación: calcula directamente la probabilidad de las tablas posibles con los mismos totales. Por eso sirve con muestras pequeñas.</p>
-</section>
-<section id="contraindicaciones" class="level2">
-<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
-<ul>
-<li><strong>Observaciones pareadas.</strong> Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la prueba de McNemar.</li>
-<li><strong>Frecuencias esperadas pequeñas.</strong> El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.</li>
-<li><strong>Variables ordinales con una tendencia de interés.</strong> Si quieres saber si el riesgo aumenta a lo largo de categorías ordenadas, una prueba de tendencia responde mejor que el chi cuadrado general.</li>
-</ul>
-</section>
-<section id="posología" class="level2">
-<h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>El tamaño de muestra depende de las proporciones que esperas en cada grupo y de la diferencia mínima que te interesa detectar.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=tr">tamaño de muestra para comparar dos proporciones</a>.</p>
-</div>
-</section>
-<section id="interacciones" class="level2">
-<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
-<ul>
-<li><strong>Corrección de continuidad.</strong> En tablas de 2 × 2, <code>chisq.test()</code> aplica por defecto la <a href="../../prospecto/diccionario.html#correccion-de-continuidad" class="dic">corrección de Yates</a>, que es conservadora. Campbell (2007) propone como alternativa la chi cuadrado “N − 1”, que funciona bien cuando todas las frecuencias esperadas son al menos 1. Sea cual sea tu elección, decláralo en métodos.</li>
-<li><strong>Encuestas con diseño complejo.</strong> Con datos de la ENDES o la ENAHO, el chi cuadrado clásico no es válido: usa la versión de Rao-Scott, que considera el <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral</a>.</li>
-<li><strong>Variables de confusión.</strong> El chi cuadrado no ajusta por otras variables. Para eso necesitas un modelo de regresión.</li>
-</ul>
-</section>
-<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
-<ul>
-<li><strong>Cambiar a Fisher porque una celda observada tiene menos de 5.</strong> El criterio se aplica a las frecuencias esperadas, no a las observadas.</li>
-<li><strong>Reportar solo el valor p.</strong> El lector necesita los porcentajes de cada grupo y, si es posible, una medida de asociación con su IC 95%.</li>
-<li><strong>Confundir porcentajes por fila y por columna.</strong> El <a href="../../prospecto/diccionario.html#porcentaje-por-columna" class="dic">porcentaje</a> debe calcularse dentro de los grupos que comparas.</li>
-<li><strong>Leer la asociación como causa.</strong> Un p pequeño indica que las proporciones difieren, no que una variable cause la otra.</li>
-</ul>
-</section>
-<section id="presentación-en-r" class="level2">
-<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
-<p>Con la base <code>pbc</code> comparamos la presencia de arañas vasculares (<code>spiders</code>) entre los pacientes que recibieron D-penicilamina y placebo. Luego, la presencia de ascitis según el sexo, donde hay pocos hombres.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-2">d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> pbc[<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(pbc<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt), ]                    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># los 312 pacientes del ensayo</span></span>
-<span id="cb1-3">d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>grupo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"D-penicilamina"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Placebo"</span>))</span>
-<span id="cb1-4">d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>sexo  <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>sex, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"m"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"f"</span>), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Hombre"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Mujer"</span>))</span>
-<span id="cb1-5"></span>
-<span id="cb1-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 1. Arañas vasculares según el grupo</span></span>
-<span id="cb1-7">tabla <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">table</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>grupo, d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>spiders)</span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">prop.table</span>(tabla, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)           <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># porcentajes por grupo (fila)</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>                
-                    0    1
-  D-penicilamina 71.5 28.5
-  Placebo        70.8 29.2</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>0    1</code> Son las columnas: el código de <code>spiders</code>, donde 0 es “sin arañas vasculares” y 1 es “con arañas vasculares”. Las filas son los grupos de tratamiento.</li>
-<li><code>28.5</code> El 28,5% de los pacientes con D-penicilamina tenía arañas vasculares. Cada fila suma 100% porque <code>prop.table(tabla, 1)</code> calcula los porcentajes por fila (el <code>1</code> indica filas; un <code>2</code> los daría por columna).</li>
-<li><code>29.2</code> Con placebo, el 29,2%.</li>
-</ol>
-<p><strong>En una frase:</strong> la frecuencia de arañas vasculares fue casi la misma en ambos grupos (28,5% y 29,2%).</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">chisq.test</span>(tabla)<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>expected                     <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># frecuencias esperadas</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>                
-                        0        1
-  D-penicilamina 112.4231 45.57692
-  Placebo        109.5769 44.42308</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>112.4231</code> Son frecuencias esperadas: cuántas personas habría en cada celda si el tratamiento y las arañas vasculares no estuvieran asociados (total de la fila × total de la columna ÷ total general). Por eso tienen decimales.</li>
-<li><code>44.42308</code> Es la esperada más pequeña. El chi cuadrado es adecuado si ninguna esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Aquí todas superan 44.</li>
-</ol>
-<p><strong>En una frase:</strong> todas las frecuencias esperadas son mayores que 5, así que corresponde el chi cuadrado.</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">chisq.test</span>(tabla)                              <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># con corrección de Yates</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Pearson's Chi-squared test with Yates' continuity correction
-
-data:  tabla
-X-squared = 0.00036966, df = 1, p-value = 0.9847</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>with Yates' continuity correction</code> R aplicó la corrección de Yates porque la tabla es de 2 × 2. Lo hace por defecto; para no aplicarla, usa <code>correct = FALSE</code>. Sea cual sea tu elección, decláralo en métodos.</li>
-<li><code>X-squared = 0.00036966</code> Es el estadístico chi cuadrado: mide cuánto se alejan las frecuencias observadas de las esperadas. Aquí es casi 0: lo observado es casi idéntico a lo esperado sin asociación.</li>
-<li><code>df = 1</code> Son los grados de libertad: (filas − 1) × (columnas − 1). En una tabla de 2 × 2 siempre es 1.</li>
-<li><code>p-value = 0.9847</code> Se lee p = 0,98 (R usa punto decimal). Si no hubiera asociación, una diferencia como esta o mayor sería muy frecuente, así que no hay evidencia de diferencia entre los grupos. Ojo: no demuestra que los grupos sean iguales.</li>
-</ol>
-<p><strong>En una frase:</strong> la presencia de arañas vasculares fue similar con D-penicilamina (28,5%) y con placebo (29,2%) (p = 0,98; chi cuadrado con corrección de Yates).</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 2. Ascitis según el sexo: una frecuencia esperada es menor que 5</span></span>
-<span id="cb7-2">tabla2 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">table</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>sexo, d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>ascites)</span>
-<span id="cb7-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">chisq.test</span>(tabla2)<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>expected, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in chisq.test(tabla2): Chi-squared approximation may be incorrect</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>        
-             0    1
-  Hombre  33.2  2.8
-  Mujer  254.8 21.2</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Chi-squared approximation may be incorrect</code> Es un aviso, no un error. R advierte que alguna frecuencia esperada es baja y que la aproximación del chi cuadrado puede no ser confiable. Aparece aunque solo pedimos las esperadas, porque <code>chisq.test()</code> calcula la prueba de todos modos.</li>
-<li><code>2.8</code> Es la frecuencia esperada de hombres con ascitis: menor que 5. Es una de cuatro celdas (25%), más del 20% que permite el criterio de Cochran.</li>
-</ol>
-<p><strong>En una frase:</strong> con una frecuencia esperada menor que 5 en una tabla de 2 × 2, corresponde la prueba exacta de Fisher.</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">fisher.test</span>(tabla2)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Fisher's Exact Test for Count Data
-
-data:  tabla2
-p-value = 0.7474
-alternative hypothesis: true odds ratio is not equal to 1
-95 percent confidence interval:
- 0.2496388 4.9989515
-sample estimates:
-odds ratio 
- 0.9061537 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Fisher's Exact Test for Count Data</code> Es la prueba exacta de Fisher: calcula la probabilidad directamente, sin la aproximación del chi cuadrado. Por eso no tiene estadístico ni grados de libertad.</li>
-<li><code>p-value = 0.7474</code> p = 0,75: no hay evidencia de asociación entre el sexo y la ascitis.</li>
-<li><code>true odds ratio is not equal to 1</code> No es un resultado: es la hipótesis alternativa que se contrasta (bilateral, el OR podría ser mayor o menor que 1).</li>
-<li><code>0.2496388 4.9989515</code> Es el IC 95% del OR: de 0,25 a 5,00. Incluye el 1 y es muy ancho: los datos son compatibles tanto con un efecto protector fuerte como con un riesgo cinco veces mayor. Hay muy poca información, porque hay pocos hombres.</li>
-<li><code>0.9061537</code> OR = 0,91: la odds de ascitis en las mujeres (segunda fila) es 0,91 veces la de los hombres (primera fila). Es una estimación condicional, por eso puede diferir un poco del OR calculado a mano con la tabla.</li>
-</ol>
-<p><strong>En una frase:</strong> la frecuencia de ascitis no difirió según el sexo (OR 0,91; IC 95%: 0,25 a 5,00; p = 0,75; prueba exacta de Fisher).</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<div class="reporte">
-<blockquote class="blockquote">
-<p>La presencia de arañas vasculares fue similar en los pacientes que recibieron D-penicilamina (28,5%) y en los que recibieron placebo (29,2%) (p = 0,98; prueba de chi cuadrado con corrección de continuidad).</p>
-</blockquote>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong>Prueba de McNemar.</strong> Para un desenlace categórico medido dos veces en las mismas personas.</li>
-<li><strong><a href="../../prospecto/diccionario.html#regresion-logistica" class="dic">Regresión logística</a> o de <a href="../../prospecto/diccionario.html#regresion-de-poisson" class="dic">Poisson</a>.</strong> Para estimar la asociación ajustando por confusores.</li>
-<li><strong><a href="../../prospecto/diccionario.html#prueba-de-chi-cuadrado" class="dic">Prueba de chi cuadrado</a> de Rao-Scott.</strong> Para tablas de encuestas con diseño complejo.</li>
-</ul>
-<p>Revisa también la receta corta de esta prueba en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
-<li>Cochran WG. Some methods for strengthening the common χ² tests. <em>Biometrics</em>. 1954;10(4):417-51.</li>
-<li>Campbell I. Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations. <em>Stat Med</em>. 2007;26:3661-75.</li>
-<li>Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. <em>Hepatology</em>. 1989;10(1):1-7.</li>
-</ol>
-<div class="cta">
-<p><strong>¿No sabes si tu tabla cumple los supuestos?</strong></p>
-<p>Te ayudo a elegir, ejecutar y reportar la prueba correcta para tu tesis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Vademécum estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/vademecum/chi-cuadrado/</guid>
-  <pubDate>Thu, 22 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/vademecum/chi-cuadrado/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
