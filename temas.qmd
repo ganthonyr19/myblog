@@ -15,6 +15,7 @@ listing:
   type: grid
   categories: true
   sort-ui: false
+  page-size: 500             # una sola página: si no, el filtro por tema no ve las entradas de las páginas siguientes
   filter-ui: false
   fields: [image, date, title, description, categories, reading-time]
   date-format: "D MMM YYYY"

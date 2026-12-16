@@ -3,7 +3,7 @@ title: "El estudio transversal"
 description: "El estudio transversal explicado con diagramas y ejemplos: prevalencia, razón de prevalencias, sesgos, análisis en R y tamaño de muestra."
 date: 2026-09-24
 image: portada.png
-categories: [Diseños de estudio, Epidemiología, Tesis]
+categories: [Diseños de estudio, Epidemiología, Tesis, El ABC de Bioepi]
 ---
 
 [![](../../images/marcas/disenos.svg)<span><b>Diseños de estudio</b><em>Diseño n.º 1</em></span>](../index.qmd){.sello}

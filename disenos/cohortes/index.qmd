@@ -3,7 +3,7 @@ title: "El estudio de cohortes"
 description: "El estudio de cohortes explicado con diagramas y ejemplos: prospectivo y retrospectivo, incidencia, riesgo relativo, persona-tiempo, pérdidas en el seguimiento, análisis en R y tamaño de muestra."
 date: 2026-10-08
 image: portada.png
-categories: [Diseños de estudio, Epidemiología, Tesis]
+categories: [Diseños de estudio, Epidemiología, Tesis, El ABC de Bioepi]
 ---
 
 [![](../../images/marcas/disenos.svg)<span><b>Diseños de estudio</b><em>Diseño n.º 3</em></span>](../index.qmd){.sello}
