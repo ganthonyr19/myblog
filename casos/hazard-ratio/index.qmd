@@ -4,7 +4,7 @@ description: "Caso clínico estadístico: el ensayo EMPA-REG OUTCOME, sus hazard
 date: 2026-12-18
 draft: true
 image: portada.png
-categories: [Caso clínico estadístico, Epidemiología, Pruebas estadísticas]
+categories: [Caso clínico estadístico, Epidemiología, Pruebas estadísticas, El ABC de Bioepi]
 ---
 
 [![](../../images/marcas/casos.svg)<span><b>Caso clínico estadístico</b><em>Caso n.º 16</em></span>](../index.qmd){.sello}

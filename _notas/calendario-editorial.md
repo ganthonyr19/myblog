@@ -10,6 +10,12 @@ Pendiente de escribir (no lo hace ninguna tarea programada): caso n.º 29 "sesgo
 
 **Regla de Anthony (15/12/2026): enlaces cruzados en ambos sentidos.** Si una publicación coincide en algún punto con otra (de la misma serie o de otra: caso, Vademécum, Diseños, Prospecto R, Blog, Tutoriales, Consultorio, diccionario o el libro), se citan o enlazan entre sí. Al escribir una entrada nueva se enlaza a las anteriores relacionadas y, en la misma PR, se agrega el enlace de vuelta en esas anteriores: si están en borrador basta editar su `.qmd`; si ya están publicadas, se edita y se vuelve a renderizar ese archivo. Una entrada que todavía no se publica se menciona sin enlace (o con el enlace comentado) hasta su fecha, como ya se hace con `u-de-mann-whitney` y `distribuciones-sesgadas`.
 
+**Serie "El ABC de Bioepi" (decisión de Anthony, 15/12/2026).** Entradas que explican un concepto de bioestadística o epidemiología ("¿Qué es el intervalo de confianza?"). No es una carpeta nueva: es la categoría `El ABC de Bioepi`, que llevan tanto las entradas nuevas del Blog como las de otras series cuyo objetivo principal es explicar un concepto. Así la sección se arma sola en `temas.html#tema=El ABC de Bioepi`, con todas las entradas juntas aunque estén en secciones distintas. Toda entrada nueva que encaje lleva la categoría desde su borrador.
+- Formato fijo de las entradas nuevas del Blog: (1) definición en una frase; (2) la intuición, antes de cualquier fórmula; (3) un ejemplo clínico; (4) cómo se reporta (en la tesis y en el artículo: la tesis es un paso hacia la publicación, no el final); (5) el error frecuente, con enlace al caso clínico y, si existe, al capítulo del libro, sin repetirlos. Las entradas de otras series conservan su formato y solo llevan la categoría.
+- El Diccionario de Prospecto R define en pocas líneas; el ABC explica. Cada término del diccionario que tenga su entrada del ABC lleva un enlace "Para leer más" (y la entrada del ABC enlaza al diccionario).
+- Ya llevan la categoría (15/12/2026): Diseños 1 a 5 (transversal, casos y controles, cohortes, ensayo clínico, pruebas diagnósticas) y los casos `nnt-y-nnh` y `hazard-ratio`. Quedan fuera los Vademécum, los Prospecto R, los "X vs Y" y las guías "¿Cómo se lee…?" (otro formato).
+- Algunas entradas nuevas salen el mismo lunes que otra entrada (lunes doble), porque son más cortas.
+
 ## Ritmo semanal
 
 | Día | Qué se publica | Quién lo prepara |
@@ -64,7 +70,7 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 ## Lunes y viernes desde enero de 2027 (decisión de Anthony, 15/12/2026)
 
 - **Viernes:** un caso clínico por semana desde el 08/01. Los casos 19 a 30 ya están escritos y conservan su orden y su número; solo cambia su fecha. Del 31 en adelante, por escribir.
-- **Lunes:** desde el 04/01, Blog, Tutoriales o Consultorio (37 entradas hasta el 13/09/2027). Nunca dos guías "¿Cómo se lee…?" seguidas ni dos Tutoriales o Consultorios seguidos.
+- **Lunes:** desde el 04/01, Blog, Tutoriales o Consultorio (37 entradas hasta el 13/09/2027, más 4 lunes dobles del ABC). Nunca dos guías "¿Cómo se lee…?" seguidas ni dos Tutoriales o Consultorios seguidos.
 - **Miércoles:** la cola de arriba (Vademécum y Diseños alternados; Prospecto R el tercer miércoles de cada mes). Los Blogs de DAGs y de Bradford Hill pasaron de miércoles a lunes.
 - Se salta el viernes 26/03/2027 (Viernes Santo).
 - **Coherencia de fechas (regla de Anthony, 15/12/2026):** toda entrada sale después de las que necesita enlazar y antes de las que la presuponen. Cada fila indica sus parejas. Si una fecha se mueve, se revisan las filas que la mencionan.
@@ -75,34 +81,38 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 |---|---|---|---|---|
 | 2027-01-04 | lunes | Blog | ¿Cómo se lee una tabla 2×2? (temario C6.1) | pendiente |
 | 2027-01-08 | viernes | Caso | caso n.º 19 `tasa-de-incidencia` (escrito) | pendiente |
-| 2027-01-11 | lunes | Blog | Tipos de variables, parte 1: qué es una variable y sus tipos (cualitativas y cuantitativas, discretas y continuas; dependiente, independiente e intervinientes) (temario B1). Enlaza el Prospecto R n.º 2 (Tabla 1) y el caso `de-vs-ee`; el caso `distribuciones-sesgadas` (05/02) enlaza de vuelta | pendiente |
+| 2027-01-11 | lunes | Blog | Tipos de variables, parte 1: qué es una variable y sus tipos (cualitativas y cuantitativas, discretas y continuas; dependiente, independiente e intervinientes) (temario B1). Enlaza el Prospecto R n.º 2 (Tabla 1) y el caso `de-vs-ee`; el caso `distribuciones-sesgadas` (05/02) enlaza de vuelta Serie El ABC de Bioepi. | pendiente |
 | 2027-01-15 | viernes | Caso | caso n.º 20 `significancia-clinica` (escrito) | pendiente |
-| 2027-01-18 | lunes | Blog | Riesgo, tasa y odds (temario C4.1). Enlaza la guía de la tabla 2×2 (04/01) y el caso `tasa-de-incidencia` (08/01) | pendiente |
+| 2027-01-18 | lunes | Blog | Riesgo, tasa y odds (temario C4.1). Enlaza la guía de la tabla 2×2 (04/01) y el caso `tasa-de-incidencia` (08/01) Serie El ABC de Bioepi. | pendiente |
 | 2027-01-22 | viernes | Caso | caso n.º 21 `ensayos-pragmaticos` (escrito) | pendiente |
 | 2027-01-25 | lunes | Consultorio | Calculadora 2×2: RP, OR, RR, sensibilidad y VPP con sus IC (temario D7). Enlaza la guía de la tabla 2×2 | pendiente |
 | 2027-01-29 | viernes | Caso | caso n.º 22 `efecto-placebo` (escrito) | pendiente |
-| 2027-02-01 | lunes | Blog | Tipos de variables, parte 2: escalas de medición (nominal, ordinal, de intervalo y de razón) y qué análisis permite cada una (temario B1). Enlaza la parte 1 (11/01); el caso de la escala de Likert (07/05) enlaza de vuelta | pendiente |
+| 2027-02-01 | lunes | Blog | Tipos de variables, parte 2: escalas de medición (nominal, ordinal, de intervalo y de razón) y qué análisis permite cada una (temario B1). Enlaza la parte 1 (11/01); el caso de la escala de Likert (07/05) enlaza de vuelta Serie El ABC de Bioepi. | pendiente |
 | 2027-02-05 | viernes | Caso | caso n.º 23 `distribuciones-sesgadas` (escrito) | pendiente |
 | 2027-02-08 | lunes | Tutoriales | Tu primer proyecto en RStudio: proyectos, carpetas, `here()` y scripts (temario D1) | pendiente |
+| 2027-02-08 | lunes | Blog | ¿Qué es una hipótesis? Hipótesis de investigación, nula y alternativa (temario B5). Serie El ABC de Bioepi; lunes doble con el Tutorial. Enlaza el Blog "¿Qué prueba estadística uso?"; la entrada del nivel de significancia (15/02) la enlaza de vuelta | pendiente |
 | 2027-02-12 | viernes | Caso | caso n.º 24 `fases-del-ensayo` (escrito) | pendiente |
-| 2027-02-15 | lunes | Blog | ¿Qué es el nivel de significancia? α, el valor p y por qué se usa 0,05 (parte 1 de 2; temario B5). Enlaza los casos `ic-vs-valor-p` y `significancia-clinica` (15/01) y los capítulos 25 y 26 del libro, sin repetirlos | pendiente |
+| 2027-02-15 | lunes | Blog | ¿Qué es el nivel de significancia? α, el valor p y por qué se usa 0,05 (parte 1 de 2; temario B5). Enlaza los casos `ic-vs-valor-p` y `significancia-clinica` (15/01) y los capítulos 25 y 26 del libro, sin repetirlos Enlaza "¿Qué es una hipótesis?" (08/02). Serie El ABC de Bioepi. | pendiente |
 | 2027-02-19 | viernes | Caso | caso n.º 25 `casos-y-controles-anidado` (escrito) | pendiente |
 | 2027-02-22 | lunes | Blog | OR vs RR vs RP vs HR (temario C4.2). Enlaza el Prospecto R n.º 1 y el n.º 5 (17/02) y el caso `hazard-ratio` | pendiente |
 | 2027-02-26 | viernes | Caso | caso n.º 26 `cohorte-retrospectiva` (escrito) | pendiente |
 | 2027-03-01 | lunes | Consultorio | Interpretador de resultados: OR o RP con su IC, frase para la tesis y advertencias (temario D8). Enlaza "OR vs RR vs RP vs HR" (22/02) | pendiente |
 | 2027-03-05 | viernes | Caso | caso n.º 27 `tamano-de-muestra` (escrito) | pendiente |
-| 2027-03-08 | lunes | Blog | Errores tipo I y II y potencia: la tabla de decisiones leída como una prueba diagnóstica (parte 2 de 2; temario B5). Enlaza la parte 1 (15/02), el caso `error-tipo-i-y-ii`, la guía de la tabla 2×2 (04/01) y la calculadora de tamaño de muestra; el Consultorio de potencia alcanzada (24/05) enlaza de vuelta | pendiente |
+| 2027-03-08 | lunes | Blog | Errores tipo I y II y potencia: la tabla de decisiones leída como una prueba diagnóstica (parte 2 de 2; temario B5). Enlaza la parte 1 (15/02), el caso `error-tipo-i-y-ii`, la guía de la tabla 2×2 (04/01) y la calculadora de tamaño de muestra; el Consultorio de potencia alcanzada (24/05) enlaza de vuelta Serie El ABC de Bioepi. | pendiente |
 | 2027-03-12 | viernes | Caso | caso n.º 28 `forest-plot` (escrito) | pendiente |
 | 2027-03-15 | lunes | Blog | ¿Cómo se lee una curva de Kaplan-Meier? (temario C6.3). Enlaza los casos `kaplan-meier` y `hazard-ratio`; el Vademécum de Cox (24/03) enlaza de vuelta | pendiente |
 | 2027-03-19 | viernes | Caso | caso n.º 29, sesgo de colisionador (por escribir; antes del Blog de DAGs y del Prospecto R n.º 7) | pendiente |
 | 2027-03-22 | lunes | Blog | DAGs: cómo decidir qué variables ajustar. Entrada completa que desarrolla el paso 1 del Prospecto R n.º 3 (temario A13). Enlaza el caso del colisionador (19/03) y el caso `confusion` | pendiente |
 | 2027-03-29 | lunes | Blog | ¿Cómo se lee un funnel plot? (temario C6.4). Enlaza los casos `sesgo-de-publicacion` y `forest-plot` (12/03); Diseños n.º 10 (31/03) enlaza de vuelta | pendiente |
+| 2027-03-29 | lunes | Blog | La distribución normal: qué es y para qué la necesitas (temario B2). Serie El ABC de Bioepi; lunes doble con el funnel plot. Enlaza el caso `distribuciones-sesgadas` (05/02); el Vademécum de normalidad (23/06) y la guía del histograma (21/06) la enlazan de vuelta | pendiente |
 | 2027-04-02 | viernes | Caso | caso n.º 30 `sesgos-transversales-y-cohortes` (escrito) | pendiente |
 | 2027-04-05 | lunes | Blog | Correlación vs regresión (temario C4.3). Enlaza el Vademécum `correlacion` y los n.º 9 (10/02) y 10 (03/03) | pendiente |
+| 2027-04-05 | lunes | Blog | Error estándar y teorema central del límite, con simulación (temario B3). Serie El ABC de Bioepi; lunes doble con "Correlación vs regresión". Enlaza el caso `de-vs-ee` y la distribución normal (29/03) | pendiente |
 | 2027-04-09 | viernes | Caso | caso n.º 31: brotes, tasa de ataque y R0 (temario A1; antes de Diseños n.º 11, 14/04) | pendiente |
 | 2027-04-12 | lunes | Blog | ¿Cómo se lee una curva ROC? (temario C6.2). Enlaza el caso `curva-roc`, Diseños n.º 5 y la calculadora 2×2 (25/01) | pendiente |
 | 2027-04-16 | viernes | Caso | caso n.º 32: clasificación errónea no diferencial (temario A12) | pendiente |
-| 2027-04-19 | lunes | Consultorio | Simulador del intervalo de confianza: mueve el tamaño de muestra, la dispersión y el nivel de confianza y mira cómo cambia la amplitud del IC (temario D11 y B4). Enlaza los casos `de-vs-ee` e `ic-vs-valor-p`, la calculadora de tamaño de muestra (precisión) y el capítulo 26 del libro | pendiente |
+| 2027-04-19 | lunes | Consultorio | Simulador del intervalo de confianza: mueve el tamaño de muestra, la dispersión y el nivel de confianza y mira cómo cambia la amplitud del IC (temario D11 y B4). Enlaza los casos `de-vs-ee` e `ic-vs-valor-p`, la calculadora de tamaño de muestra (precisión) y el capítulo 26 del libro. Enlaza "¿Qué es el intervalo de confianza?" (mismo día; El ABC de Bioepi) | pendiente |
+| 2027-04-19 | lunes | Blog | ¿Qué es el intervalo de confianza? (temario B4). Serie El ABC de Bioepi; sale junto con el simulador del IC (la entrada explica, el simulador muestra) y se enlazan entre sí. Enlaza el caso `ic-vs-valor-p`, el error estándar (05/04) y el capítulo 26 del libro | pendiente |
 | 2027-04-23 | viernes | Caso | caso n.º 33: tamizaje, adelanto diagnóstico, duración y sobrediagnóstico (temario A18) | pendiente |
 | 2027-04-26 | lunes | Blog | Sesgos en epidemiología: el mapa completo (temario A12). Enlaza todos los casos de sesgos publicados hasta el tamizaje (23/04) y el Blog de DAGs | pendiente |
 | 2027-04-30 | viernes | Caso | caso n.º 34: regresión a la media (temario B21) | pendiente |

@@ -3,7 +3,7 @@ title: "El ensayo clínico"
 description: "El ensayo clínico aleatorizado explicado con diagramas y ejemplos: aleatorización, ocultamiento de la asignación, cegamiento, intención de tratar, RR, NNT, CONSORT, registro y tamaño de muestra."
 date: 2026-12-09
 image: portada.png
-categories: [Diseños de estudio, Epidemiología, Tesis]
+categories: [Diseños de estudio, Epidemiología, Tesis, El ABC de Bioepi]
 ---
 
 [![](../../images/marcas/disenos.svg)<span><b>Diseños de estudio</b><em>Diseño n.º 4</em></span>](../index.qmd){.sello}

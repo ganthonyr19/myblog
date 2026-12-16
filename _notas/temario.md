@@ -53,10 +53,10 @@ Lo verificado es el título de cada capítulo, que se cita traducido y con su n�
 | # | Tema | Libros | Estado en la web | Propuesta |
 |---|---|---|---|---|
 | B1 | Estadística descriptiva: tipos de variables, media, mediana, DE, gráficos | Pagano 2; Rosner 2 | Cubierto: casos `de-vs-ee`, `distribuciones-sesgadas`; Prospecto R n.º 2 (Tabla 1); programado: Blog "Tipos de variables" en dos partes, (1) definición y tipos (11/01/2027) y (2) escalas de medición (01/02/2027) (pedido de Anthony, 15/12/2026) | — |
-| B2 | Probabilidad y distribuciones: binomial, Poisson, normal | Pagano 5 y 7; Rosner 3 a 5 | Pendiente | Blog: "La distribución normal: qué es y para qué la necesitas" |
-| B3 | Distribución muestral, error estándar, teorema central del límite | Pagano 8; Rosner 6 | Parcial: caso `de-vs-ee` | Blog con simulación |
-| B4 | Intervalos de confianza | Pagano 9; Rosner 6 | Cubierto: caso `ic-vs-valor-p`; programado: Consultorio "Simulador del intervalo de confianza" (19/04/2027; relación entre tamaño de muestra, dispersión, nivel de confianza y amplitud del IC) | — |
-| B5 | Pruebas de hipótesis, valor p, errores tipo I y II, potencia, significancia clínica | Pagano 10; Rosner 7 | Cubierto: casos `ic-vs-valor-p`, `error-tipo-i-y-ii`, `significancia-clinica`; programado: Blog en dos partes (pedido de Anthony, 15/12/2026), (1) nivel de significancia, α y valor p (15/02/2027) y (2) errores tipo I y II y potencia, con la tabla de decisiones leída como una prueba diagnóstica (08/03/2027) | Los casos tratan errores concretos (subgrupos, "no significativo = no hay efecto", significancia clínica); estas dos entradas dan la base conceptual y los enlazan. Coordinar con los capítulos 25 y 26 del libro: enlazar, no repetir |
+| B2 | Probabilidad y distribuciones: binomial, Poisson, normal | Pagano 5 y 7; Rosner 3 a 5 | Pendiente; programado: El ABC de Bioepi (29/03/2027) | Blog: "La distribución normal: qué es y para qué la necesitas" |
+| B3 | Distribución muestral, error estándar, teorema central del límite | Pagano 8; Rosner 6 | Parcial: caso `de-vs-ee`; programado: El ABC de Bioepi (05/04/2027) | Blog con simulación |
+| B4 | Intervalos de confianza | Pagano 9; Rosner 6 | Cubierto: caso `ic-vs-valor-p`; programado: El ABC de Bioepi "¿Qué es el intervalo de confianza?" y Consultorio "Simulador del intervalo de confianza" (los dos el 19/04/2027; relación entre tamaño de muestra, dispersión, nivel de confianza y amplitud del IC) | — |
+| B5 | Pruebas de hipótesis, valor p, errores tipo I y II, potencia, significancia clínica | Pagano 10; Rosner 7 | Cubierto: casos `ic-vs-valor-p`, `error-tipo-i-y-ii`, `significancia-clinica`; programado: El ABC de Bioepi "¿Qué es una hipótesis?" (08/02/2027) y Blog en dos partes (pedido de Anthony, 15/12/2026), (1) nivel de significancia, α y valor p (15/02/2027) y (2) errores tipo I y II y potencia, con la tabla de decisiones leída como una prueba diagnóstica (08/03/2027) | Los casos tratan errores concretos (subgrupos, "no significativo = no hay efecto", significancia clínica); estas dos entradas dan la base conceptual y los enlazan. Coordinar con los capítulos 25 y 26 del libro: enlazar, no repetir |
 | B6 | Comparación de dos medias (independientes y pareadas) | Pagano 11; Rosner 8 | Cubierto: Vademécum 2; programado: Vademécum 6 (16/12) | — |
 | B7 | Análisis de varianza y comparaciones múltiples | Pagano 12; Rosner 12 | Programado: Vademécum 5 (02/12); programado: Vademécum n.º 12, comparaciones múltiples y tamaño del efecto (07/04/2027) | — |
 | B8 | Métodos no paramétricos | Pagano 13; Rosner 9 | Cubierto: Vademécum 3; programado: Vademécum 5 y 6 | — |
@@ -113,6 +113,24 @@ Agregada el 15/12/2026 a pedido de Anthony: las dos series estaban sin publicaci
 | D11 | Simulador del intervalo de confianza: tamaño de muestra, dispersión y nivel de confianza frente a la amplitud del IC | Programado: 19/04/2027 | Consultorio (pedido de Anthony, 15/12/2026, como entrada de Blog; se propuso como herramienta interactiva con su explicación, para que se vea el efecto al mover cada valor). No repite el simulador de 20 intervalos del capítulo 26 del libro: lo enlaza |
 
 Banco (sin fecha): Git y GitHub para tesistas; Stata ↔ R; manuales por paquete (gtsummary, dplyr, ggplot2, survey/srvyr, epiR, labelled); verificador del resumen; selector de diseño interactivo.
+
+## E. El ABC de Bioepi (serie transversal)
+
+Decisión de Anthony del 15/12/2026: una serie de entradas que explican conceptos, marcada con la categoría `El ABC de Bioepi`, que reúne en `temas.html` entradas de varias secciones. Formato y criterios en el calendario editorial.
+
+| Entrada | Sección | Fecha |
+|---|---|---|
+| El estudio transversal; casos y controles; cohortes; ensayo clínico; pruebas diagnósticas | Diseños | publicadas (pruebas diagnósticas: 30/12/2026) |
+| `nnt-y-nnh`; `hazard-ratio` | Caso clínico | publicada; 18/12/2026 |
+| Tipos de variables, partes 1 y 2 (B1) | Blog | 11/01 y 01/02/2027 |
+| Riesgo, tasa y odds (C4.1) | Blog | 18/01/2027 |
+| ¿Qué es una hipótesis? (B5) | Blog | 08/02/2027 |
+| Nivel de significancia; errores tipo I y II y potencia (B5) | Blog | 15/02 y 08/03/2027 |
+| La distribución normal (B2) | Blog | 29/03/2027 |
+| Error estándar y teorema central del límite (B3) | Blog | 05/04/2027 |
+| ¿Qué es el intervalo de confianza? (B4) | Blog | 19/04/2027 |
+
+Banco para la serie (sin fecha): población y muestra; validez interna y externa; precisión y exactitud; variable confusora (la base del caso `confusion`).
 
 ## Prioridades
 
