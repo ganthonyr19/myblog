@@ -28,6 +28,8 @@
 
   var NOMBRE_DIS = { cc: "casos y controles", co: "cohortes", tr: "transversal analítico", ec: "ensayo clínico aleatorizado" };
   var MEDIDA = { cc: "OR", co: "RR", tr: "RP", ec: "RR" };
+  // Lakens D. Sample Size Justification. Collabra Psychol. 2022;8(1):33267
+  var AVISO_INFLADO = "¿De dónde sacaste el efecto? Si viene de un solo estudio previo, y más aún si fue pequeño, probablemente esté inflado (los estudios con resultados llamativos se publican más) y sea impreciso. Es más defendible usar el efecto mínimo con importancia clínica o un valor más conservador que el publicado (Lakens, 2022).";
 
   // ---------- cálculo por módulo ----------
   function calcular(mod, c) {
@@ -49,14 +51,14 @@
       R.desglose.push("Redondeado hacia arriba: " + miles(n));
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas: " + miles(n) + " / (1 − " + num(L) + ") = " + miles(nf));
       // avisos
-      if (Math.abs(p - 0.5) < 1e-9) R.avisos.push("Usaste 50%. Es válido solo si no existe ningún antecedente; si lo hay, usa su prevalencia y cítala. Con 50% sin justificación el jurado suele observarlo.");
+      if (Math.abs(p - 0.5) < 1e-9) R.avisos.push("Usaste 50%. Es válido solo si no existe ningún antecedente; si lo hay, usa su prevalencia y cítala. Con 50% sin justificación el jurado o los revisores suelen observarlo.");
       if (d >= p || d > (1 - p)) R.avisos.push("La precisión (" + pct(d) + ") es igual o mayor que la prevalencia esperada: el intervalo de confianza podría incluir el 0% o el 100%. Reduce la precisión; para prevalencias bajas, muchos autores usan una precisión de la mitad de la prevalencia o menos.");
       else if (d > p / 2 && p < 0.1) R.avisos.push("Con una prevalencia baja (" + pct(p) + "), una precisión de ±" + pct(d) + " es poco informativa. Considera una precisión menor.");
       if (o.N && x.n0 * deff / o.N < 0.05) R.avisos.push("Tu muestra es menos de 5% de la población: la corrección por población finita casi no cambia el resultado. Puedes omitirla.");
       if (o.N && n >= o.N * 0.9) R.avisos.push("Necesitarías casi toda la población. En ese caso conviene plantear un censo (incluir a todos) y justificarlo.");
       if (clu && deff === 1) R.avisos.push("Marcaste muestreo por conglomerados pero el DEFF es 1: así se ignora el diseño.");
       if (!clu) R.avisos.push("Si tus datos vienen de la ENDES u otra encuesta con conglomerados, marca la casilla del efecto de diseño: sin él el tamaño queda subestimado.");
-      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado suele preguntar por la no respuesta o las historias clínicas incompletas.");
+      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado o los revisores suelen preguntar por la no respuesta o las historias clínicas incompletas.");
       R.parrafo = "Para estimar la prevalencia de " + marca("desenlace") + " se calculó el tamaño de muestra con la fórmula para estimar una proporción (Lwanga y Lemeshow, 1991), considerando una prevalencia esperada de " + pct(p) + " reportada por " + marca("autor, año") + ", una precisión absoluta de " + pct(d) + " y un nivel de confianza de " + confTxt + " (z = " + num(zc) + ")" +
         (deff > 1 ? ", con un efecto de diseño de " + num(deff) + " por el muestreo por conglomerados" : "") +
         (o.N ? " y la corrección para una población finita de " + miles(o.N) + " " + marca("unidades") : "") +
@@ -107,14 +109,15 @@
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas en cada grupo: " + miles(g1) + " + " + miles(g0) + " = " + miles(g1 + g0));
       // avisos
       if (ef > 0.67 && ef < 1.5) R.avisos.push("Un " + MEDIDA[dis] + " tan cercano a 1 exige muestras muy grandes. Verifica que sea el mínimo con importancia clínica y que tenga sustento en antecedentes.");
-      if (ef >= 4 || ef <= 0.25) R.avisos.push("Un " + MEDIDA[dis] + " de " + num(ef) + " es un efecto grande. Si no está respaldado por antecedentes, el jurado puede considerarlo optimista y tu estudio quedaría sin potencia para efectos más pequeños.");
+      if (ef >= 4 || ef <= 0.25) R.avisos.push("Un " + MEDIDA[dis] + " de " + num(ef) + " es un efecto grande. Si no está respaldado por antecedentes, el jurado o los revisores pueden considerarlo optimista y tu estudio quedaría sin potencia para efectos más pequeños.");
       if (dis === "cc" && r > 4) R.avisos.push("Más de 4 controles por caso casi no aumenta la potencia. Suele ser más eficiente quedarse en 4.");
       if (dis === "cc") R.avisos.push("Recuerda: el " + Math.round(p0 * 100) + "% es la frecuencia de la exposición entre los controles, no la prevalencia de la enfermedad. Es la confusión más frecuente en casos y controles.");
       if (dis === "ec") R.avisos.push("Este cálculo es para un ensayo de superioridad con asignación individual y análisis por intención de tratar. Si tu ensayo es de no inferioridad, de equivalencia o asigna por conglomerados (por ejemplo, por establecimiento), necesitas otra fórmula.");
       if (dis === "ec" && L < 0.1) R.avisos.push("En un ensayo, las pérdidas incluyen abandonos y participantes sin la medición final. Si tu seguimiento es largo, un " + pct(L, 0) + " puede quedarse corto: apóyalo en ensayos parecidos.");
       if (dis === "tr") R.avisos.push("Si después ajustarás por confusores con un modelo (Poisson o logístico con varias variables), este tamaño es un mínimo: el análisis multivariado suele necesitar más participantes.");
       if (!cc) R.avisos.push("Sin corrección de continuidad el tamaño es menor, pero la aproximación normal sobreestima la potencia. Es preferible dejarla marcada.");
-      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado suele preguntar por la no respuesta o las historias clínicas incompletas.");
+      R.avisos.push(AVISO_INFLADO);
+      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado o los revisores suelen preguntar por la no respuesta o las historias clínicas incompletas.");
       var base = { cc: "una frecuencia de exposición de " + pct(p0) + " en los controles", co: "una incidencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos", ec: "un riesgo de " + marca("desenlace") + " de " + pct(p0) + " en el grupo control", tr: "una prevalencia de " + marca("desenlace") + " de " + pct(p0) + " en los no expuestos" }[dis];
       var relTxt = dis === "cc" ? "una relación de " + num(r) + " control" + (r === 1 ? "" : "es") + " por caso" :
                    dis === "co" ? "una relación de " + num(r) + " no expuesto" + (r === 1 ? "" : "s") + " por expuesto" :
@@ -168,9 +171,10 @@
       if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas en cada grupo: " + miles(a1) + " + " + miles(a0) + " = " + miles(a1 + a0));
       if (dCohen >= 0.8) R.avisos.push("La diferencia equivale a " + num(dCohen) + " desviaciones estándar, un efecto grande. Si no está respaldada por antecedentes, puede parecer optimista.");
       if (dCohen < 0.2) R.avisos.push("La diferencia es menor que 0,2 desviaciones estándar (efecto pequeño): necesitarás muchos participantes. Verifica que sea clínicamente importante.");
+      R.avisos.push(AVISO_INFLADO);
       R.avisos.push("La desviación estándar debe venir de un antecedente o un piloto, y debes citarlo. Es el supuesto que más observan en comparaciones de medias.");
       if (w.n1 < 30) R.avisos.push("Con menos de 30 por grupo, si la variable no tiene distribución aproximadamente normal tendrás que justificar la prueba t o usar una alternativa no paramétrica.");
-      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado suele preguntar por la no respuesta o las historias clínicas incompletas.");
+      if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado o los revisores suelen preguntar por la no respuesta o las historias clínicas incompletas.");
       R.parrafo = "Se calculó el tamaño de muestra para comparar dos medias con la prueba t de Student para muestras independientes, considerando una diferencia mínima a detectar de " + num(dif) + " " + marca("unidades") + ", una desviación estándar de " + num(sd) + " " + marca("unidades") + " según " + marca("autor, año") + ", un nivel de confianza de " + confTxt + " y una potencia de " + potTxt +
         (rr !== 1 ? ", con una relación de " + num(rr) + " participantes del grupo 2 por cada uno del grupo 1" : "") + ". Se requieren " + miles(w.n1) + (rr !== 1 ? " participantes en el grupo 1 y " + miles(w.n0) + " en el grupo 2" : " participantes por grupo") + " (" + miles(w.total) + " en total)" +
         (L > 0 ? perdTxt + ", la muestra final es de " + miles(a1 + a0) + " participantes." : ".");
@@ -241,8 +245,9 @@
     R.desglose.push("n = ((z₁₋α/₂ + z₁₋β) / C)² + 3 = " + num(k.crudo, 1) + " → " + miles(k.n));
     if (L > 0) R.desglose.push("Con " + pct(L, 0) + " de pérdidas: " + miles(nk));
     if (rho >= 0.5) R.avisos.push("Una correlación de " + num(rho) + " es fuerte. Si no tiene sustento en antecedentes, puede parecer optimista y tu estudio no tendría potencia para correlaciones moderadas.");
+    R.avisos.push(AVISO_INFLADO);
     R.avisos.push("Este cálculo supone una relación lineal y sirve igual para Pearson; para Spearman suele aceptarse como aproximación.");
-    if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado suele preguntar por la no respuesta o los datos incompletos.");
+    if (L === 0) R.avisos.push("No consideraste pérdidas. El jurado o los revisores suelen preguntar por la no respuesta o los datos incompletos.");
     R.parrafo = "Se calculó el tamaño de muestra para detectar un coeficiente de correlación de al menos " + num(rho) + " según " + marca("autor, año") + ", con un nivel de confianza de " + confTxt + " y una potencia de " + potTxt + ", mediante la transformación z de Fisher (Hulley et al., 2013). Se requieren " + miles(k.n) + " participantes" +
       (L > 0 ? perdTxt + ", la muestra final es de " + miles(nk) + " participantes." : ".");
     R.codigo = [
@@ -373,6 +378,7 @@
   };
 
   // abre la calculadora ya configurada desde un enlace: #mod=dprop&dis=cc
+  // (el enlace "con mis valores" agrega además cada campo por su id: #mod=prop&prop-p=12&perd=10…)
   function desdeEnlace() {
     var h = new URLSearchParams(location.hash.replace(/^#/, ""));
     var mod = h.get("mod");
@@ -381,6 +387,72 @@
       var dis = h.get("dis");
       if (dis && document.querySelector('#dp-dis option[value="' + dis + '"]')) $("dp-dis").value = dis;
     }
+    h.forEach(function (v, k) {
+      if (k === "mod" || k === "dis") return;
+      var el = $(k);
+      if (!el || !$("calc").contains(el) || el.type === "radio") return;
+      if (el.type === "checkbox") el.checked = v === "1";
+      else if (el.tagName === "SELECT") { if (el.querySelector('option[value="' + v + '"]')) el.value = v; }
+      else el.value = v;
+      var rg = document.querySelector('input[type=range][data-par="' + k + '"]');
+      if (rg) rg.value = v;
+    });
+    $("prop-deff-box").hidden = !$("prop-clu").checked;
+  }
+
+  // campos del módulo elegido y comunes, para el enlace
+  function enlaceConValores() {
+    var mod = modulo(), h = new URLSearchParams();
+    h.set("mod", mod);
+    if (mod === "dprop") h.set("dis", $("dp-dis").value);
+    $("calc").querySelectorAll("input[id], select[id]").forEach(function (el) {
+      if (el.type === "range" || el.type === "radio" || el.id === "dp-dis") return;
+      var m = el.closest(".modulo");
+      if (m && m.getAttribute("data-mod") !== mod) return;
+      if (el.type === "checkbox") h.set(el.id, el.checked ? "1" : "0");
+      else if (el.value !== "") h.set(el.id, el.value);
+    });
+    return location.href.split("#")[0] + "#" + h.toString();
+  }
+
+  // justificación descargable: un HTML autónomo que también abre Word
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function supuestos() {
+    var mod = modulo(), filas = [];
+    var visible = function (el) { return el && !el.closest("[hidden]"); };
+    var etiqueta = function (el) { var l = document.querySelector('label[for="' + el.id + '"]'); return l ? l.textContent.trim() : el.id; };
+    filas.push(["Objetivo", document.querySelector('input[name="mod"]:checked').closest("label").querySelector(".d-t").textContent]);
+    $("calc").querySelectorAll("input[id], select[id]").forEach(function (el) {
+      if (el.type === "range" || el.type === "radio" || !visible(el)) return;
+      var m = el.closest(".modulo");
+      if (m && m.getAttribute("data-mod") !== mod) return;
+      if (el.type === "checkbox") filas.push([el.closest("label").textContent.trim(), el.checked ? "Sí" : "No"]);
+      else if (el.tagName === "SELECT") filas.push([etiqueta(el), el.options[el.selectedIndex].text]);
+      else if (el.value !== "") filas.push([etiqueta(el), el.value.replace(".", ",")]);
+    });
+    return filas;
+  }
+  function descargar() {
+    if (!$("r-error").hidden) return;
+    var lista = function (id) { return Array.prototype.map.call($(id).querySelectorAll("li"), function (li) { return "<li>" + esc(li.textContent) + "</li>"; }).join(""); };
+    var hoy = new Date().toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" });
+    var html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Justificación del tamaño de muestra</title>' +
+      '<style>body{font-family:Calibri,Arial,sans-serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222}h1{font-size:1.4em}h2{font-size:1.1em;margin-top:1.6em}' +
+      'table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:4px 8px;vertical-align:top}td:first-child{width:55%}mark{background:#fff3a0}pre{background:#f5f5f5;padding:1em;white-space:pre-wrap;font-size:.85em}.n{font-size:1.3em;font-weight:700}</style></head><body>' +
+      "<h1>Justificación del tamaño de muestra</h1><p>Generada el " + hoy + ' con la calculadora de Bioestadística en línea. Para volver a abrirla con estos valores: <a href="' + esc(enlaceConValores()) + '">enlace a la calculadora</a>.</p>' +
+      "<h2>Supuestos</h2><table>" + supuestos().map(function (f) { return "<tr><td>" + esc(f[0]) + "</td><td>" + esc(f[1]) + "</td></tr>"; }).join("") + "</table>" +
+      '<h2>Resultado</h2><p class="n">' + esc($("r-n").textContent) + " " + esc($("r-u").textContent) + "</p>" +
+      ($("r-grupos").textContent ? "<p>" + Array.prototype.map.call($("r-grupos").children, function (s) { return esc(s.textContent); }).join(" · ") + "</p>" : "") +
+      "<ol>" + lista("r-desglose") + "</ol>" +
+      (lista("r-avisos-l") ? "<h2>Lo que te podrían observar el jurado o los revisores</h2><ul>" + lista("r-avisos-l") + "</ul>" : "") +
+      "<h2>Párrafo para el proyecto o el artículo</h2><p>" + $("r-parrafo").innerHTML + "</p><p><em>Completa lo resaltado antes de usarlo.</em></p>" +
+      "<h2>Código en R para comprobarlo</h2><pre>" + esc($("r-codigo").textContent) + "</pre>" +
+      "</body></html>";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+    a.download = "justificacion-tamano-de-muestra.html";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
   // ---------- eventos ----------
@@ -405,6 +477,13 @@
         else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); listo(); }
       });
     });
+    $("b-enlace").addEventListener("click", function () {
+      var b = this, etq = b.textContent, t = enlaceConValores();
+      var listo = function () { b.textContent = "¡Enlace copiado!"; setTimeout(function () { b.textContent = etq; }, 1800); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(listo);
+      else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); listo(); }
+    });
+    $("b-descargar").addEventListener("click", descargar);
     window.addEventListener("hashchange", function () { desdeEnlace(); actualizar(); });
     actualizar();
   }

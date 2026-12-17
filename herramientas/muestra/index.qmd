@@ -1,6 +1,6 @@
 ---
 title: "¿Cuántos participantes necesito?"
-description: "Calculadora de tamaño de muestra para tesis de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo."
+description: "Calculadora de tamaño de muestra para tesis y artículos de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo."
 date: 2026-10-13
 lang: es
 author: "Anthony Romero-Cerdán, MD"
@@ -215,13 +215,13 @@ la página en app.js. verificacion.R compara el motor con R.
   </div>
 
   <div class="avisos" id="r-avisos" hidden>
-    <p class="avisos-t">Lo que te podría observar el jurado</p>
+    <p class="avisos-t">Lo que te podrían observar el jurado o los revisores</p>
     <ul id="r-avisos-l"></ul>
   </div>
 
   <div class="bloque">
-    <div class="bloque-cab"><p class="bloque-t">Párrafo para tu proyecto</p>
-      <button type="button" class="btn-copiar" data-copiar="r-parrafo">Copiar para mi tesis</button></div>
+    <div class="bloque-cab"><p class="bloque-t">Párrafo para tu proyecto o artículo</p>
+      <button type="button" class="btn-copiar" data-copiar="r-parrafo">Copiar párrafo</button></div>
     <div class="parrafo" id="r-parrafo"></div>
     <p class="nota-campo">Completa lo que está <mark>resaltado</mark> antes de pegarlo.</p>
   </div>
@@ -239,17 +239,26 @@ la página en app.js. verificacion.R compara el motor con R.
     <p class="nota-campo" id="g-sub"></p>
     <div id="grafico" class="grafico" role="img" aria-label="Curva de sensibilidad del tamaño de muestra"></div>
   </div>
+
+  <div class="bloque guardar">
+    <p class="bloque-t">Guarda o comparte tu cálculo</p>
+    <p class="nota-campo">El enlace abre la calculadora con todos tus valores, para que tu asesor o un revisor vea exactamente lo mismo. La justificación descargada reúne supuestos, desglose, observaciones, párrafo y código en un archivo que se abre en el navegador o en Word.</p>
+    <div class="guardar-botones">
+      <button type="button" class="btn-copiar" id="b-enlace">Copiar enlace con mis valores</button>
+      <button type="button" class="btn-copiar" id="b-descargar">Descargar justificación</button>
+    </div>
+  </div>
 </div>
 ```
 
 ## Por qué esta calculadora es distinta
 
-La mayoría de calculadoras te devuelven un número y nada más. En el proyecto de tesis ese número es lo de menos: el jurado revisa **de dónde salió cada supuesto** y si la fórmula corresponde al diseño. Por eso esta calculadora te entrega cuatro cosas:
+La mayoría de calculadoras te devuelven un número y nada más. En un proyecto de tesis o en un artículo ese número es lo de menos: el jurado o los revisores examinan **de dónde salió cada supuesto** y si la fórmula corresponde al diseño. Por eso esta calculadora te entrega cuatro cosas:
 
 1. **El tamaño de muestra**, con cada ajuste a la vista: fórmula, población finita, efecto de diseño y pérdidas.
 2. **El párrafo para tu proyecto**, con la fórmula y su referencia, listo para completar y pegar.
 3. **El código en R** para que tú (o tu asesor) pueda reproducir el cálculo.
-4. **Las observaciones típicas del jurado** según tus supuestos, y una curva que muestra cuánto cambia el tamaño si tu supuesto estaba un poco equivocado.
+4. **Las observaciones típicas del jurado o de los revisores** según tus supuestos, y una curva que muestra cuánto cambia el tamaño si tu supuesto estaba un poco equivocado.
 
 Los términos con subrayado punteado tienen su definición en el [diccionario](../../prospecto/diccionario.qmd).
 
@@ -309,12 +318,13 @@ Si no necesitas calcular la muestra porque vas a incluir a **toda la población*
 - Fleiss JL, Levin B, Paik MC. *Statistical Methods for Rates and Proportions*. 3.ª ed. Hoboken: Wiley; 2003.
 - Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. *Acad Emerg Med*. 1996;3(9):895-900.
 - Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. *Designing Clinical Research*. 4.ª ed. Filadelfia: Lippincott Williams & Wilkins; 2013.
+- Lakens D. Sample Size Justification. *Collabra Psychol*. 2022;8(1):33267. doi:[10.1525/collabra.33267](https://doi.org/10.1525/collabra.33267)
 - Lenth RV. Algorithm AS 243: cumulative distribution function of the non-central *t* distribution. *Appl Stat*. 1989;38(1):185-9.
 
 ::: {.cta}
 **¿Tu diseño no aparece aquí?**
 
-Muestreo estratificado, regresión logística con varias variables, estudios emparejados, ensayos clínicos: te ayudo a calcular y justificar el tamaño de muestra de tu tesis.
+Muestreo estratificado, regresión logística con varias variables, estudios emparejados, ensayos clínicos: te ayudo a calcular y justificar el tamaño de muestra de tu tesis o de tu artículo.
 
 [Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20us%C3%A9%20tu%20calculadora%20de%20tama%C3%B1o%20de%20muestra%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis)
 :::

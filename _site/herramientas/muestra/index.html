@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Anthony Romero-Cerdán, MD">
-<meta name="description" content="Calculadora de tamaño de muestra para tesis de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
+<meta name="description" content="Calculadora de tamaño de muestra para tesis y artículos de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
 
 <title>¿Cuántos participantes necesito? – Bioestadística en línea</title>
 <style>
@@ -133,13 +133,13 @@ window.Quarto = {
 <link rel="stylesheet" href="../../estilo/editorial.css">
 <link rel="stylesheet" href="muestra.css">
 <meta property="og:title" content="¿Cuántos participantes necesito? – Bioestadística en línea">
-<meta property="og:description" content="Calculadora de tamaño de muestra para tesis de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
+<meta property="og:description" content="Calculadora de tamaño de muestra para tesis y artículos de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
 <meta property="og:image" content="https://anthonyromero.netlify.app/herramientas/muestra/portada.png">
 <meta property="og:site_name" content="Bioestadística en línea">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="¿Cuántos participantes necesito? – Bioestadística en línea">
-<meta name="twitter:description" content="Calculadora de tamaño de muestra para tesis de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
+<meta name="twitter:description" content="Calculadora de tamaño de muestra para tesis y artículos de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.">
 <meta name="twitter:image" content="https://anthonyromero.netlify.app/herramientas/muestra/portada.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -364,7 +364,7 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../../herramientas/index.html"> 
 <span class="menu-text">Consultorio</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://errores-frecuentes-bioepi.netlify.app/"> 
 <span class="menu-text">Libro</span></a>
@@ -431,7 +431,7 @@ window.Quarto = {
       <h1 class="title">¿Cuántos participantes necesito?</h1>
                   <div>
         <div class="description">
-          Calculadora de tamaño de muestra para tesis de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.
+          Calculadora de tamaño de muestra para tesis y artículos de salud: te da el número, el párrafo para tu proyecto y el código en R para comprobarlo.
         </div>
       </div>
                           <div class="quarto-categories">
@@ -659,13 +659,13 @@ la página en app.js. verificacion.R compara el motor con R.
   </div>
 
   <div class="avisos" id="r-avisos" hidden="">
-    <p class="avisos-t">Lo que te podría observar el jurado</p>
+    <p class="avisos-t">Lo que te podrían observar el jurado o los revisores</p>
     <ul id="r-avisos-l"></ul>
   </div>
 
   <div class="bloque">
-    <div class="bloque-cab"><p class="bloque-t">Párrafo para tu proyecto</p>
-      <button type="button" class="btn-copiar" data-copiar="r-parrafo">Copiar para mi tesis</button></div>
+    <div class="bloque-cab"><p class="bloque-t">Párrafo para tu proyecto o artículo</p>
+      <button type="button" class="btn-copiar" data-copiar="r-parrafo">Copiar párrafo</button></div>
     <div class="parrafo" id="r-parrafo"></div>
     <p class="nota-campo">Completa lo que está <mark>resaltado</mark> antes de pegarlo.</p>
   </div>
@@ -683,15 +683,24 @@ la página en app.js. verificacion.R compara el motor con R.
     <p class="nota-campo" id="g-sub"></p>
     <div id="grafico" class="grafico" role="img" aria-label="Curva de sensibilidad del tamaño de muestra"></div>
   </div>
+
+  <div class="bloque guardar">
+    <p class="bloque-t">Guarda o comparte tu cálculo</p>
+    <p class="nota-campo">El enlace abre la calculadora con todos tus valores, para que tu asesor o un revisor vea exactamente lo mismo. La justificación descargada reúne supuestos, desglose, observaciones, párrafo y código en un archivo que se abre en el navegador o en Word.</p>
+    <div class="guardar-botones">
+      <button type="button" class="btn-copiar" id="b-enlace">Copiar enlace con mis valores</button>
+      <button type="button" class="btn-copiar" id="b-descargar">Descargar justificación</button>
+    </div>
+  </div>
 </section></div>
 <section id="por-qué-esta-calculadora-es-distinta" class="level2">
 <h2 class="anchored" data-anchor-id="por-qué-esta-calculadora-es-distinta">Por qué esta calculadora es distinta</h2>
-<p>La mayoría de calculadoras te devuelven un número y nada más. En el proyecto de tesis ese número es lo de menos: el jurado revisa <strong>de dónde salió cada supuesto</strong> y si la fórmula corresponde al diseño. Por eso esta calculadora te entrega cuatro cosas:</p>
+<p>La mayoría de calculadoras te devuelven un número y nada más. En un proyecto de tesis o en un artículo ese número es lo de menos: el jurado o los revisores examinan <strong>de dónde salió cada supuesto</strong> y si la fórmula corresponde al diseño. Por eso esta calculadora te entrega cuatro cosas:</p>
 <ol type="1">
 <li><strong>El tamaño de muestra</strong>, con cada ajuste a la vista: fórmula, población finita, efecto de diseño y pérdidas.</li>
 <li><strong>El párrafo para tu proyecto</strong>, con la fórmula y su referencia, listo para completar y pegar.</li>
 <li><strong>El código en R</strong> para que tú (o tu asesor) pueda reproducir el cálculo.</li>
-<li><strong>Las observaciones típicas del jurado</strong> según tus supuestos, y una curva que muestra cuánto cambia el tamaño si tu supuesto estaba un poco equivocado.</li>
+<li><strong>Las observaciones típicas del jurado o de los revisores</strong> según tus supuestos, y una curva que muestra cuánto cambia el tamaño si tu supuesto estaba un poco equivocado.</li>
 </ol>
 <p>Los términos con subrayado punteado tienen su definición en el <a href="../../prospecto/diccionario.html">diccionario</a>.</p>
 </section>
@@ -796,11 +805,12 @@ la página en app.js. verificacion.R compara el motor con R.
 <li>Fleiss JL, Levin B, Paik MC. <em>Statistical Methods for Rates and Proportions</em>. 3.ª ed.&nbsp;Hoboken: Wiley; 2003.</li>
 <li>Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. <em>Acad Emerg Med</em>. 1996;3(9):895-900.</li>
 <li>Hulley SB, Cummings SR, Browner WS, Grady DG, Newman TB. <em>Designing Clinical Research</em>. 4.ª ed.&nbsp;Filadelfia: Lippincott Williams &amp; Wilkins; 2013.</li>
+<li>Lakens D. Sample Size Justification. <em>Collabra Psychol</em>. 2022;8(1):33267. doi:<a href="https://doi.org/10.1525/collabra.33267">10.1525/collabra.33267</a></li>
 <li>Lenth RV. Algorithm AS 243: cumulative distribution function of the non-central <em>t</em> distribution. <em>Appl Stat</em>. 1989;38(1):185-9.</li>
 </ul>
 <div class="cta">
 <p><strong>¿Tu diseño no aparece aquí?</strong></p>
-<p>Muestreo estratificado, regresión logística con varias variables, estudios emparejados, ensayos clínicos: te ayudo a calcular y justificar el tamaño de muestra de tu tesis.</p>
+<p>Muestreo estratificado, regresión logística con varias variables, estudios emparejados, ensayos clínicos: te ayudo a calcular y justificar el tamaño de muestra de tu tesis o de tu artículo.</p>
 <p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20us%C3%A9%20tu%20calculadora%20de%20tama%C3%B1o%20de%20muestra%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
 </div>
 

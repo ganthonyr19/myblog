@@ -68,7 +68,7 @@ Lo verificado es el título de cada capítulo, que se cita traducido y con su n�
 | B14 | Supervivencia: Kaplan-Meier, log-rank, regresión de Cox | Pagano 20; Rosner 14 | Parcial: casos `kaplan-meier`, `hazard-ratio`; banco: Cox; programado: Vademécum n.º 11, Cox y log-rank (24/03/2027) | Vademécum "Log-rank y regresión de Cox" |
 | B15 | Datos de persona-tiempo: tasas, regresión de Poisson con desplazamiento (offset) | Rosner 14 | Parcial: caso `tasa-de-incidencia`; programado: Vademécum 8 (Poisson robusta, para prevalencias); programado: Vademécum n.º 15, Poisson con offset (02/06/2027) | Vademécum "Poisson para tasas" |
 | B16 | Teoría del muestreo: aleatorio simple, estratificado, por conglomerados, sistemático | Pagano 21 | Parcial: diseño muestral en Prospecto R; caso `muestreo-por-conveniencia`; programado: Diseños "Tipos de muestreo" en dos partes, (1) probabilístico (n.º 8, 24/02/2027) y (2) no probabilístico (n.º 9, 10/03/2027) (pedido de Anthony, 15/12/2026), y Prospecto R n.º 6, diseño muestral de la ENDES con `survey` (17/03/2027) | Blog o Diseños: "Tipos de muestreo" |
-| B17 | Tamaño de muestra y potencia | Pagano 9 a 11; Rosner 7 y 8 | Cubierto: calculadora `herramientas/muestra`, caso `tamano-de-muestra` | — |
+| B17 | Tamaño de muestra y potencia | Pagano 9 a 11; Rosner 7 y 8 | Cubierto: calculadora `herramientas/muestra` (17/12/2026: aviso de efecto inflado, enlace con los valores y justificación descargable), caso `tamano-de-muestra`; programado: paso 0 de la calculadora y Blog "los seis caminos" (24/05/2027) | Referencia: Lakens D. Collabra Psychol. 2022;8(1):33267 (verificada) |
 | B18 | Tamaño del efecto (d de Cohen, eta cuadrado y otros) | — | Programado: Vademécum n.º 12 (07/04/2027), junto con comparaciones múltiples | Agregado el 15/12/2026 |
 | B19 | Datos faltantes: descripción, mecanismos e imputación | — | Programado: Prospecto R n.º 8 (19/05/2027) | Agregado el 15/12/2026 |
 | B20 | Normalidad: pruebas, gráficos y transformaciones | — | Programado: Vademécum n.º 16 (23/06/2027) | Agregado el 15/12/2026; el capítulo 28 del libro trata el error de Shapiro-Wilk: enlazarlo, no repetirlo |
@@ -108,7 +108,7 @@ Agregada el 15/12/2026 a pedido de Anthony: las dos series estaban sin publicaci
 | D6 | Calculadora de tamaño de muestra | Cubierto: `herramientas/muestra` | — |
 | D7 | Calculadora 2×2 (RP, OR, RR, sensibilidad, VPP con sus IC) | Programado: 25/01/2027 | Consultorio |
 | D8 | Interpretador de resultados (OR o RP con IC: frase para la tesis y advertencias) | Programado: 01/03/2027 | Consultorio |
-| D9 | Potencia alcanzada con una muestra ya fija | Programado: 24/05/2027 | Consultorio |
+| D9 | Potencia alcanzada con una muestra ya fija (análisis de sensibilidad), como paso 0 de la calculadora de tamaño de muestra | Programado: 24/05/2027 | Consultorio, dentro de `herramientas/muestra` (decisión del 17/12/2026, a partir de la app de Lakens 2022) |
 | D10 | Eventos por variable (cuántas variables admite tu regresión) | Programado: 19/07/2027 | Consultorio |
 | D11 | Simulador del intervalo de confianza: tamaño de muestra, dispersión y nivel de confianza frente a la amplitud del IC | Programado: 19/04/2027 | Consultorio (pedido de Anthony, 15/12/2026, como entrada de Blog; se propuso como herramienta interactiva con su explicación, para que se vea el efecto al mover cada valor). No repite el simulador de 20 intervalos del capítulo 26 del libro: lo enlaza |
 
