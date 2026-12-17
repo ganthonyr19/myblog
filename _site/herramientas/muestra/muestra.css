@@ -92,3 +92,5 @@ pre.codigo{margin:0;padding:.9rem 1rem;border-radius:10px;background:var(--pr-fo
 
 /* Los selectores nunca más anchos que su columna (en celular, la opción más larga desbordaba). */
 .campo select{max-width:100%;width:100%}
+.guardar-botones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.guardar-botones .btn-copiar{margin:0}
