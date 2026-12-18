@@ -145,7 +145,13 @@ Motivo: el caso `hazard-ratio` (publicado el 18/12/2026) supone que el lector ya
 | Fracción atribuible (en expuestos y poblacional) | Prospecto R n.º 5 (17/02/2027) | 3 |
 
 Orden propuesto: las de prioridad 1 y 2 antes del Blog "OR vs RR vs RP vs HR" (22/02/2027), que pasaría a ser la comparación de entradas que ya existen. Fechas por definir con Anthony.
-Pendiente de decidir: si las medidas de pruebas diagnósticas (sensibilidad, especificidad, valores predictivos, razones de verosimilitud) entran en esta subserie o se quedan en el Diseño de pruebas diagnósticas.
+Medidas de pruebas diagnósticas (decidido el 18/12/2026, con el criterio de Anthony: orden, practicidad, didáctica y filosofía de la marca): la sensibilidad, la especificidad y los valores predictivos **no** tienen entrada propia, porque el Diseño n.º 5 "Pruebas diagnósticas" (30/12/2026, ya en la serie) los explica con la tabla, el efecto de la prevalencia y los errores frecuentes; repetirlos dispersaría al lector. Sí se agrega una entrada para lo que ese Diseño solo calcula en el código y no explica:
+
+| Entrada | Enlaces obligatorios | Prioridad |
+|---|---|---|
+| Razones de verosimilitud: de la probabilidad antes de la prueba a la probabilidad después (cómo usa el clínico un resultado, con el nomograma de Fagan) | Diseño n.º 5 "Pruebas diagnósticas"; calculadora 2×2 (25/01/2027); guía de la curva ROC (12/04/2027); errores tipo I y II (08/03/2027) | 3 |
+
+Los términos sensibilidad, especificidad y valor predictivo del Diccionario de Prospecto R enlazan con "Para leer más" al Diseño n.º 5.
 
 Banco para la serie (sin fecha): población y muestra; validez interna y externa; precisión y exactitud; variable confusora (la base del caso `confusion`).
 
