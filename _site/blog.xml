@@ -10,7 +10,602 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Wed, 16 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Qué significa un hazard ratio de 0,86?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/hazard-ratio/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 16</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: ensayo EMPA-REG OUTCOME, publicado en 2015.</em></p>
+<p>El EMPA-REG OUTCOME asignó al azar a 7020 personas con diabetes tipo 2 y enfermedad cardiovascular establecida a recibir empagliflozina (10 o 25 mg, analizadas en conjunto) o placebo, además de su tratamiento habitual. La mediana de seguimiento fue de 3,1 años.</p>
+<p>El desenlace principal combinaba muerte cardiovascular, infarto no fatal y accidente cerebrovascular no fatal. Los resultados se analizaron con <a href="../../prospecto/diccionario.html#regresion-de-cox" class="dic">regresión de Cox</a>:</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Desenlace</th>
+<th data-quarto-table-cell-role="th">Empagliflozina</th>
+<th data-quarto-table-cell-role="th">Placebo</th>
+<th data-quarto-table-cell-role="th">HR (IC 95%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Desenlace principal</th>
+<td>10,5%</td>
+<td>12,1%</td>
+<td>0,86 (0,74 a 0,99)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Muerte cardiovascular</th>
+<td>3,7%</td>
+<td>5,9%</td>
+<td>0,62 (0,49 a 0,77)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hospitalización por insuficiencia cardiaca</th>
+<td>2,7%</td>
+<td>4,1%</td>
+<td>0,65 (0,50 a 0,85)</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes tratados evitó un evento.</p></li>
+<li><p>El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.</p></li>
+<li><p>Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.</p></li>
+<li><p>La regresión de Cox aprovecha el tiempo hasta el evento y la información de los pacientes censurados.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes tratados evitó un evento.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El HR es una medida relativa. En términos absolutos, presentaron el desenlace principal el 12,1% con placebo y el 10,5% con empagliflozina: una diferencia de 1,6 puntos porcentuales durante el seguimiento. Es la misma trampa de la reducción relativa del riesgo: suena mucho más grande de lo que es para cada paciente.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a> va desde una reducción del 26% (HR 0,74) hasta una del 1% (HR 0,99). Es compatible tanto con un beneficio importante como con uno casi nulo. El resultado es estadísticamente significativo (p = 0,04), pero su límite superior está pegado al 1. En cambio, el IC de la muerte cardiovascular (0,49 a 0,77) se aleja bastante del 1.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> El <em>hazard</em> es la tasa instantánea del evento en quienes siguen en riesgo, y el <a href="../../prospecto/diccionario.html#hazard-ratio" class="dic"><em>hazard ratio</em></a> compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales). Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) La regresión de Cox aprovecha el tiempo hasta el evento y la información de los pacientes censurados.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Los pacientes no fueron seguidos todos el mismo tiempo: unos ingresaron antes y otros terminaron el estudio sin el evento. Cox usa cuánto tiempo estuvo cada paciente en riesgo y cuenta a los censurados hasta el momento en que dejaron de observarse, igual que la curva de Kaplan-Meier. Comparar solo los porcentajes finales ignora esa información.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>El hazard ratio compara tasas instantáneas y es relativo: acompáñalo de los riesgos absolutos y verifica que sea constante en el tiempo.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong><a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">Riesgo relativo</a>.</strong> Compara proporciones al final del seguimiento, sin considerar cuándo ocurrió cada evento. Con eventos poco frecuentes y seguimiento corto, el HR y el RR suelen parecerse; con eventos frecuentes, pueden diferir.</li>
+<li><strong>Razón de tasas.</strong> Compara eventos por <a href="../../prospecto/diccionario.html#persona-tiempo" class="dic">persona-tiempo</a> y supone una tasa constante; Cox no necesita suponer cómo es la tasa, solo que el cociente es constante.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Recuperar el error estándar y el valor p a partir del HR y su IC 95%</span></span>
+<span id="cb1-2">hr_desde_ic <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(hr, li, ls) {</span>
+<span id="cb1-3">  se <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(ls) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(li)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.96</span>)</span>
+<span id="cb1-4">  z  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(hr) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> se</span>
+<span id="cb1-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">HR =</span> hr, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">EE_logHR =</span> se, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">z =</span> z, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnorm</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(z))), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb1-6">}</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbind</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">principal =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hr_desde_ic</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.86</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.74</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.99</span>),</span>
+<span id="cb1-9">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">muerte_cv =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">hr_desde_ic</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.62</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.49</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.77</span>))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>            HR EE_logHR      z     p
+principal 0.86    0.074 -2.031 0.042
+muerte_cv 0.62    0.115 -4.146 0.000</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Diferencia absoluta en el desenlace principal (puntos porcentuales)</span></span>
+<span id="cb3-2"><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12.1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10.5</span></span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.6</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>EE_logHR</code> Es el error estándar del log(HR), recuperado del ancho del IC 95%: (log ls − log li) ÷ (2 × 1,96).</li>
+<li><code>-2.031</code> Es el estadístico z: log(HR) ÷ EE. Sirve para obtener el valor p.</li>
+<li><code>0.042</code> Es el valor p del desenlace principal: p ≈ 0,04. Es significativo, pero cerca del límite, como muestra un IC que llega a 0,99.</li>
+<li><code>0.000</code> Es el valor p de la muerte cardiovascular. No es cero: es menor que 0,0005 y se ve así por el redondeo a tres decimales. Se reporta como p &lt; 0,001.</li>
+<li><code>1.6</code> Es la diferencia absoluta en el desenlace principal: 12,1% − 10,5% = 1,6 puntos porcentuales en una mediana de 3,1 años.</li>
+</ol>
+<p><strong>En una frase:</strong> la empagliflozina redujo el desenlace principal en 14% (HR 0,86; IC 95%: 0,74 a 0,99; p ≈ 0,04), es decir, 1,6 puntos porcentuales en 3,1 años.</p>
+</div>
+<p>Con datos individuales, el modelo se ajusta con <code>survival::coxph(Surv(tiempo, evento) ~ grupo)</code> y el supuesto de riesgos proporcionales se revisa con <code>cox.zph()</code>.</p>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li>Caso n.º 3: <a href="../../casos/kaplan-meier/index.html">¿Qué hago con los pacientes que se fueron?</a>, sobre Kaplan-Meier y datos censurados.</li>
+<li>Caso n.º 4: <a href="../../casos/nnt-y-nnh/index.html">¿A cuántos hay que tratar para que uno se beneficie?</a>, sobre riesgo relativo y absoluto.</li>
+<li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a>, en Diseños de estudio.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Zinman B, Wanner C, Lachin JM, Fitchett D, Bluhmki E, Hantel S, et al.&nbsp;Empagliflozin, cardiovascular outcomes, and mortality in type 2 diabetes. <em>N Engl J Med</em>. 2015;373(22):2117-28.</li>
+<li>Clark TG, Bradburn MJ, Love SB, Altman DG. Survival analysis part I: basic concepts and first analyses. <em>Br J Cancer</em>. 2003;89(2):232-8.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Epidemiología</category>
+  <category>Pruebas estadísticas</category>
+  <category>El ABC de Bioepi</category>
+  <guid>https://anthonyromero.netlify.app/casos/hazard-ratio/</guid>
+  <pubDate>Fri, 18 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/hazard-ratio/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>¿A qué revista envío mi artículo?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/blog/a-que-revista-envio/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../blog.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/blog.svg" class="img-fluid"><span><b>Blog</b><em>Investigación y publicación</em></span></a></p>
+<p>Cuando refieres a un paciente no eliges el hospital más famoso de la ciudad: eliges el servicio que atiende su problema, confirmas que ese servicio exista de verdad y recién después piensas en el prestigio. Con un manuscrito pasa lo mismo. Es fácil elegir la revista al revés: empezar por el ranking, o por el correo que ofrece “publicación rápida”, y terminar con rechazos que se pudieron evitar o, peor, con el trabajo publicado en una revista que no es lo que dice ser.</p>
+<div class="en-una-frase">
+<p>Primero <strong>¿quién leería tu artículo?</strong>, después <strong>¿la revista es legítima?</strong> y recién al final <strong>¿cuánto pesa su nombre?</strong></p>
+</div>
+<section id="las-cuatro-preguntas-antes-de-enviar" class="level2">
+<h2 class="anchored" data-anchor-id="las-cuatro-preguntas-antes-de-enviar">Las cuatro preguntas antes de enviar</h2>
+<div class="tarjetas">
+<div>
+<p><strong>¿Quién leería tu artículo?</strong></p>
+<p>Lee el alcance de la revista (“Aims and scope”) y sus últimos números. ¿Publica estudios con tu diseño, tu población y tu tema? Si no ha publicado nada parecido en años, probablemente no es tu revista.</p>
+</div>
+<div>
+<p><strong>¿Es una revista legítima?</strong></p>
+<p>Que exista, que tenga un proceso editorial real y que no te engañe con su nombre, sus métricas o sus cobros. Más abajo tienes un semáforo para revisarlo.</p>
+</div>
+<div>
+<p><strong>¿Dónde está indizada, de verdad?</strong></p>
+<p>No basta con lo que dice su web: verifícalo en la base de datos. Y averigua qué base te piden tu universidad, tu programa o la convocatoria a la que postulas.</p>
+</div>
+<div>
+<p><strong>¿Qué te pide y qué te cuesta?</strong></p>
+<p>Tipos de artículo, extensión, idioma, guía de reporte, cobro por publicar (APC) y tiempos de respuesta. Todo eso está en las instrucciones para autores.</p>
+</div>
+</div>
+</section>
+<section id="arma-tu-lista-corta" class="level2">
+<h2 class="anchored" data-anchor-id="arma-tu-lista-corta">Arma tu lista corta</h2>
+<ol type="1">
+<li><strong>Empieza por tus referencias.</strong> ¿Dónde se publicaron los estudios que citas en tu introducción y tu discusión? Ahí ya hay revistas que publican tu tema y cuyos lectores conocen el problema.</li>
+<li><strong>Usa un buscador de revistas por resumen.</strong> Pegas el título y el resumen y te sugiere revistas con artículos parecidos. <a href="https://jane.biosemantics.org/">JANE</a> compara tu texto con los artículos de PubMed (y advierte que PubMed puede contener artículos de revistas depredadoras); el <a href="https://mjl.clarivate.com/home">Manuscript Matcher</a> del Master Journal List usa la Web of Science; <a href="https://journalfinder.elsevier.com/">JournalFinder</a> de Elsevier y el <a href="https://journalsuggester.springer.com/">Journal Suggester</a> de Springer Nature solo sugieren revistas de su propia editorial.</li>
+<li><strong>Revisa los últimos números de cada candidata.</strong> No el título de la revista: los artículos. ¿Hay estudios como el tuyo?</li>
+<li><strong>Lee las instrucciones para autores antes de escribir la versión final.</strong> Una tesis no se envía tal cual: casi siempre hay que recortarla y adaptarla al formato, la extensión y la guía de reporte que pide la revista.</li>
+<li><strong>Ordena tres opciones.</strong> Una primera opción ambiciosa pero realista, una segunda y una tercera. Si la primera te rechaza, ya sabes a dónde ir y qué ajustar.</li>
+</ol>
+</section>
+<section id="indizada-en-qué" class="level2">
+<h2 class="anchored" data-anchor-id="indizada-en-qué">“Indizada”, ¿en qué?</h2>
+<p>“Revista indizada” es una de las frases más ambiguas del mundo académico. Puede significar que está en una base muy selectiva o solo que figura en un directorio. Esta tabla resume las que más vas a escuchar y cómo verificar cada una gratis.</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Base</th>
+<th data-quarto-table-cell-role="th">Descripción</th>
+<th data-quarto-table-cell-role="th">Verificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">MEDLINE</th>
+<td>Índice selectivo de la Biblioteca Nacional de Medicina de EE. UU. (NLM). Es la parte más grande de PubMed.</td>
+<td><a href="https://www.ncbi.nlm.nih.gov/nlmcatalog/">NLM Catalog</a>: en la ficha de la revista, "Current Indexing Status: Currently indexed for MEDLINE".</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PubMed</th>
+<td>Buscador que incluye MEDLINE y otras citas, por ejemplo de revistas que depositan sus artículos en PubMed Central (PMC).</td>
+<td>Que un artículo aparezca en PubMed no significa que la revista esté en MEDLINE ni que la NLM respalde su contenido.</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Web of Science</th>
+<td>Base de Clarivate. Su colección principal (Core Collection) es la que da el factor de impacto.</td>
+<td><a href="https://mjl.clarivate.com/home">Master Journal List</a>, gratuito. El factor de impacto está en el Journal Citation Reports (JCR), que es de suscripción.</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Scopus</th>
+<td>Base de Elsevier. Da el CiteScore; con sus datos, SCImago calcula el SJR.</td>
+<td><a href="https://www.scopus.com/sources">Scopus Sources</a> y <a href="https://www.scimagojr.com/">SCImago Journal Rank</a>, gratuitos.</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">SciELO</th>
+<td>Red de colecciones de revistas de acceso abierto con criterios de admisión y permanencia. En el Perú la gestiona el CONCYTEC.</td>
+<td><a href="https://www.scielo.org.pe/">SciELO Perú</a> y el <a href="https://www.scielo.org/">portal regional</a>.</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">DOAJ</th>
+<td>Directorio de revistas de acceso abierto que cumplen sus criterios de calidad y transparencia.</td>
+<td><a href="https://doaj.org/">doaj.org</a></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Latindex</th>
+<td>Tiene dos productos: el Directorio (un registro de revistas) y el Catálogo (las que cumplen sus criterios de calidad editorial).</td>
+<td><a href="https://www.latindex.org/latindex/">latindex.org</a>: fíjate si figura en el Catálogo o solo en el Directorio.</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Google Académico</th>
+<td>Un buscador, no un índice: no evalúa revistas.</td>
+<td>Aparecer ahí no dice nada sobre la calidad de la revista.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p>Si tu universidad, tu programa o una convocatoria te pide publicar en una “revista indizada” o “Q1”, pregunta exactamente <strong>en qué base y con qué edición</strong> lo van a verificar. No es lo mismo estar en el Directorio de Latindex que en MEDLINE, ni el cuartil del JCR que el de SJR.</p>
+</section>
+<section id="las-métricas-en-su-lugar" class="level2">
+<h2 class="anchored" data-anchor-id="las-métricas-en-su-lugar">Las métricas, en su lugar</h2>
+<ul>
+<li><strong>Factor de impacto</strong> (Clarivate, en el JCR): las citas que recibió la revista en un año a lo que publicó en los dos años anteriores, divididas entre el número de artículos y revisiones que publicó en esos dos años.</li>
+<li><strong>CiteScore</strong> (Scopus) y <strong>SJR</strong> (SCImago, con datos de Scopus): otras métricas de la revista, de consulta gratuita.</li>
+<li><strong>Cuartiles (Q1 a Q4):</strong> se calculan dentro de cada categoría temática. Una misma revista puede ser Q1 en una categoría y Q2 en otra, y tener un cuartil distinto en el JCR y en SJR.</li>
+</ul>
+<p>Todas miden a la <strong>revista</strong>, no a tu artículo. La Declaración de San Francisco sobre la Evaluación de la Investigación (DORA) recomienda no usar métricas de revista, como el factor de impacto, para juzgar la calidad de un artículo individual ni a un investigador. Úsalas para comparar revistas que ya pasaron las dos primeras preguntas, no para elegir a ciegas.</p>
+</section>
+<section id="revistas-depredadoras-y-secuestradas" class="level2">
+<h2 class="anchored" data-anchor-id="revistas-depredadoras-y-secuestradas">Revistas depredadoras y secuestradas</h2>
+<p>Un grupo de 43 expertos de 10 países acordó en 2019 una definición: las revistas y editoriales depredadoras son entidades que ponen su propio interés por encima de la ciencia, y se caracterizan por información falsa o engañosa, por apartarse de las buenas prácticas editoriales, por falta de transparencia o por solicitar manuscritos de forma agresiva e indiscriminada (Grudniewicz et al., 2019). El ICMJE describe que aceptan y publican casi todo lo que reciben, que cobran por publicar y a menudo lo avisan recién después de aceptar, y que pueden decir que siguen las recomendaciones del ICMJE, COPE o WAME sin hacerlo.</p>
+<p>Las <strong>revistas secuestradas</strong> son otra trampa: copian el título, el ISSN y la apariencia de una revista legítima, con una web distinta, para recibir manuscritos y cobros en su nombre. Si dudas, busca la revista en el <a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/">verificador de revistas secuestradas de Retraction Watch</a> y entra siempre a la revista desde la base de datos, no desde el enlace de un correo.</p>
+<p>Un estudio comparó 93 revistas potencialmente depredadoras con 99 revistas legítimas de acceso abierto y 100 por suscripción. En las depredadoras fueron mucho más frecuentes los errores ortográficos en la página principal (66% frente a 6% y 3%), la promoción de una métrica de impacto falsa, el Index Copernicus Value (33% frente a 3% y 0%), y los editores cuya afiliación con la revista no se podía verificar (73% frente a 2% y 1%). Además cobraban menos: una mediana de 100 dólares, frente a 1865 en las de acceso abierto y 3000 en las híbridas (Shamseer et al., 2017). Esos datos son de 2014 y, como advierte el ICMJE, estas revistas imitan el nombre y el diseño de revistas reconocidas: una web pulcra no basta como garantía.</p>
+<p>No existe una lista completa y confiable de revistas depredadoras. La más conocida, la lista de Beall, dejó de estar disponible en enero de 2017. Por eso el ICMJE recomienda conocer las características de una revista seria y evaluar las prácticas de cada una en lugar de depender de una lista, usar guías como las preguntas de la WAME y pedir consejo a asesores, colegas con experiencia y bibliotecarios (Laine y Winker, 2017; Laine et al., 2025). Publicar en una de estas revistas puede costarte dinero y prestigio, y dificultar que luego publiques en revistas legítimas.</p>
+</section>
+<section id="el-semáforo-de-tu-revista" class="level2">
+<h2 class="anchored" data-anchor-id="el-semáforo-de-tu-revista">El semáforo de tu revista</h2>
+<p>Responde pensando en una revista concreta. Las preguntas se basan en la lista de <a href="https://thinkchecksubmit.org/journals-spanish/">Think. Check. Submit.</a> (disponible en español), en las recomendaciones del ICMJE y de la WAME y en los hallazgos de Shamseer et al.</p>
+<div id="semaforo" class="semaforo"><noscript>Activa JavaScript para usar el semáforo. Mientras tanto, usa la lista de Think. Check. Submit.</noscript></div>
+<div class="sem-aviso">
+<p>El semáforo orienta, pero no reemplaza tu criterio científico ni el de tu asesor. Revisa la legitimidad de la revista; si tu artículo encaja en ella lo responden la primera pregunta y tu lista corta.</p>
+</div>
+</section>
+<section id="seis-mitos-sobre-revistas" class="level2">
+<h2 class="anchored" data-anchor-id="seis-mitos-sobre-revistas">Seis mitos sobre revistas</h2>
+<div class="mitos">
+<div class="mito">
+<div>
+<p class="et">
+Mito 1
+</p>
+<p>
+“Si la encuentro en Google Académico, está indizada”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+Google Académico es un buscador: recoge casi todo lo que está en línea y no evalúa revistas. La indización se verifica en cada base de datos.
+</p>
+</div>
+</div>
+<div class="mito">
+<div>
+<p class="et">
+Mito 2
+</p>
+<p>
+“Si sale en PubMed, está en MEDLINE y es confiable”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+La NLM aclara que un artículo en PubMed no implica que su revista esté en MEDLINE ni que la NLM respalde su contenido. Se han documentado artículos de revistas depredadoras en PubMed (Manca et al., 2018). Verifica el estado de la revista en el NLM Catalog.
+</p>
+</div>
+</div>
+<div class="mito">
+<div>
+<p class="et">
+Mito 3
+</p>
+<p>
+“Si cobra por publicar, es depredadora”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+Muchas revistas legítimas de acceso abierto cobran por publicar (APC). La señal de alarma no es el cobro, sino que no esté claro cuánto, por qué y cuándo se cobra. Revisa también si la revista ofrece exoneraciones.
+</p>
+</div>
+</div>
+<div class="mito">
+<div>
+<p class="et">
+Mito 4
+</p>
+<p>
+“Si muestra un factor de impacto en su web, es seria”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+Existen métricas con nombres parecidos al factor de impacto, y una revista puede mostrar cifras que no son ciertas. El factor de impacto solo se verifica en el JCR; la inclusión en la Web of Science, en el Master Journal List.
+</p>
+</div>
+</div>
+<div class="mito">
+<div>
+<p class="et">
+Mito 5
+</p>
+<p>
+“Lo envío a dos revistas a la vez para ganar tiempo”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+El ICMJE indica que un manuscrito no debe enviarse a más de una revista al mismo tiempo, ni en el mismo idioma ni en otro. Espera la decisión o retira formalmente el manuscrito antes de enviarlo a otra.
+</p>
+</div>
+</div>
+<div class="mito">
+<div>
+<p class="et">
+Mito 6
+</p>
+<p>
+“Siempre conviene la revista con mayor factor de impacto”.
+</p>
+</div>
+<div>
+<p class="et">
+Realidad
+</p>
+<p>
+Si tu artículo no encaja en su alcance, el rechazo llega rápido y pierdes tiempo. Apunta alto cuando tu estudio responde una pregunta que interesa a los lectores de esa revista, no solo por su cifra.
+</p>
+</div>
+</div>
+</div>
+</section>
+<section id="errores-frecuentes-al-convertir-la-tesis-en-artículo" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes-al-convertir-la-tesis-en-artículo">Errores frecuentes al convertir la tesis en artículo</h2>
+<ol type="1">
+<li><strong>Enviar la tesis casi sin cambios:</strong> con su extensión, sus capítulos y un marco teórico que ninguna revista pide.</li>
+<li><strong>No leer las instrucciones para autores</strong> hasta que el manuscrito vuelve observado por formato, extensión o número de referencias.</li>
+<li><strong>No seguir la guía de reporte</strong> que corresponde a tu diseño: STROBE para estudios observacionales (lo explica la entrada del <a href="../../disenos/transversal/index.html">estudio transversal</a>) o CONSORT para ensayos clínicos (en <a href="../../disenos/ensayo-clinico/index.html">El ensayo clínico</a>).</li>
+<li><strong>Responder a un correo de invitación</strong> sin verificar la revista por tu cuenta.</li>
+<li><strong>Publicar un preprint sin revisar la política de la revista.</strong> El ICMJE pide revisar esa política antes de publicarlo y avisar a la revista al enviar el manuscrito.</li>
+<li><strong>Enviar una carta de presentación genérica,</strong> que no explica por qué tu artículo interesa a los lectores de esa revista.</li>
+</ol>
+</section>
+<section id="cómo-justificarlo-en-tu-carta-al-editor" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-justificarlo-en-tu-carta-al-editor">Cómo justificarlo en tu carta al editor</h2>
+<p>La carta de presentación es el lugar para mostrar que elegiste la revista por su alcance y no al azar. Por ejemplo:</p>
+<div class="reporte">
+<blockquote class="blockquote">
+<p>Presentamos el artículo original “[título]” para su evaluación en [nombre de la revista]. Se trata de un estudio [diseño] en [población y lugar] que encontró [hallazgo principal en una frase]. Consideramos que encaja en el alcance de la revista porque [razón concreta: por ejemplo, la revista publica estudios sobre este problema en atención primaria de América Latina]. El manuscrito sigue la guía [STROBE/CONSORT], no ha sido publicado ni está en evaluación en otra revista, y todos los autores aprobamos la versión enviada.</p>
+</blockquote>
+</div>
+<p>Completa cada corchete con datos de tu estudio y revisa si la revista pide declaraciones adicionales (conflictos de interés, financiamiento, datos, uso de inteligencia artificial).</p>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>Una revista te escribe: “Publicación en 7 días, indexada en Google Scholar, factor de impacto 5,2”. El cobro no aparece en su web. ¿Qué haces?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No envías nada todavía. Hay varias señales de riesgo: promete un plazo que no permite una revisión por pares real, presenta Google Académico como si fuera una indización, el factor de impacto no se puede creer sin buscarlo en el JCR y los cobros no son transparentes. Verifica la revista en las bases de datos y en el verificador de Retraction Watch, o descártala.
+</details>
+</div>
+<div class="pregunta">
+<p>Tu programa de posgrado te pide publicar en una revista “indizada en Scopus”. Una revista dice en su web que está en Scopus. ¿Basta?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;Búscala por su título y su ISSN en Scopus Sources y confirma que siga incluida hoy: las bases agregan y retiran revistas. Comprueba además que la dirección web coincida con la que figura en Scopus, para descartar una revista secuestrada.
+</details>
+</div>
+<div class="pregunta">
+<p>Una revista te rechazó y quieres ganar tiempo: ¿puedes enviar el mismo manuscrito a dos revistas nuevas a la vez?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;El ICMJE indica que un manuscrito no se envía a más de una revista al mismo tiempo. Usa tu lista corta: envíalo a la siguiente opción, después de adaptarlo a sus instrucciones para autores.
+</details>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Herramientas y enlaces revisados el 9 de diciembre de 2026.</p>
+<ul>
+<li>Grudniewicz A, Moher D, Cobey KD, Bryson GL, Cukier S, Allen K, et al.&nbsp;Predatory journals: no definition, no defence. <em>Nature</em>. 2019;576(7786):210-2. doi:10.1038/d41586-019-03759-y</li>
+<li>Shamseer L, Moher D, Maduekwe O, Turner L, Barbour V, Burch R, et al.&nbsp;Potential predatory and legitimate biomedical journals: can you tell the difference? A cross-sectional comparison. <em>BMC Med</em>. 2017;15(1):28. doi:10.1186/s12916-017-0785-9</li>
+<li>Laine C, Winker MA. Identifying predatory or pseudo-journals. <em>Biochem Med (Zagreb)</em>. 2017;27(2):285-91. doi:10.11613/BM.2017.031</li>
+<li>Laine C, Babski D, Bachelet VC, Bärnighausen TW, Baethge C, Bibbins-Domingo K, et al.&nbsp;Predatory journals - what can we do to protect their prey? <em>N Engl J Med</em>. 2025;392(3):283-5. doi:10.1056/NEJMe2415937</li>
+<li>Manca A, Moher D, Cugusi L, Dvir Z, Deriu F. How predatory journals leak into PubMed. <em>CMAJ</em>. 2018;190(35):E1042-5. doi:10.1503/cmaj.180154</li>
+<li>International Committee of Medical Journal Editors. Recommendations for the conduct, reporting, editing, and publication of scholarly work in medical journals [Internet]. Actualizado en enero de 2026. Disponible en: <a href="https://www.icmje.org/recommendations/">icmje.org</a></li>
+<li>COPE, DOAJ, OASPA, WAME. Principles of transparency and best practice in scholarly publishing. Versión 4; 2022. doi:10.24318/cope.2019.1.12</li>
+<li>San Francisco Declaration on Research Assessment (DORA) [Internet]. 2012. Disponible en: <a href="https://sfdora.org/read/read-the-declaration-espanol/">sfdora.org</a></li>
+<li>Think. Check. Submit. Lista de verificación para revistas [Internet]. Disponible en: <a href="https://thinkchecksubmit.org/journals-spanish/">thinkchecksubmit.org</a></li>
+<li>National Library of Medicine. MEDLINE FAQs [Internet]. Disponible en: <a href="https://www.nlm.nih.gov/medline/medline_faq.html">nlm.nih.gov</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Investigación y publicación</category>
+  <category>Publicación científica</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/blog/a-que-revista-envio/</guid>
+  <pubDate>Thu, 17 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/blog/a-que-revista-envio/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>Prueba t pareada y Wilcoxon de rangos con signo</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5071,473 +5666,6 @@ font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
   <guid>https://anthonyromero.netlify.app/casos/kaplan-meier/</guid>
   <pubDate>Tue, 03 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/casos/kaplan-meier/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Prueba t para dos muestras independientes</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/vademecum/t-de-welch/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 2</em></span></a></p>
-<div class="en-una-frase">
-<p>Compara la media de una variable numérica entre dos grupos de personas distintas. Usa la versión de Welch, que no exige varianzas iguales.</p>
-</div>
-<section id="indicación" class="level2">
-<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
-<p>Comparar el promedio de una variable numérica entre dos grupos independientes: la hemoglobina entre hombres y mujeres, la presión arterial entre un grupo intervenido y uno control o la estancia hospitalaria entre dos técnicas quirúrgicas, cuando la distribución no es muy asimétrica.</p>
-</section>
-<section id="mecanismo-de-acción" class="level2">
-<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
-<p>Divide la diferencia entre las medias de los dos grupos entre su <a href="../../prospecto/diccionario.html#error-estandar" class="dic">error estándar</a>. Si la hipótesis nula de medias iguales fuera cierta, ese cociente seguiría una distribución t. Lo más útil para tu tesis no es el valor p, sino la <strong>diferencia de medias con su <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a></strong>, que la misma prueba entrega.</p>
-<p>La versión de Student supone que ambos grupos tienen la misma varianza. La de Welch calcula el error estándar sin ese supuesto y ajusta los grados de libertad.</p>
-</section>
-<section id="contraindicaciones" class="level2">
-<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
-<ul>
-<li><strong>Datos pareados.</strong> Si son las mismas personas antes y después, corresponde la prueba t pareada.</li>
-<li><strong>Distribución muy asimétrica con muestras pequeñas.</strong> Con pocos participantes por grupo y valores extremos, la media representa mal a los grupos. Considera una transformación logarítmica o la U de Mann-Whitney.</li>
-<li><strong>Más de dos grupos.</strong> Hacer varias pruebas t entre pares aumenta los falsos positivos; corresponde un ANOVA.</li>
-</ul>
-<p>La normalidad importa menos de lo que se cree: con muestras de tamaño moderado, la prueba t es robusta (Lumley et al., 2002).</p>
-</section>
-<section id="posología" class="level2">
-<h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>Necesitas la diferencia de medias que sería clínicamente importante y la <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a> esperada, tomada de un estudio previo o de un piloto.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
-</div>
-</section>
-<section id="interacciones" class="level2">
-<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
-<ul>
-<li><strong>Prueba de Levene previa.</strong> Elegir entre Student y Welch según una prueba de varianzas añade un paso innecesario. La prueba de Welch funciona bien con varianzas iguales o distintas, y por eso se recomienda usarla siempre (Ruxton, 2006). En R es la opción por defecto.</li>
-<li><strong>Confusión.</strong> La prueba t no ajusta por otras variables. Para eso necesitas una regresión lineal.</li>
-<li><strong>Varias variables a la vez.</strong> En una Tabla 1 con muchas comparaciones, alguna saldrá significativa por azar.</li>
-</ul>
-</section>
-<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
-<ul>
-<li><strong>Aplicar Shapiro-Wilk a todo antes de decidir.</strong> Con muestras grandes rechaza la normalidad por desviaciones mínimas; con muestras pequeñas casi nunca la rechaza. Mira el histograma.</li>
-<li><strong>Reportar “media ± error estándar”.</strong> Para describir a los grupos va la desviación estándar (ver el <a href="../../casos/de-vs-ee/index.html">caso n.º 6</a>).</li>
-<li><strong>Reportar solo el valor p.</strong> Falta la diferencia de medias y su IC 95%.</li>
-<li><strong>Concluir “no hay diferencia” con un p &gt; 0,05.</strong> Revisa qué diferencias siguen siendo compatibles con el IC (ver el <a href="../../casos/ic-vs-valor-p/index.html">caso n.º 2</a>).</li>
-</ul>
-</section>
-<section id="presentación-en-r" class="level2">
-<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
-<p>Con la base <code>pbc</code> comparamos la albúmina sérica entre hombres y mujeres.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-2">d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> pbc[<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(pbc<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt), ]                    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># los 312 pacientes del ensayo</span></span>
-<span id="cb1-3">d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>sexo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>sex, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"m"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"f"</span>), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Hombre"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Mujer"</span>))</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Descripción por grupo: n, media y desviación estándar</span></span>
-<span id="cb1-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aggregate</span>(albumin <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d,</span>
-<span id="cb1-7">          <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">FUN =</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">length</span>(x), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">media =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(x), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">DE =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sd</span>(x)), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>))</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>    sexo albumin.n albumin.media albumin.DE
-1 Hombre     36.00          3.58       0.45
-2  Mujer    276.00          3.51       0.42</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>albumin.n</code> Es el número de personas de cada grupo: 36 hombres y 276 mujeres. Aparece como <code>36.00</code> solo porque <code>round(..., 2)</code> da formato de dos decimales a toda la fila.</li>
-<li><code>3.58</code> Es la albúmina media de los hombres: 3,58 g/dL.</li>
-<li><code>0.45</code> Es su desviación estándar (DE): cuánto varían los valores de una persona a otra dentro del grupo, no la precisión de la media.</li>
-<li><code>3.51</code> La media de las mujeres, 3,51 g/dL, con DE de 0,42.</li>
-</ol>
-<p><strong>En una frase:</strong> la albúmina media fue de 3,58 g/dL (DE: 0,45) en hombres y de 3,51 g/dL (DE: 0,42) en mujeres.</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">hist</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>albumin, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">breaks =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">25</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">""</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Albúmina (g/dL)"</span>)   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># ¿muy asimétrica?</span></span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://anthonyromero.netlify.app/vademecum/t-de-welch/index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">t.test</span>(albumin <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d)               <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Welch por defecto</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Welch Two Sample t-test
-
-data:  albumin by sexo
-t = 0.84089, df = 43.042, p-value = 0.4051
-alternative hypothesis: true difference in means between group Hombre and group Mujer is not equal to 0
-95 percent confidence interval:
- -0.09351911  0.22728723
-sample estimates:
-mean in group Hombre  mean in group Mujer 
-            3.579167             3.512283 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Welch Two Sample t-test</code> Es la t de Welch, la que usa R por defecto: no supone que las varianzas de los grupos sean iguales. La t de Student clásica requiere <code>var.equal = TRUE</code>.</li>
-<li><code>t = 0.84089</code> Es el estadístico t: la diferencia de medias dividida entre su error estándar. Por sí solo no se reporta en una tesis.</li>
-<li><code>df = 43.042</code> Son los grados de libertad de Welch. Tienen decimales porque se ajustan según las varianzas y el tamaño de cada grupo; es normal.</li>
-<li><code>p-value = 0.4051</code> p = 0,41: no hay evidencia de que la albúmina media difiera entre hombres y mujeres.</li>
-<li><code>between group Hombre and group Mujer</code> Indica el orden de la resta: hombres menos mujeres. Un valor positivo significa que los hombres tienen la media más alta.</li>
-<li><code>-0.09351911  0.22728723</code> Es el IC 95% de esa diferencia: de −0,09 a 0,23 g/dL. Incluye el 0, coherente con p &gt; 0,05, y muestra que cualquier diferencia real sería pequeña.</li>
-<li><code>3.579167</code> Son las medias de cada grupo. La diferencia es 3,58 − 3,51 = 0,07 g/dL; R no la imprime, se calcula restando.</li>
-</ol>
-<p><strong>En una frase:</strong> la albúmina media no difirió entre hombres y mujeres (diferencia: 0,07 g/dL; IC 95%: −0,09 a 0,23; p = 0,41; t de Welch).</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<div class="reporte">
-<blockquote class="blockquote">
-<p>La albúmina sérica media fue de 3,58 g/dL (DE: 0,45) en los hombres (n = 36) y de 3,51 g/dL (DE: 0,42) en las mujeres (n = 276); diferencia: 0,07 g/dL (IC 95%: −0,09 a 0,23; p = 0,41; prueba t de Welch).</p>
-</blockquote>
-</div>
-<p>El IC indica que, con estos datos, la diferencia real podría estar entre 0,09 g/dL a favor de las mujeres y 0,23 g/dL a favor de los hombres.</p>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong>U de Mann-Whitney.</strong> Para variables muy asimétricas u ordinales (ver la <a href="../../vademecum/u-de-mann-whitney/index.html">ficha n.º 3</a>).</li>
-<li><strong>Prueba t pareada.</strong> Para las mismas personas medidas dos veces.</li>
-<li><strong>ANOVA.</strong> Para tres o más grupos.</li>
-</ul>
-<p>Revisa también la receta corta de esta prueba en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
-<li>Ruxton GD. The unequal variance t-test is an underused alternative to Student’s t-test and the Mann-Whitney U test. <em>Behav Ecol</em>. 2006;17(4):688-90.</li>
-<li>Lumley T, Diehr P, Emerson S, Chen L. The importance of the normality assumption in large public health data sets. <em>Annu Rev Public Health</em>. 2002;23:151-69.</li>
-<li>Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. <em>Hepatology</em>. 1989;10(1):1-7.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Tu jurado te pidió justificar la prueba?</strong></p>
-<p>Te ayudo a elegir, ejecutar y reportar el análisis correcto para tu tesis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Vademécum estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/vademecum/t-de-welch/</guid>
-  <pubDate>Thu, 29 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/vademecum/t-de-welch/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>p = 0,07: ¿la intervención no sirve?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/ic-vs-valor-p/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 2</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Un tesista evalúa un programa de seguimiento a cargo de agentes comunitarios de salud para adultos con hipertensión arterial en un distrito andino. El programa incluye visitas domiciliarias mensuales y recordatorios para tomar la medicación.</p>
-<p>Diseña un ensayo con asignación aleatoria y 120 participantes: 60 reciben el programa y 60 continúan con la atención habitual del puesto de salud. El desenlace es la reducción de la presión arterial sistólica (PAS) a los 6 meses.</p>
-<p>La PAS bajó en promedio 14 mmHg en el grupo del programa y 10 mmHg en el grupo control, con una desviación estándar de 12 mmHg en ambos. La diferencia fue de 4,0 mmHg a favor del programa (IC 95%: −0,3 a 8,3; p = 0,070; prueba t para muestras independientes).</p>
-<p>En sus conclusiones, el tesista escribe: “El programa no tiene efecto sobre la presión arterial”.</p>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>Como p &gt; 0,05, el estudio demostró que el programa no reduce la presión arterial.</p></li>
-<li><p>Que el IC 95% incluya el 0 es coherente con que p sea mayor que 0,05.</p></li>
-<li><p>Hay una probabilidad del 95% de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</p></li>
-<li><p>Con estos datos no puede descartarse que el programa reduzca la PAS en 5 mmHg más que la atención habitual.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) Como p &gt; 0,05, el estudio demostró que el programa no reduce la presión arterial.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Un <a href="../../prospecto/diccionario.html#valor-p" class="dic">valor p</a> de 0,070 solo indica que los datos no son lo bastante incompatibles con la hipótesis de “ninguna diferencia” como para rechazarla al 5%. No rechazar la hipótesis nula no equivale a demostrarla: la ausencia de evidencia no es evidencia de ausencia. La conclusión correcta es que el estudio no encontró una diferencia estadísticamente significativa y que el resultado es impreciso.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) Que el IC 95% incluya el 0 es coherente con que p sea mayor que 0,05.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> Cuando el <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a> y el valor p salen de la misma prueba, como aquí, son dos caras de una misma moneda. Si el IC 95% de una diferencia de medias incluye el 0, el valor p bilateral es mayor que 0,05; si lo excluye, es menor. Lo que el IC agrega es el tamaño y la dirección del efecto.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Hay una probabilidad del 95% de que la verdadera diferencia esté entre −0,3 y 8,3 mmHg.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Es la mala interpretación más frecuente, y un jurado exigente la observa. La verdadera diferencia es un valor fijo: está o no está dentro de este intervalo concreto. El 95% describe el método: si se repitiera el estudio muchas veces, el 95% de los intervalos así calculados contendría el valor verdadero. En tu tesis, escribe que el intervalo muestra los valores compatibles con los datos.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) Con estos datos no puede descartarse que el programa reduzca la PAS en 5 mmHg más que la atención habitual.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> El valor 5 mmHg está dentro del IC 95% (−0,3 a 8,3), así que es compatible con los datos. Por eso decir que el programa “no tiene efecto” es apresurado. El intervalo va desde un efecto nulo hasta una reducción de más de 8 mmHg, que podría ser clínicamente relevante. Con 60 participantes por grupo, el estudio no tuvo la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> suficiente para distinguir entre ambos escenarios.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>Un p &gt; 0,05 no prueba que no haya efecto: mira el intervalo de confianza para saber qué efectos siguen siendo posibles.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong><a href="../../prospecto/diccionario.html#potencia-estadistica" class="dic">Potencia estadística</a>.</strong> Un estudio con poca potencia puede no detectar un efecto real. La potencia se planifica antes, con el tamaño de muestra, y no se calcula después para justificar un resultado no significativo.</li>
-<li><strong>Significancia estadística y relevancia clínica.</strong> Un efecto puede ser significativo y clínicamente trivial, o importante y no significativo. El <a href="../../prospecto/diccionario.html#tamano-del-efecto" class="dic">tamaño del efecto</a> y su IC son los que permiten juzgarlo.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Datos construidos con las medias y DE exactas del caso</span></span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2026</span>)</span>
-<span id="cb1-3">programa <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.numeric</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">14</span>   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># reducción de PAS (mmHg)</span></span>
-<span id="cb1-4">control  <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.numeric</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10</span></span>
-<span id="cb1-5"></span>
-<span id="cb1-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Prueba t para muestras independientes (varianzas iguales)</span></span>
-<span id="cb1-7"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">t.test</span>(programa, control, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">var.equal =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Two Sample t-test
-
-data:  programa and control
-t = 1.8257, df = 118, p-value = 0.07042
-alternative hypothesis: true difference in means is not equal to 0
-95 percent confidence interval:
- -0.3385591  8.3385591
-sample estimates:
-mean of x mean of y 
-       14        10 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Two Sample t-test</code> Es la t de Student clásica, porque pedimos <code>var.equal = TRUE</code>. Sin esa opción, R usaría la t de Welch.</li>
-<li><code>df = 118</code> Son los grados de libertad: 60 + 60 − 2.</li>
-<li><code>p-value = 0.07042</code> p = 0,070: mayor que 0,05, así que la diferencia “no es significativa”.</li>
-<li><code>-0.3385591  8.3385591</code> Es el IC 95% de la diferencia (programa menos control): de −0,34 a 8,34 mmHg. Es compatible tanto con ningún efecto como con una reducción adicional de 8 mmHg, que sería clínicamente importante. No significativo no es lo mismo que sin efecto.</li>
-<li><code>mean of x mean of y</code> Son las medias de cada grupo, en el orden en que se pusieron en <code>t.test()</code>: x es el programa (14 mmHg) e y el control (10 mmHg). La diferencia, 4 mmHg, se obtiene restando.</li>
-</ol>
-<p><strong>En una frase:</strong> el programa redujo la PAS 4 mmHg más que el control (IC 95%: −0,34 a 8,34; p = 0,070); el resultado no descarta un efecto clínicamente importante.</p>
-</div>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li>¿No sabes qué prueba corresponde a tu objetivo? Haz el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</li>
-<li><a href="../../herramientas/muestra/index.html#mod=med">Calcula el tamaño de muestra para comparar dos medias</a> en el Consultorio estadístico, antes de recolectar datos.</li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Altman DG, Bland JM. Absence of evidence is not evidence of absence. <em>BMJ</em>. 1995;311(7003):485.</li>
-<li>Greenland S, Senn SJ, Rothman KJ, Carlin JB, Poole C, Goodman SN, et al.&nbsp;Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. <em>Eur J Epidemiol</em>. 2016;31(4):337-50.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/casos/ic-vs-valor-p/</guid>
-  <pubDate>Tue, 27 Oct 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/ic-vs-valor-p/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

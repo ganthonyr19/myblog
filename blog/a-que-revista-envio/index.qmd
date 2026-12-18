@@ -2,7 +2,6 @@
 title: "¿A qué revista envío mi artículo?"
 description: "Cómo elegir revista para publicar tu tesis o tu investigación en salud: las cuatro preguntas antes de enviar, qué significa de verdad \"indizada\", cómo leer el factor de impacto y los cuartiles, y un semáforo para detectar revistas depredadoras."
 date: 2026-12-17
-draft: true
 lang: es
 image: portada.png
 categories: [Investigación y publicación, Publicación científica, Tesis]

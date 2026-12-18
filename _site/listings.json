@@ -17,6 +17,8 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/hazard-ratio/index.html",
+      "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",
       "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
@@ -48,6 +50,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/hazard-ratio/index.html",
+      "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",
       "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
@@ -86,6 +90,8 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/hazard-ratio/index.html",
+      "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",
       "/casos/sesgo-de-respuesta/index.html",
       "/casos/ensayo-cruzado/index.html",
