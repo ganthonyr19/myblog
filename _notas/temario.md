@@ -121,7 +121,7 @@ Decisión de Anthony del 15/12/2026: una serie de entradas que explican concepto
 | Entrada | Sección | Fecha |
 |---|---|---|
 | El estudio transversal; casos y controles; cohortes; ensayo clínico; pruebas diagnósticas | Diseños | publicadas (pruebas diagnósticas: 30/12/2026) |
-| `nnt-y-nnh`; `hazard-ratio` | Caso clínico | publicada; 18/12/2026 |
+| `nnt-y-nnh`; `hazard-ratio` | Caso clínico | publicadas (el HR el 18/12/2026) |
 | Tipos de variables, partes 1 y 2 (B1) | Blog | 11/01 y 01/02/2027 |
 | Riesgo, tasa y odds (C4.1) | Blog | 18/01/2027 |
 | ¿Qué es una hipótesis? (B5) | Blog | 08/02/2027 |
@@ -129,6 +129,23 @@ Decisión de Anthony del 15/12/2026: una serie de entradas que explican concepto
 | La distribución normal (B2) | Blog | 29/03/2027 |
 | Error estándar y teorema central del límite (B3) | Blog | 05/04/2027 |
 | ¿Qué es el intervalo de confianza? (B4) | Blog | 19/04/2027 |
+
+### E.1 Medidas de El ABC de Bioepi (pedido de Anthony, 18/12/2026; pendiente, sin fecha)
+
+Motivo: el caso `hazard-ratio` (publicado el 18/12/2026) supone que el lector ya sabe qué es un HR; quien no maneja el concepto se pierde. Una entrada del ABC por medida, con el formato fijo de la serie: qué es (definición en una frase), cómo se calcula (con una tabla o un ejemplo pequeño), cómo se lee (qué significa 1, mayor y menor que 1, y su IC), cómo se interpreta con un ejemplo clínico, cómo se reporta (tesis y artículo), con qué se confunde y en qué se diferencia de las otras medidas (comparación breve que enlaza el Blog "OR vs RR vs RP vs HR", sin repetirlo) y el error frecuente (enlace al caso).
+
+| Entrada | Enlaces obligatorios | Prioridad |
+|---|---|---|
+| ¿Qué es el hazard ratio (HR)? | Casos `hazard-ratio` y `kaplan-meier` (estos enlazan de vuelta al publicarse); guía de Kaplan-Meier (15/03/2027); Vademécum de Cox (24/03/2027) | 1: idealmente antes del 22/02/2027 |
+| ¿Qué es el riesgo relativo (RR)? | Diseño cohortes y ensayo clínico; caso `rr-vs-or`; Prospecto R n.º 1 | 2 |
+| ¿Qué es el odds ratio (OR)? | Diseño casos y controles; caso `rr-vs-or`; Vademécum de regresión logística (28/04/2027) | 2 |
+| ¿Qué es la razón de prevalencias (RP)? | Diseño transversal; Prospecto R n.º 1; Vademécum de Poisson (02/06/2027) | 2 |
+| ¿Qué es la razón de tasas de incidencia (IRR)? | Caso `tasa-de-incidencia`; Blog "Riesgo, tasa y odds" (18/01/2027) | 3 |
+| Diferencia de riesgos, riesgo atribuible y NNT | Caso `nnt-y-nnh`; Prospecto R n.º 5 (17/02/2027) | 3 |
+| Fracción atribuible (en expuestos y poblacional) | Prospecto R n.º 5 (17/02/2027) | 3 |
+
+Orden propuesto: las de prioridad 1 y 2 antes del Blog "OR vs RR vs RP vs HR" (22/02/2027), que pasaría a ser la comparación de entradas que ya existen. Fechas por definir con Anthony.
+Pendiente de decidir: si las medidas de pruebas diagnósticas (sensibilidad, especificidad, valores predictivos, razones de verosimilitud) entran en esta subserie o se quedan en el Diseño de pruebas diagnósticas.
 
 Banco para la serie (sin fecha): población y muestra; validez interna y externa; precisión y exactitud; variable confusora (la base del caso `confusion`).
 
