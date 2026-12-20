@@ -155,6 +155,10 @@ Los términos sensibilidad, especificidad y valor predictivo del Diccionario de 
 
 Banco para la serie (sin fecha): población y muestra; validez interna y externa; precisión y exactitud; variable confusora (la base del caso `confusion`).
 
+## F. Club de revistas (sección del Blog, decisión de Anthony del 20/12/2026)
+
+Un artículo relevante al mes, analizado en una ficha clínica y estadística con versión imprimible. Reglas, formato, uso de tablas y figuras, y cola en `_notas/club-de-revistas.md`. Primera entrada: SALSA trial (25/01/2027).
+
 ## Prioridades
 
 Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.

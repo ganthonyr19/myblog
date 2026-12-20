@@ -162,5 +162,6 @@ Cómo funciona:
 | Fecha | Serie | Entrada | Estado |
 |---|---|---|---|
 | 2026-12-17 (jueves; sale en la corrida del viernes 18/12) | Blog | "¿A qué revista envío mi artículo?" (`blog/a-que-revista-envio/`, temario C1) | publicada |
+| 2027-01-25 (lunes doble) | Blog, Club de revistas | SALSA trial (hiponatremia; *JAMA Intern Med* 2021). Primera entrada de la sección; ritmo mensual, el último lunes de cada mes. Reglas, formato y cola en `_notas/club-de-revistas.md` | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: Blog sobre lectura crítica y STROBE/CONSORT, y la calculadora 2 × 2 del Consultorio.
