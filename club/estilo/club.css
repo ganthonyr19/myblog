@@ -9,3 +9,4 @@
 .tabla-club tr.resaltada td{background:rgba(232,93,117,.08)}
 .flecha{display:inline-block;color:var(--pr-acento);font-weight:700;margin-right:.25rem}
 .figura-anotada .cap{font-size:.8rem;opacity:.8;text-align:left !important;margin-top:.5rem}
+.dibujo,p:has(> img.dibujo) img{max-width:100%;height:auto;border-radius:14px}

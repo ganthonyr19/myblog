@@ -1,6 +1,6 @@
 ---
-title: "Club de revistas: el ensayo SALSA y la hiponatremia"
-description: "Bolo rápido o infusión lenta de salino al 3% en la hiponatremia sintomática: el ensayo SALSA analizado parte por parte, con su pregunta, su diseño, sus números y lo que un lector crítico debe notar, desde el tamaño de muestra hasta el análisis por protocolo."
+title: "Club de revistas: el SALSA trial y la hiponatremia"
+description: "Bolo rápido o infusión lenta de salino al 3% en la hiponatremia sintomática: el SALSA trial analizado parte por parte, con su pregunta, su diseño, sus números y lo que un lector crítico debe notar, desde el tamaño de muestra hasta el análisis por protocolo."
 date: 2027-01-25
 draft: true
 lang: es
@@ -14,24 +14,24 @@ format:
     css:
       - ../../prospecto/estilo/prospecto.css
       - ../../estilo/editorial.css
-      - club.css
+      - ../estilo/club.css
     include-after-body:
       - ../../prospecto/estilo/prospecto.html
 resources:
-  - club.css
-  - ficha-salsa.pdf
+  - ficha-salsa-trial.pdf
+  - diseno.svg
 ---
 
 [![](../../images/marcas/blog.svg)<span><b>Club de revistas</b><em>Un artículo, parte por parte</em></span>](../../blog.qmd){.sello}
 
-Tienes a una paciente de 78 años con sodio de 116 mmol/L, somnolienta y con vómitos. Sabes que debes subir el sodio con salino hipertónico y que subirlo demasiado rápido puede causar desmielinización osmótica. La duda práctica es **cómo** pasarlo: ¿en bolos rápidos repetidos o en una infusión lenta y continua? El ensayo SALSA hizo exactamente esa pregunta.
+Tienes a una paciente de 78 años con sodio de 116 mmol/L, somnolienta y con vómitos. Sabes que debes subir el sodio con salino hipertónico y que subirlo demasiado rápido puede causar desmielinización osmótica. La duda práctica es **cómo** pasarlo: ¿en bolos rápidos repetidos o en una infusión lenta y continua? El SALSA trial hizo exactamente esa pregunta.
 
 ::: {.en-una-frase}
 El bolo rápido no sobrecorrigió más que la infusión lenta, y obligó menos a "bajar" el sodio; pero el ensayo era pequeño para la diferencia que de verdad encontró, y eso cambia cómo se lee su resultado principal.
 :::
 
 ::: {.ficha-descarga}
-**Ficha de una página para imprimir** (A4 horizontal, doblada en dos): [descargar la ficha del SALSA (PDF)](ficha-salsa.pdf)
+**Ficha de una página para imprimir:** [descarga la ficha del SALSA trial (PDF)](ficha-salsa-trial.pdf)
 :::
 
 ## La referencia
@@ -56,9 +56,11 @@ Baek SH, Jo YH, Ahn S, Medina-Liabres K, Oh YK, Lee JB, Kim S. Risk of overcorre
 - **Exclusiones principales:** polidipsia primaria, embarazo o lactancia, anuria, hipotensión, hepatopatía avanzada, HbA1c >9% y eventos cardíacos o cerebrales recientes.
 - **178 pacientes** (87 RIB y 91 SCI): edad media de 73 años, 45% varones, sodio basal medio de 118 mmol/L en ambos grupos.
 
+![](diseno.svg){fig-alt="Diseño del SALSA trial: 178 pacientes aleatorizados a bolo rápido (87) o infusión lenta (91); sobrecorrección de 17,2% frente a 24,2%." .dibujo}
+
 ### Cómo calcularon el tamaño de muestra
 
-Supusieron **5% de sobrecorrección con el bolo y 20% con la infusión**, α = 0,05 (bilateral), potencia de 80% y 15% de pérdidas: 89 por grupo. Guarda ese 5% frente a 20%; volveremos a él.
+Supusieron **5% de sobrecorrección con el bolo y 20% con la infusión**, α = 0,05 (bilateral), potencia de 80% y 15% de pérdidas: 89 por grupo (guarda ese 5% frente a 20%: volveré a él).
 
 ## Los números que importan
 
@@ -71,10 +73,10 @@ Supusieron **5% de sobrecorrección con el bolo y 20% con la infusión**, α = 0
 <tr><td>Sodio en meta en 1 hora (post hoc)</td><td>28/87 (32,2%)</td><td>16/91 (17,6%)</td><td><span class="flecha">③</span> 14,6% (2% a 27,2%)</td><td>0,02</td></tr>
 </tbody>
 </table>
-<p class="cap">Extracto de los resultados por intención de tratar de Baek et al. (2021), con anotaciones propias. En la entrada final aquí va la imagen de la tabla 2 del artículo, reproducida con fines de análisis y comentario. © 2020 American Medical Association. doi:10.1001/jamainternmed.2020.5519.</p>
+<p class="cap">Resultados por intención de tratar de Baek et al. (2021), con anotaciones propias. doi:10.1001/jamainternmed.2020.5519.<!-- Pendiente: reemplazar por la imagen de la tabla 2 del artículo, con flechas, y el pie "Tabla 2 de Baek et al. (2021), reproducida con fines de análisis y comentario. © 2020 American Medical Association." --></p>
 :::
 
-**① El resultado principal no es "son iguales".** La diferencia fue de −6,9 puntos a favor del bolo, pero el [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic} va desde 18,8 puntos menos (un beneficio importante) hasta 4,9 puntos más (un daño pequeño). El ensayo **no pudo demostrar** una diferencia; no demostró que no la haya (lo explicamos en el caso [¿IC o valor p?](../../casos/ic-vs-valor-p/index.qmd)). ¿Por qué tanta incertidumbre? Por el supuesto del tamaño de muestra: esperaban 5% frente a 20% (15 puntos de diferencia) y encontraron 17,2% frente a 24,2% (7 puntos). Con la mitad del efecto esperado, 89 por grupo no alcanzaban. Es el error que advertimos en la [calculadora de tamaño de muestra](../../herramientas/muestra/index.qmd): un efecto optimista deja al estudio sin [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} para efectos más pequeños.
+**① El resultado principal no es "son iguales".** La diferencia fue de −6,9 puntos a favor del bolo, pero el [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic} va desde 18,8 puntos menos (un beneficio importante) hasta 4,9 puntos más (un daño pequeño). El ensayo **no pudo demostrar** una diferencia; no demostró que no la haya (lo expliqué en el caso [¿IC o valor p?](../../casos/ic-vs-valor-p/index.qmd)). ¿Por qué tanta incertidumbre? Por el supuesto del tamaño de muestra: esperaban 5% frente a 20% (15 puntos de diferencia) y encontraron 17,2% frente a 24,2% (7 puntos). Con la mitad del efecto esperado, 89 por grupo no alcanzaban. Es el error del que advierto en la [calculadora de tamaño de muestra](../../herramientas/muestra/index.qmd): un efecto optimista deja al estudio sin [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} para efectos más pequeños.
 
 **② El hallazgo más útil para la práctica es secundario.** Con el bolo hubo que dar menos tratamiento para bajar el sodio: [NNT](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} = 1 / 0,158 ≈ 6,3. Por cada 6 pacientes tratados con bolo en vez de infusión, uno se ahorra la dextrosa o la desmopresina para corregir la subida ([cómo se calcula y se lee el NNT](../../casos/nnt-y-nnh/index.qmd)). Pero es un desenlace secundario, sin ajuste por comparaciones múltiples (lo reconocen los autores): genera hipótesis, no las confirma.
 
@@ -119,7 +121,7 @@ Lo que usó el ensayo, no una indicación. Esta ficha no reemplaza las guías de
 
 ::: {.autoeval}
 ::: {.pregunta}
-Un residente concluye: "el SALSA demostró que ambos esquemas tienen el mismo riesgo de sobrecorrección". ¿Qué le responderías?
+Un residente concluye: "el SALSA trial demostró que ambos esquemas tienen el mismo riesgo de sobrecorrección". ¿Qué le responderías?
 
 <details><summary>Ver respuesta</summary>
 Que no se puede concluir igualdad: el IC de la diferencia (−18,8% a 4,9%) incluye desde un beneficio importante del bolo hasta un pequeño daño. El ensayo no encontró una diferencia estadísticamente significativa, que es distinto.
@@ -127,10 +129,10 @@ Que no se puede concluir igualdad: el IC de la diferencia (−18,8% a 4,9%) incl
 :::
 
 ::: {.pregunta}
-Si quisieras repetir el ensayo esperando 17% frente a 24% de sobrecorrección, ¿necesitarías más o menos pacientes que el SALSA?
+Si quisieras repetir el ensayo esperando 17% frente a 24% de sobrecorrección, ¿necesitarías más o menos pacientes que el SALSA trial?
 
 <details><summary>Ver respuesta</summary>
-Muchos más: la diferencia esperada (7 puntos) es la mitad de la que supuso el SALSA (15 puntos), y el tamaño de muestra crece aproximadamente con el inverso del cuadrado de la diferencia. Compruébalo en la [calculadora](../../herramientas/muestra/index.qmd#mod=dprop&dis=ec).
+Muchos más: la diferencia esperada (7 puntos) es la mitad de la que supuso el SALSA trial (15 puntos), y el tamaño de muestra crece aproximadamente con el inverso del cuadrado de la diferencia. Compruébalo en la [calculadora](../../herramientas/muestra/index.qmd#mod=dprop&dis=ec).
 </details>
 :::
 :::

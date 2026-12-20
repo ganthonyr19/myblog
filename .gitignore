@@ -18,3 +18,6 @@ node_modules
 
 # PDF de referencia personales (derechos de autor de terceros): no se publican
 P. SEDGWICK/
+
+# Club de revistas: PDF de los artículos (derechos de autor de terceros): no se publican
+club/_papers/

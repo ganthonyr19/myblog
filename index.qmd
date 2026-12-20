@@ -15,6 +15,7 @@ listing:
     - "disenos/*/index.qmd"     # serie Diseños de estudio (sin su portada)
     - "casos/*/index.qmd"       # serie Caso clínico estadístico (sin su portada)
     - "vademecum/*/index.qmd"   # serie Vademécum estadístico (sin su portada)
+    - "club/*/index.qmd"        # sección Club de revistas
   sort: "date desc"
   type: grid
   max-items: 3

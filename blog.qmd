@@ -7,6 +7,7 @@ listing:
     - "disenos/*/index.qmd"   # la serie Diseños de estudio también aparece en el blog
     - "casos/*/index.qmd"       # serie Caso clínico estadístico (sin su portada)
     - "vademecum/*/index.qmd"   # serie Vademécum estadístico (sin su portada)
+    - "club/*/index.qmd"        # sección Club de revistas
   sort: "date desc"
   type: grid
   categories: true

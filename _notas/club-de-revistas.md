@@ -3,8 +3,12 @@
 Decisión de Anthony (20/12/2026). Es una sección nueva del Blog: un artículo relevante de medicina, desmenuzado en una ficha que sirve para estudiarlo, presentarlo en una actividad académica y aprender a escribir. La idea viene de las fichas que Anthony hacía en hoja bond A4 horizontal doblada en dos (la primera, sobre el SALSA trial).
 
 ## Dónde vive
-- Carpeta `blog/<slug>/`, con la categoría `Club de revistas`. Así sale en el Blog, se filtra en `temas.html#tema=Club de revistas` y la publica la tarea de siempre (la serie `blog` ya está en `_notas/publicar-por-fecha.py`).
+- Carpeta propia `club/` (decisión de Anthony, 20/12/2026), con una subcarpeta por artículo (`club/salsa-trial/`). Organización detallada en `club/_LEEME.md`.
+- Categoría `Club de revistas`. Las entradas salen en el Blog, en el inicio y en `temas.html#tema=Club de revistas`, porque `blog.qmd`, `index.qmd` y `temas.qmd` incluyen `club/*/index.qmd`. La tarea de publicación por fecha la incluye (`"club"` en `SERIES` de `_notas/publicar-por-fecha.py`).
+- **Los PDF de los artículos no van al repositorio**, que es público: se guardan en `club/_papers/`, que está en `.gitignore`, y en la laptop de Anthony, en `ig_asesorias/web/club/papers/`. Anthony sube ahí los artículos que no son de acceso abierto.
 - Si el artículo explica un concepto central de la serie, también puede llevar `El ABC de Bioepi`; por defecto no la lleva.
+- Voz: siempre el autor hablándole al lector, en primera persona ("lo expliqué en…"). Se escribe "el SALSA trial" (como se dice en el hospital), no "el ensayo SALSA".
+- Ilustraciones: dibujos con trazo a mano (rough.js y la fuente Caveat) sobre fondo de papel, que se leen igual en modo claro y oscuro. Scripts en `club/_dibujos/`.
 
 ## Ritmo
 Una vez al mes, como lunes doble: el **último lunes de cada mes**. Si ese lunes ya tiene una entrada larga, el Club pasa al lunes siguiente. Ritmo mensual porque cada entrada exige leer el texto completo y verificar cada dato.
@@ -16,7 +20,7 @@ Una vez al mes, como lunes doble: el **último lunes de cada mes**. Si ese lunes
 
 ## La ficha (formato fijo)
 1. Referencia completa con DOI y por qué importa este artículo.
-2. La pregunta en formato PICO.
+2. La pregunta en formato PICO, una letra por línea (o PECO, o la que corresponda según el diseño).
 3. Diseño, lugar y periodo; población, criterios de inclusión y exclusión; tamaño de muestra y cómo lo justificaron.
 4. Intervención o exposición, y comparador.
 5. Desenlace primario y secundarios, con su definición operativa.
@@ -39,4 +43,4 @@ Se pueden reproducir tablas o figuras del artículo para señalar con flechas un
 ## Cola
 | Fecha | Artículo | Enlaces obligatorios | Estado |
 |---|---|---|---|
-| 2027-01-25 (lunes doble con la calculadora 2×2) | SALSA trial: Baek SH, Jo YH, Ahn S, et al. Risk of overcorrection in rapid intermittent bolus vs slow continuous infusion therapies of hypertonic saline for patients with symptomatic hyponatremia: the SALSA randomized clinical trial. *JAMA Intern Med*. 2021;181(1):81-92. doi:10.1001/jamainternmed.2020.5519 (verificada en PubMed, PMID 33104189; texto completo en PMC7589081, © 2020 American Medical Association, sin licencia CC). Hiponatremia, no hipernatremia. | Diseño ensayo clínico; casos `ic-vs-valor-p` (desenlace primario no significativo, con su IC), `nnt-y-nnh`, `itt-vs-protocolo` (un desenlace significativo por intención de tratar y no por protocolo) y `significancia-clinica` (15/01); calculadora 2×2 (mismo día: calcular la diferencia de riesgos y el NNT con los datos del ensayo); la entrada de errores tipo I y II (08/03) enlaza de vuelta | pendiente; Anthony enviará la foto de su ficha en hoja bond como modelo |
+| 2027-01-25 (lunes doble con la calculadora 2×2; borrador en `club/salsa-trial/`) | SALSA trial: Baek SH, Jo YH, Ahn S, et al. Risk of overcorrection in rapid intermittent bolus vs slow continuous infusion therapies of hypertonic saline for patients with symptomatic hyponatremia: the SALSA randomized clinical trial. *JAMA Intern Med*. 2021;181(1):81-92. doi:10.1001/jamainternmed.2020.5519 (verificada en PubMed, PMID 33104189; texto completo en PMC7589081, © 2020 American Medical Association, sin licencia CC). Hiponatremia, no hipernatremia. | Diseño ensayo clínico; casos `ic-vs-valor-p` (desenlace primario no significativo, con su IC), `nnt-y-nnh`, `itt-vs-protocolo` (un desenlace significativo por intención de tratar y no por protocolo) y `significancia-clinica` (15/01); calculadora 2×2 (mismo día: calcular la diferencia de riesgos y el NNT con los datos del ensayo); la entrada de errores tipo I y II (08/03) enlaza de vuelta | borrador; falta: dosis de cada esquema (suplemento eMethods) e imagen de la tabla 2 con flechas |
