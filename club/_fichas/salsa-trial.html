@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans",Arial,sans-serif;color:#1B2A3A;font-size:8.6pt;line-height:1.32}
+.hoja{width:297mm;height:210mm;display:flex}
+.mitad{width:148.5mm;height:210mm;padding:9mm 9mm 8mm}
+.mitad+.mitad{border-left:1px dashed #b9c2cc}
+.cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #E85D75;padding-bottom:2mm;margin-bottom:3mm}
+.cab b{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#E85D75}
+.cab span{font-size:7pt;color:#667}
+h1{font-family:"DejaVu Serif",Georgia,serif;font-size:13.5pt;line-height:1.2;margin:0 0 1.5mm}
+.ref{font-size:7pt;color:#556;margin:0 0 3mm}
+h2{font-size:8.4pt;text-transform:uppercase;letter-spacing:.06em;color:#1F6F8B;margin:3mm 0 1mm}
+p{margin:0 0 1.2mm}
+ul{margin:0;padding-left:4mm}.pico{list-style:none;padding-left:0}.pico b{display:inline-block;width:5mm;color:#E85D75}li{margin:0 0 .6mm}
+table{width:100%;border-collapse:collapse;font-size:7.6pt;margin-top:1mm}
+td,th{border-bottom:1px solid #d5dbe1;padding:1mm 1.2mm;text-align:left;vertical-align:top}
+th{font-size:7pt}
+.n{color:#E85D75;font-weight:700}
+.caja{background:#F2F5F8;border-radius:2mm;padding:2mm 2.5mm;margin-top:2mm}
+.nota{font-size:6.6pt;color:#667;margin-top:2mm}
+mark{background:#fff3a0}
+.pie{position:absolute;bottom:6mm;font-size:6.5pt;color:#889}
+</style></head><body><div class="hoja">
+<div class="mitad">
+<div class="cab"><b>Club de revistas</b><span>Bioestadística en línea · anthonyromero.netlify.app</span></div>
+<h1>SALSA trial: bolo rápido vs infusión lenta de salino al 3% en hiponatremia sintomática</h1>
+<p class="ref">Baek SH, et al. <i>JAMA Intern Med</i>. 2021;181(1):81-92. doi:10.1001/jamainternmed.2020.5519 · NCT02887469</p>
+<h2>Pregunta (PICO)</h2>
+<ul class="pico"><li><b>P</b> adultos, Na corregido ≤125 mmol/L, síntomas moderados o graves</li>
+<li><b>I</b> salino 3% en bolos intermitentes rápidos (RIB)</li>
+<li><b>C</b> salino 3% en infusión continua lenta (SCI)</li>
+<li><b>O</b> sobrecorrección: ↑Na &gt;12 mmol/L en 24 h o &gt;18 mmol/L en 48 h</li></ul>
+<h2>Diseño</h2>
+<ul><li>ECA multicéntrico (3 hospitales, Corea), <b>abierto</b>; analistas cegados</li>
+<li>Aleatorización 1:1, bloques variables, estratificada por centro y gravedad</li>
+<li>Ago 2016 – ago 2019 · n = 178 (87 RIB, 91 SCI) · edad media 73 a · Na basal 118</li></ul>
+<h2>Tamaño de muestra</h2>
+<p>Supuesto: 5% (RIB) vs 20% (SCI), α 0,05, potencia 80%, pérdidas 15% → 89 por grupo.</p>
+<h2>Estadística</h2>
+<ul><li>χ² / Fisher; diferencias absolutas con Poisson y varianza robusta</li>
+<li>Modelo lineal mixto para el Na repetido; análisis por ITT y por protocolo (72/73)</li>
+<li>Un análisis interino (O'Brien-Fleming), no detuvo el ensayo</li></ul>
+<h2>Datos clínicos (lo que usó el ensayo)</h2>
+<ul><li>Na cada 6 h por 2 días</li>
+<li>Bajar el Na si ↑ ≥10 en 24 h o ≥18 en 48 h: D5% 10 mL/kg en 1 h y/o desmopresina 2 µg IV</li>
+<li>Dosis de cada esquema: <mark>[verificar en el suplemento]</mark></li></ul>
+<p class="nota">No reemplaza las guías de práctica clínica.</p>
+</div>
+<div class="mitad">
+<div class="cab"><b>Resultados (ITT)</b><span>RIB vs SCI</span></div>
+<table><tr><th>Desenlace</th><th>RIB</th><th>SCI</th><th>Diferencia (IC 95%)</th><th>p</th></tr>
+<tr><td><span class="n">①</span> Sobrecorrección</td><td>17,2%</td><td>24,2%</td><td>−6,9% (−18,8 a 4,9)</td><td>0,26</td></tr>
+<tr><td><span class="n">②</span> Bajar el Na</td><td>41,4%</td><td>57,1%</td><td>−15,8% (−30,3 a −1,3)</td><td>0,04</td></tr>
+<tr><td><span class="n">③</span> Meta en 1 h*</td><td>32,2%</td><td>17,6%</td><td>14,6% (2,0 a 27,2)</td><td>0,02</td></tr></table>
+<p class="nota">*Post hoc; por protocolo 29,2% vs 16,4%, p = 0,07. Desmielinización osmótica: 0 en ambos. Mortalidad 4,6% vs 1,1% (p = 0,20).</p>
+<h2>Cómo leerlo</h2>
+<ul><li><span class="n">①</span> No significativo ≠ iguales: el IC va de un beneficio importante a un daño pequeño. Esperaban 15 puntos de diferencia; hubo 7 → potencia insuficiente.</li>
+<li><span class="n">②</span> NNT = 1/0,158 ≈ 6,3. Secundario y sin ajuste por comparaciones múltiples: genera hipótesis.</li>
+<li><span class="n">③</span> Post hoc y pierde significancia por protocolo: cautela.</li></ul>
+<h2>Lectura crítica</h2>
+<ul><li><b>+</b> Aleatorización centralizada; desenlace de laboratorio; registro; ITT y PP reportados</li>
+<li><b>−</b> Abierto (afecta la decisión de bajar el Na); secuencia visible a coordinadores; desenlace sustituto; más pérdidas de lo previsto</li></ul>
+<div class="caja"><b>Conclusión del lector:</b> el bolo no sobrecorrige mucho más que la infusión (respalda a las guías); que sea mejor sigue siendo hipótesis.</div>
+<h2>Para imitar al escribir</h2>
+<ul><li>Supuestos del tamaño de muestra con números · diferencias absolutas con IC y NNT · lo post hoc rotulado · ITT y PP juntos</li></ul>
+<p class="nota">Ficha de análisis y comentario elaborada a partir del artículo citado. Análisis completo: anthonyromero.netlify.app/club/salsa-trial</p>
+</div></div></body></html>

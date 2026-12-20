@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publicación escalonada de las series (casos, vademécum, diseños, blog) y de Prospecto R.
+"""Publicación escalonada de las series (casos, vademécum, diseños, blog, club) y de Prospecto R.
 
 Cada entrada (casos/<slug>/index.qmd y vademecum/<slug>/index.qmd) tiene su
 fecha en el YAML. Este script compara esa fecha con la de hoy (o la que se
@@ -23,7 +23,7 @@ import pathlib
 import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SERIES = ["casos", "vademecum", "disenos", "blog"]   # las que se publican por fecha
+SERIES = ["casos", "vademecum", "disenos", "blog", "club"]   # las que se publican por fecha
 MESES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.",
          "jul.", "ago.", "set.", "oct.", "nov.", "dic."]
 

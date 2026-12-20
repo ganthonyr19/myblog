@@ -1,0 +1,211 @@
+---
+title: "Club de revistas: el SALSA trial y la hiponatremia"
+description: "Bolo rápido o infusión lenta de salino al 3% en la hiponatremia sintomática: el SALSA trial analizado parte por parte, con su pregunta, su diseño, sus números y lo que un lector crítico debe notar, desde el tamaño de muestra hasta el análisis por protocolo."
+date: 2027-01-25
+draft: true
+lang: es
+image: portada.png
+categories: [Club de revistas, Ensayo clínico, Medicina interna, Emergencias]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../estilo/club.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+resources:
+  - ficha-salsa-trial.pdf
+  - diseno.svg
+  - ilustracion.svg
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Club de revistas</b><em>Un artículo, parte por parte</em></span>](../../blog.qmd){.sello}
+
+::: {.etiquetas-club}
+[Medicina interna]{.etq} [Emergencias]{.etq} [Estadística: intermedia]{.etq .nivel}
+:::
+
+::: {.en-30}
+**En 30 segundos**
+
+- **La pregunta:** en la hiponatremia sintomática, ¿el salino al 3% en bolos rápidos sobrecorrige más que la infusión lenta?
+- **Lo que encontró:** no sobrecorrigió más (17,2% frente a 24,2%; diferencia no significativa) y hubo que bajar el sodio menos veces.
+- **Lo que cambia:** respalda el bolo que ya recomendaban las guías; que sea *mejor* aún no está demostrado.
+:::
+
+Tienes a una paciente de 78 años con sodio de 116 mmol/L, somnolienta y con vómitos. Sabes que debes subir el sodio con salino hipertónico y que subirlo demasiado rápido puede causar desmielinización osmótica. La duda práctica es **cómo** pasarlo: ¿en bolos rápidos repetidos o en una infusión lenta y continua? El SALSA trial hizo exactamente esa pregunta.
+
+![](ilustracion.svg){fig-alt="Ilustración: bolsa de suero con reloj de arena (infusión lenta) frente a una jeringa con trazos de velocidad (bolo rápido)." .dibujo}
+
+::: {.en-una-frase}
+El bolo rápido no sobrecorrigió más que la infusión lenta, y obligó menos a "bajar" el sodio; pero el ensayo era pequeño para la diferencia que de verdad encontró, y eso cambia cómo se lee su resultado principal.
+:::
+
+::: {.ficha-descarga}
+**Ficha de una página para imprimir:** [descarga la ficha del SALSA trial (PDF)](ficha-salsa-trial.pdf)
+:::
+
+## La referencia
+
+Baek SH, Jo YH, Ahn S, Medina-Liabres K, Oh YK, Lee JB, Kim S. Risk of overcorrection in rapid intermittent bolus vs slow continuous infusion therapies of hypertonic saline for patients with symptomatic hyponatremia: the SALSA randomized clinical trial. *JAMA Intern Med*. 2021;181(1):81-92. doi:[10.1001/jamainternmed.2020.5519](https://doi.org/10.1001/jamainternmed.2020.5519). Texto completo gratuito en [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC7589081/).
+
+**Por qué importa:** las guías recomendaban el bolo, pero con poca evidencia de buena calidad; este fue un ensayo aleatorizado que comparó ambas formas de forma directa.
+
+## La pregunta (PICO)
+
+::: {.pico}
+- **P:** adultos con hiponatremia sintomática moderada o grave, con sodio corregido por glucosa ≤125 mmol/L.
+- **I:** salino al 3% en bolos intermitentes rápidos (RIB).
+- **C:** salino al 3% en infusión continua lenta (SCI).
+- **O:** sobrecorrección: subida del sodio de más de 12 mmol/L en 24 horas o de más de 18 mmol/L en 48 horas.
+:::
+
+## Diseño, población y muestra
+
+- **[Ensayo clínico](../../disenos/ensayo-clinico/index.qmd) aleatorizado**, multicéntrico (3 hospitales de Corea del Sur, emergencia y hospitalización), **abierto**: pacientes y médicos sabían qué tratamiento recibían; solo los analistas estaban cegados. Reclutamiento: agosto de 2016 a agosto de 2019.
+- **Aleatorización** 1:1 generada por computadora por un estadístico independiente, en bloques de tamaño variable (2, 4, 6 y 8), estratificada por centro y por gravedad de los síntomas.
+- **Exclusiones principales:** polidipsia primaria, embarazo o lactancia, anuria, hipotensión, hepatopatía avanzada, HbA1c >9% y eventos cardíacos o cerebrales recientes.
+- **178 pacientes** (87 RIB y 91 SCI): edad media de 73 años, 45% varones, sodio basal medio de 118 mmol/L en ambos grupos.
+
+![](diseno.svg){fig-alt="Diseño del SALSA trial: 178 pacientes aleatorizados a bolo rápido (87) o infusión lenta (91); sobrecorrección de 17,2% frente a 24,2%." .dibujo}
+
+### Cómo calcularon el tamaño de muestra
+
+Supusieron **5% de sobrecorrección con el bolo y 20% con la infusión**, α = 0,05 (bilateral), potencia de 80% y 15% de pérdidas: 89 por grupo (guarda ese 5% frente a 20%: volveré a él).
+
+## Los números que importan
+
+::: {.figura-anotada}
+<table class="tabla-club">
+<thead><tr><th>Desenlace</th><th>Bolo (RIB)</th><th>Infusión (SCI)</th><th>Diferencia absoluta (IC 95%)</th><th>p</th></tr></thead>
+<tbody>
+<tr class="resaltada"><td>Sobrecorrección (primario)</td><td>15/87 (17,2%)</td><td>22/91 (24,2%)</td><td><span class="flecha">①</span> −6,9% (−18,8% a 4,9%)</td><td>0,26</td></tr>
+<tr><td>Necesidad de bajar el sodio</td><td>36/87 (41,4%)</td><td>52/91 (57,1%)</td><td><span class="flecha">②</span> −15,8% (−30,3% a −1,3%)</td><td>0,04</td></tr>
+<tr><td>Sodio en meta en 1 hora (post hoc)</td><td>28/87 (32,2%)</td><td>16/91 (17,6%)</td><td><span class="flecha">③</span> 14,6% (2% a 27,2%)</td><td>0,02</td></tr>
+</tbody>
+</table>
+<p class="cap">Resultados por intención de tratar de Baek et al. (2021), con anotaciones propias. doi:10.1001/jamainternmed.2020.5519.<!-- Pendiente: reemplazar por la imagen de la tabla 2 del artículo, con flechas, y el pie "Tabla 2 de Baek et al. (2021), reproducida con fines de análisis y comentario. © 2020 American Medical Association." --></p>
+:::
+
+**① El resultado principal no es "son iguales".** La diferencia fue de −6,9 puntos a favor del bolo, pero el [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic} va desde 18,8 puntos menos (un beneficio importante) hasta 4,9 puntos más (un daño pequeño). El ensayo **no pudo demostrar** una diferencia; no demostró que no la haya (lo expliqué en el caso [¿IC o valor p?](../../casos/ic-vs-valor-p/index.qmd)). ¿Por qué tanta incertidumbre? Por el supuesto del tamaño de muestra: esperaban 5% frente a 20% (15 puntos de diferencia) y encontraron 17,2% frente a 24,2% (7 puntos). Con la mitad del efecto esperado, 89 por grupo no alcanzaban. Es el error del que advierto en la [calculadora de tamaño de muestra](../../herramientas/muestra/index.qmd): un efecto optimista deja al estudio sin [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} para efectos más pequeños.
+
+**② El hallazgo más útil para la práctica es secundario.** Con el bolo hubo que dar menos tratamiento para bajar el sodio: [NNT](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} = 1 / 0,158 ≈ 6,3. Por cada 6 pacientes tratados con bolo en vez de infusión, uno se ahorra la dextrosa o la desmopresina para corregir la subida ([cómo se calcula y se lee el NNT](../../casos/nnt-y-nnh/index.qmd)). Pero es un desenlace secundario, sin ajuste por comparaciones múltiples (lo reconocen los autores): genera hipótesis, no las confirma.
+
+**③ Un resultado que cambia según cómo se analiza.** Alcanzar la meta en la primera hora fue significativo por [intención de tratar](../../prospecto/diccionario.qmd#intencion-de-tratar){.dic} (32,2% frente a 17,6%; p = 0,02) y dejó de serlo por protocolo (29,2% frente a 16,4%; p = 0,07). Además, fue un análisis **post hoc**, decidido después de ver los datos. Dos razones para leerlo con cautela ([intención de tratar frente a por protocolo](../../casos/itt-vs-protocolo/index.qmd)).
+
+Otros datos: ningún caso de desmielinización osmótica en ambos grupos; mortalidad hospitalaria 4,6% frente a 1,1% (p = 0,20), con muy pocos eventos para concluir nada.
+
+## Datos clínicos para estudiar
+
+::: {.callout-note appearance="simple"}
+Lo que usó el ensayo, no una indicación. Esta ficha no reemplaza las guías de práctica clínica.
+:::
+
+- **Inclusión:** sodio corregido por glucosa ≤125 mmol/L con síntomas moderados (náuseas, cefalea, somnolencia, debilidad, malestar) o graves (vómitos, estupor, convulsiones, coma con Glasgow ≤8).
+- **Monitoreo:** sodio sérico cada 6 horas durante 2 días.
+- **Sobrecorrección:** subida de más de 12 mmol/L en 24 horas o de más de 18 mmol/L en 48 horas.
+- **Cuándo bajar el sodio:** subida de 10 mmol/L o más en 24 horas, o de 18 mmol/L o más en 48 horas; con dextrosa al 5% 10 mL/kg en 1 hora y/o desmopresina 2 µg IV.
+- **Dosis de cada esquema:** <mark>[pendiente: verificar en el suplemento del artículo (eMethods y eFigura 1); el bolo siguió la guía europea de 2014]</mark>
+
+## Lectura crítica
+
+**Fortalezas:** aleatorización centralizada con estratificación; desenlace objetivo (un valor de laboratorio); protocolo registrado (NCT02887469); análisis por intención de tratar y por protocolo, ambos reportados.
+
+**Lo que debilita la confianza:**
+
+- **Abierto.** El médico sabía qué esquema daba; eso pudo influir en decisiones como cuándo bajar el sodio, justo el desenlace ②.
+- **Ocultamiento parcial de la asignación:** la secuencia era visible para los coordinadores del estudio.
+- **Supuesto optimista del tamaño de muestra** (ver ①): IC anchos y potencia baja para la diferencia real.
+- **Desenlace sustituto:** la sobrecorrección es un paso intermedio; lo que importa al paciente es la desmielinización osmótica, que no ocurrió y no podía evaluarse con 178 pacientes.
+- **Más pérdidas de las esperadas**, sobre todo por violaciones del protocolo (por protocolo quedaron 72 y 73).
+
+**El semáforo del riesgo de sesgo.** Mi lectura con los cinco dominios de RoB 2, la herramienta de Cochrane para ensayos aleatorizados:
+
+::: {.semaforo-rob}
+| Dominio | | Motivo |
+|---|:-:|---|
+| Aleatorización | [●]{.ambar} | Secuencia por computadora, pero visible para los coordinadores |
+| Desvíos de la intervención | [●]{.ambar} | Abierto; se analizó por intención de tratar |
+| Datos faltantes del desenlace | [●]{.verde} | Los 178 aleatorizados entraron al análisis principal |
+| Medición del desenlace | [●]{.verde} | El sodio sérico no depende de quién lo mide |
+| Selección de lo reportado | [●]{.verde} | Desenlace primario registrado (NCT02887469); lo post hoc está rotulado |
+| **Global** | [●]{.ambar} | **Algunas dudas** |
+:::
+
+**¿Qué tanto creerle?** Muestra con razonable seguridad que el bolo **no sobrecorrige mucho más** que la infusión, lo que respalda lo que ya recomendaban las guías. Que el bolo sea *mejor* queda como hipótesis.
+
+## ¿Y en nuestro medio?
+
+::: {.nuestro-medio}
+Dos preguntas para pensar antes de llevarlo a tu servicio:
+
+- El bolo se pasa en minutos y no necesita bomba de infusión. En un hospital o un establecimiento donde las bombas escasean, ¿qué esquema es más fácil de dar sin errores?
+- El ensayo midió el sodio cada 6 horas durante 2 días y bajaba el sodio en cuanto subía de más. ¿Tu laboratorio puede darte un sodio cada 6 horas? Si no, el margen de seguridad del ensayo no es el tuyo.
+:::
+
+## Lo que puedes imitar al escribir
+
+1. **Declara los supuestos del tamaño de muestra con números**, como ellos: el lector puede comprobar si se cumplieron.
+2. **Reporta diferencias absolutas con su IC y el NNT**, no solo valores p.
+3. **Etiqueta lo post hoc como post hoc** y presenta el análisis por protocolo junto al de intención de tratar.
+4. **Escribe tus limitaciones de verdad**: las de este artículo coinciden con las que encontraría un lector crítico.
+
+## Autoevaluación tipo examen
+
+::: {.autoeval}
+::: {.pregunta}
+**1.** En el SALSA trial, la sobrecorrección fue de 17,2% con el bolo y de 24,2% con la infusión (diferencia −6,9%; IC 95%: −18,8% a 4,9%; p = 0,26). ¿Cuál es la interpretación correcta?
+
+A) Ambos esquemas tienen el mismo riesgo de sobrecorrección.<br>
+B) El bolo reduce la sobrecorrección en 6,9 puntos.<br>
+C) El estudio no demostró una diferencia, pero no descarta un beneficio importante del bolo.<br>
+D) La infusión lenta es más segura.<br>
+E) El resultado es inválido porque p > 0,05.
+
+<details><summary>Ver respuesta</summary>
+**C.** El IC va desde un beneficio importante del bolo (−18,8%) hasta un daño pequeño (4,9%). "No significativo" no es "son iguales" (A) ni permite afirmar un efecto (B, D); y un p > 0,05 no invalida el estudio (E).
+</details>
+:::
+
+::: {.pregunta}
+**2.** Necesitaron tratamiento para bajar el sodio 41,4% de los pacientes con bolo y 57,1% con infusión. ¿Cuál es el NNT aproximado del bolo para evitar uno de esos tratamientos?
+
+A) 2<br>
+B) 4<br>
+C) 6<br>
+D) 16<br>
+E) 41
+
+<details><summary>Ver respuesta</summary>
+**C.** La diferencia absoluta es 57,1% − 41,4% = 15,7 puntos (el artículo reporta 15,8, con los decimales completos); NNT = 1 / 0,158 ≈ 6,3. La alternativa D confunde la diferencia absoluta con el NNT.
+</details>
+:::
+
+::: {.pregunta}
+**3.** El SALSA trial calculó su muestra suponiendo 5% de sobrecorrección con el bolo y 20% con la infusión, y encontró 17,2% y 24,2%. ¿Qué consecuencia tuvo?
+
+A) La muestra fue excesiva y el estudio pudo terminar antes.<br>
+B) La potencia real para la diferencia observada fue menor que la planeada.<br>
+C) Aumentó el riesgo de error tipo I.<br>
+D) Obligó a analizar por protocolo.<br>
+E) Ninguna: el tamaño de muestra no depende del efecto esperado.
+
+<details><summary>Ver respuesta</summary>
+**B.** La diferencia real (7 puntos) fue la mitad de la supuesta (15 puntos); con 89 por grupo no había potencia suficiente para detectarla. El error tipo I lo fija α, no el supuesto (C). Compruébalo en la [calculadora](../../herramientas/muestra/index.qmd#mod=dprop&dis=ec).
+</details>
+:::
+:::
+
+::: {.cta}
+**¿Qué artículo quieres que analice?**
+
+Si hay un paper que te tocó presentar, que te confundió o que crees que todos deberían leer, cuéntamelo por [Instagram](https://www.instagram.com/bioestadisticaenlinea/), [TikTok](https://www.tiktok.com/@bioestadisticaenlinea) o [correo](mailto:anthony.romeromh@gmail.com).
+:::
+
+## Referencias
+
+- Baek SH, Jo YH, Ahn S, et al. Risk of overcorrection in rapid intermittent bolus vs slow continuous infusion therapies of hypertonic saline for patients with symptomatic hyponatremia: the SALSA randomized clinical trial. *JAMA Intern Med*. 2021;181(1):81-92. doi:[10.1001/jamainternmed.2020.5519](https://doi.org/10.1001/jamainternmed.2020.5519)
