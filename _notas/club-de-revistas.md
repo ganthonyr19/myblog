@@ -42,6 +42,27 @@ Elementos fijos de cada entrada (aprobados por Anthony el 20/12/2026):
 
 Se entrega de dos formas: la entrada en la web y la **ficha de una página descargable en PDF, A4 horizontal, para doblar en dos**. Cada término técnico enlaza su entrada de El ABC de Bioepi, su caso o el Diccionario.
 
+## Tres formatos (aprobado por Anthony, 20/12/2026)
+Todo vive en la misma sección; cada entrada lleva una etiqueta de formato (categoría): `Ensayo o estudio`, `Guía o consenso` o `Revisión sistemática`.
+
+1. **Ensayo o estudio original:** la ficha de 10 partes de arriba.
+2. **Guía o consenso** (ADA, AHA, Baveno, GOLD…). Además de las novedades, **tiene que servir para aprender el tema** (pedido de Anthony): no es un resumen de cambios.
+   - Lo esencial del tema, explicado desde cero: definición, por qué importa, fisiopatología breve si ayuda, cómo se diagnostica y cómo se maneja, con un caso clínico corto que hile todo.
+   - Qué cambió frente a la edición anterior (tabla "antes y ahora").
+   - Cómo leer la fuerza de cada recomendación según su sistema (A/B/C/E de la ADA; clase y nivel de evidencia de ACC/AHA; GRADE), con un ejemplo de la propia guía.
+   - El algoritmo o los puntos de corte clave, dibujados a mano.
+   - "¿De dónde sale?": qué estudios sostienen las recomendaciones principales, con enlace a sus entradas del Club cuando existan.
+   - Lectura crítica: AGREE II (calidad metodológica) y conflictos de interés del panel.
+   - "¿Y en nuestro medio?" (guías del MINSA, disponibilidad de fármacos y pruebas) y autoevaluación tipo examen.
+   - Etiqueta "Vigente a: fecha" y aviso cuando salga la edición siguiente.
+3. **Revisión sistemática o metaanálisis.** También enseña el tema, no solo el resultado:
+   - Lo esencial de la pregunta clínica y por qué hacía falta una revisión.
+   - Cómo se buscó y se eligieron los estudios (PRISMA), cómo leer su forest plot (enlace al caso `forest-plot`), heterogeneidad y sesgo de publicación (enlace al caso `sesgo-de-publicacion`).
+   - Certeza de la evidencia (GRADE) y lectura crítica con AMSTAR 2.
+   - Lo que cambia en la práctica, "¿Y en nuestro medio?" y autoevaluación tipo examen.
+
+Ritmo: un ensayo al mes (último lunes); guías y revisiones como extra cuando se publiquen, sin pasar de una al mes.
+
 ## Tablas y figuras del artículo (decisión de Anthony, 20/12/2026)
 Se pueden reproducir tablas o figuras del artículo para señalar con flechas un número y explicarlo. La base es el derecho de cita (Decreto Legislativo 822, art. 44; Convenio de Berna, art. 10): permite citar una obra publicada sin autorización, con fines de análisis, comentario o juicio crítico, en la medida justificada por ese fin y citando la fuente. Para mantenerse dentro de ese uso:
 - Solo las tablas o figuras que se analizan en la entrada, con anotaciones propias (flechas, recuadros, explicación). Nunca el artículo completo, ni todas sus tablas, ni el material suplementario.
@@ -51,6 +72,31 @@ Se pueden reproducir tablas o figuras del artículo para señalar con flechas un
 - Esto no es asesoría legal; si alguna vez hay duda sobre un caso concreto, se rehace la tabla.
 
 ## Cola
-| Fecha | Artículo | Enlaces obligatorios | Estado |
-|---|---|---|---|
-| 2027-01-25 (lunes doble con la calculadora 2×2; borrador en `club/salsa-trial/`) | SALSA trial: Baek SH, Jo YH, Ahn S, et al. Risk of overcorrection in rapid intermittent bolus vs slow continuous infusion therapies of hypertonic saline for patients with symptomatic hyponatremia: the SALSA randomized clinical trial. *JAMA Intern Med*. 2021;181(1):81-92. doi:10.1001/jamainternmed.2020.5519 (verificada en PubMed, PMID 33104189; texto completo en PMC7589081, © 2020 American Medical Association, sin licencia CC). Hiponatremia, no hipernatremia. | Diseño ensayo clínico; casos `ic-vs-valor-p` (desenlace primario no significativo, con su IC), `nnt-y-nnh`, `itt-vs-protocolo` (un desenlace significativo por intención de tratar y no por protocolo) y `significancia-clinica` (15/01); calculadora 2×2 (mismo día: calcular la diferencia de riesgos y el NNT con los datos del ensayo); la entrada de errores tipo I y II (08/03) enlaza de vuelta | borrador; falta: dosis de cada esquema (suplemento eMethods) e imagen de la tabla 2 con flechas |
+Orden aprobado por Anthony (20/12/2026). Referencias verificadas en PubMed el 20/12/2026; antes de escribir, leer el texto completo y verificar cada dato.
+
+| Fecha | Formato | Artículo | Lección estadística / enlaces | Estado |
+|---|---|---|---|---|
+| 2027-01-25 (lunes doble con la calculadora 2×2; borrador en `club/salsa-trial/`) | Ensayo | SALSA trial: Baek SH, et al. *JAMA Intern Med*. 2021;181(1):81-92. doi:10.1001/jamainternmed.2020.5519 (PMID 33104189; PMC7589081, © 2020 AMA, sin licencia CC). Hiponatremia. | Supuesto optimista de la muestra; ITT vs por protocolo; NNT. Enlaces: Diseño ensayo clínico; casos `ic-vs-valor-p`, `nnt-y-nnh`, `itt-vs-protocolo`, `significancia-clinica`; calculadora 2×2; errores tipo I y II (08/03) enlaza de vuelta | borrador; falta: dosis (suplemento eMethods) e imagen de la tabla 2 con flechas |
+| 2027-02-22 (lunes doble con "OR vs RR vs RP vs HR") | Ensayo | SINGLE-AF: Joung B, et al. Anticoagulation for atrial fibrillation with intermediate stroke risk. *N Engl J Med*. 2026 (presentado en ESC 2026). **Verificar volumen, páginas y DOI.** | HR con muy pocos eventos; desenlace compuesto; abierto. Requiere que antes salga "¿Qué es el hazard ratio?" (El ABC, temario E.1) | pendiente |
+| Febrero de 2027, extra (fecha por definir) | Guía | ADA. Standards of Care in Diabetes—2027. *Diabetes Care*. 2027;50(Suppl 1) (publicados el 14/12/2026; **verificar volumen**) | Cómo leer los grados A/B/C/E; enlaza DAPA-HF cuando exista | pendiente |
+| 2027-03-29 o el siguiente lunes sin entrada larga | Ensayo | WATERFALL: de-Madaria E, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. *N Engl J Med*. 2022. doi:10.1056/NEJMoa2202884 (PMID 36103415) | Ensayo detenido en un análisis interino por daño | pendiente |
+
+Banco (sin fecha, todos verificados en PubMed el 20/12/2026):
+
+| Formato | Artículo | Lección / enlaces |
+|---|---|---|
+| Ensayo | ISIS-2. *Lancet*. 1988;2(8607):349-60 (PMID 2899772) | Subgrupos por signo zodiacal; caso `error-tipo-i-y-ii` |
+| Ensayo | SPRINT. *N Engl J Med*. 2015;373:2103-16. doi:10.1056/NEJMoa1511939 (PMID 26551272; tiene corrección publicada en 2017) | Detenido por beneficio; desenlace compuesto; hace pareja con la guía AHA/ACC 2025 |
+| Ensayo | DAPA-HF: McMurray JJV, et al. *N Engl J Med*. 2019;381:1995-2008. doi:10.1056/NEJMoa1911303 (PMID 31535829) | HR y NNT |
+| Ensayo | SMART: Semler MW, et al. *N Engl J Med*. 2018;378:829-39. doi:10.1056/NEJMoa1711584 (PMID 29485925) | Conglomerados con cruzamiento; caso `ensayos-pragmaticos` |
+| Ensayo | RECOVERY (dexametasona). *N Engl J Med*. 2021;384:693-704. doi:10.1056/NEJMoa2021436 (PMID 32678530) | Ensayo plataforma, abierto |
+| Ensayo | CLOVERS. *N Engl J Med*. 2023;388:499-510. doi:10.1056/NEJMoa2212663 (PMID 36688507) | Detenido por futilidad; pareja con WATERFALL |
+| Ensayo | NICE-SUGAR. *N Engl J Med*. 2009;360:1283-97. doi:10.1056/NEJMoa0810625 (PMID 19318384) | Lo intensivo que hace daño; caso `significancia-clinica` |
+| Ensayo | TTM2: Dankiewicz J, et al. *N Engl J Med*. 2021;384:2283-94. doi:10.1056/NEJMoa2100591 (PMID 34133859) | Ensayo negativo bien hecho; pareja con la guía AHA de RCP 2025 |
+| Guía | 2025 AHA/ACC Guideline for High Blood Pressure in Adults (*Circulation*, *Hypertension* y *JACC*, 14/08/2025; JACC doi:10.1016/j.jacc.2025.05.007) | Clase y nivel de evidencia ACC/AHA |
+| Guía | 2025 AHA Guidelines for CPR and ECC (*Circulation*, 22/10/2025; resumen ejecutivo doi:10.1161/CIR.0000000000001372) | — |
+| Consenso | Baveno VIII (conferencia de marzo de 2026; *J Hepatol*, doi:10.1016/j.jhep.2026.07.030, aún en prensa al 20/12/2026) | Primera vez con orientación pediátrica |
+| Guía | GOLD 2027 (informe lanzado en noviembre de 2026) | — |
+| Revisión sistemática | Por elegir (de preferencia, una Cochrane relevante) | — |
+
+Los clásicos son ilustrativos: el banco crece con lo que propongan los lectores.
