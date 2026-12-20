@@ -8,7 +8,8 @@ Decisión de Anthony (20/12/2026). Es una sección nueva del Blog: un artículo 
 - **Los PDF de los artículos no van al repositorio**, que es público: se guardan en `club/_papers/`, que está en `.gitignore`, y en la laptop de Anthony, en `ig_asesorias/web/club/papers/`. Anthony sube ahí los artículos que no son de acceso abierto.
 - Si el artículo explica un concepto central de la serie, también puede llevar `El ABC de Bioepi`; por defecto no la lleva.
 - Voz: siempre el autor hablándole al lector, en primera persona ("lo expliqué en…"). Se escribe "el SALSA trial" (como se dice en el hospital), no "el ensayo SALSA".
-- Ilustraciones: dibujos con trazo a mano (rough.js y la fuente Caveat) sobre fondo de papel, que se leen igual en modo claro y oscuro. Scripts en `club/_dibujos/`.
+- Público: estudiantes de medicina, internos, residentes y médicos (decisión de Anthony, 20/12/2026). Tono casual y amigable, fácil de leer y de asimilar: párrafos cortos, ejemplos clínicos, nada de jerga estadística sin explicar.
+- Ilustraciones: dos estilos, siempre originales y sobre fondo de papel, que se leen igual en modo claro y oscuro: (1) línea fina sobre el tema clínico (por ejemplo, suero frente a jeringa en el SALSA trial) y (2) esquemas con trazo a mano que llevan datos (diseño, flujo de pacientes, resultados). **Cuántas: las que mejor se adapten al contenido del artículo, ni muchas ni pocas** (decisión de Anthony, 20/12/2026). Fuentes en `club/_dibujos/`.
 
 ## Ritmo
 Una vez al mes, como lunes doble: el **último lunes de cada mes**. Si ese lunes ya tiene una entrada larga, el Club pasa al lunes siguiente. Ritmo mensual porque cada entrada exige leer el texto completo y verificar cada dato.
