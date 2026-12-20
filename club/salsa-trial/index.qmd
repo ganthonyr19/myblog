@@ -20,11 +20,14 @@ format:
 resources:
   - ficha-salsa-trial.pdf
   - diseno.svg
+  - ilustracion.svg
 ---
 
 [![](../../images/marcas/blog.svg)<span><b>Club de revistas</b><em>Un artículo, parte por parte</em></span>](../../blog.qmd){.sello}
 
 Tienes a una paciente de 78 años con sodio de 116 mmol/L, somnolienta y con vómitos. Sabes que debes subir el sodio con salino hipertónico y que subirlo demasiado rápido puede causar desmielinización osmótica. La duda práctica es **cómo** pasarlo: ¿en bolos rápidos repetidos o en una infusión lenta y continua? El SALSA trial hizo exactamente esa pregunta.
+
+![](ilustracion.svg){fig-alt="Ilustración: bolsa de suero con reloj de arena (infusión lenta) frente a una jeringa con trazos de velocidad (bolo rápido)." .dibujo}
 
 ::: {.en-una-frase}
 El bolo rápido no sobrecorrigió más que la infusión lenta, y obligó menos a "bajar" el sodio; pero el ensayo era pequeño para la diferencia que de verdad encontró, y eso cambia cómo se lee su resultado principal.

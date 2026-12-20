@@ -7,3 +7,5 @@
 - `_papers/` — PDF de los artículos. **No se sube al repositorio** (está en `.gitignore`): el repositorio es público y los artículos tienen derechos de autor de terceros. La copia de trabajo vive en la laptop de Anthony, en `ig_asesorias/web/club/papers/`.
 
 Las carpetas que empiezan con `_` no se publican en la web. Reglas editoriales, formato de la ficha y cola de artículos: `_notas/club-de-revistas.md`.
+
+Dos tipos de dibujo por entrada (decisión de Anthony, 20/12/2026): (1) una ilustración de línea fina sobre el tema clínico, al inicio, y (2) el esquema del diseño con trazo a mano. Opcional: un detalle pequeño en "Datos clínicos para estudiar". Todos originales (nunca de bancos de imágenes), en la paleta de la marca y sobre fondo de papel. La fuente de cada ilustración va en `_dibujos/` sin la letra incrustada; la versión de la entrada lleva la fuente Caveat incrustada en base64.
