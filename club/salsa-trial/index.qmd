@@ -5,7 +5,7 @@ date: 2027-01-25
 draft: true
 lang: es
 image: portada.png
-categories: [Club de revistas, Ensayo clínico, Epidemiología]
+categories: [Club de revistas, Ensayo clínico, Medicina interna, Emergencias]
 title-block-banner: true
 toc: true
 toc-title: "En esta entrada"
@@ -24,6 +24,18 @@ resources:
 ---
 
 [![](../../images/marcas/blog.svg)<span><b>Club de revistas</b><em>Un artículo, parte por parte</em></span>](../../blog.qmd){.sello}
+
+::: {.etiquetas-club}
+[Medicina interna]{.etq} [Emergencias]{.etq} [Estadística: intermedia]{.etq .nivel}
+:::
+
+::: {.en-30}
+**En 30 segundos**
+
+- **La pregunta:** en la hiponatremia sintomática, ¿el salino al 3% en bolos rápidos sobrecorrige más que la infusión lenta?
+- **Lo que encontró:** no sobrecorrigió más (17,2% frente a 24,2%; diferencia no significativa) y hubo que bajar el sodio menos veces.
+- **Lo que cambia:** respalda el bolo que ya recomendaban las guías; que sea *mejor* aún no está demostrado.
+:::
 
 Tienes a una paciente de 78 años con sodio de 116 mmol/L, somnolienta y con vómitos. Sabes que debes subir el sodio con salino hipertónico y que subirlo demasiado rápido puede causar desmielinización osmótica. La duda práctica es **cómo** pasarlo: ¿en bolos rápidos repetidos o en una infusión lenta y continua? El SALSA trial hizo exactamente esa pregunta.
 
@@ -111,7 +123,29 @@ Lo que usó el ensayo, no una indicación. Esta ficha no reemplaza las guías de
 - **Desenlace sustituto:** la sobrecorrección es un paso intermedio; lo que importa al paciente es la desmielinización osmótica, que no ocurrió y no podía evaluarse con 178 pacientes.
 - **Más pérdidas de las esperadas**, sobre todo por violaciones del protocolo (por protocolo quedaron 72 y 73).
 
+**El semáforo del riesgo de sesgo.** Mi lectura con los cinco dominios de RoB 2, la herramienta de Cochrane para ensayos aleatorizados:
+
+::: {.semaforo-rob}
+| Dominio | | Motivo |
+|---|:-:|---|
+| Aleatorización | [●]{.ambar} | Secuencia por computadora, pero visible para los coordinadores |
+| Desvíos de la intervención | [●]{.ambar} | Abierto; se analizó por intención de tratar |
+| Datos faltantes del desenlace | [●]{.verde} | Los 178 aleatorizados entraron al análisis principal |
+| Medición del desenlace | [●]{.verde} | El sodio sérico no depende de quién lo mide |
+| Selección de lo reportado | [●]{.verde} | Desenlace primario registrado (NCT02887469); lo post hoc está rotulado |
+| **Global** | [●]{.ambar} | **Algunas dudas** |
+:::
+
 **¿Qué tanto creerle?** Muestra con razonable seguridad que el bolo **no sobrecorrige mucho más** que la infusión, lo que respalda lo que ya recomendaban las guías. Que el bolo sea *mejor* queda como hipótesis.
+
+## ¿Y en nuestro medio?
+
+::: {.nuestro-medio}
+Dos preguntas para pensar antes de llevarlo a tu servicio:
+
+- El bolo se pasa en minutos y no necesita bomba de infusión. En un hospital o un establecimiento donde las bombas escasean, ¿qué esquema es más fácil de dar sin errores?
+- El ensayo midió el sodio cada 6 horas durante 2 días y bajaba el sodio en cuanto subía de más. ¿Tu laboratorio puede darte un sodio cada 6 horas? Si no, el margen de seguridad del ensayo no es el tuyo.
+:::
 
 ## Lo que puedes imitar al escribir
 
@@ -120,24 +154,56 @@ Lo que usó el ensayo, no una indicación. Esta ficha no reemplaza las guías de
 3. **Etiqueta lo post hoc como post hoc** y presenta el análisis por protocolo junto al de intención de tratar.
 4. **Escribe tus limitaciones de verdad**: las de este artículo coinciden con las que encontraría un lector crítico.
 
-## Autoevaluación
+## Autoevaluación tipo examen
 
 ::: {.autoeval}
 ::: {.pregunta}
-Un residente concluye: "el SALSA trial demostró que ambos esquemas tienen el mismo riesgo de sobrecorrección". ¿Qué le responderías?
+**1.** En el SALSA trial, la sobrecorrección fue de 17,2% con el bolo y de 24,2% con la infusión (diferencia −6,9%; IC 95%: −18,8% a 4,9%; p = 0,26). ¿Cuál es la interpretación correcta?
+
+A) Ambos esquemas tienen el mismo riesgo de sobrecorrección.<br>
+B) El bolo reduce la sobrecorrección en 6,9 puntos.<br>
+C) El estudio no demostró una diferencia, pero no descarta un beneficio importante del bolo.<br>
+D) La infusión lenta es más segura.<br>
+E) El resultado es inválido porque p > 0,05.
 
 <details><summary>Ver respuesta</summary>
-Que no se puede concluir igualdad: el IC de la diferencia (−18,8% a 4,9%) incluye desde un beneficio importante del bolo hasta un pequeño daño. El ensayo no encontró una diferencia estadísticamente significativa, que es distinto.
+**C.** El IC va desde un beneficio importante del bolo (−18,8%) hasta un daño pequeño (4,9%). "No significativo" no es "son iguales" (A) ni permite afirmar un efecto (B, D); y un p > 0,05 no invalida el estudio (E).
 </details>
 :::
 
 ::: {.pregunta}
-Si quisieras repetir el ensayo esperando 17% frente a 24% de sobrecorrección, ¿necesitarías más o menos pacientes que el SALSA trial?
+**2.** Necesitaron tratamiento para bajar el sodio 41,4% de los pacientes con bolo y 57,1% con infusión. ¿Cuál es el NNT aproximado del bolo para evitar uno de esos tratamientos?
+
+A) 2<br>
+B) 4<br>
+C) 6<br>
+D) 16<br>
+E) 41
 
 <details><summary>Ver respuesta</summary>
-Muchos más: la diferencia esperada (7 puntos) es la mitad de la que supuso el SALSA trial (15 puntos), y el tamaño de muestra crece aproximadamente con el inverso del cuadrado de la diferencia. Compruébalo en la [calculadora](../../herramientas/muestra/index.qmd#mod=dprop&dis=ec).
+**C.** La diferencia absoluta es 57,1% − 41,4% = 15,7 puntos (el artículo reporta 15,8, con los decimales completos); NNT = 1 / 0,158 ≈ 6,3. La alternativa D confunde la diferencia absoluta con el NNT.
 </details>
 :::
+
+::: {.pregunta}
+**3.** El SALSA trial calculó su muestra suponiendo 5% de sobrecorrección con el bolo y 20% con la infusión, y encontró 17,2% y 24,2%. ¿Qué consecuencia tuvo?
+
+A) La muestra fue excesiva y el estudio pudo terminar antes.<br>
+B) La potencia real para la diferencia observada fue menor que la planeada.<br>
+C) Aumentó el riesgo de error tipo I.<br>
+D) Obligó a analizar por protocolo.<br>
+E) Ninguna: el tamaño de muestra no depende del efecto esperado.
+
+<details><summary>Ver respuesta</summary>
+**B.** La diferencia real (7 puntos) fue la mitad de la supuesta (15 puntos); con 89 por grupo no había potencia suficiente para detectarla. El error tipo I lo fija α, no el supuesto (C). Compruébalo en la [calculadora](../../herramientas/muestra/index.qmd#mod=dprop&dis=ec).
+</details>
+:::
+:::
+
+::: {.cta}
+**¿Qué artículo quieres que analice?**
+
+Si hay un paper que te tocó presentar, que te confundió o que crees que todos deberían leer, cuéntamelo por [Instagram](https://www.instagram.com/bioestadisticaenlinea/), [TikTok](https://www.tiktok.com/@bioestadisticaenlinea) o [correo](mailto:anthony.romeromh@gmail.com).
 :::
 
 ## Referencias

@@ -10,3 +10,16 @@
 .flecha{display:inline-block;color:var(--pr-acento);font-weight:700;margin-right:.25rem}
 .figura-anotada .cap{font-size:.8rem;opacity:.8;text-align:left !important;margin-top:.5rem}
 .dibujo,p:has(> img.dibujo) img{max-width:100%;height:auto;border-radius:14px}
+.etiquetas-club{margin:.4rem 0 1rem}
+.etiquetas-club p{margin:0;text-align:left !important}
+.etq{display:inline-block;font-size:.78rem;font-weight:600;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--pr-borde);margin:0 .3rem .3rem 0}
+.etq.nivel{border-color:var(--pr-acento);color:var(--pr-acento)}
+.en-30{margin:1.2rem 0 1.6rem;padding:1rem 1.2rem;border-radius:14px;border:2px solid var(--pr-acento)}
+.en-30 p,.en-30 li{text-align:left !important}
+.en-30 p:first-child{margin:0 0 .4rem;font-family:'Fraunces',Georgia,serif;font-size:1.15rem}
+.en-30 ul{margin:0;padding-left:1.1rem}
+.semaforo-rob table{font-size:.9rem}
+.semaforo-rob td:nth-child(2){text-align:center;font-size:1.3rem;line-height:1}
+.verde{color:#2E9E6A}.ambar{color:#E0A030}.rojo{color:#D64545}
+.nuestro-medio{padding:1rem 1.2rem;border-radius:14px;background:rgba(31,138,138,.08);margin:0 0 1.4rem}
+.nuestro-medio p,.nuestro-medio li{text-align:left !important}

@@ -31,6 +31,15 @@ Una vez al mes, como lunes doble: el **último lunes de cada mes**. Si ese lunes
 9. Lectura crítica: fortalezas, sesgos y qué tanto creerle (con la herramienta que corresponda al diseño, por ejemplo RoB 2 para ensayos).
 10. Lo que puedes imitar al escribir tu tesis o tu artículo.
 
+Elementos fijos de cada entrada (aprobados por Anthony el 20/12/2026):
+- **Etiquetas** de especialidad (también como categorías, para filtrar) y de nivel estadístico (básica, intermedia o avanzada).
+- **"En 30 segundos"** al inicio: la pregunta, lo que encontró y lo que cambia.
+- **Semáforo del riesgo de sesgo** con la herramienta que corresponda al diseño (RoB 2 para ensayos, ROBINS-I o la escala que toque para observacionales), presentado como "mi lectura".
+- **Autoevaluación tipo examen** (formato ENAM o residentado): 3 preguntas con 5 alternativas y su explicación.
+- **"¿Y en nuestro medio?"**: preguntas para pensar si el resultado se aplica con los recursos del Perú; solo cuando el artículo da para eso, y nunca como recomendación.
+- **Cierre:** "¿Qué artículo quieres que analice?", con enlaces a Instagram, TikTok y correo.
+- No se incluyen (por ahora): el guion "Así lo presentaría en 5 minutos" ni "Preguntas que te harán".
+
 Se entrega de dos formas: la entrada en la web y la **ficha de una página descargable en PDF, A4 horizontal, para doblar en dos**. Cada término técnico enlaza su entrada de El ABC de Bioepi, su caso o el Diccionario.
 
 ## Tablas y figuras del artículo (decisión de Anthony, 20/12/2026)
