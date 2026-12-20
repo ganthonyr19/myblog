@@ -85,14 +85,14 @@ Banco (sin fecha, todos verificados en PubMed el 20/12/2026):
 
 | Formato | Artículo | Lección / enlaces |
 |---|---|---|
-| Ensayo | ISIS-2. *Lancet*. 1988;2(8607):349-60 (PMID 2899772) | Subgrupos por signo zodiacal; caso `error-tipo-i-y-ii` |
-| Ensayo | SPRINT. *N Engl J Med*. 2015;373:2103-16. doi:10.1056/NEJMoa1511939 (PMID 26551272; tiene corrección publicada en 2017) | Detenido por beneficio; desenlace compuesto; hace pareja con la guía AHA/ACC 2025 |
-| Ensayo | DAPA-HF: McMurray JJV, et al. *N Engl J Med*. 2019;381:1995-2008. doi:10.1056/NEJMoa1911303 (PMID 31535829) | HR y NNT |
-| Ensayo | SMART: Semler MW, et al. *N Engl J Med*. 2018;378:829-39. doi:10.1056/NEJMoa1711584 (PMID 29485925) | Conglomerados con cruzamiento; caso `ensayos-pragmaticos` |
-| Ensayo | RECOVERY (dexametasona). *N Engl J Med*. 2021;384:693-704. doi:10.1056/NEJMoa2021436 (PMID 32678530) | Ensayo plataforma, abierto |
-| Ensayo | CLOVERS. *N Engl J Med*. 2023;388:499-510. doi:10.1056/NEJMoa2212663 (PMID 36688507) | Detenido por futilidad; pareja con WATERFALL |
-| Ensayo | NICE-SUGAR. *N Engl J Med*. 2009;360:1283-97. doi:10.1056/NEJMoa0810625 (PMID 19318384) | Lo intensivo que hace daño; caso `significancia-clinica` |
-| Ensayo | TTM2: Dankiewicz J, et al. *N Engl J Med*. 2021;384:2283-94. doi:10.1056/NEJMoa2100591 (PMID 34133859) | Ensayo negativo bien hecho; pareja con la guía AHA de RCP 2025 |
+| Ensayo | ISIS-2. *Lancet*. 1988;2:349 (PMID 2899772; completar número y páginas al escribir) | Subgrupos por signo zodiacal; caso `error-tipo-i-y-ii` |
+| Ensayo | SPRINT. *N Engl J Med*. 2015;373:2103. doi:10.1056/NEJMoa1511939 (PMID 26551272; tiene corrección publicada en 2017) | Detenido por beneficio; desenlace compuesto; hace pareja con la guía AHA/ACC 2025 |
+| Ensayo | DAPA-HF: McMurray JJV, et al. *N Engl J Med*. 2019;381:1995. doi:10.1056/NEJMoa1911303 (PMID 31535829) | HR y NNT |
+| Ensayo | SMART: Semler MW, et al. *N Engl J Med*. 2018;378:829. doi:10.1056/NEJMoa1711584 (PMID 29485925) | Conglomerados con cruzamiento; caso `ensayos-pragmaticos` |
+| Ensayo | RECOVERY (dexametasona). *N Engl J Med*. 2021;384:693. doi:10.1056/NEJMoa2021436 (PMID 32678530) | Ensayo plataforma, abierto |
+| Ensayo | CLOVERS. *N Engl J Med*. 2023;388:499. doi:10.1056/NEJMoa2212663 (PMID 36688507) | Detenido por futilidad; pareja con WATERFALL |
+| Ensayo | NICE-SUGAR. *N Engl J Med*. 2009;360:1283. doi:10.1056/NEJMoa0810625 (PMID 19318384) | Lo intensivo que hace daño; caso `significancia-clinica` |
+| Ensayo | TTM2: Dankiewicz J, et al. *N Engl J Med*. 2021;384:2283. doi:10.1056/NEJMoa2100591 (PMID 34133859) | Ensayo negativo bien hecho; pareja con la guía AHA de RCP 2025 |
 | Guía | 2025 AHA/ACC Guideline for High Blood Pressure in Adults (*Circulation*, *Hypertension* y *JACC*, 14/08/2025; JACC doi:10.1016/j.jacc.2025.05.007) | Clase y nivel de evidencia ACC/AHA |
 | Guía | 2025 AHA Guidelines for CPR and ECC (*Circulation*, 22/10/2025; resumen ejecutivo doi:10.1161/CIR.0000000000001372) | — |
 | Consenso | Baveno VIII (conferencia de marzo de 2026; *J Hepatol*, doi:10.1016/j.jhep.2026.07.030, aún en prensa al 20/12/2026) | Primera vez con orientación pediátrica |
