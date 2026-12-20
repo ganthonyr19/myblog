@@ -1,0 +1,11 @@
+.ficha-descarga{margin:1rem 0 1.6rem;padding:.9rem 1.1rem;border:1px dashed var(--pr-acento);border-radius:12px;text-align:left}
+.ficha-descarga p{margin:0;text-align:left !important}
+.pico ul{list-style:none;padding:1rem 1.2rem;border-radius:12px;background:rgba(0,0,0,.035);margin:0 0 1.4rem}
+.pico li{margin:.25rem 0}
+.figura-anotada{margin:1.2rem 0 1.4rem;overflow-x:auto}
+.tabla-club{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.tabla-club th,.tabla-club td{border-bottom:1px solid var(--pr-borde);padding:.5rem .55rem;text-align:left;vertical-align:top}
+.tabla-club th{font-weight:700;font-size:.82rem}
+.tabla-club tr.resaltada td{background:rgba(232,93,117,.08)}
+.flecha{display:inline-block;color:var(--pr-acento);font-weight:700;margin-right:.25rem}
+.figura-anotada .cap{font-size:.8rem;opacity:.8;text-align:left !important;margin-top:.5rem}
