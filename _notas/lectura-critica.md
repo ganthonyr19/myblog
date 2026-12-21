@@ -10,7 +10,8 @@ Idea de Anthony (21/12/2026), aprobada completa el mismo día ("me gusta todo, v
 
 ## Reglas
 - Antes de publicar cualquier entrada, verificar en el sitio oficial la versión vigente de la herramienta y que el enlace funcione (varias cambiaron entre 2023 y 2025).
-- No dar números de dominios o ítems sin verificarlos en la publicación original. Pendientes de verificar: número de dominios de RoB 2 y de ROBINS-I (y de su versión 2), número de ítems de AMSTAR 2, ítems y dominios de AGREE II, y los sitios oficiales de AGREE y AMSTAR.
+- No dar números de dominios o ítems sin verificarlos en la publicación original. Verificados el 21/12/2026: RoB 2 tiene cinco dominios; ROBINS-I (2016), siete; AMSTAR 2, 16 ítems sin puntaje total (confianza global según dominios críticos); sitios oficiales agreetrust.org y amstar.ca. Pendiente: el número de ítems y dominios de AGREE II (la versión original de 2003 tenía 23 ítems en seis dominios; AGREE II modificó cerca de la mitad) y los dominios de ROBINS-I versión 2.
+- La página de CASPe (redcaspe.org/materiales) dice "Todos los derechos reservados": solo se enlazan sus plantillas, nunca se copian.
 - No reproducir las plantillas de CASPe, JBI ni los formularios de RoB 2: se enlazan y se aplican con mis palabras.
 - Enlaces cruzados en ambos sentidos: la entrada enlaza la página y la entrada del Club; la página y la entrada del Club enlazan de vuelta.
 

@@ -96,11 +96,11 @@ La biblioteca de [EQUATOR Network](https://www.equator-network.org/) reúne las 
 ## Herramientas de riesgo de sesgo
 
 ::: {.herr}
-**RoB 2** · ensayos aleatorizados (Cochrane). Evalúa el riesgo de sesgo de un resultado concreto, por dominios, y da un juicio global: bajo, algunas dudas o alto. Sterne JAC, et al. *BMJ*. 2019;366:l4898. [doi:10.1136/bmj.l4898](https://doi.org/10.1136/bmj.l4898) · Herramienta y plantillas: [riskofbias.info](https://www.riskofbias.info/)
+**RoB 2** · ensayos aleatorizados (Cochrane). Evalúa el riesgo de sesgo de un resultado concreto en cinco dominios y da un juicio global: bajo, algunas dudas o alto. Sterne JAC, et al. *BMJ*. 2019;366:l4898. [doi:10.1136/bmj.l4898](https://doi.org/10.1136/bmj.l4898) · Herramienta y plantillas: [riskofbias.info](https://www.riskofbias.info/)
 :::
 
 ::: {.herr}
-**ROBINS-I** · estudios no aleatorizados de **intervenciones**. Compara el estudio con un ensayo ideal imaginario. En 2025 salió su versión 2; usa la vigente del sitio oficial. Sterne JA, et al. *BMJ*. 2016;355:i4919. [doi:10.1136/bmj.i4919](https://doi.org/10.1136/bmj.i4919) · [riskofbias.info](https://www.riskofbias.info/)
+**ROBINS-I** · estudios no aleatorizados de **intervenciones**. Compara el estudio con un ensayo ideal imaginario; la versión de 2016 tiene siete dominios. En 2025 salió su versión 2; usa la vigente del sitio oficial. Sterne JA, et al. *BMJ*. 2016;355:i4919. [doi:10.1136/bmj.i4919](https://doi.org/10.1136/bmj.i4919) · [riskofbias.info](https://www.riskofbias.info/)
 :::
 
 ::: {.herr}
@@ -124,11 +124,11 @@ La biblioteca de [EQUATOR Network](https://www.equator-network.org/) reúne las 
 :::
 
 ::: {.herr}
-**AMSTAR 2** · calidad de revisiones sistemáticas de intervenciones, con estudios aleatorizados, no aleatorizados o ambos. Shea BJ, et al. *BMJ*. 2017;358:j4008. [doi:10.1136/bmj.j4008](https://doi.org/10.1136/bmj.j4008)
+**AMSTAR 2** · calidad de revisiones sistemáticas de intervenciones, con estudios aleatorizados, no aleatorizados o ambos. Tiene 16 ítems y no da un puntaje: la confianza global depende de las fallas en los dominios críticos. Shea BJ, et al. *BMJ*. 2017;358:j4008. [doi:10.1136/bmj.j4008](https://doi.org/10.1136/bmj.j4008) · [amstar.ca](https://amstar.ca/Amstar-2.php)
 :::
 
 ::: {.herr}
-**AGREE II** · calidad de **guías de práctica clínica**. Brouwers MC, et al. *CMAJ*. 2010;182(18):E839-42. [doi:10.1503/cmaj.090449](https://doi.org/10.1503/cmaj.090449)
+**AGREE II** · calidad de **guías de práctica clínica**. Brouwers MC, et al. *CMAJ*. 2010;182(18):E839-42. [doi:10.1503/cmaj.090449](https://doi.org/10.1503/cmaj.090449) · [agreetrust.org](https://www.agreetrust.org/)
 :::
 
 ## Checklists prácticas
