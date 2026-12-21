@@ -35,3 +35,8 @@
   descripcion: "Los 22 ítems de STROBE resumidos en español, listos para marcar, con cómo usarlos al planificar y al escribir."
   imagen: images/cheatsheets/strobe_es.jpg
   es: pdf-files/temas/strobe.pdf
+- title: "¿Qué herramienta de lectura crítica uso?"
+  tipo: "Metodología"
+  descripcion: "Guías de reporte, herramientas de riesgo de sesgo y checklists prácticas: cuál corresponde a cada diseño, dónde encontrarlas y los errores al usarlas."
+  imagen: images/cheatsheets/lectura-critica_es.jpg
+  es: pdf-files/temas/lectura-critica.pdf

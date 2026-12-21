@@ -163,6 +163,10 @@ Un artículo relevante al mes, analizado en una ficha clínica y estadística co
 
 Una hoja por tema, sin código. Plan, orden y forma de hacerlos en `_notas/cheatsheets-temas.md`. N.º 1: "OR, RR y RP: cuándo usar cada una".
 
+## H. Lectura crítica (página fija, serie del Blog y cheatsheet; desde el 21/12/2026)
+
+Página `lectura-critica.qmd` con las herramientas por diseño, serie del Blog "Herramienta por herramienta" (cada herramienta aplicada a un artículo del Club de revistas) y cheatsheet n.º 8. Plan y banco en `_notas/lectura-critica.md`.
+
 ## Prioridades
 
 Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.

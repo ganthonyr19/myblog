@@ -1,0 +1,15 @@
+/* Página "Lectura crítica" */
+.ficha-descarga{margin:1rem 0 1.6rem;padding:.9rem 1.1rem;border:1px dashed var(--pr-acento);border-radius:12px}
+.ficha-descarga p{margin:0;text-align:left !important}
+.tres-tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem;margin:1rem 0 1.2rem}
+.tres-tipos .tipo{border-radius:14px;padding:.9rem 1rem;border-top:4px solid var(--pr-acento);background:rgba(0,0,0,.03)}
+.tres-tipos .tipo p{text-align:left !important;margin:0 0 .4rem}
+.tres-tipos .reporte{border-top-color:#2A9DA3}.tres-tipos .sesgo{border-top-color:#E5636F}.tres-tipos .practica{border-top-color:#E0A030}
+.tabla-lc{overflow-x:auto;margin:1rem 0 1.4rem}
+.tabla-lc table{font-size:.9rem;min-width:620px}
+.tabla-lc td:first-child{font-weight:600}
+.herr{border-left:4px solid var(--pr-borde);padding:.55rem .9rem;margin:0 0 .8rem;border-radius:0 10px 10px 0;background:rgba(0,0,0,.025)}
+.herr p{margin:0;text-align:left !important;font-size:.95rem}
+.tabla-lc th{text-transform:none !important;font-variant:normal}
+.solo-movil{display:none;font-size:.85rem;color:#6b7280}
+@media (max-width:700px){.solo-movil{display:inline}}

@@ -1,0 +1,160 @@
+---
+title: "Lectura crítica"
+description: "Qué herramienta usar para leer, evaluar y escribir cada tipo de estudio: guías de reporte, herramientas de riesgo de sesgo y checklists prácticas, organizadas por diseño, con sus enlaces oficiales."
+page-layout: article
+toc: true
+toc-title: "En esta página"
+image: images/cheatsheets/lectura-critica_es.jpg
+format:
+  html:
+    css:
+      - prospecto/estilo/prospecto.css
+      - estilo/editorial.css
+      - estilo/lectura-critica.css
+---
+
+Leer un artículo no es creerle. Para decidir cuánto confiar en un estudio, y para escribir el tuyo de modo que otros puedan evaluarlo, existen herramientas hechas por grupos internacionales. El problema es que son muchas, con siglas parecidas, y sirven para cosas distintas. Aquí las reúno por diseño, con sus enlaces oficiales y lo que necesitas saber para elegir.
+
+::: {.en-una-frase}
+Primero identifica el diseño del estudio; después elige la herramienta según lo que quieras hacer: escribirlo, juzgar cuánto creerle o aprender a leerlo.
+:::
+
+::: {.ficha-descarga}
+**En una hoja:** [descarga "¿Qué herramienta de lectura crítica uso?" (PDF)](pdf-files/temas/lectura-critica.pdf)
+:::
+
+## Tres tipos de herramientas que se suelen confundir
+
+::: {.tres-tipos}
+::: {.tipo .reporte}
+**Guías de reporte**
+
+Te dicen **qué debe contar el artículo** para que otro pueda evaluarlo. Son para quien escribe (y para el revisor que verifica que esté todo). Ejemplos: CONSORT, STROBE, PRISMA.
+:::
+
+::: {.tipo .sesgo}
+**Herramientas de riesgo de sesgo**
+
+Te ayudan a juzgar **cuánto creerle a un resultado**, dominio por dominio. Son las que se usan en las revisiones sistemáticas. Ejemplos: RoB 2, ROBINS-I, QUADAS-2.
+:::
+
+::: {.tipo .practica}
+**Checklists prácticas**
+
+Preguntas guiadas para **aprender a leer** un artículo, ideales para un club de revistas o para estudiar. Ejemplos: CASPe (en español) y JBI.
+:::
+:::
+
+El error más frecuente es usar una guía de reporte como si midiera calidad: un artículo puede cumplir todos los ítems de STROBE y, aun así, tener un sesgo que invalida su resultado.
+
+## ¿Qué uso según el diseño?
+
+[En el celular, desliza la tabla hacia la derecha →]{.solo-movil}
+
+::: {.tabla-lc}
+| Si lees o escribes… | Para escribirlo | Para juzgar cuánto creerle | Para aprender a leerlo |
+|---|---|---|---|
+| Ensayo clínico aleatorizado | CONSORT 2025 | RoB 2 | CASPe · JBI |
+| Estudio no aleatorizado de una intervención | TREND | ROBINS-I | JBI |
+| Cohorte (efecto de una exposición) | STROBE | ROBINS-E · Newcastle-Ottawa · JBI | CASPe · JBI |
+| Casos y controles | STROBE | Newcastle-Ottawa · JBI | CASPe · JBI |
+| Transversal analítico | STROBE | JBI | JBI |
+| Prueba diagnóstica | STARD 2015 | QUADAS-2 | CASPe · JBI |
+| Modelo de predicción | TRIPOD+AI | PROBAST+AI | CASPe (reglas de predicción) |
+| Revisión sistemática | PRISMA 2020 | ROBIS · AMSTAR 2 | CASPe · JBI |
+| Guía de práctica clínica | — | AGREE II | — |
+:::
+
+## Guías de reporte
+
+La biblioteca de [EQUATOR Network](https://www.equator-network.org/) reúne las guías de reporte de investigación en salud, ordenadas por tipo de estudio; muchas tienen traducción al español. Estas son las que más vas a necesitar:
+
+::: {.herr}
+**CONSORT 2025** · ensayos aleatorizados. Lista de 30 ítems y diagrama de flujo de participantes. Hopewell S, et al. *BMJ*. 2025;389:e081123. [doi:10.1136/bmj-2024-081123](https://doi.org/10.1136/bmj-2024-081123)
+:::
+
+::: {.herr}
+**STROBE** · cohortes, casos y controles y transversales. Lista de 22 ítems. von Elm E, et al. *Ann Intern Med*. 2007;147(8):573-7. [doi:10.7326/0003-4819-147-8-200710160-00010](https://doi.org/10.7326/0003-4819-147-8-200710160-00010) · [strobe-statement.org](https://www.strobe-statement.org/) · Tengo un [resumen en español para marcar](pdf-files/temas/strobe.pdf).
+:::
+
+::: {.herr}
+**TREND** · evaluaciones de intervenciones **sin** aleatorización (por ejemplo, un antes y después con grupo de comparación). Des Jarlais DC, et al. *Am J Public Health*. 2004;94(3):361-6. [doi:10.2105/ajph.94.3.361](https://doi.org/10.2105/ajph.94.3.361)
+:::
+
+::: {.herr}
+**STARD 2015** · estudios de precisión diagnóstica. Bossuyt PM, et al. *BMJ*. 2015;351:h5527. [doi:10.1136/bmj.h5527](https://doi.org/10.1136/bmj.h5527)
+:::
+
+::: {.herr}
+**PRISMA 2020** · revisiones sistemáticas. Lista de 27 ítems y diagramas de flujo. Page MJ, et al. *BMJ*. 2021;372:n71. [doi:10.1136/bmj.n71](https://doi.org/10.1136/bmj.n71)
+:::
+
+::: {.herr}
+**TRIPOD+AI** · modelos de predicción, con regresión o aprendizaje automático. Lista de 27 ítems. Collins GS, et al. *BMJ*. 2024;385:e078378. [doi:10.1136/bmj-2023-078378](https://doi.org/10.1136/bmj-2023-078378)
+:::
+
+## Herramientas de riesgo de sesgo
+
+::: {.herr}
+**RoB 2** · ensayos aleatorizados (Cochrane). Evalúa el riesgo de sesgo de un resultado concreto en cinco dominios y da un juicio global: bajo, algunas dudas o alto. Sterne JAC, et al. *BMJ*. 2019;366:l4898. [doi:10.1136/bmj.l4898](https://doi.org/10.1136/bmj.l4898) · Herramienta y plantillas: [riskofbias.info](https://www.riskofbias.info/)
+:::
+
+::: {.herr}
+**ROBINS-I** · estudios no aleatorizados de **intervenciones**. Compara el estudio con un ensayo ideal imaginario (el "ensayo objetivo"). La versión de 2016 tiene siete dominios; la versión 2, para estudios de seguimiento (noviembre de 2025), tiene seis: retira el dominio de desviaciones de la intervención prevista, que ahora se evalúa dentro de la confusión cuando el análisis estima el efecto por protocolo. Usa la versión vigente del sitio oficial. Sterne JA, et al. *BMJ*. 2016;355:i4919. [doi:10.1136/bmj.i4919](https://doi.org/10.1136/bmj.i4919) · [riskofbias.info](https://www.riskofbias.info/)
+:::
+
+::: {.herr}
+**ROBINS-E** · cohortes que estiman el efecto de una **exposición** (no de una intervención). Higgins JPT, et al. *Environ Int*. 2024;186:108602. [doi:10.1016/j.envint.2024.108602](https://doi.org/10.1016/j.envint.2024.108602) · [riskofbias.info](https://www.riskofbias.info/)
+:::
+
+::: {.herr}
+**Newcastle-Ottawa** · cohortes y casos y controles. Sistema de estrellas en tres áreas: selección, comparabilidad y desenlace (en cohortes) o exposición (en casos y controles). Es muy usada y rápida de aplicar. [ohri.ca](https://www.ohri.ca/programs/clinical_epidemiology/oxford.asp)
+:::
+
+::: {.herr}
+**QUADAS-2** · precisión diagnóstica. Cuatro dominios: selección de pacientes, prueba índice, estándar de referencia, y flujo y tiempos. Whiting PF, et al. *Ann Intern Med*. 2011;155(8):529-36. [doi:10.7326/0003-4819-155-8-201110180-00009](https://doi.org/10.7326/0003-4819-155-8-201110180-00009)
+:::
+
+::: {.herr}
+**PROBAST+AI** · modelos de predicción; reemplaza a PROBAST (2019). Moons KGM, et al. *BMJ*. 2025;388:e082505. [doi:10.1136/bmj-2024-082505](https://doi.org/10.1136/bmj-2024-082505)
+:::
+
+::: {.herr}
+**ROBIS** · riesgo de sesgo de una **revisión sistemática** (no de sus estudios). Whiting P, et al. *J Clin Epidemiol*. 2016;69:225-34. [doi:10.1016/j.jclinepi.2015.06.005](https://doi.org/10.1016/j.jclinepi.2015.06.005)
+:::
+
+::: {.herr}
+**AMSTAR 2** · calidad de revisiones sistemáticas de intervenciones, con estudios aleatorizados, no aleatorizados o ambos. Tiene 16 ítems y no da un puntaje: la confianza global depende de las fallas en los dominios críticos. Shea BJ, et al. *BMJ*. 2017;358:j4008. [doi:10.1136/bmj.j4008](https://doi.org/10.1136/bmj.j4008) · [amstar.ca](https://amstar.ca/Amstar-2.php)
+:::
+
+::: {.herr}
+**AGREE II** · calidad de **guías de práctica clínica**. Tiene 23 ítems en seis dominios (alcance y objetivo, participación de los implicados, rigor en la elaboración, claridad de la presentación, aplicabilidad e independencia editorial), cada uno puntuado de 1 a 7, y dos ítems de evaluación global. Hay versión oficial en español. Brouwers MC, et al. *CMAJ*. 2010;182(18):E839-42. [doi:10.1503/cmaj.090449](https://doi.org/10.1503/cmaj.090449) · [agreetrust.org](https://www.agreetrust.org/) · [versión en español (PDF)](https://www.agreetrust.org/wp-content/uploads/2013/06/AGREE_II_Spanish.pdf)
+:::
+
+## Checklists prácticas
+
+::: {.herr}
+**CASPe** · plantillas gratuitas **en español** con preguntas guiadas: ensayo clínico (11 preguntas), revisión sistemática (10), estudio diagnóstico (10), reglas de predicción clínica (11), casos y controles (11), cohortes (11), estudio cualitativo (10) y evaluación económica (11). Es la mejor puerta de entrada si estás empezando. [redcaspe.org/materiales](https://redcaspe.org/materiales/)
+:::
+
+::: {.herr}
+**JBI** · listas de verificación por diseño. JBI está revisando toda su colección para alinearla con la evaluación del riesgo de sesgo; ya publicó las versiones nuevas para ensayos aleatorizados, cohortes y transversales analíticos. [jbi.global/critical-appraisal-tools](https://jbi.global/critical-appraisal-tools)
+:::
+
+::: {.herr}
+**Catalogue of Bias** · un catálogo de sesgos, cada uno con su definición, ejemplos y cómo prevenirlo. [catalogofbias.org](https://catalogofbias.org/)
+:::
+
+## Cómo usarlas bien
+
+- **Evalúa un resultado, no un artículo.** RoB 2 y las ROBINS juzgan una estimación concreta (un desenlace, un momento); el mismo estudio puede tener bajo riesgo en un desenlace y alto en otro.
+- **No sumes puntos como si fuera una nota.** Una escala con puntaje total esconde qué falló; lo que importa es qué dominio tiene problemas y hacia dónde movería el resultado.
+- **Trabaja de a dos.** En una revisión sistemática, dos evaluadores independientes y un acuerdo para resolver discrepancias.
+- **Usa la versión vigente.** Varias se actualizaron hace poco (CONSORT 2025, ROBINS-I versión 2, PROBAST+AI, las nuevas de JBI); revisa el sitio oficial antes de empezar.
+
+## En esta web
+
+- **Club de revistas:** cada artículo analizado trae su lectura crítica con la herramienta que corresponde, en forma de semáforo.
+- **Herramienta por herramienta:** una serie del Blog que aplica cada herramienta, paso a paso, a un artículo real del Club de revistas.
+- **Bioepi en una hoja:** [Checklist STROBE para tu tesis](pdf-files/temas/strobe.pdf) y [Sesgos frecuentes y cómo prevenirlos](pdf-files/temas/sesgos.pdf).
+- **Diseños de estudio:** para identificar el diseño antes de elegir la herramienta, empieza por el [algoritmo de diseños](disenos/index.qmd).
