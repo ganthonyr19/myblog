@@ -1,9 +1,9 @@
-# Cheatsheets de temas (sin código)
+# Bioepi en una hoja (cheatsheets sin código)
 
-Idea de Anthony (archivo `ideas para desarrollar en la web o redes.txt`, 15/10/2026); serie iniciada el 20/12/2026. Una hoja A4 horizontal por tema, con la marca, en **Recursos → Cheatsheets → De temas**.
+Idea de Anthony (archivo `ideas para desarrollar en la web o redes.txt`, 15/10/2026); serie iniciada el 20/12/2026. Una hoja A4 horizontal por tema, con la marca, en **Recursos → Cheatsheets → Bioepi en una hoja**.
 
 ## Nombre y etiqueta (21/12/2026)
-Cada hoja lleva arriba "Cheatsheet · <área>" (Epidemiología, Bioestadística, Metodología o Redacción científica), sin número; la misma área va como etiqueta en Recursos. El nombre de la subsección de Recursos está por decidir con Anthony.
+Cada hoja lleva arriba "Cheatsheet · <área>" (Epidemiología, Bioestadística, Metodología o Redacción científica), sin número; la misma área va como etiqueta en Recursos. La subsección de Recursos se llama "Bioepi en una hoja" (decisión de Anthony, 21/12/2026).
 
 ## Cómo se hace
 - Fuente HTML en `recursos/_cheatsheets/<slug>.html`; `node recursos/_cheatsheets/generar.js <html> pdf-files/temas/<slug>.pdf images/cheatsheets/<slug>_es.jpg` genera el PDF y la vista previa (luego reducir la vista previa a 1200 px de ancho).

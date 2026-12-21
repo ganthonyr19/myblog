@@ -53,7 +53,7 @@ Escritos desde cero con el formato de los cheatsheets de Posit. Todo el código 
 ::: {#cs-propios}
 :::
 
-### De temas
+### Bioepi en una hoja
 
 Un tema de metodología o estadística en una sola página, sin código: lo esencial para entenderlo, decidir y reportarlo bien. Cada hoja enlaza a las entradas de la web donde se explica a fondo.
 
