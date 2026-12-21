@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>OR, RR y RP: cuándo usar cada una</title><style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans",Arial,sans-serif;color:#1B2A3A;font-size:8.3pt;line-height:1.33}
+.hoja{width:297mm;height:210mm;padding:8mm 9mm 7mm;display:flex;flex-direction:column}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #E5636F;padding-bottom:2.5mm;margin-bottom:4mm}
+.cab h1{font-family:"DejaVu Serif",Georgia,serif;font-size:20pt;margin:0;line-height:1.1}
+.cab h1 em{font-style:normal;color:#E5636F}
+.cab .s{font-size:7.6pt;color:#5B6B80;text-align:right;line-height:1.4}
+.cab .s b{color:#E5636F;letter-spacing:.08em;text-transform:uppercase;font-size:7pt}
+.cols{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:6mm;flex:1}
+h2{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#1F6F8B;margin:0 0 2mm;border-bottom:1px solid #d5dbe1;padding-bottom:1mm}
+h2+*{margin-top:0}
+.bloque{margin-bottom:4mm}
+p{margin:0 0 1.5mm}
+table.t22{border-collapse:collapse;margin:1mm auto 2mm;font-size:8.6pt}
+.t22 td,.t22 th{border:1px solid #9aa7b4;padding:1.3mm 3mm;text-align:center}
+.t22 th{background:#F2F5F8;font-weight:600;font-size:7.6pt}
+.t22 td.l{background:#F2F5F8;font-weight:600;text-align:left;font-size:7.6pt}
+.t22 td b{color:#E5636F;font-size:10pt}
+.medida{border-radius:2.5mm;padding:2mm 2.6mm;margin-bottom:2mm;background:#F7F9FB;border-left:4px solid #1B2A3A}
+.medida.rr{border-color:#E5636F}.medida.rp{border-color:#2A9DA3}.medida.or{border-color:#E0A030}
+.medida .n{font-weight:700;font-size:9pt}
+.medida .f{font-family:"DejaVu Sans Mono",monospace;font-size:7.8pt;background:#fff;border-radius:1.5mm;padding:.6mm 1.6mm;display:inline-block;margin:.8mm 0}
+.medida .d{font-size:7.6pt;color:#3A4A5C}
+table.elige{width:100%;border-collapse:collapse;font-size:7.7pt}
+.elige th{text-align:left;background:#1B2A3A;color:#fff;padding:1.3mm 1.6mm;font-size:7.3pt}
+.elige td{padding:1.4mm 1.6mm;border-bottom:1px solid #d5dbe1;vertical-align:top}
+.elige td:nth-child(2){font-weight:700;white-space:nowrap}
+ul{margin:0;padding-left:4mm}li{margin:0 0 1.2mm}
+.ej{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.ej div{background:#F7F9FB;border-radius:2.5mm;padding:2mm 2.4mm;font-size:7.6pt}
+.ej b.k{display:block;font-size:8pt;margin-bottom:.6mm}
+.ojo{color:#E5636F;font-weight:700}
+.caja{background:#FBF3E4;border-radius:2.5mm;padding:2mm 2.6mm;font-size:7.7pt}
+.pie{display:flex;justify-content:space-between;font-size:6.6pt;color:#5B6B80;border-top:1px solid #d5dbe1;padding-top:1.8mm;margin-top:2mm}
+.pie a{color:#1F6F8B;text-decoration:none}
+</style></head><body><div class="hoja">
+<div class="cab"><h1>OR, RR y RP: <em>cuándo usar cada una</em></h1>
+<div class="s"><b>Cheatsheet de temas · n.º 1</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols">
+<div>
+<div class="bloque"><h2>Todo empieza en la tabla 2×2</h2>
+<table class="t22"><tr><th></th><th>Con desenlace</th><th>Sin desenlace</th></tr>
+<tr><td class="l">Expuestos</td><td><b>a</b></td><td><b>b</b></td></tr>
+<tr><td class="l">No expuestos</td><td><b>c</b></td><td><b>d</b></td></tr></table></div>
+<div class="bloque"><h2>Las tres medidas</h2>
+<div class="medida rr"><span class="n">RR · riesgo relativo</span><br><span class="f">[a/(a+b)] ÷ [c/(c+d)]</span><br><span class="d">Compara el <b>riesgo</b> (casos nuevos en un periodo) de expuestos y no expuestos.</span></div>
+<div class="medida rp"><span class="n">RP · razón de prevalencias</span><br><span class="f">[a/(a+b)] ÷ [c/(c+d)]</span><br><span class="d">La misma cuenta, pero con casos <b>existentes</b> en un momento: compara prevalencias.</span></div>
+<div class="medida or"><span class="n">OR · odds ratio</span><br><span class="f">(a × d) ÷ (b × c)</span><br><span class="d">Compara <b>odds</b> (casos ÷ no casos), no riesgos. Es lo que da la regresión logística.</span></div></div>
+<div class="bloque"><h2>Cómo se lee</h2><ul>
+<li><b>= 1:</b> la frecuencia es igual en ambos grupos.</li>
+<li><b>&gt; 1:</b> más frecuente en los expuestos; <b>&lt; 1:</b> menos frecuente.</li>
+<li>Si el <b>IC 95% incluye el 1</b>, el resultado es compatible con no asociación.</li>
+<li>RR = 0,70 → riesgo <b>30% menor</b>: (1 − 0,70) × 100.</li></ul></div>
+</div>
+<div>
+<div class="bloque"><h2>¿Cuál uso? Lo decide el diseño</h2>
+<table class="elige"><tr><th>Diseño</th><th>Medida</th><th>Modelo para ajustar</th></tr>
+<tr><td>Cohorte o ensayo clínico (desenlace sí/no a un tiempo fijo)</td><td>RR</td><td>Poisson con varianza robusta o log-binomial</td></tr>
+<tr><td>Cohorte con tiempo hasta el evento</td><td>HR</td><td>Regresión de Cox</td></tr>
+<tr><td>Transversal</td><td>RP</td><td>Poisson con varianza robusta o log-binomial</td></tr>
+<tr><td>Casos y controles</td><td>OR</td><td>Regresión logística</td></tr></table>
+<p style="margin-top:2mm">En <b>casos y controles</b> solo existe el OR: tú eliges cuántos casos y controles entran, así que no hay riesgo ni prevalencia que comparar.</p></div>
+<div class="bloque"><h2>Cuando el OR engaña</h2>
+<p>Con un desenlace <b>raro</b>, el OR se parece al RR o a la RP. Con un desenlace <b>frecuente</b> (regla práctica: más de 10%), el OR se aleja de 1 más que ellos.</p>
+<div class="ej"><div><b class="k">Desenlace frecuente</b>Expuestos 40/100 · No expuestos 20/100<br>RR = 0,40 ÷ 0,20 = <b>2,0</b><br>OR = (40 × 80) ÷ (60 × 20) = <b class="ojo">2,67</b></div>
+<div><b class="k">Desenlace raro</b>Expuestos 4/1000 · No expuestos 2/1000<br>RR = 0,004 ÷ 0,002 = <b>2,0</b><br>OR = (4 × 998) ÷ (996 × 2) = <b>2,00</b></div></div></div>
+<div class="bloque"><h2>Cómo se reporta</h2>
+<div class="caja">"La anemia fue más frecuente en los niños de hogares sin agua potable (RP ajustada 1,4; IC 95%: 1,2 a 1,7)."<br><span style="color:#5B6B80">Ejemplo con fines didácticos: nombra la medida, si está ajustada, su IC 95% y en qué grupo.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>Errores frecuentes</h2><ul>
+<li><span class="ojo">✗</span> Decir "2,67 veces <b>más riesgo</b>" con un OR. El OR compara odds; dilo como odds o usa el RR.</li>
+<li><span class="ojo">✗</span> Reportar el OR de una regresión logística en un estudio <b>transversal con desenlace frecuente</b>, cuando podías estimar la RP.</li>
+<li><span class="ojo">✗</span> Calcular RR o RP en <b>casos y controles</b>.</li>
+<li><span class="ojo">✗</span> Leer un IC que incluye el 1 como "no hay asociación": significa que <b>no se demostró</b>.</li>
+<li><span class="ojo">✗</span> Presentar el RR sin el riesgo basal: un RR de 2 puede ser pasar de 1 a 2 por mil o de 20% a 40%.</li></ul></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Caso clínico: <b>¿El odds ratio es un riesgo relativo?</b> · <span style="color:#1F6F8B">anthonyromero.netlify.app/casos/rr-vs-or</span></li>
+<li>Prospecto R n.º 1: <b>¿OR o razón de prevalencias?</b>, con código en R y datos de la ENDES</li>
+<li>Diseños de estudio: transversal, casos y controles, cohortes y ensayo clínico</li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:7pt">Zou G. A modified Poisson regression approach to prospective studies with binary data. <i>Am J Epidemiol</i>. 2004;159(7):702-6. doi:10.1093/aje/kwh090</p>
+<p style="font-size:7pt">Barros AJD, Hirakata VN. Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio. <i>BMC Med Res Methodol</i>. 2003;3:21. doi:10.1186/1471-2288-3-21</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>

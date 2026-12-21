@@ -1,0 +1,7 @@
+# Cheatsheets de temas (sin código). Fuentes HTML y generador en recursos/_cheatsheets/.
+# Plan de la serie: _notas/cheatsheets-temas.md
+- title: "OR, RR y RP: cuándo usar cada una"
+  tipo: "Tema"
+  descripcion: "La tabla 2×2, qué compara cada medida, cuál corresponde a cada diseño, cuándo el OR engaña y cómo reportarla."
+  imagen: images/cheatsheets/or-rr-rp_es.jpg
+  es: pdf-files/temas/or-rr-rp.pdf
