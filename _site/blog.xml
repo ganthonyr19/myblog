@@ -10,7 +10,298 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 18 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Por qué el ensayo contradijo a la cohorte?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/confusion/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 17</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudios reales: Nurses’ Health Study (1996) y Women’s Health Initiative (2002).</em></p>
+<p>Durante años, la terapia hormonal de la posmenopausia se recomendó, entre otras razones, para prevenir la enfermedad coronaria. La base eran estudios observacionales.</p>
+<p>En el <strong>Nurses’ Health Study</strong>, una cohorte de 59 337 enfermeras seguidas hasta 16 años, las mujeres que usaban estrógenos más progestágeno tuvieron un riesgo de enfermedad coronaria mayor mucho menor que las que no usaban hormonas: <strong>RR ajustado = 0,39</strong> (IC 95%: 0,19 a 0,78).</p>
+<p>Para confirmarlo, el <strong>Women’s Health Initiative</strong> (WHI) asignó al azar a 16 608 mujeres posmenopáusicas a recibir estrógenos más progestágeno (8506) o placebo (8102). Tras una media de 5,2 años, el ensayo se detuvo antes de lo previsto. El resultado fue el opuesto: <strong>HR de enfermedad coronaria = 1,29</strong> (IC 95% nominal: 1,02 a 1,63).</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>En la cohorte, las mujeres que decidieron usar terapia hormonal probablemente diferían de las que no la usaban en factores que también protegen el corazón.</p></li>
+<li><p>Si la cohorte hubiera ajustado por todas las variables medidas, la confusión habría quedado eliminada por completo.</p></li>
+<li><p>La asignación aleatoria del WHI tiende a repartir por igual entre los grupos tanto los factores de confusión medidos como los no medidos.</p></li>
+<li><p>Como el WHI es un ensayo aleatorizado, sus grupos no pueden diferir al inicio en ninguna característica.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) En la cohorte, las mujeres que decidieron usar terapia hormonal probablemente diferían de las que no la usaban en factores que también protegen el corazón.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Quien elige y mantiene un tratamiento preventivo suele tener más acceso a la atención médica, más nivel socioeconómico y mejores hábitos. Si esos factores reducen el riesgo coronario y se asocian con usar hormonas, producen <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a>: el tratamiento parece proteger aunque no lo haga. No toda la discrepancia se atribuye a confusión: las poblaciones también diferían, por ejemplo, en el tiempo transcurrido desde la menopausia al iniciar el tratamiento.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) Si la cohorte hubiera ajustado por todas las variables medidas, la confusión habría quedado eliminada por completo.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> El ajuste, con estratificación o con un modelo de regresión, solo controla lo que se midió, y lo controla tan bien como se midió. Quedan la <strong>confusión residual</strong>, por variables medidas de forma imprecisa (como el nivel socioeconómico resumido en una sola pregunta), y la confusión por variables que nunca se midieron. Por eso, un RR ajustado de un estudio observacional sigue siendo una estimación con posibles sesgos.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) La asignación aleatoria del WHI tiende a repartir por igual entre los grupos tanto los factores de confusión medidos como los no medidos.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Es la gran ventaja de la aleatorización: como el azar decide quién recibe el tratamiento, ninguna característica de la mujer influye en la asignación. En promedio, los grupos resultan comparables en todo, incluso en lo que nadie pensó medir. Por eso, una diferencia en el desenlace puede atribuirse al tratamiento con mucha más confianza.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) Como el WHI es un ensayo aleatorizado, sus grupos no pueden diferir al inicio en ninguna característica.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> La aleatorización equilibra los grupos en promedio, no en cada ensayo concreto. Por azar, puede haber diferencias al inicio, sobre todo en ensayos pequeños. Por eso se presenta una tabla con las características basales de cada grupo, y si una variable pronóstica importante quedó desbalanceada, puede ajustarse en el análisis, idealmente si se previó en el protocolo. Lo que no tiene sentido es comparar esas características con valores p: ya sabemos que cualquier diferencia se debe al azar.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>Ajustar controla lo que mediste; aleatorizar controla también lo que no mediste. Por eso un ensayo bien hecho pesa más que una cohorte ajustada.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Sesgo de selección.</strong> Se produce por cómo entran las personas al estudio. La confusión existe aunque la selección sea perfecta, porque viene de la relación entre la exposición, el desenlace y un tercer factor.</li>
+<li><strong>Modificación del efecto.</strong> El efecto real cambia según una tercera variable, como la edad de inicio del tratamiento. No es un sesgo que haya que eliminar, sino un hallazgo que hay que reportar.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<p>Una simulación de una cohorte en la que la terapia <strong>no tiene ningún efecto</strong>, pero el nivel socioeconómico (NSE) favorece su uso y reduce el riesgo coronario:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2002</span>)</span>
+<span id="cb1-2">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50000</span></span>
+<span id="cb1-3">nse_alto <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>)</span>
+<span id="cb1-4">terapia  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.2</span>))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># el NSE alto usa más terapia</span></span>
+<span id="cb1-5">coronaria <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.02</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>)) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># la terapia no influye</span></span>
+<span id="cb1-6"></span>
+<span id="cb1-7">rr <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(e, d) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(d[e <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(d[e <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>])</span>
+<span id="cb1-8"></span>
+<span id="cb1-9"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Cohorte sin ajustar: la terapia "protege"</span></span>
+<span id="cb1-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rr</span>(terapia, coronaria), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.75</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Estratificando por NSE: el efecto desaparece</span></span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nse_bajo =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rr</span>(terapia[nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>], coronaria[nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]),</span>
+<span id="cb3-3">        <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nse_alto =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rr</span>(terapia[nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], coronaria[nse_alto <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>])), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>nse_bajo nse_alto 
+    1.03     0.99 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Asignación al azar: tampoco hay efecto</span></span>
+<span id="cb5-2">asignada <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>)</span>
+<span id="cb5-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rr</span>(asignada, coronaria), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.02</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>0.75</code> Es el RR crudo: quienes usan la terapia parecen tener 25% menos riesgo coronario. Pero en esta simulación la terapia no tiene ningún efecto.</li>
+<li><code>1.03</code> Es el RR entre las personas de NSE bajo: prácticamente 1.</li>
+<li><code>0.99</code> Es el RR entre las de NSE alto: también 1. Al comparar personas del mismo NSE, el “efecto” desaparece: el NSE era un confusor.</li>
+<li><code>1.02</code> Es el RR cuando la terapia se asigna al azar: otra vez 1, porque el azar reparte el NSE por igual entre los grupos.</li>
+</ol>
+<p><strong>En una frase:</strong> el RR crudo de 0,75 se debía a la confusión por el nivel socioeconómico; al estratificar (1,03 y 0,99) o al asignar al azar (1,02), desaparece.</p>
+</div>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a>, en Diseños de estudio: confusión y su control.</li>
+<li><a href="../../prospecto/or-vs-rp/inicial.html">¿OR o RP?</a>, en Prospecto R: cómo ajustar por confusores en R.</li>
+<li>Caso n.º 8: <a href="../../casos/itt-vs-protocolo/index.html">¿Funciona el fármaco si el placebo también funciona?</a>, sobre la adherencia como marcador de buen pronóstico.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Grodstein F, Stampfer MJ, Manson JE, Colditz GA, Willett WC, Rosner B, et al.&nbsp;Postmenopausal estrogen and progestin use and the risk of cardiovascular disease. <em>N Engl J Med</em>. 1996;335(7):453-61.</li>
+<li>Rossouw JE, Anderson GL, Prentice RL, LaCroix AZ, Kooperberg C, Stefanick ML, et al.&nbsp;Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results from the Women’s Health Initiative randomized controlled trial. <em>JAMA</em>. 2002;288(3):321-33.</li>
+<li>Lawlor DA, Davey Smith G, Ebrahim S. Commentary: the hormone replacement-coronary heart disease conundrum: is this the death of observational epidemiology? <em>Int J Epidemiol</em>. 2004;33(3):464-7.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Diseños de estudio</category>
+  <category>Epidemiología</category>
+  <guid>https://anthonyromero.netlify.app/casos/confusion/</guid>
+  <pubDate>Mon, 21 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/confusion/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Qué significa un hazard ratio de 0,86?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5356,316 +5647,6 @@ difference in location
   <guid>https://anthonyromero.netlify.app/vademecum/u-de-mann-whitney/</guid>
   <pubDate>Fri, 06 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/vademecum/u-de-mann-whitney/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿Qué hago con los pacientes que se fueron?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/kaplan-meier/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 3</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Una tesista sigue durante 12 meses a 10 pacientes con cáncer gástrico avanzado desde el inicio de su quimioterapia paliativa en un hospital de Lima. El desenlace es la muerte por cualquier causa.</p>
-<p>Al cierre del estudio:</p>
-<ul>
-<li><strong>5 pacientes fallecieron</strong>, a los 2, 4, 6, 7 y 9 meses.</li>
-<li><strong>3 se perdieron en el seguimiento</strong> a los 3, 5 y 8 meses, porque se trasladaron a otra región o dejaron de acudir.</li>
-<li><strong>2 seguían vivos</strong> al cerrar el estudio, tras 11 y 12 meses de seguimiento (uno había ingresado un mes más tarde).</li>
-</ul>
-<p>En su borrador, la tesista reporta una “mortalidad al año del 50%” (5 de 10). Su asesor le pide rehacer el análisis con el <a href="../../prospecto/diccionario.html#metodo-de-kaplan-meier" class="dic">método de Kaplan-Meier</a>, que da una supervivencia a los 12 meses del 35% (IC 95%: 12% a 98%) y una mediana de supervivencia de 9 meses.</p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Mes</th>
-<th data-quarto-table-cell-role="th">En riesgo</th>
-<th data-quarto-table-cell-role="th">Muertes</th>
-<th data-quarto-table-cell-role="th">Supervivencia acumulada</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>2</td>
-<td>10</td>
-<td>1</td>
-<td>0,900</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>8</td>
-<td>1</td>
-<td>0,788</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>6</td>
-<td>1</td>
-<td>0,656</td>
-</tr>
-<tr class="even">
-<td>7</td>
-<td>5</td>
-<td>1</td>
-<td>0,525</td>
-</tr>
-<tr class="odd">
-<td>9</td>
-<td>3</td>
-<td>1</td>
-<td>0,350</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>Los pacientes censurados deben excluirse del análisis, porque no se sabe si murieron.</p></li>
-<li><p>La mediana de supervivencia estimada es de 9 meses.</p></li>
-<li><p>Calcular la mortalidad como 5 de 10 subestima el riesgo de morir durante el primer año.</p></li>
-<li><p>Si los pacientes se perdieron porque estaban más graves, la curva de Kaplan-Meier sigue siendo válida sin cambios.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) Los pacientes censurados deben excluirse del análisis, porque no se sabe si murieron.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> <a href="../../prospecto/diccionario.html#dato-censurado" class="dic">Un dato censurado</a> no es un dato perdido: sabemos que el paciente estaba vivo hasta el momento de la censura. Kaplan-Meier lo cuenta entre los pacientes en riesgo mientras lo observamos y lo retira después. Por eso, a los 4 meses quedan 8 pacientes en riesgo y no 9: el paciente censurado a los 3 meses ya salió. Excluirlo desde el inicio desperdiciaría información y sesgaría la estimación.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) La mediana de supervivencia estimada es de 9 meses.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> La mediana es el primer tiempo en que la supervivencia acumulada cae a 0,50 o menos. A los 7 meses todavía es 0,525; a los 9 meses baja a 0,350. Con solo 10 pacientes, la estimación es muy imprecisa: R da un límite inferior de 6 meses y no puede calcular el superior.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Calcular la mortalidad como 5 de 10 subestima el riesgo de morir durante el primer año.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> El cálculo de 5 de 10 trata a los tres pacientes perdidos como si hubieran llegado vivos a los 12 meses, algo que nunca se observó. Kaplan-Meier estima una supervivencia al año de 0,35, es decir, un riesgo de morir de 1 − 0,35 = 0,65 (65%), no del 50%. La diferencia viene de usar en cada momento solo a quienes seguían en observación.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) Si los pacientes se perdieron porque estaban más graves, la curva de Kaplan-Meier sigue siendo válida sin cambios.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Kaplan-Meier supone que la censura es <strong>no informativa</strong>: quien se pierde tiene el mismo pronóstico que quien sigue en el estudio. Si se pierden los más graves, la curva sobreestima la supervivencia. Este supuesto no puede verificarse con los datos. En tu tesis, reporta cuántos pacientes se perdieron, por qué y en qué momento, y discute el posible sesgo.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>El paciente censurado aporta información hasta el día en que dejó de observarse: no lo cuentes como vivo ni lo borres de la base.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong>Pérdidas en el seguimiento frente a <a href="../../prospecto/diccionario.html#perdidas" class="dic">pérdidas</a> en el tamaño de muestra.</strong> Las primeras son un problema del análisis; las segundas se prevén al calcular la muestra, inflándola según el porcentaje esperado.</li>
-<li><strong>Tasa por <a href="../../prospecto/diccionario.html#persona-tiempo" class="dic">persona-tiempo</a>.</strong> También aprovecha el tiempo de cada paciente, pero supone un riesgo constante. Kaplan-Meier no lo supone y muestra cómo cambia la supervivencia mes a mes.</li>
-<li><strong><a href="../../prospecto/diccionario.html#regresion-de-cox" class="dic">Regresión de Cox</a>.</strong> Es el paso siguiente cuando quieres comparar grupos y ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusores</a>: estima el <em>hazard ratio</em>.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-2"></span>
-<span id="cb1-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Tiempo en meses; evento: 1 = murió, 0 = censurado</span></span>
-<span id="cb1-4">tiempo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">6</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">7</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">11</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span>)</span>
-<span id="cb1-5">evento <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>)</span>
-<span id="cb1-6"></span>
-<span id="cb1-7">km <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">survfit</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(tiempo, evento) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)</span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summary</span>(km)   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># tabla de supervivencia con IC 95%</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Call: survfit(formula = Surv(tiempo, evento) ~ 1)
-
- time n.risk n.event survival std.err lower 95% CI upper 95% CI
-    2     10       1    0.900  0.0949        0.732        1.000
-    4      8       1    0.787  0.1340        0.564        1.000
-    6      6       1    0.656  0.1638        0.402        1.000
-    7      5       1    0.525  0.1759        0.272        1.000
-    9      3       1    0.350  0.1849        0.124        0.985</code></pre>
-</div>
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">km            <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># mediana de supervivencia</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Call: survfit(formula = Surv(tiempo, evento) ~ 1)
-
-      n events median 0.95LCL 0.95UCL
-[1,] 10      5      9       6      NA</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>n.risk</code> Son los pacientes en riesgo justo antes de cada tiempo: los que siguen vivos y en seguimiento. Baja con cada muerte y con cada censura; por eso en el mes 4 quedan 8 y no 9, porque uno se censuró en el mes 3.</li>
-<li><code>n.event</code> Son las muertes en ese tiempo. Solo aparecen los meses con muertes: las censuras no tienen fila propia.</li>
-<li><code>survival</code> Es la supervivencia acumulada: la probabilidad de seguir vivo después de ese tiempo.</li>
-<li><code>0.350</code> A los 9 meses, la supervivencia es del 35%, y se mantiene así hasta el mes 12 porque no hubo más muertes.</li>
-<li><code>0.985</code> Con <code>0.124</code>, forma su IC 95%: de 12% a 98%. Es muy ancho porque hay pocos pacientes.</li>
-<li><code>median</code> Es la mediana de supervivencia: 9 meses, el momento en que la curva baja del 50%.</li>
-<li><code>NA</code> Es el límite superior del IC 95% de la mediana. No es un error: la curva superior del intervalo nunca baja del 50%, así que ese límite no se alcanza. El inferior es 6 meses.</li>
-</ol>
-<p><strong>En una frase:</strong> la supervivencia a los 12 meses fue del 35% (IC 95%: 12% a 98%) y la mediana, de 9 meses (IC 95%: 6 a no alcanzado).</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">plot</span>(km, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Meses"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Supervivencia"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">mark.time =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://anthonyromero.netlify.app/casos/kaplan-meier/index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Las marcas verticales de la curva son los pacientes censurados.</p>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a>, en Diseños de estudio: incidencia, persona-tiempo y pérdidas en el seguimiento.</li>
-<li>¿Comparas la supervivencia entre dos grupos? Haz el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. <em>J Am Stat Assoc</em>. 1958;53(282):457-81.</li>
-<li>Bland JM, Altman DG. Survival probabilities (the Kaplan-Meier method). <em>BMJ</em>. 1998;317(7172):1572.</li>
-<li>Clark TG, Bradburn MJ, Love SB, Altman DG. Survival analysis part I: basic concepts and first analyses. <em>Br J Cancer</em>. 2003;89(2):232-8.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>Epidemiología</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/casos/kaplan-meier/</guid>
-  <pubDate>Tue, 03 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/kaplan-meier/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
