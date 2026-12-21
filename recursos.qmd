@@ -12,6 +12,10 @@ listing:
     contents: recursos/cheatsheets-propios.yml
     template: recursos/cheatsheets.ejs
     sort: false
+  - id: cs-temas
+    contents: recursos/cheatsheets-temas.yml
+    template: recursos/cheatsheets.ejs
+    sort: false
   - id: cs-traducidos
     contents: recursos/cheatsheets-traducidos.yml
     template: recursos/cheatsheets.ejs
@@ -40,13 +44,20 @@ Todos los módulos están en el [Consultorio estadístico](herramientas/index.qm
 
 ## Cheatsheets
 
-Hojas de referencia de una o dos páginas para tener a la mano mientras analizas en R. Todas son gratuitas y tienen licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Hojas de referencia de una o dos páginas para tener a la mano mientras analizas o escribes. Todas son gratuitas y tienen licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ### Creados por mí
 
 Escritos desde cero con el formato de los cheatsheets de Posit. Todo el código está verificado en R y cada hoja tiene versión en español y en inglés.
 
 ::: {#cs-propios}
+:::
+
+### Bioepi en una hoja
+
+Un tema de metodología o estadística en una sola página, sin código: lo esencial para entenderlo, decidir y reportarlo bien. Cada hoja enlaza a las entradas de la web donde se explica a fondo.
+
+::: {#cs-temas}
 :::
 
 ### Traducidos al español
@@ -145,8 +156,6 @@ Libros gratuitos en línea, en inglés, para seguir aprendiendo R aplicado a la 
 </div>
 ```
 
-Las portadas son ilustraciones propias; cada libro se lee gratis en su sitio oficial.
-
 ### Para entender los conceptos
 
 Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de quedar claro. No usa R ni ejemplos de salud: su fuerte es cómo explica.
@@ -168,8 +177,6 @@ Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de
   </article>
 </div>
 ```
-
-La portada es una ilustración propia; el enlace lleva a la vista previa del libro.
 
 ## Manuales
 
