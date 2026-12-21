@@ -100,7 +100,7 @@ La biblioteca de [EQUATOR Network](https://www.equator-network.org/) reúne las 
 :::
 
 ::: {.herr}
-**ROBINS-I** · estudios no aleatorizados de **intervenciones**. Compara el estudio con un ensayo ideal imaginario; la versión de 2016 tiene siete dominios. En 2025 salió su versión 2; usa la vigente del sitio oficial. Sterne JA, et al. *BMJ*. 2016;355:i4919. [doi:10.1136/bmj.i4919](https://doi.org/10.1136/bmj.i4919) · [riskofbias.info](https://www.riskofbias.info/)
+**ROBINS-I** · estudios no aleatorizados de **intervenciones**. Compara el estudio con un ensayo ideal imaginario (el "ensayo objetivo"). La versión de 2016 tiene siete dominios; la versión 2, para estudios de seguimiento (noviembre de 2025), tiene seis: retira el dominio de desviaciones de la intervención prevista, que ahora se evalúa dentro de la confusión cuando el análisis estima el efecto por protocolo. Usa la versión vigente del sitio oficial. Sterne JA, et al. *BMJ*. 2016;355:i4919. [doi:10.1136/bmj.i4919](https://doi.org/10.1136/bmj.i4919) · [riskofbias.info](https://www.riskofbias.info/)
 :::
 
 ::: {.herr}
@@ -128,7 +128,7 @@ La biblioteca de [EQUATOR Network](https://www.equator-network.org/) reúne las 
 :::
 
 ::: {.herr}
-**AGREE II** · calidad de **guías de práctica clínica**. Brouwers MC, et al. *CMAJ*. 2010;182(18):E839-42. [doi:10.1503/cmaj.090449](https://doi.org/10.1503/cmaj.090449) · [agreetrust.org](https://www.agreetrust.org/)
+**AGREE II** · calidad de **guías de práctica clínica**. Tiene 23 ítems en seis dominios (alcance y objetivo, participación de los implicados, rigor en la elaboración, claridad de la presentación, aplicabilidad e independencia editorial), cada uno puntuado de 1 a 7, y dos ítems de evaluación global. Hay versión oficial en español. Brouwers MC, et al. *CMAJ*. 2010;182(18):E839-42. [doi:10.1503/cmaj.090449](https://doi.org/10.1503/cmaj.090449) · [agreetrust.org](https://www.agreetrust.org/) · [versión en español (PDF)](https://www.agreetrust.org/wp-content/uploads/2013/06/AGREE_II_Spanish.pdf)
 :::
 
 ## Checklists prácticas
