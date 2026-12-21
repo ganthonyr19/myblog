@@ -9,6 +9,6 @@ const { chromium } = require(path.join(__dirname, "../../prospecto/_plantilla/no
   await p.goto("file://" + path.resolve(entrada));
   const desborda = await p.evaluate(() => [...document.querySelectorAll(".mitad")].some(m => m.scrollHeight > m.clientHeight));
   if (desborda) console.warn("AVISO: el contenido no cabe en una página");
-  await p.pdf({ path: salida, width: "297mm", height: "210mm", printBackground: true });
+  await p.pdf({ path: salida, width: "297mm", height: "210mm", printBackground: true, pageRanges: "1" });
   await b.close();
 })();

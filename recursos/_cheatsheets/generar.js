@@ -17,7 +17,8 @@ const { chromium } = require(path.join(__dirname, "../../prospecto/_plantilla/no
   });
   console.log("zoom", z.toFixed(3));
   if (z < 0.85) console.warn("AVISO: hubo que achicar mucho; recorta texto");
-  await p.pdf({ path: pdf, width: "297mm", height: "210mm", printBackground: true });
+  await p.addStyleTag({ content: "html,body{height:210mm;overflow:hidden}" });
+  await p.pdf({ path: pdf, width: "297mm", height: "210mm", printBackground: true, pageRanges: "1" });
   if (jpg) await p.screenshot({ path: jpg, type: "jpeg", quality: 85 });
   await b.close();
 })();
