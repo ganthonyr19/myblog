@@ -159,6 +159,10 @@ Banco para la serie (sin fecha): población y muestra; validez interna y externa
 
 Un artículo relevante al mes, analizado en una ficha clínica y estadística con versión imprimible. Reglas, formato, uso de tablas y figuras, y cola en `_notas/club-de-revistas.md`. Primera entrada: SALSA trial (25/01/2027). Tres formatos: ensayo o estudio, guía o consenso, y revisión sistemática; los dos últimos también enseñan el tema, no solo sus novedades. Siguientes: SINGLE-AF (22/02/2027), guía ADA 2027 (febrero, extra) y WATERFALL (marzo).
 
+## G. Bioepi en una hoja: cheatsheets sin código (Recursos; desde el 20/12/2026)
+
+Una hoja por tema, sin código. Plan, orden y forma de hacerlos en `_notas/cheatsheets-temas.md`. N.º 1: "OR, RR y RP: cuándo usar cada una".
+
 ## Prioridades
 
 Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.

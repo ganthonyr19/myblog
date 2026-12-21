@@ -112,6 +112,34 @@ ul.task-list li input[type="checkbox"] {
   
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-cs-temas .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-tipo','listing-descripcion','listing-imagen','listing-es',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-tipo","listing-descripcion","listing-imagen","listing-es"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-cs-temas'] = new List('listing-cs-temas', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
     const listingTargetEl = window.document.querySelector('#listing-cs-traducidos .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
@@ -511,6 +539,7 @@ window.Quarto = {
   <li><a href="#cheatsheets" id="toc-cheatsheets" class="nav-link" data-scroll-target="#cheatsheets">Cheatsheets</a>
   <ul>
   <li><a href="#creados-por-mí" id="toc-creados-por-mí" class="nav-link" data-scroll-target="#creados-por-mí">Creados por mí</a></li>
+  <li><a href="#bioepi-en-una-hoja" id="toc-bioepi-en-una-hoja" class="nav-link" data-scroll-target="#bioepi-en-una-hoja">Bioepi en una hoja</a></li>
   <li><a href="#traducidos-al-español" id="toc-traducidos-al-español" class="nav-link" data-scroll-target="#traducidos-al-español">Traducidos al español</a></li>
   </ul></li>
   <li><a href="#mi-libro" id="toc-mi-libro" class="nav-link" data-scroll-target="#mi-libro">Mi libro</a></li>
@@ -546,7 +575,7 @@ window.Quarto = {
 </section>
 <section id="cheatsheets" class="level2">
 <h2 class="anchored" data-anchor-id="cheatsheets">Cheatsheets</h2>
-<p>Hojas de referencia de una o dos páginas para tener a la mano mientras analizas en R. Todas son gratuitas y tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p>Hojas de referencia de una o dos páginas para tener a la mano mientras analizas o escribes. Todas son gratuitas y tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 <section id="creados-por-mí" class="level3">
 <h3 class="anchored" data-anchor-id="creados-por-mí">Creados por mí</h3>
 <p>Escritos desde cero con el formato de los cheatsheets de Posit. Todo el código está verificado en R y cada hoja tiene versión en español y en inglés.</p>
@@ -593,6 +622,114 @@ window.Quarto = {
 <div class="cs-actions">
 <a class="cs-btn cs-btn-main" href="pdf-files/rstatix_es.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
 <a class="cs-btn" href="pdf-files/rstatix.pdf" download=""><i class="bi bi-download"></i> PDF en inglés</a>
+
+</div>
+</div>
+</article>
+
+</div>
+<div class="listing-no-matching d-none">No hay resultados</div>
+</div>
+</section>
+<section id="bioepi-en-una-hoja" class="level3">
+<h3 class="anchored" data-anchor-id="bioepi-en-una-hoja">Bioepi en una hoja</h3>
+<p>Un tema de metodología o estadística en una sola página, sin código: lo esencial para entenderlo, decidir y reportarlo bien. Cada hoja enlaza a las entradas de la web donde se explica a fondo.</p>
+<div id="listing-cs-temas" class="quarto-listing quarto-listing-container-custom">
+<div class="cs-grid">
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/or-rr-rp.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/or-rr-rp_es.jpg" alt="Vista previa del cheatsheet OR, RR y RP: cuándo usar cada una" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Epidemiología</span>
+<h3 class="cs-title anchored">OR, RR y RP: cuándo usar cada una</h3>
+<p class="cs-desc">La tabla 2×2, qué compara cada medida, cuál corresponde a cada diseño, cuándo el OR engaña y cómo reportarla.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/or-rr-rp.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/disenos.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/disenos_es.jpg" alt="Vista previa del cheatsheet Diseños de estudio de un vistazo" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Metodología</span>
+<h3 class="cs-title anchored">Diseños de estudio de un vistazo</h3>
+<p class="cs-desc">El algoritmo para identificar tu diseño, cada diseño con su medida, fortaleza y talón de Aquiles, y cómo nombrarlo en tu proyecto.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/disenos.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/prueba-estadistica.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/prueba-estadistica_es.jpg" alt="Vista previa del cheatsheet ¿Qué prueba estadística uso?" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Bioestadística</span>
+<h3 class="cs-title anchored">¿Qué prueba estadística uso?</h3>
+<p class="cs-desc">Las cuatro preguntas del triaje, el mapa completo de pruebas con su alternativa y los cinco mitos que el jurado detecta.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/prueba-estadistica.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/tamano-de-muestra.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/tamano-de-muestra_es.jpg" alt="Vista previa del cheatsheet Tamaño de muestra: qué necesitas según tu objetivo" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Bioestadística</span>
+<h3 class="cs-title anchored">Tamaño de muestra: qué necesitas según tu objetivo</h3>
+<p class="cs-desc">Los supuestos de cada objetivo y de dónde salen, la fórmula de la prevalencia, los tres ajustes y lo que te observarán.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/tamano-de-muestra.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/reportar-resultados.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/reportar-resultados_es.jpg" alt="Vista previa del cheatsheet Cómo reportar resultados: frases modelo" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Redacción científica</span>
+<h3 class="cs-title anchored">Cómo reportar resultados: frases modelo</h3>
+<p class="cs-desc">Frases modelo para describir, comparar y asociar, las reglas de forma (valor p, IC, decimales) y los errores más comunes.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/reportar-resultados.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/sesgos.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/sesgos_es.jpg" alt="Vista previa del cheatsheet Sesgos frecuentes y cómo prevenirlos" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Epidemiología</span>
+<h3 class="cs-title anchored">Sesgos frecuentes y cómo prevenirlos</h3>
+<p class="cs-desc">Sesgos de selección, de información y confusión: qué son, cómo prevenirlos y un caso clínico de la web para cada uno.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/sesgos.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
+
+</div>
+</div>
+</article>
+
+<article class="cs-card">
+<a class="cs-thumb" href="pdf-files/temas/strobe.pdf" target="_blank" rel="noopener"><img src="images/cheatsheets/strobe_es.jpg" alt="Vista previa del cheatsheet Checklist STROBE para tu tesis" loading="lazy"></a>
+<div class="cs-body">
+<span class="cs-tag ">Redacción científica</span>
+<h3 class="cs-title anchored">Checklist STROBE para tu tesis</h3>
+<p class="cs-desc">Los 22 ítems de STROBE resumidos en español, listos para marcar, con cómo usarlos al planificar y al escribir.</p>
+
+<div class="cs-actions">
+<a class="cs-btn cs-btn-main" href="pdf-files/temas/strobe.pdf" download=""><i class="bi bi-download"></i> PDF en español</a>
 
 </div>
 </div>
@@ -794,7 +931,6 @@ window.Quarto = {
     </div>
   </article>
 </div>
-<p>Las portadas son ilustraciones propias; cada libro se lee gratis en su sitio oficial.</p>
 <section id="para-entender-los-conceptos" class="level3">
 <h3 class="anchored" data-anchor-id="para-entender-los-conceptos">Para entender los conceptos</h3>
 <p>Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de quedar claro. No usa R ni ejemplos de salud: su fuerte es cómo explica.</p>
@@ -813,7 +949,6 @@ window.Quarto = {
     </div>
   </article>
 </div>
-<p>La portada es una ilustración propia; el enlace lleva a la vista previa del libro.</p>
 </section>
 </section>
 <section id="manuales" class="level2">
@@ -1403,7 +1538,7 @@ window.Quarto = {
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Creado con <img src="./images/ricon24.png" class="img-fluid"> y <a href="https://quarto.org">Quarto</a>.<br>
-Código fuente <a href="https://github.com/ganthonyr19/myblog"><img src="./images/github-icon.png" class="img-fluid"></a> · <a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a> y <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a> @bioestadisticaenlinea</p>
+<a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a> y <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a> @bioestadisticaenlinea</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

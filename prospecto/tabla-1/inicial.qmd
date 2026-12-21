@@ -64,7 +64,7 @@ Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si algun
 
 | | |
 |---|---|
-| **Nivel** | Dosis inicial |
+| **Nivel** | Dosis inicial (nivel básico) |
 | **Pregunta** | ¿Cómo presento las características de mis participantes? |
 | **Datos** | ENDES 2024, Cuestionarios de Salud y del Hogar (INEI) |
 | **Paquetes** | `data.table`, `gtsummary`, `flextable` |
