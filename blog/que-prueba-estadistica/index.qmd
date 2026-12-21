@@ -75,7 +75,7 @@ Responde las preguntas. Al final obtienes una "receta" con la prueba, cuándo us
 
 Si prefieres verlo todo de una vez, esta es la ruta del triaje resumida. La columna de la derecha es la alternativa cuando la variable numérica es muy sesgada, tiene valores extremos o es ordinal.
 
-[Descargar para repasar después (PDF)](mapa-pruebas-estadisticas.pdf){.btn-descarga download=""}
+[Descargar el cheatsheet para repasar después (PDF)](../../pdf-files/temas/prueba-estadistica.pdf){.btn-descarga download=""}
 
 ```{=html}
 <div style="overflow-x:auto">

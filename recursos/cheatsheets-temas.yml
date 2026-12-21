@@ -5,3 +5,33 @@
   descripcion: "La tabla 2×2, qué compara cada medida, cuál corresponde a cada diseño, cuándo el OR engaña y cómo reportarla."
   imagen: images/cheatsheets/or-rr-rp_es.jpg
   es: pdf-files/temas/or-rr-rp.pdf
+- title: "Diseños de estudio de un vistazo"
+  tipo: "Tema"
+  descripcion: "El algoritmo para identificar tu diseño, cada diseño con su medida, fortaleza y talón de Aquiles, y cómo nombrarlo en tu proyecto."
+  imagen: images/cheatsheets/disenos_es.jpg
+  es: pdf-files/temas/disenos.pdf
+- title: "¿Qué prueba estadística uso?"
+  tipo: "Tema"
+  descripcion: "Las cuatro preguntas del triaje, el mapa completo de pruebas con su alternativa y los cinco mitos que el jurado detecta."
+  imagen: images/cheatsheets/prueba-estadistica_es.jpg
+  es: pdf-files/temas/prueba-estadistica.pdf
+- title: "Tamaño de muestra: qué necesitas según tu objetivo"
+  tipo: "Tema"
+  descripcion: "Los supuestos de cada objetivo y de dónde salen, la fórmula de la prevalencia, los tres ajustes y lo que te observarán."
+  imagen: images/cheatsheets/tamano-de-muestra_es.jpg
+  es: pdf-files/temas/tamano-de-muestra.pdf
+- title: "Cómo reportar resultados: frases modelo"
+  tipo: "Tema"
+  descripcion: "Frases modelo para describir, comparar y asociar, las reglas de forma (valor p, IC, decimales) y los errores más comunes."
+  imagen: images/cheatsheets/reportar-resultados_es.jpg
+  es: pdf-files/temas/reportar-resultados.pdf
+- title: "Sesgos frecuentes y cómo prevenirlos"
+  tipo: "Tema"
+  descripcion: "Sesgos de selección, de información y confusión: qué son, cómo prevenirlos y un caso clínico de la web para cada uno."
+  imagen: images/cheatsheets/sesgos_es.jpg
+  es: pdf-files/temas/sesgos.pdf
+- title: "Checklist STROBE para tu tesis"
+  tipo: "Tema"
+  descripcion: "Los 22 ítems de STROBE resumidos en español, listos para marcar, con cómo usarlos al planificar y al escribir."
+  imagen: images/cheatsheets/strobe_es.jpg
+  es: pdf-files/temas/strobe.pdf

@@ -8,16 +8,18 @@ Idea de Anthony (archivo `ideas para desarrollar en la web o redes.txt`, 15/10/2
 - Estructura fija: lo esencial del tema, cómo decidir, cómo se lee o interpreta, un ejemplo numérico, errores frecuentes, cómo se reporta, "Para aprender más" (entradas de la web ya publicadas; nunca enlazar entradas que aún no salen) y referencias verificadas.
 - Tono del lector (segunda persona), nada de frases que le hablen al autor. Licencia CC BY-SA 4.0, igual que los otros cheatsheets.
 
-## Orden propuesto (por aprobar con Anthony)
+## Serie (numeración por orden de publicación; aprobada por Anthony el 21/12/2026)
 | n.º | Tema | Se apoya en | Estado |
 |---|---|---|---|
-| 1 | OR, RR y RP: cuándo usar cada una | caso `rr-vs-or`, Prospecto R n.º 1, Diseños | publicado en la PR del 20/12/2026 |
-| 2 | Diseños de estudio de un vistazo | algoritmo con trazo a mano de `disenos/`, Diseños 1 a 5 | pendiente |
-| 3 | Lectura crítica de un artículo en una página | Club de revistas (SALSA trial, 25/01/2027) | pendiente; idealmente junto al 25/01 |
-| 4 | Tamaño de muestra: supuestos por diseño | calculadora `herramientas/muestra`, caso `tamano-de-muestra` (05/03) | pendiente |
-| 5 | Cómo reportar resultados (frases modelo con IC) | caso `ic-vs-valor-p`, interpretador de resultados (01/03) | pendiente |
-| 6 | Sesgos frecuentes y cómo prevenirlos | casos de sesgos, Blog "Sesgos en epidemiología" | pendiente |
-| 7 | Checklist STROBE para tesistas | STROBE (strobe-statement.org), redactado con nuestras palabras | pendiente |
-| 8 | Primeros pasos en RStudio | Tutorial "Tu primer proyecto en RStudio" (08/02) | pendiente |
-| 9 | Elegir la prueba estadística | ya existe el mapa de pruebas en PDF (Triaje): decidir si se rehace en este formato o se enlaza | por decidir |
-| 10 | Estructura del proyecto de tesis UNMSM | verificar el reglamento vigente de la UNMSM antes de escribir | pendiente |
+| 1 | OR, RR y RP: cuándo usar cada una | caso `rr-vs-or`, Prospecto R n.º 1, Diseños | hecho (PR #69) |
+| 2 | Diseños de estudio de un vistazo | algoritmo con trazo a mano de `disenos/`, Diseños 1 a 4 | hecho (PR #69) |
+| 3 | ¿Qué prueba estadística uso? (rehace el mapa del Triaje) | Blog `que-prueba-estadistica`, Vademécum | hecho (PR #69) |
+| 4 | Tamaño de muestra: qué necesitas según tu objetivo | calculadora `herramientas/muestra` | hecho (PR #69) |
+| 5 | Cómo reportar resultados: frases modelo | casos `ic-vs-valor-p` y `de-vs-ee` | hecho (PR #69) |
+| 6 | Sesgos frecuentes y cómo prevenirlos | ocho casos de sesgos publicados | hecho (PR #69) |
+| 7 | Checklist STROBE para tu tesis | STROBE (Ann Intern Med 2007), resumido con nuestras palabras | hecho (PR #69) |
+| 8 | Lectura crítica de un artículo en una página | Club de revistas (SALSA trial) | pendiente; sale el 25/01/2027 junto al SALSA trial |
+| 9 | Primeros pasos en RStudio | Tutorial "Tu primer proyecto en RStudio" | pendiente; sale el 08/02/2027 junto al tutorial |
+| 10 | Estructura del proyecto de tesis | reglamento vigente de la universidad | pendiente; antes de escribirlo, verificar el reglamento de la UNMSM (o hacerlo general, para cualquier universidad) |
+
+Al publicar los n.º 8 y 9: agregar en sus "Para aprender más" la entrada del mismo día, y en esas entradas un enlace de vuelta al cheatsheet.

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Tamaño de muestra: qué necesitas según tu objetivo</title><link rel="stylesheet" href="estilo.css"></head><body><div class="hoja">
+<div class="cab"><h1>Tamaño de muestra: <em>qué necesitas según tu objetivo</em></h1>
+<div class="s"><b>Cheatsheet de temas · n.º 4</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="zoom:1.12;grid-template-columns:1.3fr 1fr 1fr">
+<div>
+<div class="bloque"><h2>Los supuestos que te pedirán</h2>
+<table class="tabla"><tr><th>Si tu objetivo es…</th><th>Necesitas</th><th>De dónde sale</th></tr>
+<tr><td class="g">Estimar una prevalencia</td><td>Proporción esperada, precisión (± puntos), nivel de confianza</td><td>Un estudio previo en una población parecida</td></tr>
+<tr><td class="g">Comparar dos proporciones (cohorte, ensayo, transversal)</td><td>Proporción en el grupo de referencia, RR o diferencia mínima que te importa, α, potencia</td><td>Antecedentes y el efecto mínimo con importancia clínica</td></tr>
+<tr><td class="g">Casos y controles</td><td>% de expuestos entre los controles, OR mínimo, α, potencia, controles por caso</td><td>Antecedentes de una población similar</td></tr>
+<tr><td class="g">Comparar dos medias</td><td>Desviación estándar, diferencia mínima con importancia clínica, α, potencia</td><td>DE de un antecedente; la diferencia, de la clínica</td></tr>
+<tr><td class="g">Una correlación</td><td>Coeficiente mínimo que te importa, α, potencia</td><td>Antecedentes</td></tr>
+<tr><td class="g">Una prueba diagnóstica</td><td>Sensibilidad o especificidad esperada, precisión, prevalencia</td><td>Estudios de la misma prueba (Buderer, 1996)</td></tr></table></div>
+<div class="bloque"><h2>No siempre se calcula: seis caminos</h2>
+<p>Población completa (censo) · recursos limitados · precisión · potencia a priori · reglas prácticas · sin justificación, dicho abiertamente (Lakens, 2022). Si tu n ya está fija, calcula <b>qué efecto puedes detectar</b> con ella.</p></div>
+</div>
+<div>
+<div class="bloque"><h2>Estimar una prevalencia</h2>
+<p class="mono" style="text-align:center;font-size:9pt;margin:1.5mm 0 2mm">n = z² · p (1 − p) / d²</p>
+<p><b>z</b> = 1,96 para 95% · <b>p</b> = proporción esperada · <b>d</b> = precisión absoluta.</p>
+<div class="caja"><b>Ejemplo:</b> p = 30%, d = 5 puntos, 95%<br>n = 1,96² × 0,30 × 0,70 / 0,05² = 322,7 → <b>323</b></div></div>
+<div class="bloque"><h2>Los tres ajustes</h2>
+<div class="medida rr"><span class="n">Pérdidas o no respuesta</span><br><span class="f">n final = n / (1 − L)</span><br><span class="d">Con 10%: 323 / 0,90 = 358,9 → <b>359</b>. Se divide, no se suma 10%.</span></div>
+<div class="medida rp"><span class="n">Población finita pequeña</span><br><span class="f">n / [1 + (n − 1) / N]</span><br><span class="d">Solo si la muestra es una parte grande de la población (N).</span></div>
+<div class="medida or"><span class="n">Muestreo por conglomerados</span><br><span class="f">n × efecto de diseño</span><br><span class="d">Encuestas como la ENDES o muestreo por colegios, por ejemplo.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>Lo que te observarán</h2><ul>
+<li><span class="ojo">✗</span> Supuestos <b>sin fuente</b>: cada número necesita su antecedente o su justificación clínica.</li>
+<li><span class="ojo">✗</span> Usar <b>p = 50%</b> "porque maximiza la muestra" cuando sí había un antecedente.</li>
+<li><span class="ojo">✗</span> Tomar el efecto de <b>un solo estudio pequeño</b>: probablemente esté inflado. Usa el efecto mínimo con importancia clínica o uno más conservador.</li>
+<li><span class="ojo">✗</span> Calcular para estimar una prevalencia cuando tu objetivo es <b>comparar</b> o buscar asociación.</li>
+<li><span class="ojo">✗</span> Olvidar las <b>pérdidas</b> o sumarlas como porcentaje.</li></ul></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li><b>Calculadora de tamaño de muestra</b>: el número, el párrafo para tu proyecto y el código en R · <span style="color:#1F6F8B">anthonyromero.netlify.app/herramientas/muestra</span></li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:6.8pt">Lwanga SK, Lemeshow S. <i>Sample size determination in health studies: a practical manual</i>. Ginebra: Organización Mundial de la Salud; 1991.</p>
+<p style="font-size:6.8pt">Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. <i>Acad Emerg Med</i>. 1996;3(9):895-900. doi:10.1111/j.1553-2712.1996.tb03538.x</p>
+<p style="font-size:6.8pt">Lakens D. Sample size justification. <i>Collabra Psychol</i>. 2022;8(1):33267. doi:10.1525/collabra.33267</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>

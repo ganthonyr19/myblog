@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>¿Qué prueba estadística uso?</title><link rel="stylesheet" href="estilo.css"><style>.tabla td,.tabla th{padding:.75mm 1.3mm;line-height:1.25}.tabla{font-size:7pt}.tabla td:nth-child(n){white-space:normal}</style></head><body><div class="hoja">
+<div class="cab"><h1>¿Qué prueba estadística <em>uso?</em></h1>
+<div class="s"><b>Cheatsheet de temas · n.º 3</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="grid-template-columns:.66fr 1.75fr .82fr">
+<div>
+<div class="bloque"><h2>El triaje: cuatro preguntas</h2>
+<div class="medida"><span class="n">1. ¿Qué quieres hacer?</span><br><span class="d">Describir, comparar grupos, medir una asociación ajustada o evaluar una prueba diagnóstica. Sale de tu objetivo específico.</span></div>
+<div class="medida rr"><span class="n">2. ¿Qué tipo de desenlace tienes?</span><br><span class="d">Categórico, numérico, un conteo o el tiempo hasta un evento.</span></div>
+<div class="medida rp"><span class="n">3. ¿Los grupos son independientes?</span><br><span class="d">Personas distintas, o las mismas medidas más de una vez (antes y después, pares emparejados).</span></div>
+<div class="medida or"><span class="n">4. ¿Necesitas ajustar?</span><br><span class="d">Si hay confusores, una prueba bivariada no basta: necesitas un modelo de regresión.</span></div></div>
+<div class="bloque"><h2>¿Paramétrica o no?</h2>
+<p style="font-size:7.8pt">Mira el <b>histograma</b>, los valores extremos y el tamaño de cada grupo. Con muestras moderadas, la t es robusta aunque los datos no sean perfectamente normales. Usa la alternativa si la variable es <b>muy sesgada, tiene extremos o es ordinal</b>.</p></div>
+</div>
+<div>
+<div class="bloque"><h2>El mapa completo</h2><p style="font-size:7.2pt;margin-bottom:1.5mm"><b>Pareados:</b> las mismas personas medidas varias veces o pares emparejados. La <b>alternativa</b> es para datos muy sesgados, con extremos u ordinales.</p>
+<table class="tabla"><tr><th>Quiero…</th><th>Desenlace</th><th>Grupos</th><th>Prueba</th><th>Alternativa</th></tr>
+<tr><td class="g" rowspan="2">Describir</td><td>Categórico</td><td>—</td><td>n, % e IC 95%</td><td>—</td></tr>
+<tr><td>Numérico</td><td>—</td><td>Media (DE)</td><td>Mediana (RIC)</td></tr>
+<tr><td class="g" rowspan="9">Comparar</td><td rowspan="3">Categórico</td><td>Independientes</td><td>Chi cuadrado</td><td>Exacta de Fisher <small>(esperadas &lt; 5)</small></td></tr>
+<tr><td>Pareados, 2 medidas</td><td>McNemar</td><td>—</td></tr>
+<tr><td>Pareados, 3+ medidas</td><td>Q de Cochran</td><td>—</td></tr>
+<tr><td rowspan="5">Numérico</td><td>2 grupos</td><td>t de Welch</td><td>U de Mann-Whitney</td></tr>
+<tr><td>3+ grupos</td><td>ANOVA</td><td>Kruskal-Wallis</td></tr>
+<tr><td>Pareados, 2 medidas</td><td>t pareada</td><td>Wilcoxon (rangos con signo)</td></tr>
+<tr><td>Pareados, 3+ medidas</td><td>ANOVA de medidas repetidas</td><td>Friedman</td></tr>
+<tr><td>Otra numérica</td><td>Correlación de Pearson</td><td>Correlación de Spearman</td></tr>
+<tr><td>Tiempo al evento</td><td>Independientes</td><td>Kaplan-Meier y log-rank</td><td>—</td></tr>
+<tr><td class="g" rowspan="4">Ajustar</td><td>Binario</td><td>—</td><td>Poisson robusta (RP, RR) <small>o logística (OR) en casos y controles</small></td><td>—</td></tr>
+<tr><td>Numérico</td><td>—</td><td>Regresión lineal</td><td>—</td></tr>
+<tr><td>Conteo</td><td>—</td><td>Poisson o binomial negativa</td><td>—</td></tr>
+<tr><td>Tiempo al evento</td><td>—</td><td>Regresión de Cox</td><td>—</td></tr>
+<tr><td class="g" rowspan="3">Diagnóstico</td><td>Prueba vs. estándar</td><td>—</td><td>Sensibilidad, especificidad, curva ROC</td><td>—</td></tr>
+<tr><td>2 observadores, categórico</td><td>—</td><td>Kappa de Cohen</td><td>Kappa ponderado <small>(ordinal)</small></td></tr>
+<tr><td>2 métodos, numérico</td><td>—</td><td>CCI y Bland-Altman</td><td>—</td></tr>
+</table></div>
+</div>
+<div>
+<div class="bloque"><h2>Cinco mitos que el jurado detecta</h2><ul>
+<li><span class="ojo">✗</span> "Primero Shapiro-Wilk a todo": con muestras grandes rechaza por nada, con pequeñas casi nunca.</li>
+<li><span class="ojo">✗</span> "Una celda con menos de 5, uso Fisher": el criterio es sobre las frecuencias <b>esperadas</b>, no las observadas.</li>
+<li><span class="ojo">✗</span> "Tres grupos, tres pruebas t": infla los falsos positivos. Usa ANOVA o Kruskal-Wallis y luego comparaciones múltiples.</li>
+<li><span class="ojo">✗</span> "Un chi cuadrado por variable y ya tengo los factores asociados": eso no controla la confusión.</li>
+<li><span class="ojo">✗</span> "p &lt; 0,05 = efecto importante": el p no mide el tamaño del efecto. Reporta la diferencia con su IC 95%.</li></ul></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Triaje interactivo: <b>¿Qué prueba estadística uso?</b> · <span style="color:#1F6F8B">anthonyromero.netlify.app/blog/que-prueba-estadistica</span></li>
+<li><b>Vademécum estadístico:</b> una ficha por prueba, con código en R</li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:6.8pt">Lumley T, Diehr P, Emerson S, Chen L. The importance of the normality assumption in large public health data sets. <i>Annu Rev Public Health</i>. 2002;23:151-69.</p>
+<p style="font-size:6.8pt">Cochran WG. Some methods for strengthening the common χ² tests. <i>Biometrics</i>. 1954;10(4):417-51.</p>
+<p style="font-size:6.8pt">Wasserstein RL, Lazar NA. The ASA's statement on p-values. <i>Am Stat</i>. 2016;70(2):129-33.</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>

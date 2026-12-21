@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Diseños de estudio de un vistazo</title><link rel="stylesheet" href="estilo.css"></head><body><div class="hoja">
+<div class="cab"><h1>Diseños de estudio <em>de un vistazo</em></h1>
+<div class="s"><b>Cheatsheet de temas · n.º 2</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="zoom:1.12;grid-template-columns:1.05fr 1.25fr .9fr">
+<div>
+<div class="bloque"><h2>¿Cuál es mi diseño? Tres preguntas</h2>
+<img class="alg" src="algoritmo-disenos.svg" alt="Algoritmo de diseños"></div>
+<div class="bloque"><h2>Dos ideas que ordenan todo</h2><ul>
+<li><b>Observacional o experimental:</b> ¿tú decides quién recibe la exposición? Si la asignas, es experimental; si solo la observas, es observacional.</li>
+<li><b>Descriptivo o analítico:</b> ¿hay un grupo de comparación? Sin él, puedes describir frecuencias, pero no estudiar asociaciones.</li>
+<li><b>"Retrospectivo" y "prospectivo"</b> no son diseños: dicen cuándo se recogen los datos. Existen cohortes retrospectivas y casos y controles con datos nuevos.</li></ul></div>
+</div>
+<div>
+<div class="bloque"><h2>Cada diseño en una fila</h2>
+<table class="tabla"><tr><th>Diseño</th><th>Parte de…</th><th>Medida</th><th>Fortaleza</th><th>Talón de Aquiles</th></tr>
+<tr><td class="g">Transversal</td><td>Una población en un momento</td><td><span class="chip rp">RP</span></td><td>Rápido y barato; mide prevalencia</td><td>No sabes qué vino primero</td></tr>
+<tr><td class="g">Casos y controles</td><td>El desenlace: enfermos y no enfermos</td><td><span class="chip or">OR</span></td><td>Eficiente en enfermedades raras o de larga latencia</td><td>Sesgo de recuerdo; elegir bien a los controles</td></tr>
+<tr><td class="g">Cohorte</td><td>La exposición: expuestos y no expuestos</td><td><span class="chip rr">RR</span> <span class="chip hr">HR</span></td><td>Temporalidad clara; varios desenlaces a la vez</td><td>Pérdidas en el seguimiento; costosa si el desenlace es raro</td></tr>
+<tr><td class="g">Ensayo clínico</td><td>La asignación aleatoria de la intervención</td><td><span class="chip rr">RR</span> <span class="chip hr">HR</span> NNT</td><td>Controla la confusión conocida y la desconocida</td><td>Costo, límites éticos y pacientes muy seleccionados</td></tr>
+<tr><td class="g">Pruebas diagnósticas</td><td>Una prueba frente a un estándar de referencia</td><td><span class="chip dx">Se, Es, VP</span></td><td>Responde la pregunta clínica directa</td><td>Sesgo de verificación; espectro de pacientes</td></tr>
+</table></div>
+<div class="bloque"><h2>Cómo se nombra en tu proyecto</h2>
+<div class="caja">"Estudio observacional, analítico, de tipo transversal, con datos secundarios de la ENDES 2024."<br><span style="color:#5B6B80">Ejemplo didáctico: di si es observacional o experimental, si es descriptivo o analítico, el diseño y de dónde salen los datos.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>Errores frecuentes</h2><ul>
+<li><span class="ojo">✗</span> Llamar <b>cohorte</b> a un estudio que mide exposición y desenlace al mismo tiempo: eso es transversal.</li>
+<li><span class="ojo">✗</span> Usar <b>"retrospectivo"</b> como si fuera el diseño.</li>
+<li><span class="ojo">✗</span> Llamar <b>ensayo</b> a un antes y después sin grupo control: es cuasiexperimental.</li>
+<li><span class="ojo">✗</span> Buscar <b>asociaciones</b> en un estudio sin grupo de comparación.</li>
+<li><span class="ojo">✗</span> Usar "correlacional" como nombre del diseño: en salud se nombra el diseño epidemiológico.</li>
+<li><span class="ojo">✗</span> Reportar un OR en un transversal con desenlace frecuente (ver el cheatsheet n.º 1).</li></ul></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Serie <b>Diseños de estudio</b>: transversal, casos y controles, cohortes y ensayo clínico · <span style="color:#1F6F8B">anthonyromero.netlify.app/disenos</span></li>
+<li>Caso: <b>¿Las madres recuerdan igual?</b> (sesgos por diseño)</li>
+<li>Caso: <b>¿Por qué el ensayo contradijo a la cohorte?</b> (confusión)</li></ul></div>
+<div class="bloque"><h2>Referencia</h2>
+<p style="font-size:7pt">Grimes DA, Schulz KF. An overview of clinical research: the lay of the land. <i>Lancet</i>. 2002;359(9300):57-61. doi:10.1016/S0140-6736(02)07283-5</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>
