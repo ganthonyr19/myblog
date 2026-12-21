@@ -25,18 +25,32 @@
 <p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 17</em></span></a></p>
 <section id="el-caso" class="level2">
 <h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Estudios reales: Nurses’ Health Study (1996) y Women’s Health Initiative (2002).</em></p>
+<p><em>Estudios reales: Nurses’ Health Study (1996), Women’s Health Initiative (2002) y su reanálisis (2008).</em></p>
 <p>Durante años, la terapia hormonal de la posmenopausia se recomendó, entre otras razones, para prevenir la enfermedad coronaria. La base eran estudios observacionales.</p>
-<p>En el <strong>Nurses’ Health Study</strong>, una cohorte de 59 337 enfermeras seguidas hasta 16 años, las mujeres que usaban estrógenos más progestágeno tuvieron un riesgo de enfermedad coronaria mayor mucho menor que las que no usaban hormonas: <strong>RR ajustado = 0,39</strong> (IC 95%: 0,19 a 0,78).</p>
-<p>Para confirmarlo, el <strong>Women’s Health Initiative</strong> (WHI) asignó al azar a 16 608 mujeres posmenopáusicas a recibir estrógenos más progestágeno (8506) o placebo (8102). Tras una media de 5,2 años, el ensayo se detuvo antes de lo previsto. El resultado fue el opuesto: <strong>HR de enfermedad coronaria = 1,29</strong> (IC 95% nominal: 1,02 a 1,63).</p>
+<p>En el <strong>Nurses’ Health Study</strong>, una cohorte de 59 337 enfermeras de 30 a 55 años seguidas hasta 16 años, las que usaban estrógenos más progestágeno tuvieron mucho menos infartos y muertes coronarias que las que no usaban hormonas: <strong>RR ajustado = 0,39</strong> (IC 95%: 0,19 a 0,78).</p>
+<p>Para confirmarlo, el <strong>Women’s Health Initiative</strong> (WHI) asignó al azar a 16 608 mujeres posmenopáusicas de 50 a 79 años a estrógenos más progestágeno (8506) o placebo (8102). Tras una media de 5,2 años, el ensayo se detuvo antes de lo previsto. El resultado fue el opuesto: <strong>HR de enfermedad coronaria = 1,29</strong> (IC 95% nominal: 1,02 a 1,63).</p>
+<p>En 2008, un equipo volvió a analizar los datos de la misma cohorte de enfermeras, pero imitando el diseño del ensayo: comparó a las mujeres que <strong>empezaban</strong> la terapia con las que no la empezaban, desde ese momento. Obtuvo un HR de 1,42 (IC 95%: 0,92 a 2,20) en los dos primeros años y de 0,96 (IC 95%: 0,78 a 1,18) en todo el seguimiento.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Antes de empezar: ¿qué es un confusor?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una variable es un <a href="../../prospecto/diccionario.html#confusion" class="dic">confusor</a> cuando cumple tres condiciones: se asocia con la exposición, influye en el desenlace por su cuenta y no es un paso intermedio entre ambos (si lo fuera, sería un <a href="../../prospecto/diccionario.html#mediador" class="dic">mediador</a>). Cuando existe y no se controla, la asociación que ves mezcla el efecto de la exposición con el del confusor.</p>
+</div>
+</div>
 </section>
 <section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
 <h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
 <ol type="a">
 <li><p>En la cohorte, las mujeres que decidieron usar terapia hormonal probablemente diferían de las que no la usaban en factores que también protegen el corazón.</p></li>
 <li><p>Si la cohorte hubiera ajustado por todas las variables medidas, la confusión habría quedado eliminada por completo.</p></li>
-<li><p>La asignación aleatoria del WHI tiende a repartir por igual entre los grupos tanto los factores de confusión medidos como los no medidos.</p></li>
-<li><p>Como el WHI es un ensayo aleatorizado, sus grupos no pueden diferir al inicio en ninguna característica.</p></li>
+<li><p>Que la cohorte incluyera a muchas mujeres que ya llevaban tiempo usando hormonas pudo esconder un aumento del riesgo en los primeros años de tratamiento.</p></li>
+<li><p>El reanálisis de 2008 demuestra que los datos de la cohorte eran inservibles: aun imitando el ensayo, la terapia seguía pareciendo muy protectora.</p></li>
 </ol>
 </section>
 <section id="pase-de-visita" class="level2">
@@ -48,7 +62,7 @@
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> Quien elige y mantiene un tratamiento preventivo suele tener más acceso a la atención médica, más nivel socioeconómico y mejores hábitos. Si esos factores reducen el riesgo coronario y se asocian con usar hormonas, producen <a href="../../prospecto/diccionario.html#confusion" class="dic">confusión</a>: el tratamiento parece proteger aunque no lo haga. No toda la discrepancia se atribuye a confusión: las poblaciones también diferían, por ejemplo, en el tiempo transcurrido desde la menopausia al iniciar el tratamiento.
+<strong>Verdadera.</strong> Quien elige y mantiene un tratamiento preventivo suele tener más acceso a la atención médica, más nivel socioeconómico y mejores hábitos. Esto tiene nombre: <strong>sesgo del usuario sano</strong> (y su pariente, el del cumplidor sano). Esos factores cumplen las tres condiciones de un confusor: se asocian con usar hormonas, reducen el riesgo coronario por su cuenta y no son consecuencia del tratamiento. Por eso la terapia parecía proteger más de lo que protegía.
 </details>
 </div>
 <div class="pregunta">
@@ -57,25 +71,25 @@ Ver respuesta
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> El ajuste, con estratificación o con un modelo de regresión, solo controla lo que se midió, y lo controla tan bien como se midió. Quedan la <strong>confusión residual</strong>, por variables medidas de forma imprecisa (como el nivel socioeconómico resumido en una sola pregunta), y la confusión por variables que nunca se midieron. Por eso, un RR ajustado de un estudio observacional sigue siendo una estimación con posibles sesgos.
+<strong>Falsa.</strong> El ajuste, con estratificación o con un modelo de regresión, solo controla lo que se midió, y lo controla tan bien como se midió. Quedan la <strong>confusión residual</strong>, por variables medidas de forma imprecisa (como el nivel socioeconómico resumido en una sola pregunta), y la confusión por variables que nunca se midieron. La asignación al azar del WHI resuelve justamente eso: como el azar decide quién recibe el tratamiento, reparte en promedio por igual tanto lo medido como lo no medido.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) La asignación aleatoria del WHI tiende a repartir por igual entre los grupos tanto los factores de confusión medidos como los no medidos.</strong></p>
+<p><strong>c) Que la cohorte incluyera a muchas mujeres que ya llevaban tiempo usando hormonas pudo esconder un aumento del riesgo en los primeros años de tratamiento.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> Es la gran ventaja de la aleatorización: como el azar decide quién recibe el tratamiento, ninguna característica de la mujer influye en la asignación. En promedio, los grupos resultan comparables en todo, incluso en lo que nadie pensó medir. Por eso, una diferencia en el desenlace puede atribuirse al tratamiento con mucha más confianza.
+<strong>Verdadera.</strong> Una usuaria que lleva años con la terapia es una “sobreviviente” de los primeros meses: si el tratamiento aumentaba el riesgo al inicio, las que lo sufrieron ya no están en el grupo de usuarias. Es el <strong>sesgo del usuario prevalente</strong>. En el reanálisis, que solo incluyó a mujeres que empezaban la terapia, el HR de los dos primeros años fue 1,42, en la misma dirección que el ensayo; su IC (0,92 a 2,20) incluye el 1, así que es un indicio, no una prueba. La solución en el diseño es incluir solo <strong>usuarios nuevos</strong>: seguir a las personas desde que empiezan el tratamiento.
 </details>
 </div>
 <div class="pregunta">
-<p><strong>d) Como el WHI es un ensayo aleatorizado, sus grupos no pueden diferir al inicio en ninguna característica.</strong></p>
+<p><strong>d) El reanálisis de 2008 demuestra que los datos de la cohorte eran inservibles: aun imitando el ensayo, la terapia seguía pareciendo muy protectora.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Falsa.</strong> La aleatorización equilibra los grupos en promedio, no en cada ensayo concreto. Por azar, puede haber diferencias al inicio, sobre todo en ensayos pequeños. Por eso se presenta una tabla con las características basales de cada grupo, y si una variable pronóstica importante quedó desbalanceada, puede ajustarse en el análisis, idealmente si se previó en el protocolo. Lo que no tiene sentido es comparar esas características con valores p: ya sabemos que cualquier diferencia se debe al azar.
+<strong>Falsa.</strong> Ocurrió lo contrario. Con los mismos datos, analizados como el ensayo (usuarias nuevas frente a no usuarias, por <a href="../../prospecto/diccionario.html#intencion-de-tratar" class="dic">intención de tratar</a>), el HR de todo el seguimiento fue 0,96 (IC 95%: 0,78 a 1,18). Sus autores concluyen que las diferencias con el WHI se explican en gran parte por el tiempo transcurrido desde la menopausia y la duración del seguimiento. La lección no es que los estudios observacionales no sirvan, sino que hay que diseñarlos y analizarlos pensando en el ensayo que imitan.
 </details>
 </div>
 </div>
@@ -83,15 +97,29 @@ Ver respuesta
 <section id="rp" class="level2">
 <h2 class="anchored" data-anchor-id="rp">Rp/</h2>
 <div class="en-una-frase">
-<p>Ajustar controla lo que mediste; aleatorizar controla también lo que no mediste. Por eso un ensayo bien hecho pesa más que una cohorte ajustada.</p>
+<p>Ajustar controla lo que mediste; aleatorizar controla también lo que no mediste. Y una cohorte se acerca a un ensayo cuando la analizas como si lo fuera: con usuarios nuevos, desde que empiezan el tratamiento.</p>
 </div>
 </section>
 <section id="diagnóstico-diferencial" class="level2">
 <h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
 <ul>
-<li><strong>Sesgo de selección.</strong> Se produce por cómo entran las personas al estudio. La confusión existe aunque la selección sea perfecta, porque viene de la relación entre la exposición, el desenlace y un tercer factor.</li>
-<li><strong>Modificación del efecto.</strong> El efecto real cambia según una tercera variable, como la edad de inicio del tratamiento. No es un sesgo que haya que eliminar, sino un hallazgo que hay que reportar.</li>
+<li><strong><a href="../../prospecto/diccionario.html#sesgo-de-seleccion" class="dic">Sesgo de selección</a>.</strong> Se produce por cómo entran o salen las personas del estudio. El sesgo del usuario prevalente se parece a uno de selección: el grupo de usuarias está formado por las que “sobrevivieron” al inicio del tratamiento.</li>
+<li><strong>Modificación del efecto.</strong> El efecto real cambia según una tercera variable. Aquí, el efecto podría depender del tiempo desde la menopausia al empezar la terapia (en el reanálisis, la interacción no fue concluyente: p = 0,08). No es un sesgo que haya que eliminar, sino un hallazgo que hay que reportar.</li>
 </ul>
+</section>
+<section id="en-la-práctica" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-práctica">En la práctica</h2>
+<ul>
+<li><strong>Al leer un estudio observacional</strong> que muestra un gran beneficio de un tratamiento preventivo, pregúntate si comparó usuarios nuevos o prevalentes y si pudo haber sesgo del usuario sano.</li>
+<li><strong>Antes de recolectar datos, decide tus confusores</strong> con el conocimiento del tema, no con lo que salga significativo; un <a href="../../prospecto/diccionario.html#grafo-aciclico-dirigido" class="dic">grafo acíclico dirigido</a> te ayuda a elegirlos y a no ajustar por mediadores.</li>
+<li><strong>Si estudias un fármaco o un tratamiento,</strong> prefiere usuarios nuevos y empieza el seguimiento cuando empieza el tratamiento.</li>
+<li><strong>En las limitaciones de tu estudio (tesis o artículo), nombra el sesgo y su dirección</strong>, por ejemplo:</li>
+</ul>
+<div class="reporte">
+<blockquote class="blockquote">
+<p>Por tratarse de un estudio observacional, no puede descartarse confusión residual por factores no medidos, como el nivel socioeconómico o los hábitos de salud; si las usuarias del tratamiento tenían mejores hábitos, nuestra estimación podría sobrestimar su beneficio.</p>
+</blockquote>
+</div>
 </section>
 <section id="en-r" class="level2">
 <h2 class="anchored" data-anchor-id="en-r">En R</h2>
@@ -275,15 +303,18 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <ul>
 <li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a>, en Diseños de estudio: confusión y su control.</li>
 <li><a href="../../prospecto/or-vs-rp/inicial.html">¿OR o RP?</a>, en Prospecto R: cómo ajustar por confusores en R.</li>
-<li>Caso n.º 8: <a href="../../casos/itt-vs-protocolo/index.html">¿Funciona el fármaco si el placebo también funciona?</a>, sobre la adherencia como marcador de buen pronóstico.</li>
+<li>Caso n.º 8: <a href="../../casos/itt-vs-protocolo/index.html">¿Funciona el fármaco si el placebo también funciona?</a>, sobre la adherencia como marcador de buen pronóstico (el “cumplidor sano”).</li>
 </ul>
 </section>
 <section id="referencias" class="level2">
 <h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
 <ol type="1">
-<li>Grodstein F, Stampfer MJ, Manson JE, Colditz GA, Willett WC, Rosner B, et al.&nbsp;Postmenopausal estrogen and progestin use and the risk of cardiovascular disease. <em>N Engl J Med</em>. 1996;335(7):453-61.</li>
-<li>Rossouw JE, Anderson GL, Prentice RL, LaCroix AZ, Kooperberg C, Stefanick ML, et al.&nbsp;Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results from the Women’s Health Initiative randomized controlled trial. <em>JAMA</em>. 2002;288(3):321-33.</li>
-<li>Lawlor DA, Davey Smith G, Ebrahim S. Commentary: the hormone replacement-coronary heart disease conundrum: is this the death of observational epidemiology? <em>Int J Epidemiol</em>. 2004;33(3):464-7.</li>
+<li>Grodstein F, Stampfer MJ, Manson JE, Colditz GA, Willett WC, Rosner B, et al.&nbsp;Postmenopausal estrogen and progestin use and the risk of cardiovascular disease. <em>N Engl J Med</em>. 1996;335(7):453-61. doi:10.1056/NEJM199608153350701</li>
+<li>Rossouw JE, Anderson GL, Prentice RL, LaCroix AZ, Kooperberg C, Stefanick ML, et al.&nbsp;Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results from the Women’s Health Initiative randomized controlled trial. <em>JAMA</em>. 2002;288(3):321-33. doi:10.1001/jama.288.3.321</li>
+<li>Hernán MA, Alonso A, Logan R, Grodstein F, Michels KB, Willett WC, et al.&nbsp;Observational studies analyzed like randomized experiments: an application to postmenopausal hormone therapy and coronary heart disease. <em>Epidemiology</em>. 2008;19(6):766-79. doi:10.1097/EDE.0b013e3181875e61</li>
+<li>Ray WA. Evaluating medication effects outside of clinical trials: new-user designs. <em>Am J Epidemiol</em>. 2003;158(9):915-20. doi:10.1093/aje/kwg231</li>
+<li>Shrank WH, Patrick AR, Brookhart MA. Healthy user and related biases in observational studies of preventive interventions: a primer for physicians. <em>J Gen Intern Med</em>. 2011;26(5):546-50. doi:10.1007/s11606-010-1609-1</li>
+<li>Lawlor DA, Davey Smith G, Ebrahim S. Commentary: the hormone replacement-coronary heart disease conundrum: is this the death of observational epidemiology? <em>Int J Epidemiol</em>. 2004;33(3):464-7. doi:10.1093/ije/dyh124</li>
 </ol>
 <div class="cta">
 <p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
@@ -359,7 +390,7 @@ font-style: inherit;">2</span>)</span></code></pre></div></div>
 <ol type="a">
 <li><p>Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes tratados evitó un evento.</p></li>
 <li><p>El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.</p></li>
-<li><p>Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.</p></li>
+<li><p>Un HR de 0,62 resume que, durante el seguimiento, la tasa instantánea de muerte cardiovascular fue alrededor de un 38% menor con empagliflozina que con placebo.</p></li>
 <li><p>La regresión de Cox aprovecha el tiempo hasta el evento y la información de los pacientes censurados.</p></li>
 </ol>
 </section>
@@ -385,12 +416,12 @@ Ver respuesta
 </details>
 </div>
 <div class="pregunta">
-<p><strong>c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.</strong></p>
+<p><strong>c) Un HR de 0,62 resume que, durante el seguimiento, la tasa instantánea de muerte cardiovascular fue alrededor de un 38% menor con empagliflozina que con placebo.</strong></p>
 <details>
 <summary>
 Ver respuesta
 </summary>
-<strong>Verdadera.</strong> El <em>hazard</em> es la tasa instantánea del evento en quienes siguen en riesgo, y el <a href="../../prospecto/diccionario.html#hazard-ratio" class="dic"><em>hazard ratio</em></a> compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales). Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
+<strong>Verdadera.</strong> El <em>hazard</em> es la tasa instantánea del evento en quienes siguen en riesgo, y el <a href="../../prospecto/diccionario.html#hazard-ratio" class="dic"><em>hazard ratio</em></a> compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales); solo si se cumple, el 38% vale para cualquier momento. Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
 </details>
 </div>
 <div class="pregunta">
