@@ -23,3 +23,4 @@ Formato: fecha del borrador · formato · estilo de imagen · entrada de la web 
 - 2026-12-06 · ficha del Vademécum desde un error frecuente (preparado en el chat) · receta · vademecum/chi-cuadrado · Una celda con 4 pacientes no siempre es una celda pequeña · publicado (pendiente) · cifras (pendiente)
 - 2026-12-07 · concepto explicado con un ejemplo · prospecto · casos/de-vs-ee · DE o EE: ¿qué va después del ± en la Tabla 1? · publicado (pendiente) · cifras (pendiente)
 - 2026-12-14 · caso con pregunta abierta · receta · casos/ic-vs-valor-p · p = 0,07: ¿la intervención no sirve? · publicado (pendiente) · cifras (pendiente)
+- 2026-12-21 · ficha del Vademécum desde un error frecuente · prospecto · vademecum/t-pareada-y-wilcoxon · T pareada: el antes y el después no son dos grupos · publicado (pendiente) · cifras (pendiente)
