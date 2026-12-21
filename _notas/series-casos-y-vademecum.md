@@ -323,6 +323,7 @@ Prioriza los que conectan con entradas existentes:
 
 - [ ] Caso original (no traducido ni parafraseado de Sedgwick); si es ilustrativo, se declara.
 - [ ] Todas las cifras del caso son coherentes entre sí (totales, porcentajes, IC).
+- [ ] Pasa las tres preguntas de "Provecho real antes que volumen" (`_notas/estado-del-sitio.md`): explicación vigente (si el ejemplo es famoso, buscar si se corrigió después), conceptos base definidos y aplicación a la tesis. Sección opcional `## En tu tesis` (después de Diagnóstico diferencial) solo si las respuestas no lo cubren.
 - [ ] Cada afirmación tiene una respuesta inequívoca y explicada.
 - [ ] El código R se ejecutó y da las cifras del texto.
 - [ ] Referencias en Vancouver, todas verificadas.

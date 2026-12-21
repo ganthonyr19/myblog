@@ -34,7 +34,7 @@ a) Un HR de 0,86 en el desenlace principal significa que el 14% de los pacientes
 
 b) El IC 95% del desenlace principal (0,74 a 0,99) descarta que la reducción real sea pequeña.
 
-c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.
+c) Un HR de 0,62 resume que, durante el seguimiento, la tasa instantánea de muerte cardiovascular fue alrededor de un 38% menor con empagliflozina que con placebo.
 
 d) La regresión de Cox aprovecha el tiempo hasta el evento y la información de los pacientes censurados.
 
@@ -58,10 +58,10 @@ d) La regresión de Cox aprovecha el tiempo hasta el evento y la información de
 :::
 
 ::: {.pregunta}
-**c) Un HR de 0,62 indica que, en cualquier momento del seguimiento, la tasa instantánea de muerte cardiovascular fue un 38% menor con empagliflozina que con placebo.**
+**c) Un HR de 0,62 resume que, durante el seguimiento, la tasa instantánea de muerte cardiovascular fue alrededor de un 38% menor con empagliflozina que con placebo.**
 
 <details><summary>Ver respuesta</summary>
-**Verdadera.** El *hazard* es la tasa instantánea del evento en quienes siguen en riesgo, y el [*hazard ratio*](../../prospecto/diccionario.qmd#hazard-ratio){.dic} compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales). Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
+**Verdadera.** El *hazard* es la tasa instantánea del evento en quienes siguen en riesgo, y el [*hazard ratio*](../../prospecto/diccionario.qmd#hazard-ratio){.dic} compara esa tasa entre los grupos. El modelo de Cox supone que ese cociente se mantiene constante durante todo el seguimiento (supuesto de riesgos proporcionales); solo si se cumple, el 38% vale para cualquier momento. Si el supuesto no se cumple, por ejemplo porque el beneficio aparece solo después del primer año, un único HR resume mal lo ocurrido, y hay que verificarlo.
 </details>
 :::
 
