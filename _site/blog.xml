@@ -107,12 +107,13 @@ Ver respuesta
 <li><strong>Modificación del efecto.</strong> El efecto real cambia según una tercera variable. Aquí, el efecto podría depender del tiempo desde la menopausia al empezar la terapia (en el reanálisis, la interacción no fue concluyente: p = 0,08). No es un sesgo que haya que eliminar, sino un hallazgo que hay que reportar.</li>
 </ul>
 </section>
-<section id="en-tu-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="en-tu-tesis">En tu tesis</h2>
+<section id="en-la-práctica" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-práctica">En la práctica</h2>
 <ul>
+<li><strong>Al leer un estudio observacional</strong> que muestra un gran beneficio de un tratamiento preventivo, pregúntate si comparó usuarios nuevos o prevalentes y si pudo haber sesgo del usuario sano.</li>
 <li><strong>Antes de recolectar datos, decide tus confusores</strong> con el conocimiento del tema, no con lo que salga significativo; un <a href="../../prospecto/diccionario.html#grafo-aciclico-dirigido" class="dic">grafo acíclico dirigido</a> te ayuda a elegirlos y a no ajustar por mediadores.</li>
 <li><strong>Si estudias un fármaco o un tratamiento,</strong> prefiere usuarios nuevos y empieza el seguimiento cuando empieza el tratamiento.</li>
-<li><strong>En las limitaciones, nombra el sesgo y su dirección</strong>, por ejemplo:</li>
+<li><strong>En las limitaciones de tu estudio (tesis o artículo), nombra el sesgo y su dirección</strong>, por ejemplo:</li>
 </ul>
 <div class="reporte">
 <blockquote class="blockquote">

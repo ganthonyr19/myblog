@@ -83,11 +83,12 @@ Ajustar controla lo que mediste; aleatorizar controla también lo que no mediste
 - **[Sesgo de selección](../../prospecto/diccionario.qmd#sesgo-de-seleccion){.dic}.** Se produce por cómo entran o salen las personas del estudio. El sesgo del usuario prevalente se parece a uno de selección: el grupo de usuarias está formado por las que "sobrevivieron" al inicio del tratamiento.
 - **Modificación del efecto.** El efecto real cambia según una tercera variable. Aquí, el efecto podría depender del tiempo desde la menopausia al empezar la terapia (en el reanálisis, la interacción no fue concluyente: p = 0,08). No es un sesgo que haya que eliminar, sino un hallazgo que hay que reportar.
 
-## En tu tesis
+## En la práctica
 
+- **Al leer un estudio observacional** que muestra un gran beneficio de un tratamiento preventivo, pregúntate si comparó usuarios nuevos o prevalentes y si pudo haber sesgo del usuario sano.
 - **Antes de recolectar datos, decide tus confusores** con el conocimiento del tema, no con lo que salga significativo; un [grafo acíclico dirigido](../../prospecto/diccionario.qmd#grafo-aciclico-dirigido){.dic} te ayuda a elegirlos y a no ajustar por mediadores.
 - **Si estudias un fármaco o un tratamiento,** prefiere usuarios nuevos y empieza el seguimiento cuando empieza el tratamiento.
-- **En las limitaciones, nombra el sesgo y su dirección**, por ejemplo:
+- **En las limitaciones de tu estudio (tesis o artículo), nombra el sesgo y su dirección**, por ejemplo:
 
 ::: {.reporte}
 > Por tratarse de un estudio observacional, no puede descartarse confusión residual por factores no medidos, como el nivel socioeconómico o los hábitos de salud; si las usuarias del tratamiento tenían mejores hábitos, nuestra estimación podría sobrestimar su beneficio.
