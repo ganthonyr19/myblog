@@ -163,8 +163,11 @@ Cómo funciona:
 |---|---|---|---|
 | 2026-12-17 (jueves; sale en la corrida del viernes 18/12) | Blog | "¿A qué revista envío mi artículo?" (`blog/a-que-revista-envio/`, temario C1) | publicada |
 | 2027-01-25 (lunes doble) | Blog, Club de revistas | SALSA trial (hiponatremia; *JAMA Intern Med* 2021). Primera entrada de la sección; ritmo mensual, el último lunes de cada mes. Reglas, formato y cola en `_notas/club-de-revistas.md` | pendiente |
+| 2027-02-01 (lunes doble) | Blog, El ABC de Bioepi | ¿Qué es el riesgo de sesgo? Calidad frente a riesgo de sesgo, preguntas de señalización, por qué se juzga un resultado y no el artículo, y cómo se lee un semáforo. Base de la serie "Herramienta por herramienta" (`_notas/lectura-critica.md`). Enlaza la página Lectura crítica y el SALSA trial (25/01); ese día, agregar en el SALSA y en la página el enlace de vuelta | pendiente |
+| 2027-02-15 (lunes doble) | Blog, Herramienta por herramienta n.º 1 | CASPe para empezar: cómo leer un ensayo con sus 11 preguntas, aplicado al SALSA trial. Enlaza "¿Qué es el riesgo de sesgo?" (01/02), el SALSA (25/01) y la página Lectura crítica | pendiente |
 | 2027-02-22 (lunes doble) | Club de revistas | SINGLE-AF (FA con riesgo intermedio; HR con pocos eventos). Requiere antes "¿Qué es el hazard ratio?" | pendiente |
 | febrero de 2027 (por definir) | Club de revistas, guía | ADA Standards of Care in Diabetes—2027 | pendiente |
+| 2027-03-01 (lunes doble) | Blog, Herramienta por herramienta n.º 2 | RoB 2 paso a paso con el SALSA trial: sus cinco dominios explicados con el ensayo. Antes de escribirla, revisar en riskofbias.info si ya salió la nueva versión de RoB 2. Enlaza CASPe (15/02), "¿Qué es el riesgo de sesgo?" (01/02), el SALSA y la página Lectura crítica | pendiente |
 | 2027-03-29 o el siguiente lunes libre | Club de revistas | WATERFALL (pancreatitis aguda; detenido en análisis interino) | pendiente |
 
 Cuando la cola se acabe, la tarea propone a Anthony las siguientes filas desde el banco de temas y no publica nada hasta que él las apruebe. El banco de temas es la lista de "Prioridades propuestas" de `_notas/temario.md` (mapa de la web frente a Gordis, Szklo y Nieto, Pagano y Rosner), más: la serie "Herramienta por herramienta" de `_notas/lectura-critica.md` (la página Lectura crítica salió el 21/12/2026), y la calculadora 2 × 2 del Consultorio.
