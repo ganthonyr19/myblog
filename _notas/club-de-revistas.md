@@ -28,7 +28,7 @@ Una vez al mes, como lunes doble: el **último lunes de cada mes**. Si ese lunes
 6. Aspectos estadísticos: análisis por intención de tratar o por protocolo, pruebas, medidas de efecto, ajuste, manejo de datos faltantes, registro del protocolo.
 7. Resultados con números: efecto, IC 95%, valor p, NNT o NNH cuando corresponda.
 8. Datos clínicos para estudiar (dosis, umbrales, tiempos), presentados como **lo que usó el estudio**, no como indicación. Lleva siempre la nota: "Esta ficha no reemplaza las guías de práctica clínica".
-9. Lectura crítica: fortalezas, sesgos y qué tanto creerle (con la herramienta que corresponda al diseño, por ejemplo RoB 2 para ensayos).
+9. Lectura crítica: fortalezas, sesgos y qué tanto creerle (con la herramienta que corresponda al diseño, por ejemplo RoB 2 para ensayos). La herramienta se elige con la página `lectura-critica.qmd`, y la entrada enlaza esa página; ver `_notas/lectura-critica.md`.
 10. Lo que puedes imitar al escribir tu tesis o tu artículo.
 
 Elementos fijos de cada entrada (aprobados por Anthony el 20/12/2026):

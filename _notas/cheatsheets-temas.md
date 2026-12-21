@@ -22,8 +22,8 @@ Cada hoja lleva arriba "Cheatsheet · <área>" (Epidemiología, Bioestadística,
 | 5 | Cómo reportar resultados: frases modelo | casos `ic-vs-valor-p` y `de-vs-ee` | hecho (PR #69) |
 | 6 | Sesgos frecuentes y cómo prevenirlos | ocho casos de sesgos publicados | hecho (PR #69) |
 | 7 | Checklist STROBE para tu tesis | STROBE (Ann Intern Med 2007), resumido con nuestras palabras | hecho (PR #69) |
-| 8 | Lectura crítica de un artículo en una página | Club de revistas (SALSA trial) | pendiente; sale el 25/01/2027 junto al SALSA trial |
+| 8 | ¿Qué herramienta de lectura crítica uso? (antes "Lectura crítica de un artículo en una página") | página fija `lectura-critica.qmd` | hecho (PR de Lectura crítica, 21/12/2026); sale junto a la página. El 25/01/2027, al publicar el SALSA trial, agregar el enlace en la página (no en la hoja, que ya remite a la página) |
 | 9 | Primeros pasos en RStudio | Tutorial "Tu primer proyecto en RStudio" | pendiente; sale el 08/02/2027 junto al tutorial |
 | 10 | Estructura del proyecto de tesis | reglamento vigente de la universidad | pendiente; antes de escribirlo, verificar el reglamento de la UNMSM (o hacerlo general, para cualquier universidad) |
 
-Al publicar los n.º 8 y 9: agregar en sus "Para aprender más" la entrada del mismo día, y en esas entradas un enlace de vuelta al cheatsheet.
+Al publicar el n.º 9: agregar en sus "Para aprender más" la entrada del mismo día, y en esas entradas un enlace de vuelta al cheatsheet.
