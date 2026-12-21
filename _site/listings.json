@@ -17,6 +17,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",
@@ -50,6 +51,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",
@@ -90,6 +92,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
       "/vademecum/t-pareada-y-wilcoxon/index.html",

@@ -53,8 +53,8 @@ Las respuestas explican el razonamiento con las cifras del caso, y cada entrada 
     <span class="d">Sesgo de respuesta en una cohorte de medio millón de personas.</span></a>
   <a class="serie-item" href="hazard-ratio/index.html"><span class="n">Caso n.º 16</span><strong>¿Qué significa un hazard ratio de 0,86?</strong>
     <span class="d">Regresión de Cox y riesgos absolutos en el EMPA-REG OUTCOME.</span></a>
-  <div class="serie-item pronto" data-slug="confusion"><span class="n">Caso n.º 17 · 21 dic.</span><strong>¿Por qué el ensayo contradijo a la cohorte?</strong>
-    <span class="d">Confusión en la terapia hormonal: Nurses' Health Study frente al WHI.</span></div>
+  <a class="serie-item" href="confusion/index.html"><span class="n">Caso n.º 17</span><strong>¿Por qué el ensayo contradijo a la cohorte?</strong>
+    <span class="d">Confusión en la terapia hormonal: Nurses' Health Study frente al WHI.</span></a>
   <div class="serie-item pronto" data-slug="muestreo-por-conveniencia"><span class="n">Caso n.º 18 · 28 dic.</span><strong>¿Quién responde a un anuncio en Facebook?</strong>
     <span class="d">Muestreo por conveniencia en un estudio de anticuerpos contra la COVID-19.</span></div>
   <div class="serie-item pronto" data-slug="tasa-de-incidencia"><span class="n">Caso n.º 19 · 8 ene.</span><strong>¿Porcentaje o tasa?</strong>
