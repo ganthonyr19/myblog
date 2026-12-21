@@ -63,7 +63,7 @@ Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si algun
 
 | | |
 |---|---|
-| **Nivel** | Dosis plena |
+| **Nivel** | Dosis plena (nivel avanzado) |
 | **Pregunta** | ¿Qué medida de asociación reporto en un estudio transversal con un desenlace frecuente? |
 | **Datos** | ENDES 2024, Cuestionario de Salud (INEI) |
 | **Paquetes** | `data.table`, `survey`, `ggplot2`, `marginaleffects` |

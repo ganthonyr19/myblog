@@ -145,8 +145,6 @@ Libros gratuitos en línea, en inglés, para seguir aprendiendo R aplicado a la 
 </div>
 ```
 
-Las portadas son ilustraciones propias; cada libro se lee gratis en su sitio oficial.
-
 ### Para entender los conceptos
 
 Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de quedar claro. No usa R ni ejemplos de salud: su fuerte es cómo explica.
@@ -168,8 +166,6 @@ Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de
   </article>
 </div>
 ```
-
-La portada es una ilustración propia; el enlace lleva a la vista previa del libro.
 
 ## Manuales
 

@@ -65,7 +65,7 @@ Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si algun
 
 | | |
 |---|---|
-| **Nivel** | Dosis plena |
+| **Nivel** | Dosis plena (nivel avanzado) |
 | **Pregunta** | ¿Cómo presento las características de la población cuando mis datos son de una encuesta? |
 | **Datos** | ENDES 2024, Cuestionarios de Salud y del Hogar (INEI) |
 | **Paquetes** | `data.table`, `survey`, `gtsummary`, `gt`, `flextable` |
