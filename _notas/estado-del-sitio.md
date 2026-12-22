@@ -210,6 +210,20 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Cambiado en menú, pie, inicio, Sobre mí, tarjeta de cierre, plantilla de portadas, PDF del mapa y todas las portadas ya generadas.
 - Al regenerar las portadas se corrigió `tarjeta.html`: la bajada se calculaba antes de que cargara la fuente del título, y en títulos de dos líneas quedaba encimada (pasaba en los casos 2, 9 y 11). Ahora carga las fuentes primero y `tarjeta.js` espera a que la página esté lista.
 
+## Provecho real antes que volumen (regla de Anthony, 21 dic 2026, para todo lo que se publique)
+
+Origen: el caso n.º 17 (`confusion`) se publicó con la explicación "de libro" de la discrepancia entre el Nurses' Health Study y el WHI (confusión por usuario sano) y sin la evidencia que la corrigió (reanálisis de Hernán 2008: usuarios prevalentes, tiempo desde la menopausia, duración del seguimiento). Además daba por sabido qué es un confusor y no bajaba a la práctica. Se reescribió el mismo día.
+
+- **No se publica por publicar ni para llenar la web.** Cada entrada debe dejarle al lector algo que no sabía y que puede usar. Si no llega a eso, se mejora o se mueve de fecha, aunque quede un día sin publicación.
+- **Equilibrio, no exceso.** La extensión la decide lo que el lector necesita para entender y aplicar, no un mínimo ni un máximo de palabras: nada de relleno ni de secciones puestas porque sí.
+- **Antes de escribir (o de publicar un borrador ya escrito), tres preguntas:**
+  1. ¿La explicación sigue vigente? Con un ejemplo famoso o histórico, buscar si la literatura posterior corrigió o matizó la explicación clásica, y contar la versión actual.
+  2. ¿Se define lo que se da por sabido? Si el concepto central no tiene todavía su entrada base en la web, se explica en el propio texto con lo justo (un recuadro breve basta).
+  3. ¿Le sirve en la práctica? Qué hace el lector con esto en cualquier investigación (tesis, artículo, proyecto), al leer o publicar artículos y en su propio aprendizaje; no solo en la tesis (precisión de Anthony, 21/12/2026). Si las respuestas ya lo dicen, no hace falta una sección aparte; si no, se agrega "En la práctica".
+- **Las afirmaciones deben razonarse con los datos del caso**, no ser solo definiciones; y una afirmación marcada como verdadera no puede depender de un supuesto que no dice.
+- **Revisión con una semana de anticipación:** los borradores ya escritos (casos 19 a 30, entradas en cola) se revisan con estas tres preguntas antes de su fecha, no solo los nuevos.
+- Revisión del 21/12/2026 de los casos publicados (1 a 16): cumplen; solo se precisó la afirmación c) del n.º 16 (el HR vale "en cualquier momento" solo si se cumplen los riesgos proporcionales).
+
 ## Estilo de escritura para todo lo nuevo (25 y 26 nov 2026)
 
 - Decisiones de Anthony: el símbolo % va pegado al número ("15%", "IC 95%"), nunca "15 %"; comillas rectas "", nunca «». Decimales con coma.

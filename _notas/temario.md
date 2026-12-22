@@ -165,7 +165,7 @@ Una hoja por tema, sin código. Plan, orden y forma de hacerlos en `_notas/cheat
 
 ## H. Lectura crítica (página fija, serie del Blog y cheatsheet; desde el 21/12/2026)
 
-Página `lectura-critica.qmd` con las herramientas por diseño, serie del Blog "Herramienta por herramienta" (cada herramienta aplicada a un artículo del Club de revistas) y cheatsheet n.º 8. Plan y banco en `_notas/lectura-critica.md`.
+Página `lectura-critica.qmd` con las herramientas por diseño, serie del Blog "Herramienta por herramienta" (cada herramienta aplicada a un artículo del Club de revistas) y cheatsheet n.º 8. Se suman una entrada base del ABC, "¿Qué es el riesgo de sesgo?" (01/02/2027), y una de cierre sobre GRADE. Primeras fechas: CASPe 15/02 y RoB 2 01/03/2027 (lunes dobles). Plan y banco en `_notas/lectura-critica.md`.
 
 ## Prioridades
 

@@ -15,17 +15,21 @@ Idea de Anthony (21/12/2026), aprobada completa el mismo día ("me gusta todo, v
 - No reproducir las plantillas de CASPe, JBI ni los formularios de RoB 2: se enlazan y se aplican con mis palabras.
 - Enlaces cruzados en ambos sentidos: la entrada enlaza la página y la entrada del Club; la página y la entrada del Club enlazan de vuelta.
 
-## Serie "Herramienta por herramienta" (banco, en orden propuesto)
-| n.º | Entrada | Artículo | Requisito |
-|---|---|---|---|
-| 1 | CASPe para empezar: cómo leer un ensayo con 11 preguntas | SALSA trial | después del 25/01/2027 |
-| 2 | RoB 2 paso a paso con el SALSA trial | SALSA trial | después del 25/01/2027; la entrada del Club ya trae el semáforo, esta explica cada dominio |
-| 3 | QUADAS-2 con un estudio de prueba diagnóstica | por elegir (Club) | Diseño n.º 5 "Pruebas diagnósticas" ya publicado |
-| 4 | ROBINS-I o Newcastle-Ottawa con un estudio de cohorte | por elegir (Club) | ABC "¿Qué es el HR?" publicado si el artículo reporta HR |
-| 5 | AMSTAR 2 con una revisión sistemática | por elegir (Club, formato revisión) | Diseños de revisiones sistemáticas (31/03/2027) |
-| 6 | AGREE II con la guía ADA 2027 | guía ADA 2027 (Club, formato guía) | entrada del Club de la ADA publicada |
+## Serie "Herramienta por herramienta" (fechas aprobadas por Anthony el 21/12/2026)
+Van en la tabla de entradas extra del calendario (lunes dobles), sin mover la cola.
 
-Fechas: se asignan en el calendario cuando se publique la entrada del Club correspondiente (lunes libres del Blog).
+| n.º | Entrada | Artículo | Fecha o requisito |
+|---|---|---|---|
+| base | ¿Qué es el riesgo de sesgo? (El ABC de Bioepi): calidad frente a riesgo de sesgo, preguntas de señalización, juicio por resultado, cómo se lee un semáforo | SALSA trial como ejemplo | 01/02/2027 |
+| 1 | CASPe para empezar: cómo leer un ensayo con 11 preguntas | SALSA trial | 15/02/2027 |
+| 2 | RoB 2 paso a paso con el SALSA trial | SALSA trial | 01/03/2027; antes, revisar si salió la nueva versión de RoB 2 |
+| 3 | QUADAS-2 con un estudio de prueba diagnóstica | por elegir; agregar antes un estudio diagnóstico a la cola del Club | sin fecha: dos a cuatro semanas después de su entrada del Club |
+| 4 | ROBINS-I (V2) o Newcastle-Ottawa con un estudio de cohorte | por elegir (Club) | sin fecha: igual que el n.º 3; requiere "¿Qué es el HR?" si el artículo reporta HR |
+| 5 | AMSTAR 2 con una revisión sistemática | por elegir (Club, formato revisión) | sin fecha: después de Diseños de revisiones sistemáticas (31/03/2027) y de su entrada del Club |
+| 6 | AGREE II con la guía ADA 2027 | guía ADA 2027 (Club, formato guía) | sin fecha: dos a cuatro semanas después de la entrada del Club de la ADA |
+| cierre | GRADE: del riesgo de sesgo a la certeza de la evidencia y la fuerza de una recomendación | guías del Club (ADA, AHA) | sin fecha: al final de la serie; verificar antes la guía oficial de GRADE |
+
+Cada entrada, al publicarse: se agrega en "En esta web" de la página Lectura crítica, y la entrada del Club que usa la enlaza de vuelta.
 
 ## Estado
 - 21/12/2026: página, cheatsheet n.º 8 y este plan en el PR de Lectura crítica (sin merge).
