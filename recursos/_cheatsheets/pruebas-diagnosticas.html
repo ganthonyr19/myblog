@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Validez de una prueba diagnóstica</title><link rel="stylesheet" href="estilo.css"><style>.t22 td{font-size:8pt}</style></head><body><div class="hoja">
+<div class="cab"><h1>Pruebas diagnósticas: <em>Se, Es, VPP, VPN y LR</em></h1>
+<div class="s"><b>Cheatsheet · Epidemiología</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="grid-template-columns:.95fr 1.15fr .9fr">
+<div>
+<div class="bloque"><h2>La tabla 2×2 de la prueba</h2>
+<table class="t22"><tr><th></th><th>Enfermo</th><th>Sano</th></tr>
+<tr><td class="l">Prueba +</td><td><b>VP</b></td><td><b>FP</b></td></tr>
+<tr><td class="l">Prueba −</td><td><b>FN</b></td><td><b>VN</b></td></tr></table>
+<p style="text-align:center;font-size:7.4pt;color:#5B6B80">Enfermo o sano según el estándar de referencia.</p></div>
+<div class="bloque"><h2>Propias de la prueba</h2>
+<div class="medida rr"><span class="n">Sensibilidad (Se)</span><br><span class="f">VP ÷ (VP + FN)</span><br><span class="d">De los enfermos, cuántos dan positivo.</span></div>
+<div class="medida rr"><span class="n">Especificidad (Es)</span><br><span class="f">VN ÷ (VN + FP)</span><br><span class="d">De los sanos, cuántos dan negativo.</span></div></div>
+<div class="bloque"><h2>Lo que importa al paciente</h2>
+<div class="medida rp"><span class="n">Valor predictivo positivo (VPP)</span><br><span class="f">VP ÷ (VP + FP)</span><br><span class="d">Si salió positivo, probabilidad de estar enfermo.</span></div>
+<div class="medida rp"><span class="n">Valor predictivo negativo (VPN)</span><br><span class="f">VN ÷ (VN + FN)</span><br><span class="d">Si salió negativo, probabilidad de estar sano. <b>Ambos dependen de la prevalencia.</b></span></div></div>
+<div class="bloque"><h2>Razones de verosimilitud</h2>
+<div class="medida or"><span class="n">LR+ y LR−</span><br><span class="f">LR+ = Se ÷ (1 − Es)</span> <span class="f">LR− = (1 − Se) ÷ Es</span><br><span class="d">Cuánto más probable es ese resultado en un enfermo que en un sano. No dependen de la prevalencia.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>Un ejemplo: Se 90%, Es 85%</h2>
+<div class="ej"><div><b class="k">Prevalencia 20% (hospital)</b>1000 pacientes: 200 enfermos, 800 sanos<br>VP 180 · FN 20 · VN 680 · FP 120<br>VPP = 180 ÷ 300 = <b>60%</b><br>VPN = 680 ÷ 700 = <b>97,1%</b></div>
+<div><b class="k">Prevalencia 2% (tamizaje)</b>1000 personas: 20 enfermos, 980 sanos<br>VP 18 · FN 2 · VN 833 · FP 147<br>VPP = 18 ÷ 165 = <b class="ojo">10,9%</b><br>VPN = 833 ÷ 835 = <b>99,8%</b></div></div>
+<p style="margin-top:1.5mm">La misma prueba: con prevalencia baja, 9 de cada 10 positivos son falsos.</p>
+<p>LR+ = 0,90 ÷ 0,15 = <b>6</b> · LR− = 0,10 ÷ 0,85 = <b>0,12</b></p></div>
+<div class="bloque"><h2>Del antes al después de la prueba</h2>
+<p class="mono">odds antes = p ÷ (1 − p)<br>odds después = odds antes × LR<br>p después = odds después ÷ (1 + odds después)</p>
+<p>Con 20% antes: odds 0,25 × 6 = 1,5 → <b>60%</b> si sale positiva; 0,25 × 0,12 = 0,03 → <b>2,9%</b> si sale negativa. Coincide con el VPP y con 1 − VPN.</p></div>
+<div class="bloque"><h2>¿Cuánto cambia la probabilidad?</h2>
+<table class="tabla"><tr><th>LR+</th><th>LR−</th><th>Cambio en la probabilidad</th></tr>
+<tr><td>&gt; 10</td><td>&lt; 0,1</td><td>Grande, a menudo concluyente</td></tr>
+<tr><td>5 a 10</td><td>0,1 a 0,2</td><td>Moderado</td></tr>
+<tr><td>2 a 5</td><td>0,2 a 0,5</td><td>Pequeño, a veces importante</td></tr>
+<tr><td>1 a 2</td><td>0,5 a 1</td><td>Mínimo, rara vez importante</td></tr></table></div>
+<div class="bloque"><h2>Cómo se reporta</h2>
+<p>Lo esencial que pide <b>STARD 2015</b>:</p><ul>
+<li><b>Métodos:</b> el estándar de referencia y por qué; el punto de corte, definido antes; quiénes recibieron la prueba y el estándar; si quien leía una conocía el resultado de la otra.</li>
+<li><b>Resultados:</b> diagrama de flujo de participantes, tabla 2×2, prevalencia de la muestra y cada medida con su IC 95%.</li></ul>
+<div class="caja" style="margin-top:1.5mm">"Frente al estándar de referencia, la prueba tuvo una sensibilidad de 90,0% (IC 95%: 85,1 a 93,4) y una especificidad de 85,0% (IC 95%: 82,4 a 87,3). Con la prevalencia de nuestra muestra (20%), el VPP fue 60,0% (IC 95%: 54,4 a 65,4) y el VPN 97,1% (IC 95%: 95,6 a 98,1); LR+ 6,0 y LR− 0,12."<br><span style="color:#5B6B80">Ejemplo didáctico con los datos de esta hoja; IC de Wilson. Aclara que los VP dependen de esa prevalencia.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>Errores frecuentes</h2><ul>
+<li><span class="ojo">✗</span> Llevar el <b>VPP de un hospital</b> al primer nivel o a un tamizaje: con menos prevalencia, baja.</li>
+<li><span class="ojo">✗</span> Creer que Se y Es son fijas: no dependen de la prevalencia, pero sí del <b>espectro</b> de pacientes (más graves, más sensible).</li>
+<li><span class="ojo">✗</span> Aplicar el estándar de referencia solo a los positivos: <b>sesgo de verificación</b>.</li>
+<li><span class="ojo">✗</span> Reportar Se y Es <b>sin IC 95%</b> ni el punto de corte usado.</li>
+<li><span class="ojo">✗</span> Elegir el corte después de ver los datos sin decirlo: infla la validez.</li></ul></div>
+
+<div class="bloque"><h2>SnNout y SpPin: qué dicen y su trampa</h2>
+<div class="medida rr"><span class="n">SnNout</span><br><span class="d"><b>S</b>e<b>n</b>sible, <b>N</b>egativa, descarta (<i>out</i>). Una prueba muy sensible casi no deja escapar enfermos (pocos FN): si sale negativa, la enfermedad es poco probable. Útil para <b>descartar</b> en el triaje.</span></div>
+<div class="medida rp"><span class="n">SpPin</span><br><span class="d"><b>Sp</b>ecífica (especificidad), <b>P</b>ositiva, confirma (<i>in</i>). Una prueba muy específica casi no da falsos positivos: si sale positiva, la enfermedad es muy probable. Útil para <b>confirmar</b> antes de tratar.</span></div>
+<p><b>La trampa:</b> la regla mira solo una propiedad. Con Se 95% y Es 30%, LR− = 0,05 ÷ 0,30 = <b>0,17</b>: un negativo baja la probabilidad, pero no la descarta. Con Se 95% y Es 95%, LR− = 0,05 ÷ 0,95 = <b>0,05</b>: ahí sí. Decide con el LR.</p></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Caso: <b>¿Qué punto de corte elijo para el PSA?</b> · Visita: <a href="https://anthonyromero.netlify.app/casos/curva-roc">anthonyromero.netlify.app/casos/curva-roc</a></li>
+<li>Para evaluar un artículo de prueba diagnóstica (QUADAS-2) · Visita: <a href="https://anthonyromero.netlify.app/lectura-critica">anthonyromero.netlify.app/lectura-critica</a></li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:6.6pt">Altman DG, Bland JM. <i>BMJ</i>. 1994;308(6943):1552 y 1994;309(6947):102. · Deeks JJ, Altman DG. <i>BMJ</i>. 2004;329(7458):168-9. doi:10.1136/bmj.329.7458.168 · Jaeschke R, Guyatt GH, Sackett DL. <i>JAMA</i>. 1994;271(9):703-7. doi:10.1001/jama.271.9.703 · Pewsner D, et al. <i>BMJ</i>. 2004;329(7459):209-13. doi:10.1136/bmj.329.7459.209</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>

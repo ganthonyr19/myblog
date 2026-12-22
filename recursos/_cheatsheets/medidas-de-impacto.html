@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Medidas de impacto: cuánto se gana si se actúa</title><link rel="stylesheet" href="estilo.css"></head><body><div class="hoja">
+<div class="cab"><h1>Medidas de impacto: <em>cuánto se gana si se actúa</em></h1>
+<div class="s"><b>Cheatsheet · Epidemiología</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="grid-template-columns:.85fr 1.25fr .9fr">
+<div>
+<div class="bloque"><h2>Asociación frente a impacto</h2>
+<p>La <b>asociación</b> (RR, OR) dice qué tan fuerte es la relación. El <b>impacto</b> dice cuántos casos se deben a la exposición, o cuántos evitarías al quitarla o al tratar.</p>
+<p>Un RR de 3 con un desenlace rarísimo puede importar menos que un RR de 1,5 con uno frecuente: el impacto depende del <b>riesgo basal</b> y de cuántos están expuestos.</p></div>
+<div class="bloque"><h2>Dos miradas</h2>
+<div class="medida rr"><span class="n">En los expuestos</span><br><span class="d">Para el clínico y el paciente: ¿cuánto riesgo le agrega o le quita esto a esta persona?</span></div>
+<div class="medida rp"><span class="n">En la población</span><br><span class="d">Para la salud pública: ¿qué parte de todos los casos se evitaría sin la exposición?</span></div></div>
+<div class="bloque"><h2>La condición de siempre</h2>
+<p>Las medidas de impacto suponen que la asociación es <b>causal</b> y que no está sesgada ni confundida. Si no lo es, el impacto calculado tampoco.</p></div>
+<div class="bloque"><h2>Otra fórmula de la FAP</h2>
+<p>Si solo tienes la prevalencia de exposición y el RR (fórmula de Levin): <span class="mono">P<sub>e</sub>(RR − 1) ÷ [1 + P<sub>e</sub>(RR − 1)]</span> = 0,25 × 2 ÷ 1,5 = <b>33,3%</b>.</p></div>
+<div class="bloque"><h2>Cómo se reporta</h2>
+<div class="caja">"Con el fármaco, la trombosis bajó de 6% a 3% (RAR 3 puntos; IC 95%: 1,2 a 4,8; NNT 34 durante la hospitalización)."</div></div>
+</div>
+<div>
+<div class="bloque"><h2>Factor de riesgo: un ejemplo</h2>
+<p>Riesgo en expuestos <b>R<sub>e</sub> = 30%</b> · no expuestos <b>R<sub>0</sub> = 10%</b> · expuestos en la población <b>P<sub>e</sub> = 25%</b> (RR = 3). Riesgo en toda la población: R<sub>t</sub> = 0,25 × 0,30 + 0,75 × 0,10 = <b>15%</b>.</p>
+<table class="tabla"><tr><th>Medida</th><th>Fórmula</th><th>Ejemplo</th><th>Se lee</th></tr>
+<tr><td class="g">Riesgo atribuible (diferencia de riesgos)</td><td class="mono">R<sub>e</sub> − R<sub>0</sub></td><td>0,30 − 0,10 = <b>20 puntos</b></td><td>20 casos de más por cada 100 expuestos</td></tr>
+<tr><td class="g">Fracción atribuible en expuestos</td><td class="mono">(R<sub>e</sub> − R<sub>0</sub>) ÷ R<sub>e</sub> = (RR − 1) ÷ RR</td><td>0,20 ÷ 0,30 = <b>66,7%</b></td><td>2 de cada 3 casos en expuestos se deben a la exposición</td></tr>
+<tr><td class="g">Riesgo atribuible poblacional</td><td class="mono">R<sub>t</sub> − R<sub>0</sub></td><td>0,15 − 0,10 = <b>5 puntos</b></td><td>5 casos por cada 100 personas de la población</td></tr>
+<tr><td class="g">Fracción atribuible poblacional</td><td class="mono">(R<sub>t</sub> − R<sub>0</sub>) ÷ R<sub>t</sub></td><td>0,05 ÷ 0,15 = <b>33,3%</b></td><td>1 de cada 3 casos de la población se evitaría</td></tr></table></div>
+<div class="bloque"><h2>Tratamiento o factor protector: un ejemplo</h2>
+<p>Trombosis con placebo <b>6%</b> y con el fármaco <b>3%</b>; sangrado mayor 1% y 2,5%.</p>
+<table class="tabla"><tr><th>Medida</th><th>Fórmula</th><th>Ejemplo</th></tr>
+<tr><td class="g">Reducción absoluta del riesgo (RAR)</td><td class="mono">R<sub>control</sub> − R<sub>tratados</sub></td><td>6% − 3% = <b>3 puntos</b></td></tr>
+<tr><td class="g">Reducción relativa del riesgo (RRR)</td><td class="mono">RAR ÷ R<sub>control</sub> = 1 − RR</td><td>3 ÷ 6 = <b>50%</b></td></tr>
+<tr><td class="g">Número necesario a tratar (NNT)</td><td class="mono">1 ÷ RAR</td><td>1 ÷ 0,03 = 33,3 → <b>34</b></td></tr>
+<tr><td class="g">Número necesario para dañar (NNH)</td><td class="mono">1 ÷ aumento absoluto del daño</td><td>1 ÷ 0,015 = 66,7 → <b>67</b></td></tr></table></div>
+<div class="bloque"><h2>El mismo fármaco, otro paciente</h2>
+<p>Con la misma RRR de 50%, en pacientes de bajo riesgo (trombosis 0,6% sin profilaxis) el riesgo baja a 0,3%: RAR = 0,003 y <b>NNT = 334</b>, diez veces más pacientes tratados por cada trombosis evitada, mientras el riesgo de sangrado probablemente no cambia. El efecto relativo se mantiene; el beneficio absoluto, no.</p></div>
+</div>
+<div>
+<div class="bloque"><h2>Errores frecuentes</h2><ul>
+<li><span class="ojo">✗</span> Reportar solo la <b>RRR</b>: "50% menos" suena a mucho aunque sean 3 casos por cada 100.</li>
+<li><span class="ojo">✗</span> Dar un NNT <b>sin el periodo</b> de tratamiento o seguimiento.</li>
+<li><span class="ojo">✗</span> Redondear el NNT hacia abajo: se redondea <b>hacia arriba</b>.</li>
+<li><span class="ojo">✗</span> Usar un <b>RR ajustado</b> en la fórmula de Levin. Con confusión, usa la de Miettinen: <span class="mono">p<sub>c</sub> × (RR − 1) ÷ RR</span>, donde p<sub>c</sub> es la proporción de <b>casos</b> expuestos.</li>
+<li><span class="ojo">✗</span> Llevar el NNT de un ensayo a pacientes con otro riesgo basal: con el mismo RR, cambia.</li></ul></div>
+
+<div class="bloque"><h2>Cuando el NNT no es significativo</h2>
+<p>Si el IC 95% de la RAR incluye el 0, el IC del NNT pasa por el infinito: va de un NNT (beneficio) a un NNH (daño). Se reporta así, por ejemplo "NNT 20 (NNH 50 a ∞ a NNT 8)", sin recortar el intervalo.</p></div>
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Caso: <b>¿A cuántos hay que tratar para que uno se beneficie?</b> · Visita: <a href="https://anthonyromero.netlify.app/casos/nnt-y-nnh">anthonyromero.netlify.app/casos/nnt-y-nnh</a></li>
+<li>Cheatsheet: <a class="cs" href="https://anthonyromero.netlify.app/pdf-files/temas/medidas-de-asociacion.pdf">Medidas de asociación: cuál usar</a>, para saber qué medida corresponde a tu desenlace antes de calcular su impacto</li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:6.6pt">Laupacis A, et al. <i>N Engl J Med</i>. 1988;318(26):1728-33. · Altman DG. <i>BMJ</i>. 1998;317(7168):1309-12. · Northridge ME. <i>Am J Public Health</i>. 1995;85(9):1202-4. doi:10.2105/ajph.85.9.1202 · Ferguson J, et al. <i>Eur J Epidemiol</i>. 2024;39(2):111-9. doi:10.1007/s10654-023-01063-8</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>

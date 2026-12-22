@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Medidas de asociación: cuál usar</title><link rel="stylesheet" href="estilo.css"><style>.tabla td:nth-child(2){font-weight:700;white-space:nowrap}.tabla td:nth-child(4){text-align:center;font-weight:700}</style></head><body><div class="hoja">
+<div class="cab"><h1>Medidas de asociación: <em>cuál usar</em></h1>
+<div class="s"><b>Cheatsheet · Epidemiología</b><br>Bioestadística en línea · anthonyromero.netlify.app</div></div>
+<div class="cols" style="grid-template-columns:.8fr 1.45fr .85fr">
+<div>
+<div class="bloque"><h2>Qué mide</h2>
+<p>Una medida de asociación dice <b>cuánto cambia el desenlace</b> entre expuestos y no expuestos, o por cada unidad de una exposición. No dice por qué: eso depende del diseño y de la confusión.</p></div>
+<div class="bloque"><h2>Dos familias</h2>
+<div class="medida rr"><span class="n">Cocientes (razones)</span><br><span class="d">RR, RP, OR, razón de tasas, HR. Comparan dividiendo. <b>Valor nulo: 1.</b></span></div>
+<div class="medida rp"><span class="n">Diferencias</span><br><span class="d">Diferencia de riesgos, diferencia de medias, coeficiente β. Comparan restando. <b>Valor nulo: 0.</b></span></div>
+<div class="medida or"><span class="n">Correlación</span><br><span class="d">r de Pearson o ρ de Spearman, de −1 a 1. <b>Valor nulo: 0.</b></span></div></div>
+<div class="bloque"><h2>Cómo leer cualquiera</h2><ul>
+<li><b>Dirección:</b> ¿más o menos desenlace en los expuestos?</li>
+<li><b>Magnitud:</b> ¿cuánto? RR = 0,70 es 30% menos; RR = 1,80 es 80% más.</li>
+<li><b>Precisión:</b> ¿qué tan ancho es el IC 95%?</li>
+<li><b>Valor nulo:</b> si el IC lo incluye, los datos son compatibles con no asociación (no la demuestran).</li></ul></div>
+<div class="bloque"><h2>Cómo se reporta</h2>
+<div class="caja">"La cesárea fue más frecuente en las gestantes con parto inducido (45% frente a 25%; RR 1,80; IC 95%: 1,40 a 2,31)."<br><span style="color:#5B6B80">Las dos frecuencias, la medida, su IC 95% y el grupo de referencia.</span></div></div>
+</div>
+<div>
+<div class="bloque"><h2>El tipo de desenlace decide la medida</h2>
+<table class="tabla"><tr><th>Desenlace y diseño</th><th>Medida</th><th>Cómo se calcula</th><th>Nulo</th><th>Para ajustar</th></tr>
+<tr><td class="g">Sí/no · cohorte o ensayo</td><td>RR</td><td>riesgo expuestos ÷ riesgo no expuestos</td><td>1</td><td>Poisson robusta o log-binomial</td></tr>
+<tr><td class="g">Sí/no · cohorte o ensayo</td><td>Diferencia de riesgos</td><td>riesgo expuestos − riesgo no expuestos</td><td>0</td><td>Binomial con enlace identidad</td></tr>
+<tr><td class="g">Sí/no · transversal</td><td>RP</td><td>prevalencia expuestos ÷ prevalencia no expuestos</td><td>1</td><td>Poisson robusta o log-binomial</td></tr>
+<tr><td class="g">Sí/no · casos y controles</td><td>OR</td><td>(a × d) ÷ (b × c)</td><td>1</td><td>Regresión logística</td></tr>
+<tr><td class="g">Eventos en persona-tiempo</td><td>Razón de tasas</td><td>tasa expuestos ÷ tasa no expuestos</td><td>1</td><td>Poisson con persona-tiempo</td></tr>
+<tr><td class="g">Tiempo hasta el evento</td><td>HR</td><td>tasa instantánea expuestos ÷ no expuestos</td><td>1</td><td>Regresión de Cox</td></tr>
+<tr><td class="g">Numérico · dos grupos</td><td>Diferencia de medias</td><td>media expuestos − media no expuestos</td><td>0</td><td>Regresión lineal</td></tr>
+<tr><td class="g">Numérico · exposición numérica</td><td>Coeficiente β</td><td>cambio del desenlace por cada unidad de la exposición</td><td>0</td><td>Regresión lineal</td></tr>
+<tr><td class="g">Dos variables numéricas</td><td>r o ρ</td><td>fuerza de la relación lineal (r) o monótona (ρ)</td><td>0</td><td>No se ajusta: usa β</td></tr></table></div>
+<div class="bloque"><h2>Un mismo resultado, tres lecturas</h2>
+<div class="ej"><div><b class="k">Cohorte: cesárea según inducción</b>Inducidas 90/200 (45%) · Espontáneo 75/300 (25%)</div>
+<div>RR = 0,45 ÷ 0,25 = <b>1,80</b> (80% más riesgo)<br>Diferencia = 45% − 25% = <b>20 puntos</b><br>OR = (90 × 225) ÷ (110 × 75) = <b class="ojo">2,45</b></div></div>
+<p style="margin-top:1.5mm">El RR dice cuántas veces; la diferencia, cuántos casos de más por cada 100; el OR, aquí, exagera porque el desenlace es frecuente.</p></div>
+</div>
+<div>
+<div class="bloque"><h2>Errores frecuentes</h2><ul>
+<li><span class="ojo">✗</span> Leer un <b>OR como riesgo</b> cuando el desenlace es frecuente.</li>
+<li><span class="ojo">✗</span> Decir "1,8 veces <b>más</b> riesgo" cuando es 1,8 veces <b>el</b> riesgo (80% más).</li>
+<li><span class="ojo">✗</span> Usar la <b>correlación para concordancia</b>: dos métodos pueden correlacionar perfecto y no coincidir. Para eso, kappa o CCI.</li>
+<li><span class="ojo">✗</span> Concluir "no hay relación" con r ≈ 0: puede haber una relación no lineal.</li>
+<li><span class="ojo">✗</span> Reportar solo el <b>valor p</b>, sin la medida ni su IC.</li>
+<li><span class="ojo">✗</span> Presentar un cociente sin el <b>riesgo basal</b>.</li></ul></div>
+
+<div class="bloque"><h2>Para aprender más</h2><ul>
+<li>Caso: <b>¿El odds ratio es un riesgo relativo?</b> · Visita: <a href="https://anthonyromero.netlify.app/casos/rr-vs-or">anthonyromero.netlify.app/casos/rr-vs-or</a></li>
+<li>Caso: <b>¿Qué significa un hazard ratio de 0,86?</b> · Visita: <a href="https://anthonyromero.netlify.app/casos/hazard-ratio">anthonyromero.netlify.app/casos/hazard-ratio</a></li>
+<li>Cheatsheets: <a class="cs" href="https://anthonyromero.netlify.app/pdf-files/temas/or-rr-rp.pdf">OR, RR y RP</a> y <a class="cs" href="https://anthonyromero.netlify.app/pdf-files/temas/medidas-de-impacto.pdf">Medidas de impacto</a></li></ul></div>
+<div class="bloque"><h2>Referencias</h2>
+<p style="font-size:7pt">Kirkwood BR, Sterne JAC. <i>Essential Medical Statistics</i>. 2.ª ed. Oxford: Blackwell Science; 2003.</p>
+<p style="font-size:7pt">Rothman KJ, Greenland S, Lash TL. <i>Modern Epidemiology</i>. 3.ª ed. Filadelfia: Lippincott Williams &amp; Wilkins; 2008.</p></div>
+</div></div>
+<div class="pie"><span>Anthony Romero-Cerdán, MD · Instagram y TikTok @bioestadisticaenlinea</span><span>Licencia CC BY-SA 4.0 · Diciembre de 2026</span></div>
+</div></body></html>
