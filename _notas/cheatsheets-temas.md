@@ -5,6 +5,9 @@ Idea de Anthony (archivo `ideas para desarrollar en la web o redes.txt`, 15/10/2
 ## Nombre y etiqueta (21/12/2026)
 Cada hoja lleva arriba "Cheatsheet · <área>" (Epidemiología, Bioestadística, Metodología o Redacción científica), sin número; la misma área va como etiqueta en Recursos. La subsección de Recursos se llama "Bioepi en una hoja" (decisión de Anthony, 21/12/2026).
 
+## Estilo (aprobado por Anthony el 21/12/2026)
+Inspirado en sus cheatsheets de epiR, rstatix y survival para Posit: título fino con ":: CHEATSHEET", subtítulo, triángulo tenue arriba a la derecha, marca "Bioestadística en línea" (versión oscura `recursos/_cheatsheets/marca-oscura.png`, hecha a partir de `images/marcas/logo-bel.png`) con la web y la cuenta, y al lado el hexágono "Bioepi · en una hoja" con el área. Letra Source Sans 3; secciones numeradas (primer bloque de cada columna); naranja para errores y recuadros; pie centrado con la licencia. Un color por área: Epidemiología azul marino (`body class="epi"`), Bioestadística morado (`bio`), Metodología azul petróleo (`met`), Redacción científica verde oscuro (`red`). `generar.js` ajusta solo el ancho de las columnas para que terminen a la misma altura y luego agranda el contenido hasta llenar la hoja. Si una hoja no debe numerar sus secciones: `<div class="cols sin-num">`.
+
 ## Cómo se hace
 - Fuente HTML en `recursos/_cheatsheets/<slug>.html`; `node recursos/_cheatsheets/generar.js <html> pdf-files/temas/<slug>.pdf images/cheatsheets/<slug>_es.jpg` genera el PDF y la vista previa (luego reducir la vista previa a 1200 px de ancho).
 - `generar.js` agranda el contenido hasta llenar la hoja (zoom automático). Si una columna queda muy corta, se agrega contenido útil, no relleno.
