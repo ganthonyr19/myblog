@@ -41,8 +41,8 @@ table.tabla{width:100%;border-collapse:collapse;font-size:7.5pt}
 .tabla td{padding:1.15mm 1.5mm;border-bottom:1px solid #d5dbe1;vertical-align:top}
 .tabla td.g{background:#F2F5F8;font-weight:700}
 .tabla small{color:#5B6B80}
-.chip{display:inline-block;font-size:6.8pt;font-weight:700;padding:.2mm 1.6mm;border-radius:6mm;color:#fff}
-.chip.rr{background:#E5636F}.chip.rp{background:#2A9DA3}.chip.or{background:#E0A030}.chip.hr{background:#5B3A70}.chip.dx{background:#1F6F8B}
+.chip{display:inline-block;font-size:6.8pt;font-weight:700;padding:.2mm 1.6mm;border-radius:6mm;color:#fff;white-space:nowrap;line-height:1.5;margin:.3mm 0;vertical-align:middle}
+.chip.rr{background:#E5636F}.chip.rp{background:#2A9DA3}.chip.or{background:#E0A030}.chip.hr{background:#5B3A70}.chip.dx{background:#1F6F8B}.chip.nnt{background:#6B7280}
 .fam{border-left:4px solid #1B2A3A;padding-left:2.4mm;margin-bottom:2.6mm}
 .fam.s{border-color:#E5636F}.fam.i{border-color:#2A9DA3}.fam.c{border-color:#E0A030}
 .fam h3{margin:0 0 .8mm;font-size:8.6pt}
@@ -50,3 +50,6 @@ table.tabla{width:100%;border-collapse:collapse;font-size:7.5pt}
 .mono{font-family:"DejaVu Sans Mono",monospace;font-size:7.5pt}
 img.alg{width:100%;border-radius:2.5mm}
 
+.tabla td:has(.chip){text-align:center}
+a{color:#1F6F8B;text-decoration:none}
+a.cs{color:#1B2A3A;font-weight:700;border-bottom:1px solid #2A9DA3}

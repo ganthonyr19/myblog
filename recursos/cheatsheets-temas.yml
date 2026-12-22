@@ -40,3 +40,18 @@
   descripcion: "Guías de reporte, herramientas de riesgo de sesgo y checklists prácticas: cuál corresponde a cada diseño, dónde encontrarlas y los errores al usarlas."
   imagen: images/cheatsheets/lectura-critica_es.jpg
   es: pdf-files/temas/lectura-critica.pdf
+- title: "Medidas de asociación: cuál usar"
+  tipo: "Epidemiología"
+  descripcion: "Qué medida corresponde a cada tipo de desenlace y diseño, su valor nulo, cómo se ajusta, cómo se lee y los errores al reportarla."
+  imagen: images/cheatsheets/medidas-de-asociacion_es.jpg
+  es: pdf-files/temas/medidas-de-asociacion.pdf
+- title: "Medidas de impacto: cuánto se gana si se actúa"
+  tipo: "Epidemiología"
+  descripcion: "Riesgo y fracción atribuible, en expuestos y en la población; RAR, RRR, NNT y NNH, con ejemplos y las trampas al interpretarlas."
+  imagen: images/cheatsheets/medidas-de-impacto_es.jpg
+  es: pdf-files/temas/medidas-de-impacto.pdf
+- title: "Pruebas diagnósticas: Se, Es, VPP, VPN y LR"
+  tipo: "Epidemiología"
+  descripcion: "La tabla 2×2 de una prueba, cómo cambia el VPP con la prevalencia, de la probabilidad previa a la posterior con los LR, SnNout y SpPin, y cómo se reporta."
+  imagen: images/cheatsheets/pruebas-diagnosticas_es.jpg
+  es: pdf-files/temas/pruebas-diagnosticas.pdf
