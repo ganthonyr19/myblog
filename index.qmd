@@ -100,7 +100,7 @@ format:
   <img src="images/myphoto.jpg" alt="Anthony Romero-Cerdán">
   <div>
     <p>Soy Anthony Romero-Cerdán, médico cirujano colegiado de la Universidad Nacional Mayor de San Marcos. Desde hace más de 5 años asesoro tesis de ciencias de la salud en metodología y bioestadística, y he participado en más de 10 publicaciones científicas.</p>
-    <p>Fuera de la estadística, la música ocupa buena parte de mi tiempo: toco guitarra, ukulele y kalimba, y soy aprendiz de armónica. Soy fanático de Hans Zimmer, Radiohead y Airbag, una combinación rara, pero que cubre todas las emociones que uno puede sentir. También me gustan los cubos de Rubik, la lectura relajante y la policiaca, y correr: hago running y trail running, donde todavía soy un competidor novato.</p>
+    <p>Fuera de la estadística, la música ocupa buena parte de mi tiempo: toco guitarra, ukulele y kalimba, y soy aprendiz de charango y armónica. Soy fanático de Hans Zimmer, Radiohead y Airbag, una combinación rara, pero que cubre todas las emociones que uno puede sentir. También me gustan los cubos de Rubik, la lectura relajante y la policiaca, y correr: hago running y trail running, donde todavía soy un competidor novato.</p>
     <div class="ini-redes">
       <a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a>
       <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a>
