@@ -163,15 +163,15 @@ window.Quarto = {
 <link rel="stylesheet" href="estilo/prospecto.css">
 <meta property="og:title" content="Prospecto R – Bioestadística en línea">
 <meta property="og:description" content="Minitutoriales de análisis de datos de salud en R. Cada entrega responde una pregunta concreta con datos reales del Perú: indicación, teoría mínima, pasos con código, resultados y errores frecuentes.">
-<meta property="og:image" content="https://anthonyromero.netlify.app/prospecto/tabla-1/receta_inicial.png">
+<meta property="og:image" content="https://anthonyromero.netlify.app/prospecto/regresion-logistica/receta_inicial.png">
 <meta property="og:site_name" content="Bioestadística en línea">
-<meta property="og:image:alt" content="Receta del Prospecto R n.º 2, dosis inicial: la Tabla 1 de una tesis hecha con gtsummary.">
+<meta property="og:image:alt" content="Receta del Prospecto R n.º 3, dosis inicial: en la muestra de la ENDES 2024, el odds ratio de diabetes por obesidad abdominal baja al ajustar por las variables que señala el DAG.">
 <meta property="og:image:height" content="1350">
 <meta property="og:image:width" content="1080">
 <meta name="twitter:title" content="Prospecto R – Bioestadística en línea">
 <meta name="twitter:description" content="Minitutoriales de análisis de datos de salud en R. Cada entrega responde una pregunta concreta con datos reales del Perú: indicación, teoría mínima, pasos con código, resultados y errores frecuentes.">
-<meta name="twitter:image" content="https://anthonyromero.netlify.app/prospecto/tabla-1/receta_inicial.png">
-<meta name="twitter:image:alt" content="Receta del Prospecto R n.º 2, dosis inicial: la Tabla 1 de una tesis hecha con gtsummary.">
+<meta name="twitter:image" content="https://anthonyromero.netlify.app/prospecto/regresion-logistica/receta_inicial.png">
+<meta name="twitter:image:alt" content="Receta del Prospecto R n.º 3, dosis inicial: en la muestra de la ENDES 2024, el odds ratio de diabetes por obesidad abdominal baja al ajustar por las variables que señala el DAG.">
 <meta name="twitter:image-height" content="1350">
 <meta name="twitter:image-width" content="1080">
 <meta name="twitter:card" content="summary_large_image">
@@ -399,7 +399,7 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../herramientas/index.html"> 
 <span class="menu-text">Consultorio</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://errores-frecuentes-bioepi.netlify.app/"> 
 <span class="menu-text">Libro</span></a>
@@ -486,7 +486,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categorías</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Todas <span class="quarto-category-count">(4)</span></div><div class="category" data-category="RG9zaXMlMjBpbmljaWFs">Dosis inicial <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RG9zaXMlMjBwbGVuYQ==">Dosis plena <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZW5jdWVzdGFzJTIwY29tcGxlamFz">encuestas complejas <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RU5ERVM=">ENDES <span class="quarto-category-count">(4)</span></div><div class="category" data-category="ZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZh">estadística descriptiva <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVz">estudios transversales <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z3RzdW1tYXJ5">gtsummary <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNu">medidas de asociación <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGFibGFz">tablas <span class="quarto-category-count">(2)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categorías</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Todas <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Y29uZnVzaSVDMyVCM24=">confusión <span class="quarto-category-count">(2)</span></div><div class="category" data-category="REFH">DAG <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RG9zaXMlMjBpbmljaWFs">Dosis inicial <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RG9zaXMlMjBwbGVuYQ==">Dosis plena <span class="quarto-category-count">(3)</span></div><div class="category" data-category="ZW5jdWVzdGFzJTIwY29tcGxlamFz">encuestas complejas <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RU5ERVM=">ENDES <span class="quarto-category-count">(6)</span></div><div class="category" data-category="ZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZh">estadística descriptiva <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVz">estudios transversales <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z3RzdW1tYXJ5">gtsummary <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNu">medidas de asociación <span class="quarto-category-count">(2)</span></div><div class="category" data-category="cmVncmVzaSVDMyVCM24lMjBsb2clQzMlQURzdGljYQ==">regresión logística <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGFibGFz">tablas <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
@@ -508,7 +508,41 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="RG9zaXMlMjBpbmljaWFsJTJDdGFibGFzJTJDZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZhJTJDZ3RzdW1tYXJ5JTJDRU5ERVM=" data-listing-date-sort="1789621200000" data-listing-file-modified-sort="1796144259545" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3593">
+<div class="g-col-1" data-index="0" data-categories="RG9zaXMlMjBpbmljaWFsJTJDcmVncmVzaSVDMyVCM24lMjBsb2clQzMlQURzdGljYSUyQ2NvbmZ1c2klQzMlQjNuJTJDREFHJTJDRU5ERVM=" data-listing-date-sort="1798002000000" data-listing-file-modified-sort="1798197223315" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4081">
+<a href="../prospecto/regresion-logistica/inicial.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../prospecto/regresion-logistica/receta_inicial.png" class="thumbnail-image card-img" style="height: 350px;" alt="Receta del Prospecto R n.º 3, dosis inicial: en la muestra de la ENDES 2024, el odds ratio de diabetes por obesidad abdominal baja al ajustar por las variables que señala el DAG.">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+¿Qué ajusto en mi regresión logística?
+</h5>
+<div class="card-subtitle listing-subtitle">
+Dosis inicial: un DAG para elegir las variables y un odds ratio bien leído
+</div>
+<div class="listing-reading-time card-text text-muted">21 minutos</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="RG9zaXMlMjBwbGVuYSUyQ3JlZ3Jlc2klQzMlQjNuJTIwbG9nJUMzJUFEc3RpY2ElMkNjb25mdXNpJUMzJUIzbiUyQ0RBRyUyQ2VuY3Vlc3RhcyUyMGNvbXBsZWphcyUyQ0VOREVT" data-listing-date-sort="1798002000000" data-listing-file-modified-sort="1798197223315" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="29" data-listing-word-count-sort="5669">
+<a href="../prospecto/regresion-logistica/plena.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../prospecto/regresion-logistica/receta_plena.png" class="thumbnail-image card-img" style="height: 350px;" alt="Receta del Prospecto R n.º 3, dosis plena: en la ENDES 2024, el odds ratio de diabetes por obesidad abdominal baja al ajustar por las variables que señala el DAG.">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+¿Qué ajusto en mi regresión logística?
+</h5>
+<div class="card-subtitle listing-subtitle">
+Dosis plena: un DAG en dagitty y una regresión logística con el diseño muestral de la ENDES
+</div>
+<div class="listing-reading-time card-text text-muted">29 minutos</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="RG9zaXMlMjBpbmljaWFsJTJDdGFibGFzJTJDZXN0YWQlQzMlQURzdGljYSUyMGRlc2NyaXB0aXZhJTJDZ3RzdW1tYXJ5JTJDRU5ERVM=" data-listing-date-sort="1789621200000" data-listing-file-modified-sort="1798197223318" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3595">
 <a href="../prospecto/tabla-1/inicial.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -525,7 +559,7 @@ Dosis inicial: describe a tus participantes con gtsummary y llévalos a Word
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="RG9zaXMlMjBwbGVuYSUyQ3RhYmxhcyUyQ2VzdGFkJUMzJUFEc3RpY2ElMjBkZXNjcmlwdGl2YSUyQ2d0c3VtbWFyeSUyQ2VuY3Vlc3RhcyUyMGNvbXBsZWphcyUyQ0VOREVT" data-listing-date-sort="1789621200000" data-listing-file-modified-sort="1796144259545" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4474">
+<div class="g-col-1" data-index="3" data-categories="RG9zaXMlMjBwbGVuYSUyQ3RhYmxhcyUyQ2VzdGFkJUMzJUFEc3RpY2ElMjBkZXNjcmlwdGl2YSUyQ2d0c3VtbWFyeSUyQ2VuY3Vlc3RhcyUyMGNvbXBsZWphcyUyQ0VOREVT" data-listing-date-sort="1789621200000" data-listing-file-modified-sort="1798197223318" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4476">
 <a href="../prospecto/tabla-1/plena.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -542,7 +576,7 @@ Dosis plena: la Tabla 1 con el diseño muestral de una encuesta nacional
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="RG9zaXMlMjBpbmljaWFsJTJDbWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNuJTJDZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVzJTJDRU5ERVM=" data-listing-date-sort="1788411600000" data-listing-file-modified-sort="1796144259545" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3601">
+<div class="g-col-1" data-index="4" data-categories="RG9zaXMlMjBpbmljaWFsJTJDbWVkaWRhcyUyMGRlJTIwYXNvY2lhY2klQzMlQjNuJTJDZXN0dWRpb3MlMjB0cmFuc3ZlcnNhbGVzJTJDRU5ERVM=" data-listing-date-sort="1788411600000" data-listing-file-modified-sort="1798197223313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3603">
 <a href="../prospecto/or-vs-rp/inicial.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -559,7 +593,7 @@ Dosis inicial: qué medida reportar en un estudio transversal con un desenlace f
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="RG9zaXMlMjBwbGVuYSUyQ21lZGlkYXMlMjBkZSUyMGFzb2NpYWNpJUMzJUIzbiUyQ2VzdHVkaW9zJTIwdHJhbnN2ZXJzYWxlcyUyQ2VuY3Vlc3RhcyUyMGNvbXBsZWphcyUyQ0VOREVT" data-listing-date-sort="1788411600000" data-listing-file-modified-sort="1796144259545" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4778">
+<div class="g-col-1" data-index="5" data-categories="RG9zaXMlMjBwbGVuYSUyQ21lZGlkYXMlMjBkZSUyMGFzb2NpYWNpJUMzJUIzbiUyQ2VzdHVkaW9zJTIwdHJhbnN2ZXJzYWxlcyUyQ2VuY3Vlc3RhcyUyMGNvbXBsZWphcyUyQ0VOREVT" data-listing-date-sort="1788411600000" data-listing-file-modified-sort="1798197223313" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="24" data-listing-word-count-sort="4780">
 <a href="../prospecto/or-vs-rp/plena.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
