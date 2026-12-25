@@ -8,6 +8,8 @@
   {
     "listing": "/prospecto/index.html",
     "items": [
+      "/prospecto/regresion-logistica/inicial.html",
+      "/prospecto/regresion-logistica/plena.html",
       "/prospecto/tabla-1/inicial.html",
       "/prospecto/tabla-1/plena.html",
       "/prospecto/or-vs-rp/inicial.html",
@@ -51,6 +53,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/prospecto/regresion-logistica/inicial.html",
       "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
@@ -92,6 +95,8 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/prospecto/regresion-logistica/plena.html",
+      "/prospecto/regresion-logistica/inicial.html",
       "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
