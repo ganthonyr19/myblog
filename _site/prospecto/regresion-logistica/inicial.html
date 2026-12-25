@@ -531,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?</li>
 <li>¿Unes varias bases de datos en R sin ayuda?</li>
 </ol>
-<p>Si respondiste “sí” a las tres, sigue con la dosis plena. Si alguna fue “no”, empieza por la <a href="../../prospecto/regresion-logistica/inicial.html">dosis inicial</a>.</p>
+<p>Si respondiste “sí” a las tres, sigue con la <a href="../../prospecto/regresion-logistica/plena.html">dosis plena</a>. Si alguna fue “no”, empieza por la <a href="../../prospecto/regresion-logistica/inicial.html">dosis inicial</a>.</p>
 </div>
 </div>
 <div class="callout callout-style-simple callout-important no-icon">
@@ -540,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Estás en la dosis inicial.</strong> Aquí va lo indispensable: decidir qué variables ajustar, correr la regresión logística y leer el odds ratio. Para que el foco esté en eso, se analiza la <strong>muestra</strong> de la ENDES sin su diseño muestral; al final verás qué cambia cuando se incluye, y la dosis plena lo desarrolla completo.</p>
+<p><strong>Estás en la dosis inicial.</strong> Aquí va lo indispensable: decidir qué variables ajustar, correr la regresión logística y leer el odds ratio. Para que el foco esté en eso, se analiza la <strong>muestra</strong> de la ENDES sin su diseño muestral; al final verás qué cambia cuando se incluye, y la <a href="../../prospecto/regresion-logistica/plena.html">dosis plena</a> lo desarrolla completo.</p>
 </div>
 </div>
 </div>
@@ -784,7 +784,7 @@ Figura&nbsp;1: DAG de la pregunta. La hipertensión es un mediador: está en el 
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_dag</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Cada flecha es una relación causal que se supone a partir de lo que se sabe del tema. La conclusión del dibujo es directa: se ajustan las cinco variables de arriba y <strong>no</strong> la hipertensión. Si la ajustaras, borrarías la parte del efecto de la obesidad que pasa por ella. En la dosis plena, <code>dagitty</code> hace esa deducción por ti a partir del dibujo.</p>
+<p>Cada flecha es una relación causal que se supone a partir de lo que se sabe del tema. La conclusión del dibujo es directa: se ajustan las cinco variables de arriba y <strong>no</strong> la hipertensión. Si la ajustaras, borrarías la parte del efecto de la obesidad que pasa por ella. En la <a href="../../prospecto/regresion-logistica/plena.html">dosis plena</a>, <code>dagitty</code> hace esa deducción por ti a partir del dibujo.</p>
 </section>
 <section id="paso-4.-calcula-el-or-crudo" class="level3">
 <h3 class="anchored" data-anchor-id="paso-4.-calcula-el-or-crudo">Paso 4. Calcula el OR crudo</h3>
@@ -951,7 +951,7 @@ Ver respuesta
 </div>
 <div class="callout-body-container callout-body">
 <p>Las cifras de arriba describen a las personas <strong>entrevistadas</strong>, no a la población peruana. Para hablar de la población hay que usar el <strong><a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral</a></strong> de la ENDES (<a href="../../prospecto/diccionario.html#factor-de-expansion" class="dic">pesos</a>, <a href="../../prospecto/diccionario.html#conglomerado" class="dic">conglomerados</a> y <a href="../../prospecto/diccionario.html#estrato" class="dic">estratos</a>). Con él, el OR ajustado es 1,82 (IC 95%: 1,46 a 2,26), con un intervalo más ancho que el de esta dosis.</p>
-<p>La dosis plena desarrolla todo eso:</p>
+<p>La <a href="../../prospecto/regresion-logistica/plena.html">dosis plena</a> desarrolla todo eso:</p>
 <ul>
 <li>Cómo pedirle a <code>dagitty</code> el conjunto de ajuste, y la diferencia entre efecto total y efecto directo.</li>
 <li>La regresión logística con el diseño muestral (<code>survey</code>).</li>
