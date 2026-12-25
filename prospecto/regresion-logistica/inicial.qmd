@@ -188,13 +188,15 @@ dag <- dagitty("dag {
 }")
 ```
 
+![DAG de la pregunta. La hipertensión es un mediador: está en el camino entre la obesidad abdominal y el diagnóstico de diabetes.](dag-trazo.svg){#fig-dag fig-alt="DAG: edad, sexo, área, riqueza y educación son confusores con flechas hacia la obesidad abdominal y hacia la diabetes; la obesidad abdominal apunta a la diabetes directamente y a través de la hipertensión, que es un mediador." width="100%"}
+
+Lo dibujé a mano para que se lea como lo harías en tu cuaderno. Si quieres dibujarlo en R, este código lo hace con `ggdag`, con un estilo más sobrio:
+
 ```{r}
-#| label: fig-dag
-#| fig-cap: "DAG de la pregunta. La hipertensión es un mediador: está en el camino entre la obesidad abdominal y el diagnóstico de diabetes."
-#| fig-width: 7
-#| fig-height: 4.6
+#| label: dag-ggdag
+#| eval: false
 #| code-fold: true
-#| code-summary: "Código de la figura"
+#| code-summary: "Código para dibujar el DAG en R"
 library(ggdag)
 library(ggplot2)
 # coordenadas enteras: dagitty las guarda como texto y, con options(OutDec = ","),
