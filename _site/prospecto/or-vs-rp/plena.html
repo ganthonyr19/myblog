@@ -696,7 +696,20 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <p>El ejemplo usa la <a href="../../prospecto/diccionario.html#endes" class="dic">ENDES</a> 2024 para responder: <strong>¿cuánto más frecuente es la <a href="../../prospecto/diccionario.html#obesidad-abdominal" class="dic">obesidad abdominal</a> en las mujeres que en los hombres?</strong> La ENDES es una encuesta con <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral complejo</a>, así que el análisis debe incluir los <a href="../../prospecto/diccionario.html#factor-de-expansion" class="dic">pesos</a>, los <a href="../../prospecto/diccionario.html#conglomerado" class="dic">conglomerados</a> y los <a href="../../prospecto/diccionario.html#estrato" class="dic">estratos</a>.</p>
 <section id="paso-1.-descarga-los-datos" class="level3">
 <h3 class="anchored" data-anchor-id="paso-1.-descarga-los-datos">Paso 1. Descarga los datos</h3>
-<p>En el portal de microdatos del INEI (<a href="https://proyectos.inei.gob.pe/microdatos/" class="uri">https://proyectos.inei.gob.pe/microdatos/</a>), elige <em>Consulta por encuestas</em>, luego ENDES y el año 2024, y descarga en formato CSV estos tres módulos:</p>
+<p>Los datos no vienen con el script: los descargas tú, gratis, del portal de microdatos del INEI, y los guardas en tu computadora. En el recuadro te explico cómo hacerlo y dónde ponerlos para que el código los encuentre.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cómo descargar los datos y dónde guardarlos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1. Descárgalos.</strong> En el portal de microdatos del INEI (<a href="https://proyectos.inei.gob.pe/microdatos/" class="uri">https://proyectos.inei.gob.pe/microdatos/</a>), elige <em>Consulta por encuestas</em>, luego ENDES y el año 2024, y descarga en formato CSV estos tres módulos:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -728,37 +741,48 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 </tr>
 </tbody>
 </table>
-<p>Descomprime los tres archivos dentro de una carpeta <code>ENDES/2024/</code>, junto a tu archivo <code>.qmd</code>. Cada uno crea su propia subcarpeta; en la descarga de 2024 se llaman <code>968-Modulo1629</code>, <code>968-Modulo1632</code> y <code>968-Modulo1640</code>. Si tus datos están en otro lugar o las carpetas tienen otro nombre, cambia <code>ruta</code> en el siguiente bloque de código.</p>
+<p><strong>2. Descomprímelos.</strong> Los tres archivos van en una carpeta <code>ENDES/2024/</code>, dentro de tu carpeta de trabajo. Cada uno crea su propia subcarpeta; en la descarga de 2024 se llaman <code>968-Modulo1629</code>, <code>968-Modulo1632</code> y <code>968-Modulo1640</code>.</p>
+<p><strong>3. Revisa dónde quedó la carpeta.</strong> R busca <code>ENDES/2024</code> a partir de su <strong>carpeta de trabajo</strong>. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe <code>getwd()</code> en la consola para ver cuál es. Ahí deben quedar juntos el script (o tu <code>.qmd</code>) y la carpeta <code>ENDES</code>:</p>
+<pre><code>mi-carpeta/
+├── prospecto-r-01-plena.R
+└── ENDES/
+    └── 2024/
+        ├── 968-Modulo…/
+        └── …</code></pre>
+<p>Si prefieres guardar los datos en otro lugar, escribe en <code>ruta</code> la ruta completa, con barras normales (<code>/</code>) también en Windows. Por ejemplo: <code>ruta &lt;- "C:/Users/tu_usuario/Documents/ENDES/2024"</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="paso-2.-lee-y-une-los-módulos" class="level3">
 <h3 class="anchored" data-anchor-id="paso-2.-lee-y-une-los-módulos">Paso 2. Lee y une los módulos</h3>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ruta <span class="ot">&lt;-</span> <span class="st">"ENDES/2024"</span>   <span class="co"># carpeta con los módulos descomprimidos</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(ruta)) <span class="fu">stop</span>(<span class="st">"No encuentro la carpeta '"</span>, ruta, <span class="st">"'. Revisa el Paso 1 o cambia `ruta`."</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>salud <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1640/CSALUD01_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>hogar <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1629/RECH0_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">select =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"HV001"</span>, <span class="st">"HV022"</span>, <span class="st">"HV025"</span>))</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>mujer <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1632/RE223132_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">select =</span> <span class="fu">c</span>(<span class="st">"CASEID"</span>, <span class="st">"V213"</span>))</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># la llave del hogar trae espacios a la izquierda: hay que limpiarla</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>salud[, HHID <span class="sc">:</span><span class="er">=</span> <span class="fu">trimws</span>(HHID)]</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>hogar[, HHID <span class="sc">:</span><span class="er">=</span> <span class="fu">trimws</span>(HHID)]</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># CASEID = hogar + número de línea de la mujer</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>mujer[, <span class="st">`</span><span class="at">:=</span><span class="st">`</span>(<span class="at">HHID  =</span> <span class="fu">trimws</span>(<span class="fu">substr</span>(CASEID, <span class="dv">1</span>, <span class="fu">nchar</span>(CASEID) <span class="sc">-</span> <span class="dv">3</span>)),</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">linea =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(CASEID, <span class="fu">nchar</span>(CASEID) <span class="sc">-</span> <span class="dv">1</span>, <span class="fu">nchar</span>(CASEID))))]</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">merge</span>(salud, hogar, <span class="at">by =</span> <span class="st">"HHID"</span>)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">merge</span>(d, mujer[, .(HHID, linea, V213)],</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>           <span class="at">by.x =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"QS20C"</span>), <span class="at">by.y =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"linea"</span>), <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(d)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>n_union <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ruta <span class="ot">&lt;-</span> <span class="st">"ENDES/2024"</span>   <span class="co"># carpeta con los módulos descomprimidos</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(ruta)) <span class="fu">stop</span>(<span class="st">"No encuentro la carpeta '"</span>, ruta, <span class="st">"' dentro de "</span>, <span class="fu">getwd</span>(), <span class="st">". Revisa el Paso 1 o cambia `ruta`."</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>salud <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1640/CSALUD01_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>hogar <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1629/RECH0_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">select =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"HV001"</span>, <span class="st">"HV022"</span>, <span class="st">"HV025"</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>mujer <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">file.path</span>(ruta, <span class="st">"968-Modulo1632/RE223132_2024.csv"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">select =</span> <span class="fu">c</span>(<span class="st">"CASEID"</span>, <span class="st">"V213"</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># la llave del hogar trae espacios a la izquierda: hay que limpiarla</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>salud[, HHID <span class="sc">:</span><span class="er">=</span> <span class="fu">trimws</span>(HHID)]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>hogar[, HHID <span class="sc">:</span><span class="er">=</span> <span class="fu">trimws</span>(HHID)]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># CASEID = hogar + número de línea de la mujer</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>mujer[, <span class="st">`</span><span class="at">:=</span><span class="st">`</span>(<span class="at">HHID  =</span> <span class="fu">trimws</span>(<span class="fu">substr</span>(CASEID, <span class="dv">1</span>, <span class="fu">nchar</span>(CASEID) <span class="sc">-</span> <span class="dv">3</span>)),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">linea =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(CASEID, <span class="fu">nchar</span>(CASEID) <span class="sc">-</span> <span class="dv">1</span>, <span class="fu">nchar</span>(CASEID))))]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">merge</span>(salud, hogar, <span class="at">by =</span> <span class="st">"HHID"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">merge</span>(d, mujer[, .(HHID, linea, V213)],</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>           <span class="at">by.x =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"QS20C"</span>), <span class="at">by.y =</span> <span class="fu">c</span>(<span class="st">"HHID"</span>, <span class="st">"linea"</span>), <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(d)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>n_union <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -777,20 +801,20 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(PESO15_AMAS)]                     <span class="co"># personas con entrevista de salud</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>d[, peso  <span class="sc">:</span><span class="er">=</span> PESO15_AMAS <span class="sc">/</span> <span class="fl">1e6</span>]                 <span class="co"># el factor viene con 6 decimales implícitos</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>d[, mujer <span class="sc">:</span><span class="er">=</span> <span class="fu">factor</span>(QSSEXO, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">"Hombre"</span>, <span class="st">"Mujer"</span>))]</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>d[, area  <span class="sc">:</span><span class="er">=</span> <span class="fu">factor</span>(HV025, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">"Urbana"</span>, <span class="st">"Rural"</span>))]</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>d[, edad  <span class="sc">:</span><span class="er">=</span> <span class="fu">cut</span>(QS23, <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"15-29"</span>, <span class="st">"30-44"</span>, <span class="st">"45-59"</span>, <span class="st">"60+"</span>))]</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>d[, gestante <span class="sc">:</span><span class="er">=</span> <span class="sc">!</span><span class="fu">is.na</span>(V213) <span class="sc">&amp;</span> V213 <span class="sc">==</span> <span class="dv">1</span>]</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># perímetro abdominal válido: medido (QS908 = 1) y dentro del rango del diccionario</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>d[, cintura <span class="sc">:</span><span class="er">=</span> <span class="fu">fifelse</span>(QS908 <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> QS907 <span class="sc">&gt;=</span> <span class="dv">55</span> <span class="sc">&amp;</span> QS907 <span class="sc">&lt;=</span> <span class="dv">170</span>, <span class="fu">as.numeric</span>(QS907), <span class="cn">NA_real_</span>)]</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>d[gestante <span class="sc">==</span> <span class="cn">TRUE</span>, cintura <span class="sc">:</span><span class="er">=</span> <span class="cn">NA</span>]</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>d[, obes_abd <span class="sc">:</span><span class="er">=</span> <span class="fu">as.integer</span>(<span class="fu">fifelse</span>(mujer <span class="sc">==</span> <span class="st">"Mujer"</span>, cintura <span class="sc">&gt;</span> <span class="dv">88</span>, cintura <span class="sc">&gt;</span> <span class="dv">102</span>))]</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>d[, .N, by <span class="ot">=</span> .(mujer, <span class="at">medida =</span> <span class="sc">!</span><span class="fu">is.na</span>(obes_abd))][<span class="fu">order</span>(mujer, medida)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(PESO15_AMAS)]                     <span class="co"># personas con entrevista de salud</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>d[, peso  <span class="sc">:</span><span class="er">=</span> PESO15_AMAS <span class="sc">/</span> <span class="fl">1e6</span>]                 <span class="co"># el factor viene con 6 decimales implícitos</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>d[, mujer <span class="sc">:</span><span class="er">=</span> <span class="fu">factor</span>(QSSEXO, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">"Hombre"</span>, <span class="st">"Mujer"</span>))]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>d[, area  <span class="sc">:</span><span class="er">=</span> <span class="fu">factor</span>(HV025, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">"Urbana"</span>, <span class="st">"Rural"</span>))]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>d[, edad  <span class="sc">:</span><span class="er">=</span> <span class="fu">cut</span>(QS23, <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"15-29"</span>, <span class="st">"30-44"</span>, <span class="st">"45-59"</span>, <span class="st">"60+"</span>))]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>d[, gestante <span class="sc">:</span><span class="er">=</span> <span class="sc">!</span><span class="fu">is.na</span>(V213) <span class="sc">&amp;</span> V213 <span class="sc">==</span> <span class="dv">1</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># perímetro abdominal válido: medido (QS908 = 1) y dentro del rango del diccionario</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>d[, cintura <span class="sc">:</span><span class="er">=</span> <span class="fu">fifelse</span>(QS908 <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> QS907 <span class="sc">&gt;=</span> <span class="dv">55</span> <span class="sc">&amp;</span> QS907 <span class="sc">&lt;=</span> <span class="dv">170</span>, <span class="fu">as.numeric</span>(QS907), <span class="cn">NA_real_</span>)]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>d[gestante <span class="sc">==</span> <span class="cn">TRUE</span>, cintura <span class="sc">:</span><span class="er">=</span> <span class="cn">NA</span>]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>d[, obes_abd <span class="sc">:</span><span class="er">=</span> <span class="fu">as.integer</span>(<span class="fu">fifelse</span>(mujer <span class="sc">==</span> <span class="st">"Mujer"</span>, cintura <span class="sc">&gt;</span> <span class="dv">88</span>, cintura <span class="sc">&gt;</span> <span class="dv">102</span>))]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>d[, .N, by <span class="ot">=</span> .(mujer, <span class="at">medida =</span> <span class="sc">!</span><span class="fu">is.na</span>(obes_abd))][<span class="fu">order</span>(mujer, medida)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -811,12 +835,12 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">survey.lonely.psu =</span> <span class="st">"adjust"</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>diseno <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span>HV001, <span class="at">strata =</span> <span class="sc">~</span>HV022, <span class="at">weights =</span> <span class="sc">~</span>peso,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> d, <span class="at">nest =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>dis_cint <span class="ot">&lt;-</span> <span class="fu">subset</span>(diseno, <span class="sc">!</span><span class="fu">is.na</span>(obes_abd))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">survey.lonely.psu =</span> <span class="st">"adjust"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>diseno <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span>HV001, <span class="at">strata =</span> <span class="sc">~</span>HV022, <span class="at">weights =</span> <span class="sc">~</span>peso,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> d, <span class="at">nest =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>dis_cint <span class="ot">&lt;-</span> <span class="fu">subset</span>(diseno, <span class="sc">!</span><span class="fu">is.na</span>(obes_abd))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><code>HV001</code> es el conglomerado, <code>HV022</code> el estrato y <code>peso</code> el factor de expansión del Cuestionario de Salud. Usar <code>subset()</code> sobre el diseño, y no filtrar la base antes, mantiene la información de todos los conglomerados para calcular bien los errores estándar.</p>
@@ -826,8 +850,8 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>prev <span class="ot">&lt;-</span> <span class="fu">svyby</span>(<span class="sc">~</span>obes_abd, <span class="sc">~</span>mujer, dis_cint, svymean)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>prev</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>prev <span class="ot">&lt;-</span> <span class="fu">svyby</span>(<span class="sc">~</span>obes_abd, <span class="sc">~</span>mujer, dis_cint, svymean)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>prev</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -851,9 +875,9 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>m_rp <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_cint, <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">RP =</span> <span class="fu">coef</span>(m_rp), <span class="fu">confint</span>(m_rp)))[<span class="st">"mujerMujer"</span>, ]</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>rp</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>m_rp <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_cint, <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rp <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">RP =</span> <span class="fu">coef</span>(m_rp), <span class="fu">confint</span>(m_rp)))[<span class="st">"mujerMujer"</span>, ]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>rp</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -876,9 +900,9 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>m_or <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_cint, <span class="at">family =</span> <span class="fu">quasibinomial</span>())</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>or <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">OR =</span> <span class="fu">coef</span>(m_or), <span class="fu">confint</span>(m_or)))[<span class="st">"mujerMujer"</span>, ]</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>or</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>m_or <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_cint, <span class="at">family =</span> <span class="fu">quasibinomial</span>())</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>or <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">OR =</span> <span class="fu">coef</span>(m_or), <span class="fu">confint</span>(m_or)))[<span class="st">"mujerMujer"</span>, ]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>or</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -894,8 +918,8 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p_m <span class="sc">/</span> p_h</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>(p_m <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_m)) <span class="sc">/</span> (p_h <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_h))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>p_m <span class="sc">/</span> p_h</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>(p_m <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_m)) <span class="sc">/</span> (p_h <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p_h))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -945,16 +969,16 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>m_rp_aj <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>m_or_aj <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">quasibinomial</span>())</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>ajustados <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">RP =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>, ])),</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">OR =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_or_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_or_aj)[<span class="st">"mujerMujer"</span>, ]))</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(ajustados) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Estimación"</span>, <span class="st">"IC 2,5%"</span>, <span class="st">"IC 97,5%"</span>)</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ajustados, <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>m_rp_aj <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>m_or_aj <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">family =</span> <span class="fu">quasibinomial</span>())</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>ajustados <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">RP =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_rp_aj)[<span class="st">"mujerMujer"</span>, ])),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">OR =</span> <span class="fu">exp</span>(<span class="fu">c</span>(<span class="fu">coef</span>(m_or_aj)[<span class="st">"mujerMujer"</span>], <span class="fu">confint</span>(m_or_aj)[<span class="st">"mujerMujer"</span>, ]))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(ajustados) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Estimación"</span>, <span class="st">"IC 2,5%"</span>, <span class="st">"IC 97,5%"</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(ajustados, <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -972,16 +996,16 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>dc <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(obes_abd)]</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. sin pesos: prevalencias de la muestra, no de la población</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>sin_pesos <span class="ot">&lt;-</span> dc[, .(<span class="at">prevalencia =</span> <span class="fu">mean</span>(obes_abd)), by <span class="ot">=</span> mujer]</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>sin_pesos</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>rp_sp <span class="ot">&lt;-</span> sin_pesos[mujer <span class="sc">==</span> <span class="st">"Mujer"</span>, prevalencia] <span class="sc">/</span> sin_pesos[mujer <span class="sc">==</span> <span class="st">"Hombre"</span>, prevalencia]</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>rp_sp</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. con pesos pero sin conglomerados ni estratos: el error estándar cambia</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>dis_ingenuo <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">weights =</span> <span class="sc">~</span>peso, <span class="at">data =</span> dc)</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>m_ingenuo <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_ingenuo, <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">diseno_completo =</span> <span class="fu">SE</span>(m_rp)[[<span class="st">"mujerMujer"</span>]], <span class="at">solo_pesos =</span> <span class="fu">SE</span>(m_ingenuo)[[<span class="st">"mujerMujer"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dc <span class="ot">&lt;-</span> d[<span class="sc">!</span><span class="fu">is.na</span>(obes_abd)]</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. sin pesos: prevalencias de la muestra, no de la población</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>sin_pesos <span class="ot">&lt;-</span> dc[, .(<span class="at">prevalencia =</span> <span class="fu">mean</span>(obes_abd)), by <span class="ot">=</span> mujer]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>sin_pesos</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>rp_sp <span class="ot">&lt;-</span> sin_pesos[mujer <span class="sc">==</span> <span class="st">"Mujer"</span>, prevalencia] <span class="sc">/</span> sin_pesos[mujer <span class="sc">==</span> <span class="st">"Hombre"</span>, prevalencia]</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>rp_sp</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. con pesos pero sin conglomerados ni estratos: el error estándar cambia</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>dis_ingenuo <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">weights =</span> <span class="sc">~</span>peso, <span class="at">data =</span> dc)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>m_ingenuo <span class="ot">&lt;-</span> <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer, <span class="at">design =</span> dis_ingenuo, <span class="at">family =</span> <span class="fu">quasipoisson</span>(<span class="at">link =</span> <span class="st">"log"</span>))</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">diseno_completo =</span> <span class="fu">SE</span>(m_rp)[[<span class="st">"mujerMujer"</span>]], <span class="at">solo_pesos =</span> <span class="fu">SE</span>(m_ingenuo)[[<span class="st">"mujerMujer"</span>]])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -1002,13 +1026,13 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mf <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(m_or_aj)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>w  <span class="ot">&lt;-</span> <span class="fu">weights</span>(dis_cint)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>todas_mujeres  <span class="ot">&lt;-</span> <span class="fu">transform</span>(mf, <span class="at">mujer =</span> <span class="fu">factor</span>(<span class="st">"Mujer"</span>,  <span class="fu">levels</span>(mf<span class="sc">$</span>mujer)))</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>todos_hombres  <span class="ot">&lt;-</span> <span class="fu">transform</span>(mf, <span class="at">mujer =</span> <span class="fu">factor</span>(<span class="st">"Hombre"</span>, <span class="fu">levels</span>(mf<span class="sc">$</span>mujer)))</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">predict</span>(m_or_aj, <span class="at">newdata =</span> todas_mujeres, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">predict</span>(m_or_aj, <span class="at">newdata =</span> todos_hombres, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">weighted.mean</span>(p1, w) <span class="sc">/</span> <span class="fu">weighted.mean</span>(p0, w)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>mf <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(m_or_aj)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>w  <span class="ot">&lt;-</span> <span class="fu">weights</span>(dis_cint)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>todas_mujeres  <span class="ot">&lt;-</span> <span class="fu">transform</span>(mf, <span class="at">mujer =</span> <span class="fu">factor</span>(<span class="st">"Mujer"</span>,  <span class="fu">levels</span>(mf<span class="sc">$</span>mujer)))</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>todos_hombres  <span class="ot">&lt;-</span> <span class="fu">transform</span>(mf, <span class="at">mujer =</span> <span class="fu">factor</span>(<span class="st">"Hombre"</span>, <span class="fu">levels</span>(mf<span class="sc">$</span>mujer)))</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">predict</span>(m_or_aj, <span class="at">newdata =</span> todas_mujeres, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">predict</span>(m_or_aj, <span class="at">newdata =</span> todos_hombres, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">weighted.mean</span>(p1, w) <span class="sc">/</span> <span class="fu">weighted.mean</span>(p0, w)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -1023,10 +1047,10 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marginaleffects)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>rp_std <span class="ot">&lt;-</span> <span class="fu">avg_comparisons</span>(m_or_aj, <span class="at">variables =</span> <span class="st">"mujer"</span>,</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">comparison =</span> <span class="st">"ratioavg"</span>, <span class="at">wts =</span> <span class="st">"(weights)"</span>)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(rp_std)[, <span class="fu">c</span>(<span class="st">"contrast"</span>, <span class="st">"estimate"</span>, <span class="st">"conf.low"</span>, <span class="st">"conf.high"</span>)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marginaleffects)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>rp_std <span class="ot">&lt;-</span> <span class="fu">avg_comparisons</span>(m_or_aj, <span class="at">variables =</span> <span class="st">"mujer"</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">comparison =</span> <span class="st">"ratioavg"</span>, <span class="at">wts =</span> <span class="st">"(weights)"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(rp_std)[, <span class="fu">c</span>(<span class="st">"contrast"</span>, <span class="st">"estimate"</span>, <span class="st">"conf.low"</span>, <span class="st">"conf.high"</span>)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -1056,11 +1080,11 @@ Figura&nbsp;1: Para una misma razón de prevalencias, el OR crece a medida que e
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>m_lb <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">family =</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"log"</span>)),</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>m_lb</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>m_lb <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">svyglm</span>(obes_abd <span class="sc">~</span> mujer <span class="sc">+</span> edad <span class="sc">+</span> area, <span class="at">design =</span> dis_cint,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">family =</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"log"</span>)),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>m_lb</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">
@@ -1146,14 +1170,14 @@ Ver respuesta
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>d[, pas <span class="sc">:</span><span class="er">=</span> (QS903S <span class="sc">+</span> QS905S) <span class="sc">/</span> <span class="dv">2</span>][, pad <span class="sc">:</span><span class="er">=</span> (QS903D <span class="sc">+</span> QS905D) <span class="sc">/</span> <span class="dv">2</span>]</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>d[QS906 <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">|</span> <span class="fu">is.na</span>(QS906) <span class="sc">|</span> QS903S <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span> QS905S <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    QS903D <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span> QS905D <span class="sc">&gt;=</span> <span class="dv">999</span>, <span class="fu">c</span>(<span class="st">"pas"</span>, <span class="st">"pad"</span>) <span class="sc">:</span><span class="er">=</span> <span class="cn">NA</span>]</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>d[, pa_alta <span class="sc">:</span><span class="er">=</span> <span class="fu">as.integer</span>(pas <span class="sc">&gt;=</span> <span class="dv">140</span> <span class="sc">|</span> pad <span class="sc">&gt;=</span> <span class="dv">90</span>)]</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>diseno <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span>HV001, <span class="at">strata =</span> <span class="sc">~</span>HV022, <span class="at">weights =</span> <span class="sc">~</span>peso, <span class="at">data =</span> d, <span class="at">nest =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>dis_pa <span class="ot">&lt;-</span> <span class="fu">subset</span>(diseno, <span class="sc">!</span><span class="fu">is.na</span>(pa_alta) <span class="sc">&amp;</span> <span class="sc">!</span>gestante)</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">svymean</span>(<span class="sc">~</span>pa_alta, dis_pa)</span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span>pa_alta, <span class="sc">~</span>mujer, dis_pa, svymean)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>d[, pas <span class="sc">:</span><span class="er">=</span> (QS903S <span class="sc">+</span> QS905S) <span class="sc">/</span> <span class="dv">2</span>][, pad <span class="sc">:</span><span class="er">=</span> (QS903D <span class="sc">+</span> QS905D) <span class="sc">/</span> <span class="dv">2</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>d[QS906 <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">|</span> <span class="fu">is.na</span>(QS906) <span class="sc">|</span> QS903S <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span> QS905S <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    QS903D <span class="sc">&gt;=</span> <span class="dv">999</span> <span class="sc">|</span> QS905D <span class="sc">&gt;=</span> <span class="dv">999</span>, <span class="fu">c</span>(<span class="st">"pas"</span>, <span class="st">"pad"</span>) <span class="sc">:</span><span class="er">=</span> <span class="cn">NA</span>]</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>d[, pa_alta <span class="sc">:</span><span class="er">=</span> <span class="fu">as.integer</span>(pas <span class="sc">&gt;=</span> <span class="dv">140</span> <span class="sc">|</span> pad <span class="sc">&gt;=</span> <span class="dv">90</span>)]</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>diseno <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span>HV001, <span class="at">strata =</span> <span class="sc">~</span>HV022, <span class="at">weights =</span> <span class="sc">~</span>peso, <span class="at">data =</span> d, <span class="at">nest =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>dis_pa <span class="ot">&lt;-</span> <span class="fu">subset</span>(diseno, <span class="sc">!</span><span class="fu">is.na</span>(pa_alta) <span class="sc">&amp;</span> <span class="sc">!</span>gestante)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="fu">svymean</span>(<span class="sc">~</span>pa_alta, dis_pa)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span>pa_alta, <span class="sc">~</span>mujer, dis_pa, svymean)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <details class="salida" open=""><summary>Mira el resultado</summary>
 <div class="cell-output cell-output-stdout">

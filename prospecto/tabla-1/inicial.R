@@ -1,6 +1,8 @@
 # La Tabla 1 de tu tesis · Prospecto R n.º 2 · dosis inicial
 # Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto
-# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial.
+# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial y descomprímelos en una
+# carpeta ENDES/2024 dentro de tu carpeta de trabajo (la de tu proyecto de RStudio; mírala con getwd()).
+# Si tus datos están en otro lugar, cambia `ruta` por la ruta completa, con barras /.
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
@@ -10,7 +12,7 @@ pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 library(data.table)
 
 ruta <- "ENDES/2024"   # carpeta con los módulos descomprimidos
-if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "'. Revisa el Paso 1 o cambia `ruta`.")
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "' dentro de ", getwd(), ". Revisa el Paso 1 o cambia `ruta`.")
 
 # 1. lee solo las columnas que se usan
 salud <- fread(file.path(ruta, "968-Modulo1640/CSALUD01_2024.csv"), encoding = "UTF-8",

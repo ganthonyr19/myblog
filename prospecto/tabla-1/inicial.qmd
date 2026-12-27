@@ -99,7 +99,12 @@ La pregunta del ejemplo, con datos de la [ENDES](../diccionario.qmd#endes){.dic}
 
 ### Paso 1. Descarga los datos
 
-En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>), elige *Consulta por encuestas*, luego ENDES y el año 2024, y descarga en formato CSV estos cuatro módulos:
+Los datos no vienen con el script: los descargas tú, gratis, del portal de microdatos del INEI, y los guardas en tu computadora. En el recuadro te explico cómo hacerlo y dónde ponerlos para que el código los encuentre.
+
+::: {.callout-note collapse="true"}
+## Cómo descargar los datos y dónde guardarlos
+
+**1. Descárgalos.** En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>), elige *Consulta por encuestas*, luego ENDES y el año 2024, y descarga en formato CSV estos cuatro módulos:
 
 | Módulo | Archivo | Contenido |
 |---|---|---|
@@ -108,7 +113,21 @@ En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>
 | 1630 | `RECH23_2024.csv` | Vivienda: región natural e índice de riqueza |
 | 1632 | `RE223132_2024.csv` | Cuestionario de mujeres: embarazo actual |
 
-Descomprime los cuatro archivos dentro de una carpeta `ENDES/2024/`, junto a tu archivo `.qmd`. Cada uno crea su propia subcarpeta (en 2024: `968-Modulo1629`, `968-Modulo1630`, `968-Modulo1632` y `968-Modulo1640`). Si tus datos están en otro lugar, cambia `ruta` en el siguiente bloque de código.
+**2. Descomprímelos.** Los cuatro archivos van en una carpeta `ENDES/2024/`, dentro de tu carpeta de trabajo. Cada uno crea su propia subcarpeta (en 2024: `968-Modulo1629`, `968-Modulo1630`, `968-Modulo1632` y `968-Modulo1640`).
+
+**3. Revisa dónde quedó la carpeta.** R busca `ENDES/2024` a partir de su **carpeta de trabajo**. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe `getwd()` en la consola para ver cuál es. Ahí deben quedar juntos el script (o tu `.qmd`) y la carpeta `ENDES`:
+
+```
+mi-carpeta/
+├── prospecto-r-02-inicial.R
+└── ENDES/
+    └── 2024/
+        ├── 968-Modulo…/
+        └── …
+```
+
+Si prefieres guardar los datos en otro lugar, escribe en `ruta` la ruta completa, con barras normales (`/`) también en Windows. Por ejemplo: `ruta <- "C:/Users/tu_usuario/Documents/ENDES/2024"`.
+:::
 
 ### Paso 2. Prepara la base
 
@@ -119,7 +138,7 @@ Este bloque une los módulos y crea una variable por cada fila de la tabla. Las 
 library(data.table)
 
 ruta <- "ENDES/2024"   # carpeta con los módulos descomprimidos
-if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "'. Revisa el Paso 1 o cambia `ruta`.")
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "' dentro de ", getwd(), ". Revisa el Paso 1 o cambia `ruta`.")
 
 # 1. lee solo las columnas que se usan
 salud <- fread(file.path(ruta, "968-Modulo1640/CSALUD01_2024.csv"), encoding = "UTF-8",
@@ -415,7 +434,9 @@ escribir_script <- function(qmd, salida, titulo) {
   omitir <- c("configuracion", "receta-datos", "script-r", "sesion", "plena", "celda-texto")
   out <- c(paste("#", titulo),
            "# Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto",
-           "# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial.",
+           "# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial y descomprímelos en una",
+           "# carpeta ENDES/2024 dentro de tu carpeta de trabajo (la de tu proyecto de RStudio; mírala con getwd()).",
+           "# Si tus datos están en otro lugar, cambia `ruta` por la ruta completa, con barras /.",
            "",
            "options(OutDec = \",\")",
            "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
