@@ -2784,5 +2784,75 @@
     "title": "¿Qué ajusto en mi regresión logística?",
     "section": "Reproducibilidad",
     "text": "Reproducibilidad\n\nMira el resultado\n\n#&gt; R version 4.3.3 (2024-02-29) \n#&gt; data.table 1.14.10 \n#&gt; dagitty 0.3.4 \n#&gt; ggdag 0.2.13 \n#&gt; ggplot2 4.0.4"
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html",
+    "href": "manuales/descargar-endes-enaho/index.html",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "",
+    "text": "La ENDES y la ENAHO son las dos encuestas nacionales más usadas en las tesis de salud del Perú. Sus datos son públicos y gratuitos, pero no vienen con ningún tutorial ni script: cada quien los descarga del portal de microdatos del INEI. En esta guía te muestro cómo, con capturas del portal, y cómo dejarlos listos para que R los encuentre."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#antes-de-empezar-qué-es-cada-encuesta",
+    "href": "manuales/descargar-endes-enaho/index.html#antes-de-empezar-qué-es-cada-encuesta",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Antes de empezar: qué es cada encuesta",
+    "text": "Antes de empezar: qué es cada encuesta\n\n\n\n\n\n\n\n\n\nENDES\nENAHO\n\n\n\n\nNombre\nEncuesta Demográfica y de Salud Familiar\nEncuesta Nacional de Hogares\n\n\nPara qué temas\nSalud materno-infantil, nutrición y anemia, planificación familiar, violencia familiar y enfermedades crónicas en personas de 15 y más años\nPobreza, gasto, empleo e ingresos, educación, acceso a servicios y salud del hogar\n\n\nPeriodos en el portal\nUno por año (“Único”)\nAnual y por trimestre\n\n\nCómo viene\nEn módulos: cada uno es un archivo comprimido con una o más bases\nIgual: un módulo por tema\n\n\n\nCada encuesta tiene un código por año (en 2024: 968 para la ENDES y 966 para la ENAHO anual) y cada módulo un número. Por eso los archivos se llaman, por ejemplo, 968-Modulo1640.zip: ENDES 2024, módulo 1640."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#la-endes-paso-a-paso",
+    "href": "manuales/descargar-endes-enaho/index.html#la-endes-paso-a-paso",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "La ENDES, paso a paso",
+    "text": "La ENDES, paso a paso\nEl recorrido completo en movimiento; debajo, cada paso con su captura.\n\n1. Abre Consulta por Encuestas. Entra a https://proyectos.inei.gob.pe/microdatos/. Si aparece un anuncio, ciérralo con la ×.\n\n2. Elige la encuesta. Haz clic en el cuadro Encuesta, escribe “ENDES” y elige Encuesta Demográfica y de Salud Familiar - ENDES.\n\n3. Elige el año y el periodo. En Año, el que necesites; en Período, “Unico”. Aparece la tabla con todos los módulos de ese año. La columna Código Encuesta (968 en 2024) es el número con el que empiezan los archivos.\n\n4. Descarga el módulo en CSV. Busca el módulo que necesitas (por ejemplo, 1640, Encuesta de salud) y haz clic en el ícono CSV de su fila. Repite con cada módulo.\n\n\n\n\n\n\n\nTip¿Qué módulo necesito?\n\n\n\nDepende de tu pregunta. El nombre del módulo orienta (por ejemplo, Peso y talla - Anemia o Encuesta de salud), pero la respuesta segura está en el cuestionario y el diccionario, que vienen dentro de cada archivo comprimido y también en la pestaña Documentación. Cada Prospecto R dice qué módulos usa."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#la-enaho-paso-a-paso",
+    "href": "manuales/descargar-endes-enaho/index.html#la-enaho-paso-a-paso",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "La ENAHO, paso a paso",
+    "text": "La ENAHO, paso a paso\nEl recorrido es el mismo, con dos diferencias: en Encuesta eliges ENAHO Metodología ACTUALIZADA y, debajo, Condiciones de Vida y Pobreza - ENAHO (1); y en Período eliges Anual - (Ene-Dic) si quieres el año completo (2). Los módulos se numeran desde 1 (por ejemplo, 4 Salud o 34 Sumarias), y sus archivos se llaman como 966-Modulo04.zip."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#qué-trae-cada-archivo-comprimido",
+    "href": "manuales/descargar-endes-enaho/index.html#qué-trae-cada-archivo-comprimido",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Qué trae cada archivo comprimido",
+    "text": "Qué trae cada archivo comprimido\nAl descomprimir un módulo aparece una carpeta con su mismo nombre. Además de los datos, trae la documentación que vas a necesitar. Por ejemplo, el módulo 1640 de la ENDES 2024 trae:\n968-Modulo1640/\n├── CSALUD01_2024.csv                      ← datos\n├── CSALUD08_2024.csv                      ← datos\n├── CUESTIONARIO DE SALUD ENDES 2024.pdf   ← las preguntas tal como se hicieron\n├── Diccionario - CSALUD01.pdf             ← qué significa cada variable y sus códigos\n├── Diccionario - CSALUD08.pdf\n└── FICHA TECNICA-ENDES 2024.pdf           ← diseño muestral y cobertura\nY el módulo 2 de la ENAHO 2024 trae sus datos (Enaho01-2024-200.csv), el diccionario (Diccionario2024.pdf), la ficha técnica y las tablas de códigos de ocupaciones y actividades económicas.\nLee el diccionario antes de analizar. Ahí está qué significa, por ejemplo, QS109 y qué valor corresponde a “no sabe”, que no debe contarse como “no”."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#la-pestaña-documentación",
+    "href": "manuales/descargar-endes-enaho/index.html#la-pestaña-documentación",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "La pestaña Documentación",
+    "text": "La pestaña Documentación\nPara tener toda la documentación del año en un solo lugar, entra a Documentación (1) y elige la misma encuesta, año y periodo. Ahí están los cuestionarios, los diccionarios (2), la ficha técnica, los manuales de campo y un documento clave para unir bases: Identificadores de las bases de datos (3), que dice con qué variables se une cada módulo con los demás."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#dónde-guardar-los-datos-para-que-r-los-encuentre",
+    "href": "manuales/descargar-endes-enaho/index.html#dónde-guardar-los-datos-para-que-r-los-encuentre",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Dónde guardar los datos para que R los encuentre",
+    "text": "Dónde guardar los datos para que R los encuentre\nR busca los archivos a partir de su carpeta de trabajo. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe getwd() en la consola para ver cuál es. Ordena así:\nmi-proyecto/\n├── mi-analisis.R           ← tu script (o tu .qmd)\n└── ENDES/\n    └── 2024/\n        ├── 968-Modulo1629/\n        ├── 968-Modulo1640/\n        └── …\nCon esa estructura, en tu script basta con ruta &lt;- \"ENDES/2024\". Si prefieres guardar los datos en otro lugar, escribe la ruta completa con barras normales (/), también en Windows: ruta &lt;- \"C:/Users/tu_usuario/Documents/ENDES/2024\"."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#descargarlos-desde-r",
+    "href": "manuales/descargar-endes-enaho/index.html#descargarlos-desde-r",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Descargarlos desde R",
+    "text": "Descargarlos desde R\nCada ícono CSV del portal es un enlace directo con la misma forma:\nhttps://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/&lt;código de encuesta&gt;-Modulo&lt;módulo&gt;.zip\nCon eso, R puede descargar y descomprimir los módulos por ti:\ndescargar_inei &lt;- function(codigo, modulos, carpeta) {\n  options(timeout = max(600, getOption(\"timeout\")))  # da tiempo a los módulos grandes\n  dir.create(carpeta, recursive = TRUE, showWarnings = FALSE)\n  for (m in modulos) {\n    url &lt;- sprintf(\"https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/%s-Modulo%s.zip\",\n                   codigo, m)\n    zip &lt;- tempfile(fileext = \".zip\")\n    download.file(url, zip, mode = \"wb\")   # mode = \"wb\": indispensable en Windows\n    unzip(zip, exdir = carpeta)\n  }\n}\n\n# ENDES 2024 (código 968): hogar, vivienda, mujeres y salud\ndescargar_inei(\"968\", c(\"1629\", \"1630\", \"1632\", \"1640\"), \"ENDES/2024\")\n\n# ENAHO 2024 anual (código 966): miembros del hogar y salud (módulos con dos dígitos)\ndescargar_inei(\"966\", c(\"02\", \"04\"), \"ENAHO/2024\")\nEl código de la encuesta cambia cada año: tómalo de la columna Código Encuesta del portal."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#errores-frecuentes",
+    "href": "manuales/descargar-endes-enaho/index.html#errores-frecuentes",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Errores frecuentes",
+    "text": "Errores frecuentes\n\n“No encuentro la carpeta” o “cannot open file”. R está en otra carpeta de trabajo. Revisa getwd() y la sección anterior.\nAbrir el CSV en Excel y guardarlo. Excel puede cambiar los códigos (por ejemplo, quitar ceros a la izquierda) y la codificación de las tildes. Lee el CSV directo en R, sin abrirlo antes.\nTildes rotas al leer. Indica la codificación al leer, por ejemplo data.table::fread(archivo, encoding = \"UTF-8\"), y si no se arregla, prueba con \"Latin-1\".\nMezclar años. Los nombres de las carpetas y, a veces, de las variables cambian entre años. Revisa el diccionario de cada año antes de juntarlos.\nOlvidar los pesos. Los porcentajes de una encuesta como estas se calculan con su factor de expansión y su diseño muestral; si no, no representan a la población. Lo explico paso a paso en los Prospecto R."
+  },
+  {
+    "objectID": "manuales/descargar-endes-enaho/index.html#siguiente-paso",
+    "href": "manuales/descargar-endes-enaho/index.html#siguiente-paso",
+    "title": "Descarga la ENDES y la ENAHO paso a paso",
+    "section": "Siguiente paso",
+    "text": "Siguiente paso\nCon los datos descargados, sigue con un Prospecto R: cada uno toma una pregunta real con la ENDES y la resuelve en R, de la lectura de los módulos a la frase para tu tesis."
   }
 ]

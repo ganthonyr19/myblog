@@ -1,0 +1,5 @@
+.revision{font-size:.9rem;color:#5B6B80;border-left:3px solid #2A9DA3;padding:.3rem .8rem;margin:1rem 0}
+.revision p{margin:0}
+main img{border:1px solid #E2E5EB;border-radius:8px}
+:not(pre) > code{overflow-wrap:anywhere;white-space:normal !important}
+main a{overflow-wrap:anywhere}
