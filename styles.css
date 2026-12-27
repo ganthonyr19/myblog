@@ -534,3 +534,6 @@
 .libro .tapa.tapa-img{padding:0;background:none;overflow:hidden;box-shadow:0 6px 18px rgba(11,31,58,.25)}
 .libro .tapa.tapa-img img{width:100%;height:100%;object-fit:cover;display:block}
 .libro-propio{border-color:#E9B44C}
+.libro .tapa.tapa-hex{box-shadow:none;background:none}
+.libro .tapa.tapa-hex img{object-fit:contain}
+.libro .info{min-width:0}.libro .info code{white-space:normal;overflow-wrap:anywhere}
