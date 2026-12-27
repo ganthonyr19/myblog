@@ -167,6 +167,10 @@ Una hoja por tema, sin código. Plan, orden y forma de hacerlos en `_notas/cheat
 
 Página `lectura-critica.qmd` con las herramientas por diseño, serie del Blog "Herramienta por herramienta" (cada herramienta aplicada a un artículo del Club de revistas) y cheatsheet n.º 8. Se suman una entrada base del ABC, "¿Qué es el riesgo de sesgo?" (01/02/2027), y una de cierre sobre GRADE. Primeras fechas: CASPe 15/02 y RoB 2 01/03/2027 (lunes dobles). Plan y banco en `_notas/lectura-critica.md`.
 
+## I. Bases secundarias (desde el 27/12/2026)
+
+Guía fija de descarga de la ENDES y la ENAHO (Recursos → Guías prácticas) y serie del Blog "Investigar con bases nacionales" (n.º 1 el 11/01/2027, n.º 2 el 08/03, n.º 3 el 15/03; n.º 4 y 5 en banco). Plan en `_notas/bases-secundarias.md`.
+
 ## Prioridades
 
 Aprobado el 01/12/2026: regresión lineal (24/02), Bradford Hill (03/03) y kappa/CCI (10/03) entran al calendario. El resto sigue como banco de temas.
