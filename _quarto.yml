@@ -2,6 +2,9 @@ project:
   type: website
 
 lang: es
+language:
+  title-block-author-single: "Autor"
+  title-block-author-plural: "Autores"
 
 website:
   title: "Bioestadística en línea"

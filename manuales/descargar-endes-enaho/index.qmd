@@ -12,6 +12,7 @@ toc: true
 toc-title: "En esta guía"
 format:
   html:
+    body-classes: sin-lectura
     css:
       - ../../prospecto/estilo/prospecto.css
       - ../../estilo/editorial.css
