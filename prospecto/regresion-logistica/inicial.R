@@ -69,9 +69,22 @@ dag <- dagitty("dag {
   obesidad -> diabetes
 }")
 
-# ---- fig-dag ----
+# ---- dag-ggdag (opcional: dibuja el DAG en R) ----
+# Este bloque corre solo: carga los paquetes, vuelve a crear el DAG y lo dibuja
+library(dagitty)
 library(ggdag)
 library(ggplot2)
+dag <- dagitty("dag {
+  obesidad [exposure]
+  diabetes [outcome]
+  edad -> obesidad;      edad -> diabetes
+  sexo -> obesidad;      sexo -> diabetes
+  area -> obesidad;      area -> diabetes
+  riqueza -> obesidad;   riqueza -> diabetes
+  educacion -> obesidad; educacion -> diabetes
+  obesidad -> hipertension -> diabetes
+  obesidad -> diabetes
+}")
 # coordenadas enteras: dagitty las guarda como texto y, con options(OutDec = ","),
 # un decimal como 0.4 se convierte en "0,4" y se pierde
 coordinates(dag) <- list(
@@ -94,7 +107,7 @@ ggplot(td, aes(x = x, y = y, xend = xend, yend = yend)) +
                  arrow_directed = grid::arrow(length = grid::unit(7, "pt"), type = "closed")) +
   geom_label(data = nodos, aes(x = x, y = y, label = etiqueta, fill = papel), inherit.aes = FALSE,
              colour = "white", fontface = "bold", size = 3.6, lineheight = 0.9,
-             label.padding = unit(0.45, "lines"), label.r = unit(0.4, "lines"), linewidth = 0) +
+             label.padding = unit(0.45, "lines"), label.r = unit(0.4, "lines")) +
   scale_fill_manual(NULL, values = c("Exposición" = "#E5636F", "Desenlace" = "#0E2A47",
                                      "Mediador (no se ajusta)" = "#8A96A3",
                                      "Confusor (se ajusta)" = "#3D8F94")) +
