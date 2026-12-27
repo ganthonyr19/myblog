@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Anthony Romero-Cerdán, MD">
+<meta name="description" content="Guía con capturas del portal de microdatos del INEI: cómo descargar los módulos de la ENDES y la ENAHO en CSV, dónde están los cuestionarios y diccionarios, cómo ordenar las carpetas para que R los encuentre y cómo descargarlos desde R.">
+
+<title>Descarga la ENDES y la ENAHO paso a paso – Bioestadística en línea</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo-final2.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-749f0c35d8da38091077ec74fca69a22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-02237a22ee455bad83aece42a6742289.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-749f0c35d8da38091077ec74fca69a22.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../prospecto/estilo/prospecto.css">
+<link rel="stylesheet" href="../../estilo/editorial.css">
+<link rel="stylesheet" href="estilo.css">
+<meta property="og:title" content="Descarga la ENDES y la ENAHO paso a paso – Bioestadística en línea">
+<meta property="og:description" content="Guía con capturas del portal de microdatos del INEI: cómo descargar los módulos de la ENDES y la ENAHO en CSV, dónde están los cuestionarios y diccionarios, cómo ordenar las carpetas para que R los encuentre y cómo descargarlos desde R.">
+<meta property="og:image" content="https://anthonyromero.netlify.app/manuales/descargar-endes-enaho/img/paso4-csv.jpg">
+<meta property="og:site_name" content="Bioestadística en línea">
+<meta name="twitter:title" content="Descarga la ENDES y la ENAHO paso a paso – Bioestadística en línea">
+<meta name="twitter:description" content="Guía con capturas del portal de microdatos del INEI: cómo descargar los módulos de la ENDES y la ENAHO en CSV, dónde están los cuestionarios y diccionarios, cómo ordenar las carpetas para que R los encuentre y cómo descargarlos desde R.">
+<meta name="twitter:image" content="https://anthonyromero.netlify.app/manuales/descargar-endes-enaho/img/paso4-csv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/icon.png" alt="" class="navbar-logo light-content">
+    <img src="../../images/icon.png" alt="" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-aprende" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Aprende</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-aprende">    
+        <li>
+    <a class="dropdown-item" href="../../prospecto/index.html">
+ <span class="dropdown-text">Prospecto R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../tutoriales.html">
+ <span class="dropdown-text">Tutoriales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../disenos/index.html">
+ <span class="dropdown-text">Diseños de estudio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../lectura-critica.html">
+ <span class="dropdown-text">Lectura crítica</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../casos/index.html">
+ <span class="dropdown-text">Caso clínico estadístico</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../vademecum/index.html">
+ <span class="dropdown-text">Vademécum estadístico</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../blog.html">
+ <span class="dropdown-text">Blog</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../herramientas/index.html"> 
+<span class="menu-text">Consultorio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://errores-frecuentes-bioepi.netlify.app/"> 
+<span class="menu-text">Libro</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../recursos.html"> 
+<span class="menu-text">Recursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre mí</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/ganthonyr19/myblog">
+ <span class="dropdown-text">Código fuente</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/ganthonyr19/myblog/issues">
+ <span class="dropdown-text">Reportar un error</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.instagram.com/bioestadisticaenlinea/"> <i class="bi bi-instagram" role="img" aria-label="Instagram de Bioestadística en línea">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.tiktok.com/@bioestadisticaenlinea"> <i class="bi bi-tiktok" role="img" aria-label="TikTok de Bioestadística en línea">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/ganthonyrc"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta guía</h2>
+   
+  <ul>
+  <li><a href="#antes-de-empezar-qué-es-cada-encuesta" id="toc-antes-de-empezar-qué-es-cada-encuesta" class="nav-link active" data-scroll-target="#antes-de-empezar-qué-es-cada-encuesta">Antes de empezar: qué es cada encuesta</a></li>
+  <li><a href="#la-endes-paso-a-paso" id="toc-la-endes-paso-a-paso" class="nav-link" data-scroll-target="#la-endes-paso-a-paso">La ENDES, paso a paso</a></li>
+  <li><a href="#la-enaho-paso-a-paso" id="toc-la-enaho-paso-a-paso" class="nav-link" data-scroll-target="#la-enaho-paso-a-paso">La ENAHO, paso a paso</a></li>
+  <li><a href="#qué-trae-cada-archivo-comprimido" id="toc-qué-trae-cada-archivo-comprimido" class="nav-link" data-scroll-target="#qué-trae-cada-archivo-comprimido">Qué trae cada archivo comprimido</a></li>
+  <li><a href="#la-pestaña-documentación" id="toc-la-pestaña-documentación" class="nav-link" data-scroll-target="#la-pestaña-documentación">La pestaña <em>Documentación</em></a></li>
+  <li><a href="#dónde-guardar-los-datos-para-que-r-los-encuentre" id="toc-dónde-guardar-los-datos-para-que-r-los-encuentre" class="nav-link" data-scroll-target="#dónde-guardar-los-datos-para-que-r-los-encuentre">Dónde guardar los datos para que R los encuentre</a></li>
+  <li><a href="#descargarlos-desde-r" id="toc-descargarlos-desde-r" class="nav-link" data-scroll-target="#descargarlos-desde-r">Descargarlos desde R</a></li>
+  <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes">Errores frecuentes</a></li>
+  <li><a href="#siguiente-paso" id="toc-siguiente-paso" class="nav-link" data-scroll-target="#siguiente-paso">Siguiente paso</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Descarga la ENDES y la ENAHO paso a paso</h1>
+<p class="subtitle lead">Dónde están los datos, qué descargar, dónde guardarlos y qué viene después</p>
+</div>
+
+<div>
+  <div class="description">
+    Guía con capturas del portal de microdatos del INEI: cómo descargar los módulos de la ENDES y la ENAHO en CSV, dónde están los cuestionarios y diccionarios, cómo ordenar las carpetas para que R los encuentre y cómo descargarlos desde R.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Anthony Romero-Cerdán, MD </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">27 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">27 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>La ENDES y la ENAHO son las dos encuestas nacionales más usadas en las tesis de salud del Perú. Sus datos son públicos y gratuitos, pero no vienen con ningún tutorial ni script: cada quien los descarga del portal de microdatos del INEI. En esta guía te muestro cómo, con capturas del portal, y cómo dejarlos listos para que R los encuentre.</p>
+<div class="en-una-frase">
+<p>Entra a <a href="https://proyectos.inei.gob.pe/microdatos/" class="uri">https://proyectos.inei.gob.pe/microdatos/</a>, elige <em>Consulta por Encuestas</em>, la encuesta, el año y el periodo, y descarga cada módulo en <strong>CSV</strong>. Descomprime todo en una carpeta <code>ENDES/2024</code> (o <code>ENAHO/2024</code>) dentro de tu carpeta de trabajo.</p>
+</div>
+<div class="revision">
+<p><strong>Última revisión del portal:</strong> 27 de diciembre de 2026. Si algo cambió, escríbeme y actualizo la guía.</p>
+</div>
+<section id="antes-de-empezar-qué-es-cada-encuesta" class="level2">
+<h2 class="anchored" data-anchor-id="antes-de-empezar-qué-es-cada-encuesta">Antes de empezar: qué es cada encuesta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>ENDES</th>
+<th>ENAHO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Nombre</strong></td>
+<td>Encuesta Demográfica y de Salud Familiar</td>
+<td>Encuesta Nacional de Hogares</td>
+</tr>
+<tr class="even">
+<td><strong>Para qué temas</strong></td>
+<td>Salud materno-infantil, nutrición y anemia, planificación familiar, violencia familiar y enfermedades crónicas en personas de 15 y más años</td>
+<td>Pobreza, gasto, empleo e ingresos, educación, acceso a servicios y salud del hogar</td>
+</tr>
+<tr class="odd">
+<td><strong>Periodos en el portal</strong></td>
+<td>Uno por año (“Único”)</td>
+<td>Anual y por trimestre</td>
+</tr>
+<tr class="even">
+<td><strong>Cómo viene</strong></td>
+<td>En <strong>módulos</strong>: cada uno es un archivo comprimido con una o más bases</td>
+<td>Igual: un módulo por tema</td>
+</tr>
+</tbody>
+</table>
+<p>Cada encuesta tiene un <strong>código por año</strong> (en 2024: 968 para la ENDES y 966 para la ENAHO anual) y cada módulo un número. Por eso los archivos se llaman, por ejemplo, <code>968-Modulo1640.zip</code>: ENDES 2024, módulo 1640.</p>
+</section>
+<section id="la-endes-paso-a-paso" class="level2">
+<h2 class="anchored" data-anchor-id="la-endes-paso-a-paso">La ENDES, paso a paso</h2>
+<p>El recorrido completo en movimiento; debajo, cada paso con su captura.</p>
+<p><img src="img/recorrido-endes.gif" class="img-fluid" style="width:100.0%" alt="Animación del recorrido en el portal del INEI: Consulta por Encuestas, búsqueda de la ENDES, elección del año y del periodo, y descarga del módulo 1640 en CSV."></p>
+<p><strong>1. Abre <em>Consulta por Encuestas</em>.</strong> Entra a <a href="https://proyectos.inei.gob.pe/microdatos/" class="uri">https://proyectos.inei.gob.pe/microdatos/</a>. Si aparece un anuncio, ciérralo con la ×.</p>
+<p><img src="img/paso1-consulta.jpg" class="img-fluid" style="width:100.0%" alt="Portada del portal de microdatos del INEI con la pestaña Consulta por Encuestas resaltada."></p>
+<p><strong>2. Elige la encuesta.</strong> Haz clic en el cuadro <em>Encuesta</em>, escribe “ENDES” y elige <em>Encuesta Demográfica y de Salud Familiar - ENDES</em>.</p>
+<p><img src="img/paso2-encuesta.jpg" class="img-fluid" style="width:100.0%" alt="Cuadro de búsqueda de encuestas con ENDES escrito y la opción Encuesta Demográfica y de Salud Familiar - ENDES resaltada."></p>
+<p><strong>3. Elige el año y el periodo.</strong> En <em>Año</em>, el que necesites; en <em>Período</em>, “Unico”. Aparece la tabla con todos los módulos de ese año. La columna <em>Código Encuesta</em> (968 en 2024) es el número con el que empiezan los archivos.</p>
+<p><img src="img/paso3-anio.jpg" class="img-fluid" style="width:100.0%" alt="Selectores de año 2024 y periodo Único resaltados, y la tabla de módulos de la ENDES 2024 con la columna Código Encuesta resaltada."></p>
+<p><strong>4. Descarga el módulo en CSV.</strong> Busca el módulo que necesitas (por ejemplo, 1640, <em>Encuesta de salud</em>) y haz clic en el ícono <strong>CSV</strong> de su fila. Repite con cada módulo.</p>
+<p><img src="img/paso4-csv.jpg" class="img-fluid" style="width:100.0%" alt="Tabla de los 13 módulos de la ENDES 2024 con la fila del módulo 1640, Encuesta de salud, y su ícono CSV resaltados."></p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>¿Qué módulo necesito?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Depende de tu pregunta. El nombre del módulo orienta (por ejemplo, <em>Peso y talla - Anemia</em> o <em>Encuesta de salud</em>), pero la respuesta segura está en el <strong>cuestionario</strong> y el <strong>diccionario</strong>, que vienen dentro de cada archivo comprimido y también en la pestaña <em>Documentación</em>. Cada Prospecto R dice qué módulos usa.</p>
+</div>
+</div>
+</section>
+<section id="la-enaho-paso-a-paso" class="level2">
+<h2 class="anchored" data-anchor-id="la-enaho-paso-a-paso">La ENAHO, paso a paso</h2>
+<p>El recorrido es el mismo, con dos diferencias: en <em>Encuesta</em> eliges <strong>ENAHO Metodología ACTUALIZADA</strong> y, debajo, <strong>Condiciones de Vida y Pobreza - ENAHO</strong> (1); y en <em>Período</em> eliges <strong>Anual - (Ene-Dic)</strong> si quieres el año completo (2). Los módulos se numeran desde 1 (por ejemplo, <em>4 Salud</em> o <em>34 Sumarias</em>), y sus archivos se llaman como <code>966-Modulo04.zip</code>.</p>
+<p><img src="img/enaho.jpg" class="img-fluid" style="width:100.0%" alt="Portal del INEI con ENAHO Metodología ACTUALIZADA y Condiciones de Vida y Pobreza - ENAHO elegidos, año 2024 y periodo anual, y la tabla de módulos de la ENAHO 2024."></p>
+</section>
+<section id="qué-trae-cada-archivo-comprimido" class="level2">
+<h2 class="anchored" data-anchor-id="qué-trae-cada-archivo-comprimido">Qué trae cada archivo comprimido</h2>
+<p>Al descomprimir un módulo aparece una carpeta con su mismo nombre. Además de los datos, trae la documentación que vas a necesitar. Por ejemplo, el módulo 1640 de la ENDES 2024 trae:</p>
+<pre><code>968-Modulo1640/
+├── CSALUD01_2024.csv                      ← datos
+├── CSALUD08_2024.csv                      ← datos
+├── CUESTIONARIO DE SALUD ENDES 2024.pdf   ← las preguntas tal como se hicieron
+├── Diccionario - CSALUD01.pdf             ← qué significa cada variable y sus códigos
+├── Diccionario - CSALUD08.pdf
+└── FICHA TECNICA-ENDES 2024.pdf           ← diseño muestral y cobertura</code></pre>
+<p>Y el módulo 2 de la ENAHO 2024 trae sus datos (<code>Enaho01-2024-200.csv</code>), el diccionario (<code>Diccionario2024.pdf</code>), la ficha técnica y las tablas de códigos de ocupaciones y actividades económicas.</p>
+<p><strong>Lee el diccionario antes de analizar.</strong> Ahí está qué significa, por ejemplo, <code>QS109</code> y qué valor corresponde a “no sabe”, que no debe contarse como “no”.</p>
+</section>
+<section id="la-pestaña-documentación" class="level2">
+<h2 class="anchored" data-anchor-id="la-pestaña-documentación">La pestaña <em>Documentación</em></h2>
+<p>Para tener toda la documentación del año en un solo lugar, entra a <em>Documentación</em> (1) y elige la misma encuesta, año y periodo. Ahí están los cuestionarios, los diccionarios (2), la ficha técnica, los manuales de campo y un documento clave para unir bases: <strong>Identificadores de las bases de datos</strong> (3), que dice con qué variables se une cada módulo con los demás.</p>
+<p><img src="img/documentacion.jpg" class="img-fluid" style="width:100.0%" alt="Pestaña Documentación del portal del INEI con la ENDES 2024: cuestionarios, diccionarios de hogar, individual y salud, ficha técnica, manuales y el documento Identificadores de las bases de datos, con la pestaña, los diccionarios y los identificadores resaltados."></p>
+</section>
+<section id="dónde-guardar-los-datos-para-que-r-los-encuentre" class="level2">
+<h2 class="anchored" data-anchor-id="dónde-guardar-los-datos-para-que-r-los-encuentre">Dónde guardar los datos para que R los encuentre</h2>
+<p>R busca los archivos a partir de su <strong>carpeta de trabajo</strong>. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe <code>getwd()</code> en la consola para ver cuál es. Ordena así:</p>
+<pre><code>mi-proyecto/
+├── mi-analisis.R           ← tu script (o tu .qmd)
+└── ENDES/
+    └── 2024/
+        ├── 968-Modulo1629/
+        ├── 968-Modulo1640/
+        └── …</code></pre>
+<p>Con esa estructura, en tu script basta con <code>ruta &lt;- "ENDES/2024"</code>. Si prefieres guardar los datos en otro lugar, escribe la ruta completa con barras normales (<code>/</code>), también en Windows: <code>ruta &lt;- "C:/Users/tu_usuario/Documents/ENDES/2024"</code>.</p>
+</section>
+<section id="descargarlos-desde-r" class="level2">
+<h2 class="anchored" data-anchor-id="descargarlos-desde-r">Descargarlos desde R</h2>
+<p>Cada ícono CSV del portal es un enlace directo con la misma forma:</p>
+<pre><code>https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/&lt;código de encuesta&gt;-Modulo&lt;módulo&gt;.zip</code></pre>
+<p>Con eso, R puede descargar y descomprimir los módulos por ti:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>descargar_inei <span class="ot">&lt;-</span> <span class="cf">function</span>(codigo, modulos, carpeta) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">options</span>(<span class="at">timeout =</span> <span class="fu">max</span>(<span class="dv">600</span>, <span class="fu">getOption</span>(<span class="st">"timeout"</span>)))  <span class="co"># da tiempo a los módulos grandes</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(carpeta, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (m <span class="cf">in</span> modulos) {</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    url <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/%s-Modulo%s.zip"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                   codigo, m)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    zip <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">".zip"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">download.file</span>(url, zip, <span class="at">mode =</span> <span class="st">"wb"</span>)   <span class="co"># mode = "wb": indispensable en Windows</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unzip</span>(zip, <span class="at">exdir =</span> carpeta)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># ENDES 2024 (código 968): hogar, vivienda, mujeres y salud</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">descargar_inei</span>(<span class="st">"968"</span>, <span class="fu">c</span>(<span class="st">"1629"</span>, <span class="st">"1630"</span>, <span class="st">"1632"</span>, <span class="st">"1640"</span>), <span class="st">"ENDES/2024"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ENAHO 2024 anual (código 966): miembros del hogar y salud (módulos con dos dígitos)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">descargar_inei</span>(<span class="st">"966"</span>, <span class="fu">c</span>(<span class="st">"02"</span>, <span class="st">"04"</span>), <span class="st">"ENAHO/2024"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El código de la encuesta cambia cada año: tómalo de la columna <em>Código Encuesta</em> del portal.</p>
+</section>
+<section id="errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>“No encuentro la carpeta” o “cannot open file”.</strong> R está en otra carpeta de trabajo. Revisa <code>getwd()</code> y la sección anterior.</li>
+<li><strong>Abrir el CSV en Excel y guardarlo.</strong> Excel puede cambiar los códigos (por ejemplo, quitar ceros a la izquierda) y la codificación de las tildes. Lee el CSV directo en R, sin abrirlo antes.</li>
+<li><strong>Tildes rotas al leer.</strong> Indica la codificación al leer, por ejemplo <code>data.table::fread(archivo, encoding = "UTF-8")</code>, y si no se arregla, prueba con <code>"Latin-1"</code>.</li>
+<li><strong>Mezclar años.</strong> Los nombres de las carpetas y, a veces, de las variables cambian entre años. Revisa el diccionario de cada año antes de juntarlos.</li>
+<li><strong>Olvidar los pesos.</strong> Los porcentajes de una encuesta como estas se calculan con su factor de expansión y su diseño muestral; si no, no representan a la población. Lo explico paso a paso en los <a href="../../prospecto/index.html">Prospecto R</a>.</li>
+</ul>
+</section>
+<section id="siguiente-paso" class="level2">
+<h2 class="anchored" data-anchor-id="siguiente-paso">Siguiente paso</h2>
+<p>Con los datos descargados, sigue con un <a href="../../prospecto/index.html">Prospecto R</a>: cada uno toma una pregunta real con la ENDES y la resuelve en R, de la lectura de los módulos a la frase para tu tesis.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+/* Cierre de cada entrada: tarjeta "Síguenos en Instagram y TikTok" (no en listados ni en el inicio).
+   Si la entrada tiene una tarjeta de WhatsApp (.cta) al final de su contenido, ambas se
+   muestran juntas, compactas y lado a lado, dentro de <div class="cierre">. */
+(function () {
+  var IG = "https://www.instagram.com/bioestadisticaenlinea/";
+  var TT = "https://www.tiktok.com/@bioestadisticaenlinea";
+  function poner() {
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    if (!main || document.querySelector(".quarto-listing") || document.querySelector(".quarto-about-jolla, .about-entity")) return;
+    if (!document.querySelector(".quarto-title") || document.body.classList.contains("sin-sigue")) return;
+    var d = document.createElement("div");
+    d.className = "sigue-ig";
+    d.innerHTML =
+      '<p class="sigue-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>¿Te sirvió?</p>' +
+      '<p>En Instagram y TikTok (@bioestadisticaenlinea) comparto tips de bioestadística y R para tesis de salud, y aviso cuando sale una entrega nueva.</p>' +
+      '<p class="sigue-redes"><a href="' + IG + '" target="_blank" rel="noopener">Instagram</a>' +
+      '<a class="tt" href="' + TT + '" target="_blank" rel="noopener">TikTok</a></p>';
+    var ctas = main.querySelectorAll(".cta");
+    var cta = ctas.length ? ctas[ctas.length - 1] : null;
+    if (cta && !cta.nextElementSibling) {
+      var c = document.createElement("div");
+      c.className = "cierre";
+      cta.parentNode.insertBefore(c, cta);
+      c.appendChild(cta);
+      c.appendChild(d);
+      return;
+    }
+    var ap = main.querySelector("#quarto-appendix, .quarto-appendix-contents");
+    if (ap) ap.parentNode.insertBefore(d, ap); else main.appendChild(d);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
+})();
+</script>
+<script>
+/* En cada entrada: 1) tiempo de lectura junto a la fecha; 2) palabras clave que llevan a temas.html,
+   donde se ven solo las entradas con esa misma palabra clave. */
+(function () {
+  function raiz() {
+    // ruta relativa a la raíz del sitio, a partir del enlace al inicio del menú
+    var a = document.querySelector(".navbar-brand, a.navbar-brand");
+    var h = a ? a.getAttribute("href") : "/index.html";
+    return h.replace(/index\.html$/, "");
+  }
+  function iniciar() {
+    var titulo = document.querySelector("#title-block-header, .quarto-title-block");
+    if (!titulo || document.querySelector(".quarto-listing")) return;
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+
+    // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
+    //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
+    var meta = document.querySelector(".quarto-title-meta");
+    var poner = function (min) {
+      if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
+      var d = document.createElement("div");
+      d.className = "tiempo-lectura";
+      d.innerHTML = '<div class="quarto-title-meta-heading">Lectura</div><div class="quarto-title-meta-contents"><p>' + min + " min</p></div>";
+      meta.appendChild(d);
+    };
+    var estimar = function () {
+      if (!main) return;
+      var copia = main.cloneNode(true);
+      copia.querySelectorAll("script, style, svg, .sigue-ig, #quarto-appendix").forEach(function (e) { e.remove(); });
+      var palabras = (copia.textContent || "").split(/\s+/).filter(function (w) { return /[\wáéíóúñ]/i.test(w); }).length;
+      if (palabras > 150) poner(Math.ceil(palabras / 200));
+    };
+    if (meta) {
+      var url = new URL(raiz() + "temas.html", location.href);
+      fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html"), min = null;
+        doc.querySelectorAll("[data-listing-reading-time-sort]").forEach(function (el) {
+          var a = el.querySelector("a[href]");
+          if (!a) return;
+          var destino = new URL(a.getAttribute("href"), url).pathname.replace(/index\.html$/, "");
+          if (destino === location.pathname.replace(/index\.html$/, "")) min = +el.getAttribute("data-listing-reading-time-sort");
+        });
+        if (min) poner(min); else estimar();
+      }).catch(estimar);
+    }
+
+    // 2. palabras clave enlazadas (en fase de captura, antes que el enlace propio de Quarto)
+    var base = raiz();
+    var ir = function (c) { location.href = base + "temas.html#tema=" + encodeURIComponent(c.textContent.trim()); };
+    titulo.querySelectorAll(".quarto-category").forEach(function (c) {
+      c.setAttribute("role", "link"); c.tabIndex = 0; c.style.cursor = "pointer";
+      c.title = "Ver todas las entradas sobre \"" + c.textContent.trim() + "\"";
+    });
+    document.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
+      if (!c) return;
+      e.preventDefault(); e.stopImmediatePropagation(); ir(c);
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      var c = e.target.closest && e.target.closest("#title-block-header .quarto-category, .quarto-title-block .quarto-category");
+      if (c && e.key === "Enter") { e.preventDefault(); ir(c); }
+    }, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+</script>
+<script>
+/* Estadísticas de visitas con GoatCounter (panel privado: https://anthonyromero.goatcounter.com).
+   Solo cuenta en el sitio publicado: no en las vistas previas de Netlify ni en local.
+   Sin cookies. El contador visible en las páginas todavía NO está activado (ver _notas/estado-del-sitio.md). */
+(function () {
+  if (location.hostname !== "anthonyromero.netlify.app") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://anthonyromero.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+/* "Cómo leer esta salida": cada bloque ::: {.lee-salida} va justo después de un bloque de código de R.
+   Cada punto de su lista empieza con un fragmento `entre comillas invertidas` copiado de la salida.
+   Este script busca ese fragmento en la salida anterior y le pone el número del punto. */
+(function () {
+  function textos(nodo) {
+    var w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT), t, r = [];
+    while ((t = w.nextNode())) r.push(t);
+    return r;
+  }
+  function marcar() {
+    document.querySelectorAll(".lee-salida").forEach(function (caja) {
+      var celda = caja.previousElementSibling;
+      while (celda && !celda.classList.contains("cell")) celda = celda.previousElementSibling;
+      if (!celda) return;
+      var salidas = celda.querySelectorAll(".cell-output pre, .cell-output-stdout pre, .cell-output-stderr pre, .cell-output-error pre");
+      var nodos = [];
+      salidas.forEach(function (s) { nodos = nodos.concat(textos(s)); });
+      var desde = 0, pos = 0;
+      caja.querySelectorAll(":scope > ol > li").forEach(function (li, i) {
+        var c = li.querySelector("code");
+        if (!c) return;
+        var frag = c.textContent;
+        for (var k = desde; k < nodos.length; k++) {
+          var n = nodos[k], j = n.nodeValue.indexOf(frag, k === desde ? pos : 0);
+          if (j < 0) continue;
+          var resto = n.splitText(j + frag.length);
+          var m = document.createElement("span");
+          m.className = "lee-n"; m.textContent = i + 1; m.setAttribute("aria-hidden", "true");
+          n.parentNode.insertBefore(m, resto);
+          nodos.splice(k + 1, 0, resto);
+          desde = k + 1; pos = 0;
+          break;
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", marcar); else marcar();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/anthonyromero\.netlify\.app\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Creado con <img src="../../images/ricon24.png" class="img-fluid"> y <a href="https://quarto.org">Quarto</a>.<br>
+<a href="https://www.instagram.com/bioestadisticaenlinea/">Instagram</a> y <a href="https://www.tiktok.com/@bioestadisticaenlinea">TikTok</a> @bioestadisticaenlinea</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>© 2023-2026 Anthony Romero Cerdán<br>
+License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY NC SA 4.0</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
