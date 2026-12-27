@@ -131,3 +131,7 @@ a.dic:hover{color:var(--pr-turquesa);text-decoration-style:solid}
 @media (max-width: 576px) {
   main table.caption-top.table { display: block; max-width: 100%; overflow-x: auto; }
 }
+
+/* Recuadros desplegables (p. ej., "Cómo descargar los datos"): sin justificar y con tablas que se desplazan en el celular */
+.callout .callout-body-container p{text-align:left !important;hyphens:none}
+.callout .callout-body-container table{display:block;overflow-x:auto;font-size:.92em}
