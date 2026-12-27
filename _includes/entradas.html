@@ -15,7 +15,8 @@
 
     // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
     //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
-    var meta = document.querySelector(".quarto-title-meta");
+    // las páginas de consulta (p. ej., manuales) no muestran tiempo de lectura: body-classes: sin-lectura
+    var meta = document.body.classList.contains("sin-lectura") ? null : document.querySelector(".quarto-title-meta");
     var poner = function (min) {
       if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
       var d = document.createElement("div");

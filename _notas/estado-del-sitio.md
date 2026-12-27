@@ -144,6 +144,8 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 
 ## Mejoras del 15 oct 2026 (rama `mejoras-entradas`)
 
+- Etiqueta del autor: "Autor" (no "Autor/a"), fijada en `_quarto.yml` con `language: title-block-author-single` (Anthony, 27/12/2026).
+- Páginas de consulta sin tiempo de lectura (p. ej., manuales): `body-classes: sin-lectura` en `format: html`; `_includes/entradas.html` lo respeta.
 - Tiempo de lectura en todas las entradas: `_includes/entradas.html` toma el valor que calcula Quarto en `temas.html` (el mismo de los listados) y, si la página no está ahí, lo estima con 200 palabras/min. Los listados del blog, tutoriales y temas muestran también `reading-time`.
 - Código plegado en todo el sitio (`code-fold: true` en `_quarto.yml`).
 - Diccionario: persona-tiempo y regresión de Cox, enlazados desde la entrada de cohortes y el triaje.
