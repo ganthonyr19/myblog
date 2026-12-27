@@ -217,13 +217,17 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Recursos – Bioestadística en línea">
 <meta property="og:description" content="Material gratuito para aprender y usar R en investigación en salud.">
-<meta property="og:image" content="https://anthonyromero.netlify.app/images/marcas/muestra.svg">
+<meta property="og:image" content="https://anthonyromero.netlify.app/images/redactar-logo.png">
 <meta property="og:site_name" content="Bioestadística en línea">
-<meta property="og:image:alt" content="">
+<meta property="og:image:alt" content="Sticker hexagonal de redactaR">
+<meta property="og:image:height" content="400">
+<meta property="og:image:width" content="345">
 <meta name="twitter:title" content="Recursos – Bioestadística en línea">
 <meta name="twitter:description" content="Material gratuito para aprender y usar R en investigación en salud.">
-<meta name="twitter:image" content="https://anthonyromero.netlify.app/images/marcas/muestra.svg">
-<meta name="twitter:image:alt" content="">
+<meta name="twitter:image" content="https://anthonyromero.netlify.app/images/redactar-logo.png">
+<meta name="twitter:image:alt" content="Sticker hexagonal de redactaR">
+<meta name="twitter:image-height" content="400">
+<meta name="twitter:image-width" content="345">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -539,7 +543,8 @@ window.Quarto = {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#consultorio-estadístico" id="toc-consultorio-estadístico" class="nav-link active" data-scroll-target="#consultorio-estadístico">Consultorio estadístico</a></li>
+  <li><a href="#mi-paquete-de-r" id="toc-mi-paquete-de-r" class="nav-link active" data-scroll-target="#mi-paquete-de-r">Mi paquete de R</a></li>
+  <li><a href="#consultorio-estadístico" id="toc-consultorio-estadístico" class="nav-link" data-scroll-target="#consultorio-estadístico">Consultorio estadístico</a></li>
   <li><a href="#cheatsheets" id="toc-cheatsheets" class="nav-link" data-scroll-target="#cheatsheets">Cheatsheets</a>
   <ul>
   <li><a href="#creados-por-mí" id="toc-creados-por-mí" class="nav-link" data-scroll-target="#creados-por-mí">Creados por mí</a></li>
@@ -563,6 +568,24 @@ window.Quarto = {
 
 
 
+<section id="mi-paquete-de-r" class="level2">
+<h2 class="anchored" data-anchor-id="mi-paquete-de-r">Mi paquete de R</h2>
+<div class="libros">
+  <article class="libro libro-propio">
+    <a class="tapa tapa-img tapa-hex" href="https://ganthonyr19.github.io/redactaR/" aria-label="Abrir el sitio de redactaR">
+      <img src="images/redactar-logo.png" alt="Sticker hexagonal de redactaR">
+    </a>
+    <div class="info">
+      <h3 class="anchored"><a href="https://ganthonyr19.github.io/redactaR/">redactaR</a></h3>
+      <p class="autor">Redacta tus resultados estadísticos en español · Anthony Romero-Cerdán, MD</p>
+      <p>Convierte los resultados de tus análisis en R (pruebas de hipótesis, modelos de regresión y tablas de <code>gtsummary</code>) en el párrafo de resultados listo para tu tesis o artículo: en español, con coma decimal y el formato de las facultades y revistas de ciencias de la salud. También redacta la sección de análisis estadístico a partir de las mismas tablas, escribe en inglés si lo necesitas y exporta el texto y las tablas a Word.</p>
+      <p><b>Estado:</b> versión beta, en prueba pública antes de llegar a CRAN. Tus sugerencias, sobre todo de redacción, ayudan a mejorarlo.</p>
+      <p><b>Instálalo:</b> <code>pak::pak("ganthonyr19/redactaR")</code></p>
+      <p class="comp"><a href="https://ganthonyr19.github.io/redactaR/">Ver el sitio y los ejemplos →</a> · <a href="https://github.com/ganthonyr19/redactaR">Código en GitHub</a> · <a href="https://github.com/ganthonyr19/redactaR/issues/new/choose">Reportar un error o sugerir una mejora</a></p>
+    </div>
+  </article>
+</div>
+</section>
 <section id="consultorio-estadístico" class="level2">
 <h2 class="anchored" data-anchor-id="consultorio-estadístico">Consultorio estadístico</h2>
 <div class="herramienta">
@@ -1074,7 +1097,8 @@ window.Quarto = {
 
     // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
     //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
-    var meta = document.querySelector(".quarto-title-meta");
+    // las páginas de consulta (p. ej., manuales) no muestran tiempo de lectura: body-classes: sin-lectura
+    var meta = document.body.classList.contains("sin-lectura") ? null : document.querySelector(".quarto-title-meta");
     var poner = function (min) {
       if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
       var d = document.createElement("div");

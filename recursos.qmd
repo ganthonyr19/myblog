@@ -22,6 +22,26 @@ listing:
     sort: false
 ---
 
+## Mi paquete de R
+
+```{=html}
+<div class="libros">
+  <article class="libro libro-propio">
+    <a class="tapa tapa-img tapa-hex" href="https://ganthonyr19.github.io/redactaR/" aria-label="Abrir el sitio de redactaR">
+      <img src="images/redactar-logo.png" alt="Sticker hexagonal de redactaR">
+    </a>
+    <div class="info">
+      <h3><a href="https://ganthonyr19.github.io/redactaR/">redactaR</a></h3>
+      <p class="autor">Redacta tus resultados estadísticos en español · Anthony Romero-Cerdán, MD</p>
+      <p>Convierte los resultados de tus análisis en R (pruebas de hipótesis, modelos de regresión y tablas de <code>gtsummary</code>) en el párrafo de resultados listo para tu tesis o artículo: en español, con coma decimal y el formato de las facultades y revistas de ciencias de la salud. También redacta la sección de análisis estadístico a partir de las mismas tablas, escribe en inglés si lo necesitas y exporta el texto y las tablas a Word.</p>
+      <p><b>Estado:</b> versión beta, en prueba pública antes de llegar a CRAN. Tus sugerencias, sobre todo de redacción, ayudan a mejorarlo.</p>
+      <p><b>Instálalo:</b> <code>pak::pak("ganthonyr19/redactaR")</code></p>
+      <p class="comp"><a href="https://ganthonyr19.github.io/redactaR/">Ver el sitio y los ejemplos →</a> · <a href="https://github.com/ganthonyr19/redactaR">Código en GitHub</a> · <a href="https://github.com/ganthonyr19/redactaR/issues/new/choose">Reportar un error o sugerir una mejora</a></p>
+    </div>
+  </article>
+</div>
+```
+
 ## Consultorio estadístico
 
 ::: {.herramienta}
