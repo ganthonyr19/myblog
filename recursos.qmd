@@ -181,3 +181,4 @@ Un libro de consulta (de pago, en inglés) para cuando un concepto no termina de
 ## Manuales
 
 - [Manual de instalación de R, RStudio y Rtools](posts/Manual/index.qmd): guía paso a paso para dejar listo tu equipo.
+- [Descarga la ENDES y la ENAHO paso a paso](manuales/descargar-endes-enaho/index.qmd): dónde están los datos en el portal del INEI, qué descargar, dónde guardarlo para que R lo encuentre y cómo descargarlo desde R.

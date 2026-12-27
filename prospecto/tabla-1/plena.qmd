@@ -104,7 +104,7 @@ La pregunta del ejemplo, con datos de la [ENDES](../diccionario.qmd#endes){.dic}
 
 ### Paso 1. Descarga los datos
 
-Los datos no vienen con el script: los descargas tú, gratis, del portal de microdatos del INEI, y los guardas en tu computadora. En el recuadro te explico cómo hacerlo y dónde ponerlos para que el código los encuentre.
+Los datos no vienen con el script: los descargas tú, gratis, del portal de microdatos del INEI, y los guardas en tu computadora. En el recuadro te explico cómo hacerlo y dónde ponerlos para que el código los encuentre. Si es tu primera vez, mira la [guía paso a paso, con capturas del portal](../../manuales/descargar-endes-enaho/index.qmd); ahí también hay una función para descargarlos desde R.
 
 ::: {.callout-note collapse="true"}
 ## Cómo descargar los datos y dónde guardarlos

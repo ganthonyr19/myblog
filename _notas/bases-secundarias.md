@@ -2,11 +2,12 @@
 
 Ideas de Anthony (27/12/2026), aprobadas y ordenadas el mismo día.
 
-## 1. Guía fija: "Descarga la ENDES y la ENAHO paso a paso" (Recursos → Guías prácticas)
+## 1. Guía fija: "Descarga la ENDES y la ENAHO paso a paso" (Recursos → Manuales, junto al manual de instalación de R)
 - Página fija y actualizable (con "Última revisión"), no entrada del Blog: el portal del INEI cambia.
 - Capturas anotadas (recuadros y flechas en coral, una frase por paso) y un GIF corto y liviano por encuesta con el recorrido completo. Texto alternativo en cada imagen.
 - Contenido: qué es cada encuesta (a quién entrevista, cuestionarios, qué es un módulo y cómo se numera por año); dónde están el cuestionario, la ficha técnica y el diccionario de variables; qué formato descargar (CSV) y por qué no abrirlos antes en Excel; carpeta de trabajo y estructura `ENDES/2024/`; errores frecuentes (ruta, codificación, nombres de carpeta por año, tamaño); adelanto breve de llaves y pesos, con enlace a la serie y a los Prospecto R.
-- Opción "descargar desde R": solo si se verifica que el INEI tiene una dirección fija por módulo y que funciona; si no, se omite.
+- Opción "descargar desde R": verificada. El enlace de cada ícono CSV es `https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/<código de encuesta>-Modulo<módulo>.zip` (ENDES 2024 = 968, ENAHO 2024 anual = 966, módulos de la ENAHO con dos dígitos). La función `descargar_inei()` de la guía la probó Anthony en su laptop el 27/12/2026: funciona. Cada zip trae su carpeta con los CSV, el cuestionario, el diccionario y la ficha técnica.
+- Estado: guía en `manuales/descargar-endes-enaho/` (Recursos → Manuales), revisión del portal del 27/12/2026; enlazada desde el Paso 1 de los Prospecto R n.º 1 a 3. Revisar el portal cada seis meses o cuando un lector avise de un cambio; actualizar capturas y "Última revisión".
 - Cada Prospecto R mantiene su recuadro desplegable (tabla de módulos de esa dosis y árbol de carpetas) y suma "¿Primera vez? Mira la guía paso a paso".
 - Alcance inicial: ENDES y ENAHO. Otras encuestas del INEI, después, con la misma estructura.
 - Para redes (chat de redes): "Cómo descargar la ENDES en 60 segundos".
