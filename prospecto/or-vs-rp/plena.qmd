@@ -141,7 +141,24 @@ En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>
 | 1632 | `RE223132_2024.csv` | Cuestionario individual de mujeres: embarazo actual |
 | 1640 | `CSALUD01_2024.csv` | Cuestionario de salud de personas de 15 y más años |
 
-Descomprime los tres archivos dentro de una carpeta `ENDES/2024/`, junto a tu archivo `.qmd`. Cada uno crea su propia subcarpeta; en la descarga de 2024 se llaman `968-Modulo1629`, `968-Modulo1632` y `968-Modulo1640`. Si tus datos están en otro lugar o las carpetas tienen otro nombre, cambia `ruta` en el siguiente bloque de código.
+Descomprime los tres archivos dentro de una carpeta `ENDES/2024/` dentro de tu carpeta de trabajo. Cada uno crea su propia subcarpeta; en la descarga de 2024 se llaman `968-Modulo1629`, `968-Modulo1632` y `968-Modulo1640`. Si tus datos están en otro lugar o las carpetas tienen otro nombre, cambia `ruta` en el siguiente bloque de código.
+
+::: {.callout-tip appearance="simple"}
+## ¿Dónde va la carpeta `ENDES`?
+
+R busca `ENDES/2024` a partir de su **carpeta de trabajo**. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe `getwd()` en la consola para ver cuál es. Ahí deben quedar juntos el script (o tu `.qmd`) y la carpeta `ENDES`:
+
+```
+mi-carpeta/
+├── prospecto-r-01-plena.R
+└── ENDES/
+    └── 2024/
+        ├── 968-Modulo…/
+        └── …
+```
+
+Si prefieres guardar los datos en otro lugar, escribe en `ruta` la ruta completa, con barras normales (`/`) también en Windows. Por ejemplo: `ruta <- "C:/Users/tu_usuario/Documents/ENDES/2024"`.
+:::
 
 ### Paso 2. Lee y une los módulos
 
@@ -150,7 +167,7 @@ Descomprime los tres archivos dentro de una carpeta `ENDES/2024/`, junto a tu ar
 library(data.table)
 
 ruta <- "ENDES/2024"   # carpeta con los módulos descomprimidos
-if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "'. Revisa el Paso 1 o cambia `ruta`.")
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "' dentro de ", getwd(), ". Revisa el Paso 1 o cambia `ruta`.")
 
 salud <- fread(file.path(ruta, "968-Modulo1640/CSALUD01_2024.csv"), encoding = "UTF-8")
 hogar <- fread(file.path(ruta, "968-Modulo1629/RECH0_2024.csv"), encoding = "UTF-8",
@@ -581,7 +598,9 @@ escribir_script <- function(qmd, salida, titulo) {
   omitir <- c("configuracion", "receta-datos", "script-r", "sesion", "plena")
   out <- c(paste("#", titulo),
            "# Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto",
-           "# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial.",
+           "# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial y descomprímelos en una",
+           "# carpeta ENDES/2024 dentro de tu carpeta de trabajo (la de tu proyecto de RStudio; mírala con getwd()).",
+           "# Si tus datos están en otro lugar, cambia `ruta` por la ruta completa, con barras /.",
            "",
            "options(OutDec = \",\")",
            "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",

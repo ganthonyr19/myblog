@@ -1,6 +1,8 @@
 # ¿Qué ajusto en mi regresión logística? · Prospecto R n.º 3 · dosis plena
 # Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto
-# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial.
+# Datos: ENDES 2024 (INEI). Descárgalos como indica el Paso 1 del tutorial y descomprímelos en una
+# carpeta ENDES/2024 dentro de tu carpeta de trabajo (la de tu proyecto de RStudio; mírala con getwd()).
+# Si tus datos están en otro lugar, cambia `ruta` por la ruta completa, con barras /.
 
 options(OutDec = ",")
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
@@ -12,7 +14,7 @@ ic2 <- function(x) sprintf("%s; IC 95%%: %s a %s", fmt(x[1]), fmt(x[2]), fmt(x[3
 library(data.table)
 
 ruta <- "ENDES/2024"   # carpeta con los módulos descomprimidos
-if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "'. Revisa el Paso 1 o cambia `ruta`.")
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "' dentro de ", getwd(), ". Revisa el Paso 1 o cambia `ruta`.")
 
 salud <- fread(file.path(ruta, "968-Modulo1640/CSALUD01_2024.csv"), encoding = "UTF-8",
                select = c("HHID", "QS20C", "QSSEXO", "QS23", "QS102", "QS109",

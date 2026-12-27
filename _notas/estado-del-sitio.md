@@ -72,6 +72,7 @@ Cada dosis empieza con la casilla «¿Qué dosis te toca?» (3 preguntas de sí 
 - `prospecto/or-vs-rp/`: entrega n.º 1, «¿OR o razón de prevalencias?» (ENDES 2024, obesidad abdominal mujeres vs. hombres).
   - Dosis inicial (muestra, sin diseño): RP 3,44 (3,31 a 3,58); OR 6,92.
   - Dosis plena (con diseño): prevalencias 62,0 % y 20,3 %; RP 3,05 (2,86 a 3,24); OR 6,38; RP estandarizada desde la logística 2,97.
+  - Todo Prospecto R con datos trae, al final del Paso 1, el recuadro "¿Dónde va la carpeta `ENDES`?" (carpeta de trabajo, `getwd()`, árbol de carpetas con el nombre del script descargable y ejemplo de ruta completa con barras /), y el `stop()` de `ruta` dice en qué carpeta buscó R (`getwd()`). El encabezado del script .R repite dónde poner los datos. Origen: Anthony, 27/12/2026.
   - Todo bloque de código que no se ejecuta al compilar (`eval: false`) debe correr solo, en una sesión nueva de R: carga sus paquetes y crea los objetos que usa. Antes de publicarlo se prueba así, copiándolo desde la página. Origen: el bloque opcional del DAG del n.º 3 dependía del objeto `dag` y de `dagitty` del bloque anterior (Anthony, 27/12/2026).
   - Cada dosis genera al compilar su script descargable (`inicial.R`, `plena.R`, verificados de principio a fin) y su JSON de receta y ficha. Compilar primero `plena.qmd`, porque `inicial.qmd` lee `receta_plena.json`.
 
