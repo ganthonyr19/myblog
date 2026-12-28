@@ -24,3 +24,4 @@ Formato: fecha del borrador · formato · estilo de imagen · entrada de la web 
 - 2026-12-07 · concepto explicado con un ejemplo · prospecto · casos/de-vs-ee · DE o EE: ¿qué va después del ± en la Tabla 1? · publicado (pendiente) · cifras (pendiente)
 - 2026-12-14 · caso con pregunta abierta · receta · casos/ic-vs-valor-p · p = 0,07: ¿la intervención no sirve? · publicado (pendiente) · cifras (pendiente)
 - 2026-12-21 · ficha del Vademécum desde un error frecuente · prospecto · vademecum/t-pareada-y-wilcoxon · T pareada: el antes y el después no son dos grupos · publicado (pendiente) · cifras (pendiente)
+- 2026-12-28 · herramienta del Consultorio estadístico desde la pregunta que resuelve · receta · herramientas/muestra · ¿Cuántos participantes necesito? La población es lo que menos pesa · publicado (pendiente) · cifras (pendiente)
