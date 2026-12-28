@@ -19,6 +19,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/casos/muestreo-por-conveniencia/index.html",
       "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
       "/blog/a-que-revista-envio/index.html",
@@ -53,6 +54,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/casos/muestreo-por-conveniencia/index.html",
       "/prospecto/regresion-logistica/inicial.html",
       "/casos/confusion/index.html",
       "/casos/hazard-ratio/index.html",
@@ -95,6 +97,7 @@
   {
     "listing": "/temas.html",
     "items": [
+      "/casos/muestreo-por-conveniencia/index.html",
       "/prospecto/regresion-logistica/plena.html",
       "/prospecto/regresion-logistica/inicial.html",
       "/casos/confusion/index.html",
