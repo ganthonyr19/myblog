@@ -112,7 +112,7 @@ Agregada el 15/12/2026 a pedido de Anthony: las dos series estaban sin publicaci
 | D10 | Eventos por variable (cuántas variables admite tu regresión) | Programado: 19/07/2027 | Consultorio |
 | D11 | Simulador del intervalo de confianza: tamaño de muestra, dispersión y nivel de confianza frente a la amplitud del IC | Programado: 19/04/2027 | Consultorio (pedido de Anthony, 15/12/2026, como entrada de Blog; se propuso como herramienta interactiva con su explicación, para que se vea el efecto al mover cada valor). No repite el simulador de 20 intervalos del capítulo 26 del libro: lo enlaza |
 
-Banco (sin fecha): Git y GitHub para tesistas; Stata ↔ R; manuales por paquete (gtsummary, dplyr, ggplot2, survey/srvyr, epiR, labelled); verificador del resumen; selector de diseño interactivo.
+Banco (sin fecha): Git y GitHub para tesistas; Stata ↔ R (ahora en "R para statalovers", sección I); manuales por paquete (gtsummary, dplyr, ggplot2, survey/srvyr, epiR, labelled); verificador del resumen; selector de diseño interactivo.
 
 ## E. El ABC de Bioepi (serie transversal)
 
@@ -169,7 +169,7 @@ Página `lectura-critica.qmd` con las herramientas por diseño, serie del Blog "
 
 ## I. Bases secundarias (desde el 27/12/2026)
 
-Guía fija de descarga de la ENDES y la ENAHO (Recursos → Guías prácticas) y serie del Blog "Investigar con bases nacionales" (n.º 1 el 11/01/2027, n.º 2 el 08/03, n.º 3 el 15/03; n.º 4 y 5 en banco). Plan en `_notas/bases-secundarias.md`.
+Guía fija de descarga de la ENDES y la ENAHO (Recursos → Guías prácticas) y serie del Blog "Investigar con bases nacionales" (seis entradas cortas, fechas por definir); "Recetario de indicadores de la ENDES y la ENAHO" en R y Stata (Recursos → Manuales); "R para statalovers" (cheatsheet de encuestas complejas y entradas cortas de traducción). Plan en `_notas/bases-secundarias.md`.
 
 ## Prioridades
 
