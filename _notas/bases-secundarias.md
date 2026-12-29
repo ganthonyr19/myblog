@@ -13,14 +13,33 @@ Ideas de Anthony (27/12/2026), aprobadas y ordenadas el mismo día.
 - Para redes (chat de redes): "Cómo descargar la ENDES en 60 segundos".
 
 ## 2. Serie del Blog "Investigar con bases nacionales" (categoría "Bases secundarias")
-Decisión: serie dentro del Blog, no sección nueva, para no fragmentar el sitio con pocas entradas; si pasa de unas cinco entradas, se evalúa darle página propia. No repite los Prospecto R: la serie explica el qué y el porqué y cómo planear el trabajo; el código va en los Prospecto R (n.º 6 para el diseño muestral) y se enlaza.
+Decisión: serie dentro del Blog, no sección nueva, para no fragmentar el sitio con pocas entradas; si pasa de unas ocho entradas, se evalúa darle página propia. No repite los Prospecto R: la serie explica el qué y el porqué y cómo planear el trabajo; el código va en los Prospecto R (n.º 6 para el diseño muestral) y en el recetario (sección 3), y se enlaza.
 
-| n.º | Entrada | Fecha propuesta | Enlaza |
-|---|---|---|---|
-| 1 | ¿Tu tesis o tu artículo con la ENDES o la ENAHO? Lo que tienes que saber antes de empezar: qué es una base secundaria, qué preguntas puede y no puede responder (diseño transversal, RP, temporalidad), cuál elegir según el tema, unidad de análisis, el mapa del trabajo (descarga, diccionario, unión de módulos, variables, diseño muestral, análisis, reporte), cómo citar la base y qué pedirle al comité de ética (confirmar en cada universidad; no afirmar exoneraciones) | 2027-01-11 (lunes doble) | guía de descarga, Prospecto R n.º 1 a 3 |
-| 2 | Las llaves: cómo unir los módulos sin perder ni duplicar personas (hogar, persona, mujer, niño; llaves de la ENDES y de la ENAHO, verificadas en sus diccionarios) | 2027-03-08 (lunes doble) | n.º 1, Prospecto R n.º 3 |
-| 3 | Pesos, conglomerados y estratos sin miedo: por qué importan y qué pasa si se ignoran (conceptual) | 2027-03-15 (lunes doble), dos días antes del Prospecto R n.º 6 (17/03), que trae el código | Diseños n.º 8 (24/02), Prospecto R n.º 6 |
-| 4 | De la pregunta del cuestionario a tu variable: diccionario, códigos especiales (no sabe, sin dato), filtros de población y definiciones operacionales verificadas | banco (abril de 2027) | n.º 2 |
-| 5 | Cómo reportar un estudio con la ENDES o la ENAHO: STROBE más el diseño muestral, frases modelo y limitaciones típicas | banco (abril o mayo de 2027) | cheatsheet STROBE, Lectura crítica |
+Anthony, 29/12/2026: fragmentar las entradas para que no sean largas (meta: 6 a 10 minutos de lectura cada una) y dejar las fechas pendientes de definir (todo junto en enero, una por semana o día de por medio). Las filas de esta serie en el calendario editorial quedan "por definir".
+
+| n.º | Entrada | Enlaza |
+|---|---|---|
+| 1 | Antes de empezar: qué puede y qué no puede responder la ENDES o la ENAHO (qué es una base secundaria, diseño transversal, prevalencias y RP, temporalidad, cuál elegir según el tema, unidad de análisis: hogar, persona, mujer, niño) | guía de descarga, Prospecto R n.º 1 a 3 |
+| 2 | El mapa del trabajo: de la descarga al reporte (descarga, diccionario, unión de módulos, variables, diseño muestral, análisis, reporte), cómo citar la base y qué pedirle al comité de ética (confirmar en cada universidad; no afirmar exoneraciones) | n.º 1, guía de descarga |
+| 3 | Las llaves: cómo unir los módulos sin perder ni duplicar personas (llaves de la ENDES y de la ENAHO, verificadas en sus diccionarios) | n.º 2, Prospecto R n.º 3 |
+| 4 | Pesos, conglomerados y estratos sin miedo: por qué importan y qué pasa si se ignoran (conceptual) | Diseños n.º 8, Prospecto R n.º 6 |
+| 5 | De la pregunta del cuestionario a tu variable: diccionario, códigos especiales (no sabe, sin dato), filtros de población y definiciones operacionales verificadas | n.º 3, recetario |
+| 6 | Cómo reportar un estudio con la ENDES o la ENAHO: STROBE más el diseño muestral, frases modelo y limitaciones típicas | cheatsheet STROBE, Lectura crítica |
+
+Si alguna pasa de 10 minutos al redactarla, se divide en dos.
+
+## 3. Recetario de indicadores de la ENDES y la ENAHO, en R y Stata (aprobado 29/12/2026)
+- Página fija en Recursos → Manuales (no entradas del Blog): es material de consulta que se actualiza con cada ENDES o ENAHO nueva y conserva su enlace. Si crece demasiado, una página por encuesta.
+- Cada indicador: definición oficial del INEI y población de referencia; módulos y variables; código en pestañas **R | Stata** (`panel-tabset`), con el diseño muestral; comprobación contra la cifra oficial del informe principal del INEI de ese año ("si tu código no reproduce la cifra del INEI, hay un error antes del análisis").
+- Indicadores candidatos (definiciones por verificar en la documentación del INEI antes de escribir): ENDES: anemia en niños de 6 a 35 meses, desnutrición crónica infantil, lactancia materna exclusiva, control prenatal, parto institucional, uso de anticonceptivos, violencia contra la mujer, sobrepeso y obesidad, hipertensión arterial. ENAHO: pobreza monetaria, seguro de salud, agua y saneamiento, NBI, años de estudio. Empezar con unos cuatro.
+- Verificación del código (regla): R se corre con los datos reales (los de la laptop de Anthony, o los que él conecte a la sesión). Stata: primera comprobación con `dofile` (ver abajo); la confirmación final, cuando Anthony consiga Stata, en Stata real. Sin ninguna de las dos, el código de Stata no se publica y la página sale solo con R.
+- `dofile` (github.com/jeffzyliu/dofile, `pip install --pre dofile`, versión 0.1.0.dev2, alfa, MIT): reimplementación abierta de la sintaxis de Stata 14 (OpenDTA), no es Stata. Probado el 29/12/2026 con datos simulados de encuesta (4 estratos, 40 conglomerados): `import delimited`, `svyset ... [pweight=], strata() singleunit(centered)`, `svy: proportion`, `svy: logistic`, `gen`/`replace`, `egen ..., by()` y `collapse [pw=]` corrieron, y las proporciones, errores estándar y OR coincidieron con el paquete survey de R (`svydesign(..., nest = TRUE)`, `survey.lonely.psu = "adjust"`). Discrepancia: en `svy: tabulate area anemia, row ci` ignoró `row ci` y mostró proporciones de celda, algo que Stata real no hace. Por eso no reemplaza a Stata real: sirve para detectar errores de sintaxis y de cálculo, no para certificar la salida.
+- Nota para la entrada de pesos y el recetario: en `svyglm` los IC de `confint()` usan los grados de libertad residuales del modelo (gl del diseño menos los parámetros), mientras que `svy: logistic` de Stata usa los gl del diseño; los OR y los EE coinciden y los IC difieren en el tercer decimal. Explicarlo para que nadie crea que un programa se equivoca.
+
+## 4. "R para statalovers" (idea de Anthony, 29/12/2026; aprobada)
+- Para quien aprendió Stata (epidemiólogos, analistas de salud y asesores que trabajan con la ENDES) y quiere hacer lo mismo en R.
+- Ya existe en Recursos la cheatsheet traducida "De Stata a R" (`stata2r_es`, 2 páginas): cubre importación, exploración, `gen`, `egen`, dummies, regresión, logit/probit/tobit e IV, pero no `svyset`/`svy:`, `merge`, `collapse` ni `reshape`. No se duplica: la cheatsheet propia sería "De Stata a R con encuestas complejas (ENDES y ENAHO)": `svyset`, `svy:` y `subpop()`, `merge 1:1` y `m:1` con sus llaves, `collapse`, `reshape`, `tab`/`svy: tab`, `logistic`/`poisson` con `svy:`, `esttab` → gtsummary.
+- Entradas cortas de traducción, una idea por entrada (por ejemplo: "Tu `svyset` en R", "Tu `merge` en R sin perder casos"), que enlazan al recetario y a los Prospecto R. Pueden vivir como subserie del Blog con la etiqueta "R para statalovers".
+- Orden de trabajo: serie n.º 1 y 2 (no necesitan datos) → recetario con los primeros cuatro indicadores (necesita los datos y el informe del INEI) → cheatsheet de encuestas complejas → entradas de traducción.
 
 Regla: todo dato sobre las encuestas (llaves, códigos, definiciones, ética) se verifica en la documentación oficial del INEI antes de publicar.
