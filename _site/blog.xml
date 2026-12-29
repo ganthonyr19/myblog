@@ -10,7 +10,209 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 21 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>¿Quién responde a un anuncio en Facebook?</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/casos/muestreo-por-conveniencia/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 18</em></span></a></p>
+<section id="el-caso" class="level2">
+<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
+<p><em>Estudio real: Bendavid y colaboradores, versión preliminar de abril de 2020.</em></p>
+<p>A inicios de la pandemia, un equipo quiso estimar cuántas personas del condado de Santa Clara, en California, ya tenían anticuerpos contra el SARS-CoV-2. Para reclutar participantes, publicaron <strong>anuncios dirigidos en Facebook</strong>. Los interesados se inscribían en línea y acudían a un punto de toma de muestra en su auto.</p>
+<p>Se analizaron 3330 personas, y <strong>50 dieron positivo</strong> con una prueba rápida de anticuerpos: una prevalencia cruda de 1,5%. Como la muestra no se parecía a la población del condado, los autores la ponderaron por código postal, sexo y raza, y la prevalencia subió a 2,8%. Tras ajustar por el desempeño de la prueba, estimaron entre 2,5% y 4,2%.</p>
+<p>Con esas cifras concluyeron que había entre 50 y 85 veces más infecciones que casos confirmados. El resultado se difundió ampliamente y fue muy criticado.</p>
+</section>
+<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
+<ol type="a">
+<li><p>Es una muestra por conveniencia: no todos los habitantes del condado tenían una probabilidad conocida de ser seleccionados.</p></li>
+<li><p>Como la muestra ponderada se parece al condado en código postal, sexo y raza, el sesgo de selección quedó corregido.</p></li>
+<li><p>Si las personas que habían tenido síntomas compatibles se inscribieron con más interés para saber si se habían infectado, la prevalencia estaría sobrestimada.</p></li>
+<li><p>Con una prevalencia tan baja, si la especificidad real de la prueba fuera de 98,5%, los falsos positivos podrían explicar casi todos los resultados positivos.</p></li>
+</ol>
+</section>
+<section id="pase-de-visita" class="level2">
+<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p><strong>a) Es una muestra por conveniencia: no todos los habitantes del condado tenían una probabilidad conocida de ser seleccionados.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Solo podía participar quien veía el anuncio, se interesaba, se inscribía a tiempo y podía llegar en auto. Nadie conoce la probabilidad de inclusión de cada habitante, así que la muestra no es probabilística. En un muestreo probabilístico, como el de la ENDES, cada persona tiene una probabilidad conocida de ser seleccionada, y eso permite generalizar con un <a href="../../prospecto/diccionario.html#factor-de-expansion" class="dic">factor de expansión</a>.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>b) Como la muestra ponderada se parece al condado en código postal, sexo y raza, el sesgo de selección quedó corregido.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Falsa.</strong> La ponderación corrige solo las variables usadas para ponderar. Si quienes respondieron al anuncio diferían en algo más que se relaciona con el desenlace, como haber tenido síntomas o contacto con un caso, ese sesgo sigue intacto. Además, que la ponderación cambie mucho la estimación (de 1,5% a 2,8%) es en sí una señal de que la muestra se alejaba bastante de la población.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>c) Si las personas que habían tenido síntomas compatibles se inscribieron con más interés para saber si se habían infectado, la prevalencia estaría sobrestimada.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Es <strong><a href="../../prospecto/diccionario.html#sesgo-de-seleccion" class="dic">autoselección</a></strong>: la decisión de participar depende de algo relacionado con el desenlace. Quien sospecha que se infectó tiene más motivos para querer una prueba de anticuerpos, así que los infectados estarían sobrerrepresentados. Los propios autores reconocieron esta posibilidad entre las limitaciones.
+</details>
+</div>
+<div class="pregunta">
+<p><strong>d) Con una prevalencia tan baja, si la especificidad real de la prueba fuera de 98,5%, los falsos positivos podrían explicar casi todos los resultados positivos.</strong></p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+<strong>Verdadera.</strong> Si casi todos los 3330 participantes no tenían anticuerpos, un 1,5% de falsos positivos daría unos 50 positivos falsos: tantos como los observados. Cuando la <a href="../../prospecto/diccionario.html#prevalencia" class="dic">prevalencia</a> es baja, pequeñas diferencias en la <a href="../../prospecto/diccionario.html#especificidad" class="dic">especificidad</a> cambian por completo la estimación. Este es un error de medición, distinto del error de muestreo, pero ambos pueden sumarse en un mismo estudio.
+</details>
+</div>
+</div>
+</section>
+<section id="rp" class="level2">
+<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
+<div class="en-una-frase">
+<p>Una muestra por conveniencia describe a quienes llegaron, no a la población: si tu objetivo es una prevalencia, necesitas un muestreo probabilístico.</p>
+</div>
+</section>
+<section id="diagnóstico-diferencial" class="level2">
+<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
+<ul>
+<li><strong>Muestreo por bola de nieve.</strong> Los participantes reclutan a otros. Sirve para poblaciones difíciles de alcanzar, pero la muestra hereda las redes de los primeros participantes.</li>
+<li><strong><a href="../../prospecto/diccionario.html#conglomerado" class="dic">Conglomerados</a> y muestreo multietápico.</strong> Son probabilísticos: se seleccionan al azar áreas y luego viviendas o personas. Requieren considerar el <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral complejo</a> en el análisis.</li>
+<li><strong>Muestreo consecutivo en un hospital.</strong> Es frecuente en las tesis y también es no probabilístico. Sus resultados describen a los pacientes que acuden a ese establecimiento.</li>
+</ul>
+</section>
+<section id="en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-r">En R</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3330</span>; positivos <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span></span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Prevalencia cruda con IC 95% exacto</span></span>
+<span id="cb1-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">binom.test</span>(positivos, n)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.12 1.97
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Falsos positivos esperados según la especificidad de la prueba</span></span>
+<span id="cb3-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># (suponiendo que casi nadie tenía anticuerpos)</span></span>
+<span id="cb3-3">especificidad <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.999</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.995</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.990</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.985</span>)</span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(especificidad, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">falsos_positivos =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> especificidad) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> n))</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  especificidad falsos_positivos
+1         0.999                3
+2         0.995               17
+3         0.990               33
+4         0.985               50</code></pre>
+</div>
+</div>
+<div class="lee-salida">
+<ol type="1">
+<li><code>1.12 1.97</code> Es el IC 95% exacto de la prevalencia cruda (1,5%): de 1,12% a 1,97%. Solo refleja el error por azar; no corrige el sesgo de selección ni los errores de la prueba.</li>
+<li><code>falsos_positivos</code> Son los falsos positivos esperados entre las 3330 personas si casi nadie tuviera anticuerpos, según la especificidad de la prueba.</li>
+<li><code>50</code> Con una especificidad de 98,5%, se esperarían 50 falsos positivos: tantos como los positivos observados.</li>
+</ol>
+<p><strong>En una frase:</strong> la prevalencia cruda fue de 1,5% (IC 95%: 1,12 a 1,97), pero con una especificidad de 98,5% todos los positivos podrían ser falsos.</p>
+</div>
+</section>
+<section id="para-profundizar" class="level2">
+<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
+<ul>
+<li><a href="../../herramientas/muestra/index.html#mod=prop">Calcula el tamaño de muestra para estimar una prevalencia</a>, con efecto de diseño si muestreas por conglomerados.</li>
+<li>Caso n.º 15: <a href="../../casos/sesgo-de-respuesta/index.html">¿Quién acepta participar?</a>, sobre el sesgo de respuesta.</li>
+<li>Caso n.º 10: <a href="../../casos/curva-roc/index.html">¿Qué punto de corte elijo para el PSA?</a>, sobre sensibilidad y especificidad.</li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ol type="1">
+<li>Bendavid E, Mulaney B, Sood N, et al.&nbsp;COVID-19 antibody seroprevalence in Santa Clara County, California [preprint]. medRxiv. 2020. doi:10.1101/2020.04.14.20062463.</li>
+</ol>
+<div class="cta">
+<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
+<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Caso clínico estadístico</category>
+  <category>Tamaño de muestra</category>
+  <category>Epidemiología</category>
+  <guid>https://anthonyromero.netlify.app/casos/muestreo-por-conveniencia/</guid>
+  <pubDate>Mon, 28 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/casos/muestreo-por-conveniencia/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Por qué el ensayo contradijo a la cohorte?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5451,233 +5653,6 @@ font-style: inherit;">/</span> n))</span></code></pre></div></div>
   <guid>https://anthonyromero.netlify.app/casos/nnt-y-nnh/</guid>
   <pubDate>Mon, 09 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/casos/nnt-y-nnh/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>U de Mann-Whitney</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/vademecum/u-de-mann-whitney/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 3</em></span></a></p>
-<div class="en-una-frase">
-<p>Compara una variable numérica asimétrica u ordinal entre dos grupos de personas distintas. No compara medianas, salvo que las distribuciones tengan la misma forma.</p>
-</div>
-<section id="indicación" class="level2">
-<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
-<p>Comparar dos grupos independientes cuando la variable es ordinal (una escala de Likert, el estadio de una enfermedad) o numérica con una distribución muy asimétrica y una muestra pequeña: días de estancia, cargas virales o valores de laboratorio con colas largas.</p>
-</section>
-<section id="mecanismo-de-acción" class="level2">
-<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
-<p>Ordena a todos los participantes de ambos grupos de menor a mayor y reemplaza cada valor por su rango. Luego compara la suma de rangos de cada grupo. La pregunta que responde es si los valores de un grupo tienden a ser mayores que los del otro: la probabilidad de que una persona elegida al azar de un grupo tenga un valor más alto que una elegida al azar del otro.</p>
-<p>Como trabaja con rangos, los valores extremos pesan menos que en la prueba t.</p>
-</section>
-<section id="contraindicaciones" class="level2">
-<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
-<ul>
-<li><strong>Datos pareados.</strong> Para las mismas personas medidas dos veces corresponde la prueba de rangos con signo de Wilcoxon.</li>
-<li><strong>Muchos empates.</strong> Si la variable tiene pocas categorías posibles, hay muchos valores repetidos y la prueba pierde información. R lo advierte y usa una aproximación.</li>
-<li><strong>Querer comparar medianas en grupos de forma distinta.</strong> La prueba puede ser significativa porque los grupos difieren en su dispersión aunque tengan la misma mediana (Hart, 2001).</li>
-</ul>
-</section>
-<section id="posología" class="level2">
-<h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>No hay una fórmula tan simple como para la prueba t. Frente a ella, la eficiencia relativa de la prueba de rangos es de 0,955 cuando los datos son normales y nunca baja de 0,864. Por eso, una regla prudente es calcular el tamaño para comparar dos medias y aumentarlo alrededor de un 15%.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=med">tamaño de muestra para comparar dos medias</a>.</p>
-</div>
-</section>
-<section id="interacciones" class="level2">
-<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
-<ul>
-<li><strong>Prueba de normalidad como filtro automático.</strong> Elegir Mann-Whitney solo porque Shapiro-Wilk dio p &lt; 0,05 no es un buen criterio. Con muestras grandes, la prueba t de Welch suele funcionar bien aunque la variable no sea normal (Ruxton, 2006); la decisión depende también de qué quieres comparar.</li>
-<li><strong>Medida del efecto.</strong> El valor p no dice cuánto difieren los grupos. Con <code>wilcox.test(conf.int = TRUE)</code>, R estima la diferencia de Hodges-Lehmann con su IC 95%: la mediana de todas las diferencias posibles entre un valor de un grupo y uno del otro.</li>
-<li><strong>Descripción coherente.</strong> Si usas una prueba de rangos, describe a los grupos con <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y RIC</a>, no con media y desviación estándar.</li>
-</ul>
-</section>
-<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
-<ul>
-<li><strong>Escribir “se compararon las medianas”.</strong> Es correcto solo si las distribuciones de ambos grupos tienen la misma forma.</li>
-<li><strong>Reportar media y desviación estándar junto a un p de Mann-Whitney.</strong> La descripción y la prueba deben ir en el mismo lenguaje.</li>
-<li><strong>Usarla con datos pareados.</strong> Un diseño antes y después necesita la prueba de rangos con signo.</li>
-</ul>
-</section>
-<section id="presentación-en-r" class="level2">
-<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
-<p>Con la base <code>pbc</code> comparamos la bilirrubina, una variable muy asimétrica, entre los grupos del ensayo (ver el caso n.º 23).</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-2">d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> pbc[<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(pbc<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt), ]                    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># los 312 pacientes del ensayo</span></span>
-<span id="cb1-3">d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>grupo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"D-penicilamina"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Placebo"</span>))</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Mediana y rango intercuartílico por grupo</span></span>
-<span id="cb1-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aggregate</span>(bili <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> grupo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">FUN =</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">quantile</span>(x, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.25</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.75</span>)))</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>           grupo bili.25% bili.50% bili.75%
-1 D-penicilamina    0.800    1.400    3.200
-2        Placebo    0.725    1.300    3.600</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>bili.25%</code> Son los percentiles 25, 50 y 75 de cada grupo. El 25 y el 75 forman el rango intercuartílico (RIC), donde está la mitad central de los pacientes.</li>
-<li><code>1.400</code> Es la mediana (percentil 50) del grupo D-penicilamina: la mitad de los pacientes tiene una bilirrubina menor que 1,40 mg/dL. Su RIC va de 0,80 a 3,20 mg/dL. En placebo, la mediana es 1,30 mg/dL.</li>
-<li><code>0.725</code> Es el percentil 25 del grupo placebo (0,72 mg/dL). El RIC de placebo va de 0,72 a 3,60 mg/dL.</li>
-</ol>
-<p><strong>En una frase:</strong> la mediana de bilirrubina fue de 1,40 mg/dL (RIC: 0,80 a 3,20) con D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) con placebo.</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Prueba y diferencia de Hodges-Lehmann con su IC 95%</span></span>
-<span id="cb3-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">wilcox.test</span>(bili <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> grupo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> d, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">exact =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">FALSE</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">conf.int =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Wilcoxon rank sum test with continuity correction
-
-data:  bili by grupo
-W = 12007, p-value = 0.8422
-alternative hypothesis: true location shift is not equal to 0
-95 percent confidence interval:
- -0.2000024  0.2000073
-sample estimates:
-difference in location 
-         -5.294983e-05 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Wilcoxon rank sum test with continuity correction</code> Es la prueba U de Mann-Whitney: R la llama “prueba de suma de rangos de Wilcoxon” (son la misma). Usa una aproximación con corrección de continuidad porque pedimos <code>exact = FALSE</code>, necesario cuando hay valores repetidos.</li>
-<li><code>W = 12007</code> Es el estadístico de la prueba (equivale a la U del primer grupo). Por sí solo no se interpreta y no suele reportarse.</li>
-<li><code>p-value = 0.8422</code> p = 0,84: no hay evidencia de que la bilirrubina difiera entre los grupos.</li>
-<li><code>-0.2000024  0.2000073</code> Es el IC 95% de la diferencia de Hodges-Lehmann: de −0,20 a 0,20 mg/dL. Incluye el 0.</li>
-<li><code>-5.294983e-05</code> Es la diferencia de Hodges-Lehmann (D-penicilamina menos placebo), en notación científica: <code>e-05</code> significa “× 10⁻⁵”, es decir, −0,00005, prácticamente 0. No es la diferencia de medianas: es la mediana de todas las diferencias entre un paciente de cada grupo.</li>
-</ol>
-<p><strong>En una frase:</strong> la bilirrubina no difirió entre los grupos (diferencia de Hodges-Lehmann: 0,00 mg/dL; IC 95%: −0,20 a 0,20; p = 0,84; U de Mann-Whitney).</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<div class="reporte">
-<blockquote class="blockquote">
-<p>La mediana de bilirrubina sérica fue de 1,40 mg/dL (RIC: 0,80 a 3,20) en el grupo de D-penicilamina y de 1,30 mg/dL (RIC: 0,72 a 3,60) en el grupo placebo (p = 0,84; prueba U de Mann-Whitney). La diferencia de Hodges-Lehmann fue de 0,00 mg/dL (IC 95%: −0,20 a 0,20).</p>
-</blockquote>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong>Prueba t de Welch.</strong> Si la distribución es razonablemente simétrica o la muestra es grande (ver la <a href="../../vademecum/t-de-welch/index.html">ficha n.º 2</a>).</li>
-<li><strong>Rangos con signo de Wilcoxon.</strong> Para las mismas personas medidas dos veces.</li>
-<li><strong>Kruskal-Wallis.</strong> Para tres o más grupos.</li>
-</ul>
-<p>Revisa también la receta corta de esta prueba en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Hart A. Mann-Whitney test is not just a test of medians: differences in spread can be important. <em>BMJ</em>. 2001;323(7309):391-3.</li>
-<li>Ruxton GD. The unequal variance t-test is an underused alternative to Student’s t-test and the Mann-Whitney U test. <em>Behav Ecol</em>. 2006;17(4):688-90.</li>
-<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
-<li>Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. <em>Hepatology</em>. 1989;10(1):1-7.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Tus datos no se parecen a una campana?</strong></p>
-<p>Te ayudo a elegir, ejecutar y reportar la prueba correcta para tu tesis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Vademécum estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/vademecum/u-de-mann-whitney/</guid>
-  <pubDate>Fri, 06 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/vademecum/u-de-mann-whitney/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
