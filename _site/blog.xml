@@ -12,6 +12,1163 @@
 <generator>quarto-1.10.18</generator>
 <lastBuildDate>Wed, 30 Dec 2026 05:00:00 GMT</lastBuildDate>
 <item>
+  <title>Antes de empezar: qué puede y qué no puede responder la ENDES o la ENAHO</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/blog/endes-enaho-antes-de-empezar/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../blog.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/blog.svg" class="img-fluid"><span><b>Blog</b><em>Investigar con bases nacionales · n.º 1 de 6</em></span></a></p>
+<p>Una tesis con la ENDES o la ENAHO tiene algo muy atractivo: miles de personas de todo el país, entrevistadas y medidas por el INEI con un diseño muestral serio, y sin un solo día de trabajo de campo de tu parte. Por eso cada año aparecen tantas. Y por eso también se repiten las mismas observaciones del jurado y de los revisores: una pregunta causal que la encuesta no puede contestar, una variable que el cuestionario no recogió ese año, un análisis por provincia que la muestra no sostiene. Casi todas se deciden antes de abrir R o Stata, al elegir la pregunta.</p>
+<div class="en-una-frase">
+<p>La ENDES y la ENAHO te dicen <strong>cuántos</strong> y <strong>en quiénes</strong>, con buena precisión. No te dicen <strong>por qué</strong> ni <strong>qué pasó primero</strong>.</p>
+</div>
+<section id="una-base-secundaria-en-dos-líneas" class="level2">
+<h2 class="anchored" data-anchor-id="una-base-secundaria-en-dos-líneas">Una base secundaria, en dos líneas</h2>
+<p>Una base secundaria es un conjunto de datos que otro recogió con su propio objetivo y que tú usas para responder una pregunta tuya. La ventaja es evidente: tamaño, representatividad y costo. El precio también: no elegiste qué se preguntó, ni cómo, ni a quién. Tu pregunta tiene que adaptarse a lo que la encuesta midió, y no al revés.</p>
+<p>La ENDES (Encuesta Demográfica y de Salud Familiar) y la ENAHO (Encuesta Nacional de Hogares) son las dos grandes encuestas de hogares del INEI. Las dos entrevistan cada año a unas 36&nbsp;000 viviendas de todo el país, con una muestra probabilística, estratificada y por conglomerados. Eso es lo que permite pasar de “las personas de mi muestra” a “la población del Perú”, siempre que el análisis respete ese diseño (de eso trata la n.º 4 de esta serie).</p>
+</section>
+<section id="qué-preguntas-responde-bien-y-cuáles-no" class="level2">
+<h2 class="anchored" data-anchor-id="qué-preguntas-responde-bien-y-cuáles-no">Qué preguntas responde bien y cuáles no</h2>
+<p>Las dos son encuestas <strong>transversales</strong>: cada persona se entrevista una sola vez, y la exposición y el desenlace se miden en el mismo momento. De ahí sale casi todo lo que pueden y no pueden hacer.</p>
+<div class="pros-contras">
+<div>
+<p><strong>Responde bien</strong></p>
+<ul>
+<li><strong>Prevalencias</strong> nacionales, por área urbana y rural, por región natural y por departamento: anemia, desnutrición crónica, hipertensión, pobreza, afiliación a un seguro.</li>
+<li><strong>Asociaciones</strong> entre características medidas al mismo tiempo, expresadas como razones de prevalencia (RP).</li>
+<li><strong>Desigualdades</strong>: quintil de riqueza, área de residencia, lengua materna, nivel educativo.</li>
+<li><strong>Tendencias</strong> entre años, comparando encuestas sucesivas con el mismo indicador y la misma definición.</li>
+</ul>
+</div>
+<div>
+<p><strong>No responde (o responde mal)</strong></p>
+<ul>
+<li><strong>Causalidad</strong>: una asociación transversal no prueba que la exposición cause el desenlace.</li>
+<li><strong>Temporalidad</strong>: si la exposición vino antes del desenlace o al revés.</li>
+<li><strong>Incidencia</strong>: no sigue a las mismas personas en el tiempo, así que no cuenta casos nuevos.</li>
+<li><strong>Áreas pequeñas</strong>: la muestra no está diseñada para provincias ni distritos.</li>
+<li><strong>Lo que no se preguntó</strong>: ninguna técnica estadística crea una variable que el cuestionario no recogió.</li>
+</ul>
+</div>
+</div>
+<p>Tres de estas ideas merecen una línea más.</p>
+<p><strong>La temporalidad.</strong> Si encuentras que las personas con obesidad tienen más diabetes, la encuesta no te dice si la obesidad llegó primero. La persona con diabetes pudo haber cambiado su dieta, su peso o su actividad después del diagnóstico. Por eso en el título, los objetivos y la discusión se escribe “asociación” y no “efecto” ni “impacto”. En el <a href="../../disenos/transversal/index.html">estudio transversal</a> lo expliqué con más detalle.</p>
+<p><strong>La medida.</strong> Con un desenlace frecuente, como la anemia infantil, el OR de la regresión logística se aleja de la RP y exagera la asociación. Barros e Hirakata compararon alternativas que estiman la RP directamente, como la regresión de Poisson con varianza robusta y la log-binomial. En la ENDES y la ENAHO se usan sus versiones para encuestas complejas. Lo mostré con datos de la ENDES en el <a href="../../prospecto/or-vs-rp/inicial.html">Prospecto R n.º 1</a>.</p>
+<p><strong>El seguimiento.</strong> La ENDES repite conglomerados de un año a otro, pero en cada conglomerado visita viviendas distintas, así que no vuelve a entrevistar a las mismas personas. La ENAHO sí tiene una submuestra panel de viviendas que se encuestan cada año, pero analizarla requiere un diseño propio que no voy a cubrir en esta serie. Para una tesis o un artículo típico, trata ambas encuestas como lo que son: fotografías de un año.</p>
+</section>
+<section id="endes-o-enaho-depende-de-tu-tema" class="level2">
+<h2 class="anchored" data-anchor-id="endes-o-enaho-depende-de-tu-tema">¿ENDES o ENAHO? Depende de tu tema</h2>
+<p>La regla práctica: la ENDES es una encuesta de <strong>salud</strong>, con mediciones; la ENAHO es una encuesta de <strong>condiciones de vida</strong>, con ingresos y gastos.</p>
+<div class="tabla-bn">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>ENDES</th>
+<th>ENAHO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Para qué existe</strong></td>
+<td>Dinámica demográfica, salud materna e infantil, enfermedades no transmisibles y transmisibles, acceso a diagnóstico y tratamiento</td>
+<td>Pobreza, bienestar y condiciones de vida de los hogares; alcance de los programas sociales</td>
+</tr>
+<tr class="even">
+<td><strong>Temas típicos de tesis</strong></td>
+<td>Anemia, desnutrición crónica, lactancia, control prenatal, parto institucional, vacunas, anticoncepción, violencia contra la mujer, hipertensión, diabetes, obesidad, tamizaje de cáncer, salud mental, salud bucal y ocular</td>
+<td>Pobreza monetaria, gasto de bolsillo en salud, afiliación a un seguro, uso de servicios de salud, enfermedad crónica autorreportada, discapacidad, educación, empleo e ingresos</td>
+</tr>
+<tr class="odd">
+<td><strong>Mide en la persona</strong></td>
+<td>Sí: peso, talla, hemoglobina y presión arterial</td>
+<td>No: lo que reporta el informante</td>
+</tr>
+<tr class="even">
+<td><strong>Muestra 2025</strong></td>
+<td>36&nbsp;750 viviendas entrevistadas en 3&nbsp;253 conglomerados</td>
+<td>36&nbsp;594 viviendas en 5&nbsp;359 conglomerados</td>
+</tr>
+<tr class="odd">
+<td><strong>Representativa cada año para</strong></td>
+<td>Nacional, urbano y rural, Costa, Sierra y Selva, los 24 departamentos y el Callao</td>
+<td>Nacional, urbano y rural, los 24 departamentos, Costa, Sierra y Selva (urbana y rural), Lima Metropolitana y Callao</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="nota-fuente">
+Fuente: fichas técnicas de la ENDES 2025 y de la ENAHO 2025 (INEI), las más recientes a la fecha, que vienen dentro de cada zip que descargas. Los cuestionarios, los pesos y los niveles de representatividad son los mismos que en 2024.
+</p>
+<p>Algunos temas caben en las dos, como la afiliación a un seguro de salud o el acceso a agua. Ahí decide qué más necesitas: si tu pregunta cruza el seguro con la anemia o la presión arterial, es la ENDES; si lo cruza con el gasto o la pobreza, es la ENAHO.</p>
+<p>Y un error que conviene descartar desde ya: <strong>no se puede unir la ENDES con la ENAHO persona por persona</strong>. Son muestras independientes; ninguna vivienda está en las dos. Lo que sí puedes hacer es comparar indicadores agregados, por ejemplo por departamento, sabiendo que ese ya es un estudio ecológico, con sus propias limitaciones.</p>
+</section>
+<section id="la-unidad-de-análisis-decide-todo-lo-demás" class="level2">
+<h2 class="anchored" data-anchor-id="la-unidad-de-análisis-decide-todo-lo-demás">La unidad de análisis decide todo lo demás</h2>
+<p>Antes de descargar nada, pregúntate: <strong>¿quién es mi unidad de análisis?</strong> ¿El hogar, una persona del hogar, una mujer, un niño? La respuesta decide qué cuestionario usar, qué bases descargar, cómo unirlas y qué peso aplicar.</p>
+<p>En la ENDES esto es más delicado, porque dentro de cada hogar hay varias poblaciones, cada una con su cuestionario y su factor de ponderación:</p>
+<figure class="figura-bn figure">
+<picture>
+<source media="(max-width: 640px)" srcset="poblaciones-endes-movil.svg">
+<img src="https://anthonyromero.netlify.app/blog/endes-enaho-antes-de-empezar/poblaciones-endes.svg" alt="Diagrama dibujado a mano. Un recuadro grande representa el hogar y todos sus miembros, con el Cuestionario del Hogar y el peso HV005. Dentro hay tres recuadros: mujeres de 12 a 49 años (Cuestionario Individual, peso V005), que también informan sobre sus hijos menores de 5 años; una persona de 15 años o más por hogar (Cuestionario de Salud, peso PESO15_AMAS); y niños menores de 12 años (Cuestionario de Salud, peso Pesomen12)." class="figure-img">
+</picture>
+<figcaption>Quién responde qué en la ENDES 2025, según su ficha técnica.</figcaption>
+</figure>
+<p>Dos consecuencias prácticas:</p>
+<ul>
+<li><strong>La persona del Cuestionario de Salud es una sola por hogar</strong>, seleccionada. Si tu tesis es sobre hipertensión en adultos, tu población es esa persona seleccionada, con su peso, y no todos los adultos del hogar.</li>
+<li><strong>El peso depende del indicador, no solo de la persona.</strong> La ficha técnica de la ENDES indica, por ejemplo, que la desnutrición y la anemia en menores de 5 años se estiman con el factor del hogar (HV005), aunque los datos vengan de los niños. Por eso la ficha técnica se lee antes de calcular, no después.</li>
+</ul>
+<p>En la ENAHO la estructura es más simple: hay módulos del hogar (vivienda, gastos, la sumaria con la pobreza) y módulos de las personas (características de los miembros, educación, salud, empleo e ingresos). Igual tienes que decidir si tu unidad es el hogar o la persona, porque cambia el módulo base y el peso.</p>
+<p>Cómo unir esos módulos sin perder ni duplicar personas es el tema de la <a href="../../blog/endes-enaho-llaves/index.html">n.º 3</a>.</p>
+</section>
+<section id="errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Escribir un objetivo causal</strong>: “determinar el efecto de”, “el impacto de”. Con un diseño transversal se escribe “la asociación entre”.</li>
+<li><strong>Elegir la pregunta antes de revisar el cuestionario.</strong> Las preguntas cambian entre años; verifica en el cuestionario y el diccionario del año que vas a usar que tu variable existe y cómo se preguntó.</li>
+<li><strong>Pedirle a la encuesta un nivel geográfico que no tiene</strong>: provincias, distritos o un establecimiento de salud.</li>
+<li><strong>Usar a todos los adultos del hogar</strong> para un tema del Cuestionario de Salud, que se aplica a una sola persona por hogar.</li>
+<li><strong>Reportar OR como si fueran RP</strong> con un desenlace frecuente.</li>
+<li><strong>Intentar unir la ENDES con la ENAHO</strong> a nivel de personas u hogares.</li>
+</ul>
+</section>
+<section id="en-la-práctica-antes-de-descargar" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-práctica-antes-de-descargar">En la práctica: antes de descargar</h2>
+<div class="checklist-bn">
+<ol type="1">
+<li>Escribe tu pregunta en una línea, con la palabra <strong>asociación</strong> o <strong>prevalencia</strong>, no efecto.</li>
+<li>Elige la encuesta según tu tema y, si cabe en las dos, según con qué otra variable la vas a cruzar.</li>
+<li>Define tu unidad de análisis: hogar, persona, mujer de 12 a 49 años, niño, persona seleccionada de 15 años o más.</li>
+<li>Abre el cuestionario del año que vas a usar y confirma que <strong>todas</strong> tus variables existen, con la pregunta exacta.</li>
+<li>Confirma que tu nivel geográfico es uno de los dominios de inferencia de la ficha técnica.</li>
+<li>Si vas a comparar subgrupos pequeños (un departamento, un grupo de edad estrecho), revisa cuántos casos tendrías antes de comprometerte con la pregunta.</li>
+</ol>
+</div>
+<p>Si tu pregunta pasa esos seis filtros, recién vale la pena <a href="../../manuales/descargar-endes-enaho/index.html">descargar los datos</a>.</p>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>Tu objetivo dice: “Determinar el efecto de la obesidad sobre la hipertensión arterial en adultos, ENDES 2025”. ¿Qué le observarías?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+Que el diseño es transversal: el peso y la presión arterial se miden en la misma visita, así que la encuesta puede mostrar una asociación, no un efecto, ni saber qué apareció primero. El objetivo debería decir “determinar la asociación entre”. Y si la hipertensión es frecuente en tu población, el análisis debería reportar razones de prevalencia en vez de OR.
+</details>
+</div>
+<div class="pregunta">
+<p>Quieres estudiar la prevalencia de hipertensión en los distritos de tu provincia con la ENDES. ¿Es viable?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No como estimación representativa. Según su ficha técnica, la ENDES es representativa cada año a nivel nacional, urbano y rural, por región natural y por departamento, no por provincia ni por distrito. Puedes estimar la prevalencia en tu departamento, o replantear la pregunta.
+</details>
+</div>
+<div class="pregunta">
+<p>Para relacionar el gasto de bolsillo en salud con la anemia infantil, alguien propone unir la ENAHO y la ENDES por hogar. ¿Funciona?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;Son muestras independientes y ningún hogar aparece en las dos, así que no hay a quién unir. Una opción es un análisis ecológico con indicadores por departamento de cada encuesta, sabiendo que sus conclusiones son sobre departamentos, no sobre personas.
+</details>
+</div>
+</div>
+</section>
+<section id="la-serie" class="level2">
+<h2 class="anchored" data-anchor-id="la-serie">La serie</h2>
+<div class="serie-grid">
+<div class="serie-item actual">
+<span class="n">n.º 1 · estás aquí</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Fichas técnicas revisadas el 30 de diciembre de 2026.</p>
+<ul>
+<li>Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
+<li>Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Nacional de Hogares 2025. Lima: INEI. Incluida en los archivos de descarga de la ENAHO 2025: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
+<li>Barros AJD, Hirakata VN. Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio. <em>BMC Med Res Methodol</em>. 2003;3:21. doi:10.1186/1471-2288-3-21</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Bases secundarias</category>
+  <category>Investigación y publicación</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/blog/endes-enaho-antes-de-empezar/</guid>
+  <pubDate>Wed, 30 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/blog/endes-enaho-antes-de-empezar/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>Las llaves: cómo unir los módulos de la ENDES o la ENAHO sin perder ni duplicar personas</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/blog/endes-enaho-llaves/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../blog.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/blog.svg" class="img-fluid"><span><b>Blog</b><em>Investigar con bases nacionales · n.º 3 de 6</em></span></a></p>
+<p>Casi ninguna pregunta de tesis se responde con una sola base de la ENDES o la ENAHO. La anemia del niño está en un archivo; la educación de la madre, en otro; el área de residencia, en un tercero. Para juntarlos hay que unirlos, y la unión es el paso donde más datos se pierden o se duplican sin que R ni Stata digan nada.</p>
+<div class="en-una-frase">
+<p>Antes de unir dos bases, comprueba que la llave identifica una sola fila, cuenta las filas antes y después, y explica las que no encontraron pareja.</p>
+</div>
+<section id="qué-es-una-llave" class="level2">
+<h2 class="anchored" data-anchor-id="qué-es-una-llave">Qué es una llave</h2>
+<p>Una <strong>llave</strong> es la variable, o la combinación de variables, que identifica a <strong>una sola fila</strong> de una base. Cada base tiene un nivel: una fila por hogar, por persona, por mujer, por nacimiento. Y su llave depende de ese nivel:</p>
+<ul>
+<li>En una base de <strong>hogares</strong>, la llave identifica al hogar.</li>
+<li>En una base de <strong>personas</strong>, hace falta el hogar <strong>más</strong> el número de la persona dentro del hogar.</li>
+</ul>
+<p>Si unes dos bases con una llave incompleta, cada fila de una se empareja con varias de la otra, y el resultado tiene más filas de las que debería. Si la llave está bien pero una base no tiene a todos, pierdes casos. Las dos cosas pasan en silencio.</p>
+</section>
+<section id="las-llaves-de-la-endes" class="level2">
+<h2 class="anchored" data-anchor-id="las-llaves-de-la-endes">Las llaves de la ENDES</h2>
+<p>En la ENDES casi todo se une a <strong>RECH1</strong>, la base de los miembros del hogar, con dos piezas: el identificador del hogar (<code>HHID</code>) y el número de línea de la persona dentro del hogar (<code>HVIDX</code>). Lo que cambia de una base a otra es el nombre que recibe ese número de línea.</p>
+<figure class="figura-bn figure">
+<picture>
+<source media="(max-width: 640px)" srcset="llaves-endes-movil.svg">
+<img src="https://anthonyromero.netlify.app/blog/endes-enaho-llaves/llaves-endes.svg" alt="Mapa de llaves de la ENDES 2025. RECH0, el hogar, se identifica con HHID. RECH1, los miembros del hogar, con HHID y HVIDX. Las demás bases se unen a RECH1 por HHID y un número de línea: REC0111 con V003, RECH6 con HC0, CSALUD01 con QSNUMERO y CSALUD08 con QS801. REC21, nacimientos, se une a REC0111 por CASEID, y al hogar por B16 cuando el hijo vive en el hogar." class="figure-img">
+</picture>
+<figcaption>Las llaves de la ENDES 2025, verificadas con los diccionarios y con los datos.</figcaption>
+</figure>
+<div class="tabla-bn">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Base</th>
+<th>Una fila por</th>
+<th>Filas en 2025</th>
+<th>Llave</th>
+<th>Se une a RECH1 con</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RECH0</td>
+<td>hogar</td>
+<td>37&nbsp;331</td>
+<td><code>HHID</code></td>
+<td><code>HHID</code></td>
+</tr>
+<tr class="even">
+<td>RECH1</td>
+<td>miembro del hogar</td>
+<td>131&nbsp;929</td>
+<td><code>HHID</code> + <code>HVIDX</code></td>
+<td>(es la base de llegada)</td>
+</tr>
+<tr class="odd">
+<td>REC0111</td>
+<td>mujer de 12 a 49 años</td>
+<td>36&nbsp;260</td>
+<td><code>CASEID</code></td>
+<td><code>HHID</code> + <code>V003</code> = <code>HVIDX</code></td>
+</tr>
+<tr class="even">
+<td>REC21</td>
+<td>hijo nacido de cada mujer</td>
+<td>57&nbsp;196</td>
+<td><code>CASEID</code> + <code>BIDX</code></td>
+<td><code>HHID</code> + <code>B16</code> = <code>HVIDX</code>, si vive en el hogar</td>
+</tr>
+<tr class="odd">
+<td>RECH6</td>
+<td>niño menor de 6 años</td>
+<td>19&nbsp;298</td>
+<td><code>HHID</code> + <code>HC0</code></td>
+<td><code>HHID</code> + <code>HC0</code> = <code>HVIDX</code></td>
+</tr>
+<tr class="even">
+<td>CSALUD01</td>
+<td>persona de 15 años o más seleccionada</td>
+<td>33&nbsp;569</td>
+<td><code>HHID</code></td>
+<td><code>HHID</code> + <code>QSNUMERO</code> = <code>HVIDX</code></td>
+</tr>
+<tr class="odd">
+<td>CSALUD08</td>
+<td>niño menor de 12 años</td>
+<td>39&nbsp;922</td>
+<td><code>HHID</code> + <code>QS801</code></td>
+<td><code>HHID</code> + <code>QS801</code> = <code>HVIDX</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="nota-fuente">
+Fuente: diccionarios de variables de la ENDES 2025 (INEI). Comprobé con los datos de 2025 que cada llave identifica una sola fila y que todas las uniones de la última columna encuentran su pareja en RECH1.
+</p>
+<p>Tres detalles que conviene saber antes de unir:</p>
+<ul>
+<li><strong>RECH0 tiene más hogares que RECH1.</strong> RECH0 incluye a los hogares donde la entrevista no se completó: en 2025, 37&nbsp;331 hogares, de los cuales 33&nbsp;569 tienen la entrevista completa (<code>HV015</code> = 1). Solo estos tienen miembros en RECH1. Si empiezas por RECH0, filtra <code>HV015 == 1</code>.</li>
+<li><strong><code>CASEID</code> es el <code>HHID</code> más la línea de la mujer, con espacios en medio.</strong> Compararlo como texto es frágil, porque los espacios cambian según cómo leas el archivo. Para unir a la mujer con su hogar, usa <code>HHID</code> y <code>V003</code>.</li>
+<li><strong><code>B16</code> vale 0 cuando el hijo no vive en el hogar.</strong> En 2025, 8&nbsp;431 hijos vivos tienen <code>B16</code> = 0, y los hijos fallecidos no tienen valor. Esos niños no tienen fila propia en RECH1 ni en RECH6.</li>
+</ul>
+</section>
+<section id="las-llaves-de-la-enaho" class="level2">
+<h2 class="anchored" data-anchor-id="las-llaves-de-la-enaho">Las llaves de la ENAHO</h2>
+<p>En la ENAHO las llaves son más regulares. El hogar se identifica con tres variables, y la persona con una cuarta:</p>
+<div class="tabla-bn">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Base</th>
+<th>Una fila por</th>
+<th>Filas en 2025</th>
+<th>Llave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sumaria</td>
+<td>hogar con entrevista completa o incompleta</td>
+<td>33&nbsp;702</td>
+<td><code>CONGLOME</code> + <code>VIVIENDA</code> + <code>HOGAR</code></td>
+</tr>
+<tr class="even">
+<td>Módulo 100 (vivienda y hogar)</td>
+<td>hogar visitado, con cualquier resultado</td>
+<td>44&nbsp;599</td>
+<td><code>CONGLOME</code> + <code>VIVIENDA</code> + <code>HOGAR</code></td>
+</tr>
+<tr class="odd">
+<td>Módulo 200 (miembros del hogar)</td>
+<td>persona</td>
+<td>115&nbsp;145</td>
+<td><code>CONGLOME</code> + <code>VIVIENDA</code> + <code>HOGAR</code> + <code>CODPERSO</code></td>
+</tr>
+<tr class="even">
+<td>Módulo 400 (salud)</td>
+<td>persona</td>
+<td>107&nbsp;802</td>
+<td><code>CONGLOME</code> + <code>VIVIENDA</code> + <code>HOGAR</code> + <code>CODPERSO</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="nota-fuente">
+Fuente: diccionario de variables de la ENAHO 2025 (INEI). Llaves y conteos verificados con los datos de 2025.
+</p>
+<p>Cuatro detalles:</p>
+<ul>
+<li><strong>El módulo 100 tiene hogares que no respondieron.</strong> Incluye rechazos, ausencias y viviendas desocupadas (<code>RESULT</code> 3 a 7). La sumaria solo tiene a los hogares con entrevista completa o incompleta (<code>RESULT</code> 1 o 2).</li>
+<li><strong>No olvides <code>HOGAR</code>.</strong> En una vivienda puede vivir más de un hogar. <code>CONGLOME</code> + <code>VIVIENDA</code> identifica la vivienda, no el hogar.</li>
+<li><strong>No todos los módulos tienen a las mismas personas.</strong> Las 7&nbsp;343 personas del módulo 200 que no están en el 400 no son miembros del hogar o no tienen ese dato registrado. Decide tu población antes de unir, no después.</li>
+<li><strong>Lee las llaves igual en todos los módulos.</strong> En los archivos, <code>CONGLOME</code> viene con ceros a la izquierda (<code>015009</code>). Si en un módulo lo lees como número y en otro como texto, la unión no encuentra a nadie. Y si unes varios años, agrega <code>AÑO</code> a la llave, porque los conglomerados se repiten de un año a otro.</li>
+</ul>
+</section>
+<section id="las-tres-preguntas-antes-de-unir" class="level2">
+<h2 class="anchored" data-anchor-id="las-tres-preguntas-antes-de-unir">Las tres preguntas antes de unir</h2>
+<p>Antes de seguir con el análisis, cualquier unión debe pasar estas tres preguntas:</p>
+<ol type="1">
+<li><strong>¿La llave identifica una sola fila en cada base?</strong> Si hay duplicados, la llave está incompleta.</li>
+<li><strong>¿Cuántas filas había antes y cuántas hay después?</strong> Si unes personas con su hogar, el número de personas no debe cambiar.</li>
+<li><strong>¿Cuántas filas no encontraron pareja, y por qué?</strong> Algunas son esperables, como los hijos que no viven en el hogar o los hogares sin entrevista completa. Otras delatan un error.</li>
+</ol>
+</section>
+<section id="en-r-con-la-endes" class="level2">
+<h2 class="anchored" data-anchor-id="en-r-con-la-endes">En R, con la ENDES</h2>
+<p>Este bloque usa la ENDES 2025. Si es tu primera vez, mira cómo <a href="../../manuales/descargar-endes-enaho/index.html">descargar los datos y dónde guardarlos</a>. Si tu proyecto de RStudio está en la carpeta que contiene <code>ENDES/2025</code>, no cambies nada; si no, escribe en <code>ruta</code> la ruta completa. Los comentarios con “≈” son los resultados que obtuve con los datos de 2025.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Paquetes (se instalan solo si faltan)</span></span>
+<span id="cb1-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">requireNamespace</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data.table"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">quietly =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data.table"</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(data.table)</span>
+<span id="cb1-4"></span>
+<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)</span></span>
+<span id="cb1-6">ruta <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ENDES/2025"</span></span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Busca cada archivo dentro de la carpeta, sin importar el código del zip (1036, 1038...)</span></span>
+<span id="cb1-9">buscar <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(archivo) {</span>
+<span id="cb1-10">  f <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list.files</span>(ruta, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pattern =</span> archivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">recursive =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">full.names =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-11">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(f) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stop</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"No encuentro "</span>, archivo, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">" en "</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">normalizePath</span>(ruta, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mustWork =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>),</span>
+<span id="cb1-12">                           <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">". Revisa la guía de descarga o cambia `ruta`."</span>)</span>
+<span id="cb1-13">  f[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]</span>
+<span id="cb1-14">}</span>
+<span id="cb1-15">miembros <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fread</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">buscar</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"RECH1_2025.csv"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"UTF-8"</span>,</span>
+<span id="cb1-16">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">select =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HVIDX"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HV104"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HV105"</span>))</span>
+<span id="cb1-17">mujeres  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fread</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">buscar</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"REC0111_2025.csv"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"UTF-8"</span>,</span>
+<span id="cb1-18">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">select =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CASEID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"V003"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"V012"</span>))</span>
+<span id="cb1-19"></span>
+<span id="cb1-20"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. ¿La llave identifica una sola fila? 0 = sí</span></span>
+<span id="cb1-21"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anyDuplicated</span>(miembros, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HVIDX"</span>))</span>
+<span id="cb1-22"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anyDuplicated</span>(mujeres, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CASEID"</span>)</span>
+<span id="cb1-23"></span>
+<span id="cb1-24"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Unir: a cada mujer, sus datos como miembro del hogar (la línea V003 es su HVIDX)</span></span>
+<span id="cb1-25">unida <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">merge</span>(mujeres, miembros, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">all.x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>,</span>
+<span id="cb1-26">               <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by.x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"V003"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by.y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HVIDX"</span>))</span>
+<span id="cb1-27"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(mujeres)           <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ≈ 36&nbsp;260 mujeres</span></span>
+<span id="cb1-28"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(unida)             <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># debe ser el mismo número</span></span>
+<span id="cb1-29"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(unida<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>HV104)) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># mujeres que no encontraron su fila en RECH1: 0</span></span>
+<span id="cb1-30"></span>
+<span id="cb1-31"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 3. El error: unir solo por HHID. data.table lo frena con un error porque la unión</span></span>
+<span id="cb1-32"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#    multiplica las filas; con allow.cartesian = TRUE lo forzamos para ver el problema</span></span>
+<span id="cb1-33">mal <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">merge</span>(mujeres, miembros, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HHID"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">allow.cartesian =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-34"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(mal)               <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ≈ 175&nbsp;464: cada mujer repetida por cada miembro de su hogar</span></span></code></pre></div></div>
+<p>Fíjate en la última unión. Sin <code>allow.cartesian = TRUE</code>, <code>data.table</code> se niega a hacerla y avisa que el resultado tendría más filas que las dos bases juntas. Es una protección útil, porque otras funciones, como <code>merge()</code> con un <code>data.frame</code> común o <code>left_join()</code> en las versiones antiguas de dplyr, la hacen sin avisar.</p>
+</section>
+<section id="en-r-con-la-enaho" class="level2">
+<h2 class="anchored" data-anchor-id="en-r-con-la-enaho">En R, con la ENAHO</h2>
+<p>Este bloque une a cada persona del módulo 200 con la pobreza de su hogar, que está en la sumaria. Es una unión de muchos a uno: muchas personas, un hogar.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Paquetes (se instalan solo si faltan)</span></span>
+<span id="cb2-2"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">requireNamespace</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data.table"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">quietly =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data.table"</span>)</span>
+<span id="cb2-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(data.table)</span>
+<span id="cb2-4"></span>
+<span id="cb2-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Carpeta donde guardaste la ENAHO 2025 (con barras /, también en Windows)</span></span>
+<span id="cb2-6">ruta <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ENAHO/2025"</span></span>
+<span id="cb2-7"></span>
+<span id="cb2-8">buscar <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(archivo) {</span>
+<span id="cb2-9">  f <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list.files</span>(ruta, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pattern =</span> archivo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">recursive =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">full.names =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb2-10">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(f) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stop</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"No encuentro "</span>, archivo, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">" en "</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">normalizePath</span>(ruta, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mustWork =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>),</span>
+<span id="cb2-11">                           <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">". Revisa la guía de descarga o cambia `ruta`."</span>)</span>
+<span id="cb2-12">  f[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]</span>
+<span id="cb2-13">}</span>
+<span id="cb2-14">llave_hogar <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CONGLOME"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"VIVIENDA"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"HOGAR"</span>)</span>
+<span id="cb2-15">personas <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fread</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">buscar</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Enaho01-2025-200.csv"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Latin-1"</span>,</span>
+<span id="cb2-16">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">select =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(llave_hogar, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CODPERSO"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P207"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"P208A"</span>))</span>
+<span id="cb2-17">sumaria  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fread</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">buscar</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Sumaria-2025.csv"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">encoding =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Latin-1"</span>,</span>
+<span id="cb2-18">                  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">select =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(llave_hogar, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"POBREZA"</span>))</span>
+<span id="cb2-19"></span>
+<span id="cb2-20"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 1. ¿Las llaves identifican una sola fila? 0 = sí</span></span>
+<span id="cb2-21"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anyDuplicated</span>(personas, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(llave_hogar, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CODPERSO"</span>))</span>
+<span id="cb2-22"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anyDuplicated</span>(sumaria, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> llave_hogar)</span>
+<span id="cb2-23"></span>
+<span id="cb2-24"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 2. Unir: a cada persona, la pobreza de su hogar (muchas personas, un hogar)</span></span>
+<span id="cb2-25">unida <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">merge</span>(personas, sumaria, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> llave_hogar, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">all.x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb2-26"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(personas)            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ≈ 115&nbsp;145 personas</span></span>
+<span id="cb2-27"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(unida)               <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># debe ser el mismo número</span></span>
+<span id="cb2-28"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">is.na</span>(unida<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>POBREZA)) <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># personas cuyo hogar no está en la sumaria</span></span>
+<span id="cb2-29"></span>
+<span id="cb2-30"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 3. El error: olvidar HOGAR (en una vivienda puede haber más de un hogar)</span></span>
+<span id="cb2-31">mal <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">merge</span>(personas, sumaria, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">by =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"CONGLOME"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"VIVIENDA"</span>))</span>
+<span id="cb2-32"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nrow</span>(mal)                 <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ≈ 118&nbsp;108: personas duplicadas en viviendas con varios hogares</span></span></code></pre></div></div>
+</section>
+<section id="errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Unir con una llave incompleta</strong>: solo <code>HHID</code> para personas de la ENDES, o solo <code>CONGLOME</code> + <code>VIVIENDA</code> en la ENAHO.</li>
+<li><strong>No contar las filas antes y después</strong> y descubrir el problema recién cuando las prevalencias salen raras.</li>
+<li><strong>Empezar por RECH0 sin filtrar</strong> los hogares sin entrevista completa.</li>
+<li><strong>Tratar <code>B16</code> = 0 como un número de línea</strong> y buscar a ese niño en el hogar.</li>
+<li><strong>Leer las llaves con tipos distintos</strong> en cada módulo, número en uno y texto en otro.</li>
+<li><strong>Unir varios años sin <code>AÑO</code></strong> en la llave.</li>
+</ul>
+</section>
+<section id="en-la-práctica-antes-de-unir" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-práctica-antes-de-unir">En la práctica: antes de unir</h2>
+<div class="checklist-bn">
+<ol type="1">
+<li>Anota en qué nivel está cada base que vas a usar: hogar, persona, mujer, nacimiento, niño.</li>
+<li>Busca la llave de cada una en el diccionario del año.</li>
+<li>Comprueba que la llave no tiene duplicados (<code>anyDuplicated()</code> debe dar 0).</li>
+<li>Une partiendo de la base que define tu población y anota cuántas filas tiene.</li>
+<li>Después de unir, compara el número de filas y cuenta las que quedaron sin pareja.</li>
+<li>Escribe en tu cuaderno de análisis por qué esas filas no tienen pareja. Te lo preguntarán.</li>
+</ol>
+</div>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>Unes REC0111 (36&nbsp;260 mujeres) con RECH1 usando solo <code>HHID</code> y obtienes 175&nbsp;464 filas. ¿Qué pasó?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+La llave está incompleta. <code>HHID</code> identifica al hogar, no a la persona, así que cada mujer se emparejó con todos los miembros de su hogar. La unión correcta usa <code>HHID</code> y la línea de la mujer: <code>V003</code> en REC0111 igual a <code>HVIDX</code> en RECH1. Así el resultado tiene las mismas 36&nbsp;260 filas.
+</details>
+</div>
+<div class="pregunta">
+<p>Quieres analizar la anemia de los niños menores de 5 años según características de la madre. Unes REC21 con RECH6 por <code>HHID</code> y <code>B16</code> = <code>HC0</code>, y muchos hijos de REC21 no encuentran pareja. ¿Es un error?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No necesariamente. REC21 tiene a todos los hijos nacidos de cada mujer, de cualquier edad, vivos o fallecidos. RECH6 solo tiene a los niños menores de 6 años del hogar. Además, los hijos que no viven con la madre tienen <code>B16</code> = 0. Lo que debes hacer es definir tu población (hijos vivos, menores de 5 años, que viven en el hogar) y comprobar que esos sí se unen.
+</details>
+</div>
+<div class="pregunta">
+<p>En la ENAHO unes el módulo 200 con la sumaria y el resultado tiene más filas que personas. ¿Qué revisarías primero?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+Si la llave incluye <code>HOGAR</code>. Sin esa variable, las personas de viviendas con más de un hogar se emparejan con todos los hogares de su vivienda. Con <code>CONGLOME</code>, <code>VIVIENDA</code> y <code>HOGAR</code>, cada persona tiene un solo hogar y el número de filas no cambia.
+</details>
+</div>
+</div>
+</section>
+<section id="la-serie" class="level2">
+<h2 class="anchored" data-anchor-id="la-serie">La serie</h2>
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 3 · estás aquí</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Documentos y datos revisados el 30 de diciembre de 2026.</p>
+<ul>
+<li>Instituto Nacional de Estadística e Informática. Diccionarios de variables de la Encuesta Demográfica y de Salud Familiar, 2025 (RECH0, RECH1, REC0111, REC21, RECH6, CSALUD01 y CSALUD08). Lima: INEI. Incluidos en los archivos de descarga: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
+<li>Instituto Nacional de Estadística e Informática. Diccionario de variables de la Encuesta Nacional de Hogares 2025. Lima: INEI. Incluido en los archivos de descarga: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
+<li>Barrett T, Dowle M, Srinivasan A, et al.&nbsp;data.table: Extension of <code>data.frame</code>. Paquete de R. Disponible en: <a href="https://CRAN.R-project.org/package=data.table">CRAN.R-project.org/package=data.table</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Bases secundarias</category>
+  <category>R</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/blog/endes-enaho-llaves/</guid>
+  <pubDate>Wed, 30 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/blog/endes-enaho-llaves/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>El mapa del trabajo: de la descarga al reporte con la ENDES o la ENAHO</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/blog/endes-enaho-mapa-del-trabajo/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../blog.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/blog.svg" class="img-fluid"><span><b>Blog</b><em>Investigar con bases nacionales · n.º 2 de 6</em></span></a></p>
+<p>En la <a href="../../blog/endes-enaho-antes-de-empezar/index.html">n.º 1</a> vimos qué puede y qué no puede responder la ENDES o la ENAHO. Si tu pregunta pasó ese filtro, lo que sigue es un camino con siete paradas. Ninguna es difícil por sí sola; los problemas aparecen cuando una se salta o se hace fuera de orden, por ejemplo, cuando se construyen variables antes de saber cómo unir los módulos.</p>
+<div class="en-una-frase">
+<p>Primero se lee la documentación, después se tocan los datos, y el diseño muestral se respeta hasta la última tabla.</p>
+</div>
+<section id="las-siete-paradas" class="level2">
+<h2 class="anchored" data-anchor-id="las-siete-paradas">Las siete paradas</h2>
+<figure class="figura-bn figure">
+<picture>
+<source media="(max-width: 640px)" srcset="mapa-del-trabajo-movil.svg">
+<img src="https://anthonyromero.netlify.app/blog/endes-enaho-mapa-del-trabajo/mapa-del-trabajo.svg" alt="Mapa del trabajo con la ENDES o la ENAHO en siete paradas: pregunta y unidad de análisis; cuestionario y diccionario del año; descarga y carpeta de trabajo; unir módulos con sus llaves; construir tus variables; diseño muestral y análisis; reporte con STROBE. Cada parada indica la entrada de la serie que la explica." class="figure-img">
+</picture>
+<figcaption>Las siete paradas y la entrada de la serie que explica cada una.</figcaption>
+</figure>
+<p><strong>1. Pregunta y unidad de análisis.</strong> Escribe tu pregunta en términos de prevalencia o asociación y decide quién es tu unidad: el hogar, una persona, una mujer de 12 a 49 años, un niño o la persona de 15 años o más seleccionada. <em>Error típico:</em> una pregunta causal o una unidad que la encuesta no tiene. Lo desarrollé en la <a href="../../blog/endes-enaho-antes-de-empezar/index.html">n.º 1</a>.</p>
+<p><strong>2. Cuestionario y diccionario del año.</strong> Antes de descargar las bases, abre el cuestionario y el diccionario de variables del año que vas a usar. El cuestionario te dice cómo se hizo cada pregunta y a quién; el diccionario, en qué variable y en qué base quedó cada respuesta. <em>Error típico:</em> asumir que una variable existe porque estaba en otro año, o leer solo el nombre de la variable sin la pregunta que la originó. Lo veremos en detalle en la n.º 5.</p>
+<p><strong>3. Descarga y carpeta de trabajo.</strong> Descarga solo los módulos que necesitas y guárdalos en una carpeta ordenada por encuesta y año. <em>Error típico:</em> mezclar archivos de años distintos o perder la ficha técnica que viene en cada zip. Está todo, con capturas del portal, en la <a href="../../manuales/descargar-endes-enaho/index.html">guía de descarga</a>.</p>
+<p><strong>4. Unir módulos con sus llaves.</strong> Casi ninguna pregunta se responde con una sola base. Hay que unirlas con las variables que identifican a cada hogar y a cada persona. <em>Error típico:</em> unir con una llave incompleta y multiplicar filas sin darte cuenta. Es el tema de la <a href="../../blog/endes-enaho-llaves/index.html">n.º 3</a>.</p>
+<p><strong>5. Construir tus variables.</strong> Recodificar, crear categorías y aplicar los filtros de población que define el INEI. <em>Error típico:</em> dejar los códigos de “no sabe” o “sin dato” como si fueran valores reales, o calcular un indicador con una definición distinta de la oficial. Lo veremos en la n.º 5.</p>
+<p><strong>6. Diseño muestral y análisis.</strong> Declarar los conglomerados, los estratos y el peso que corresponde, y recién después estimar prevalencias, razones de prevalencia o modelos. <em>Error típico:</em> analizar la base como si fuera una muestra aleatoria simple. El porqué va en la n.º 4; el código, en los Prospecto R, por ejemplo <a href="../../prospecto/or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a>.</p>
+<p><strong>7. Reporte.</strong> Describir la fuente, el diseño y los pesos en los métodos, y presentar los resultados con sus intervalos de confianza. <em>Error típico:</em> no decir que se usaron los pesos ni reportar el número de casos sin ponderar. Lo veremos en la n.º 6.</p>
+</section>
+<section id="cómo-citar-la-base" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-citar-la-base">Cómo citar la base</h2>
+<p>La base de datos es una fuente y se cita como tal, aparte de las fichas técnicas o los informes del INEI que también uses. El estilo de la National Library of Medicine (el que usa Vancouver) trata una base de datos en internet casi como un libro: autor institucional, título, la marca [Internet], lugar, editor, fecha de publicación, fecha de consulta y dirección. Para la ENDES 2025 quedaría así:</p>
+<div class="cita-bn">
+<p>Instituto Nacional de Estadística e Informática. Encuesta Demográfica y de Salud Familiar (ENDES) 2025 [Internet]. Lima: INEI; 2026 [citado 30 dic 2026]. Disponible en: https://proyectos.inei.gob.pe/microdatos/</p>
+</div>
+<p>Tres detalles que suelen observar:</p>
+<ul>
+<li><strong>El año de la encuesta y el año de publicación no son el mismo.</strong> La ENDES 2025 se terminó de recoger en febrero de 2026, según su ficha técnica, así que su base se publicó en 2026.</li>
+<li><strong>Revisa el estilo de tu universidad o de la revista.</strong> Si piden APA u otro, cambia el orden de los elementos, no los elementos.</li>
+<li><strong>En los métodos, nombra los módulos que usaste</strong>, por ejemplo “Características del Hogar (RECH0 y RECH1) y Cuestionario de Salud (CSALUD01)”. Así otra persona puede repetir tu análisis.</li>
+</ul>
+</section>
+<section id="el-comité-de-ética" class="level2">
+<h2 class="anchored" data-anchor-id="el-comité-de-ética">El comité de ética</h2>
+<p>Que la base sea pública no quiere decir que no necesite comité de ética. Las pautas éticas internacionales del CIOMS indican que todo protocolo que use datos ya recolectados debe presentarse a un comité de ética en investigación. Quien decide si tu estudio se exonera o pasa por una revisión abreviada es el comité, no tú. Por eso, antes de dar algo por hecho, pregunta en el comité de tu universidad o institución qué piden para bases secundarias.</p>
+<p>Lo que sí puedes afirmar en tu protocolo, porque lo comprobé revisando las variables de las bases de 2025:</p>
+<ul>
+<li>Las bases son de <strong>acceso público</strong> y no contienen nombres, documentos de identidad ni direcciones de las personas.</li>
+<li>Sí incluyen datos de ubicación: el ubigeo, el número de conglomerado, el nombre del centro poblado y sus coordenadas geográficas (las del conglomerado o del centro poblado, no las de cada vivienda). Por eso también hay que comprometerse a cuidarlos.</li>
+</ul>
+<p>Una sección de ética para un estudio con la ENDES o la ENAHO suele incluir:</p>
+<ol type="1">
+<li>La fuente: base pública del INEI, anonimizada, descargada del portal de microdatos.</li>
+<li>Que no se intentará identificar a ninguna persona ni hogar.</li>
+<li>Que no se publicarán mapas con las coordenadas de los conglomerados ni tablas con celdas tan pequeñas que permitan reconocer a alguien.</li>
+<li>Que el protocolo se presentó al comité de ética, con la decisión que tomó.</li>
+</ol>
+</section>
+<section id="errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Descargar todo y después pensar la pregunta.</strong> Termina en un análisis sin hipótesis, que salta de variable en variable.</li>
+<li><strong>No guardar la ficha técnica ni el cuestionario del año.</strong> Son tu sustento cuando el jurado pregunte cómo se midió algo.</li>
+<li><strong>Citar solo el informe del INEI</strong> y no la base de datos que analizaste.</li>
+<li><strong>Escribir “no requiere comité de ética por ser una base pública”</strong> sin que el comité lo haya decidido.</li>
+<li><strong>Cambiar el orden</strong>: construir variables antes de unir, o analizar antes de declarar el diseño muestral.</li>
+</ul>
+</section>
+<section id="en-la-práctica-antes-de-pasar-a-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-práctica-antes-de-pasar-a-los-datos">En la práctica: antes de pasar a los datos</h2>
+<div class="checklist-bn">
+<ol type="1">
+<li>Tengo la pregunta y la unidad de análisis por escrito.</li>
+<li>Tengo el cuestionario, el diccionario y la ficha técnica <strong>del mismo año</strong> que voy a analizar.</li>
+<li>Anoté qué módulos necesito y con qué llaves se unen.</li>
+<li>Sé qué peso, conglomerado y estrato corresponden a mi indicador.</li>
+<li>Tengo la cita de la base en el estilo que me piden.</li>
+<li>Presenté el protocolo al comité de ética, o sé cuándo y cómo hacerlo.</li>
+</ol>
+</div>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>Un tesista escribe en su proyecto: “Por tratarse de una base pública, el estudio no requiere evaluación de un comité de ética”. ¿Qué le observarías?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+Que esa decisión no le corresponde. Las pautas del CIOMS indican que los protocolos que usan datos ya recolectados se presentan a un comité de ética, y es el comité el que decide si lo exonera o lo revisa de forma abreviada. Debería presentar el protocolo y reportar la decisión del comité.
+</details>
+</div>
+<div class="pregunta">
+<p>Tu tesis usa la ENDES 2025 y en las referencias solo aparece el informe principal del INEI. ¿Qué falta?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+La cita de la base de datos que analizaste, con su año de publicación y la dirección del portal de microdatos. El informe es otra fuente: sirve para comparar tus cifras, pero no reemplaza a la base.
+</details>
+</div>
+<div class="pregunta">
+<p>Quieres incluir en tu artículo un mapa con la ubicación exacta de los conglomerados donde la prevalencia de anemia fue más alta. ¿Es una buena idea?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;Las coordenadas de los conglomerados vienen en la base, pero publicarlas junto con resultados de salud facilita reconocer a comunidades pequeñas. Es mejor presentar los resultados por departamento o por área de residencia, que además son los niveles para los que la encuesta es representativa.
+</details>
+</div>
+</div>
+</section>
+<section id="la-serie" class="level2">
+<h2 class="anchored" data-anchor-id="la-serie">La serie</h2>
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 2 · estás aquí</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Documentos revisados el 30 de diciembre de 2026.</p>
+<ul>
+<li>Council for International Organizations of Medical Sciences (CIOMS). International ethical guidelines for health-related research involving humans. 4.ª ed.&nbsp;Ginebra: CIOMS; 2016. Pauta 12: recolección, almacenamiento y uso de datos en investigaciones relacionadas con la salud.</li>
+<li>Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers [Internet]. 2.ª ed.&nbsp;Wendling D, editor. Bethesda (MD): National Library of Medicine (US); 2007-. Capítulo 24, Databases/Retrieval Systems/Datasets on the Internet. Disponible en: <a href="https://www.ncbi.nlm.nih.gov/books/NBK7273/">ncbi.nlm.nih.gov/books/NBK7273</a></li>
+<li>Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
+<li>Instituto Nacional de Estadística e Informática. Diccionarios de variables de la ENDES 2025 (módulo RECH0) y de la ENAHO 2025 (módulo 100). Lima: INEI. Incluidos en los archivos de descarga.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Bases secundarias</category>
+  <category>Investigación y publicación</category>
+  <category>Tesis</category>
+  <guid>https://anthonyromero.netlify.app/blog/endes-enaho-mapa-del-trabajo/</guid>
+  <pubDate>Wed, 30 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/blog/endes-enaho-mapa-del-trabajo/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
   <title>Estudios de pruebas diagnósticas</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
   <link>https://anthonyromero.netlify.app/disenos/pruebas-diagnosticas/</link>
@@ -5220,817 +6377,6 @@ font-style: inherit;">12</span></span></code></pre></div></div>
   <guid>https://anthonyromero.netlify.app/casos/error-tipo-i-y-ii/</guid>
   <pubDate>Wed, 18 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/casos/error-tipo-i-y-ii/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿11,2 ± 0,1 describe a los niños?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/de-vs-ee/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 6</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Un tesista realiza un estudio transversal en 225 niños de 6 a 35 meses atendidos en los establecimientos de salud de un distrito altoandino. Mide la hemoglobina capilar con un hemoglobinómetro portátil.</p>
-<p>En la Tabla 1 de su tesis escribe: “Hemoglobina: 11,2 ± 0,1 g/dL”. En la sustentación, un jurado comenta que una dispersión tan pequeña es poco creíble en niños de esa edad. El tesista revisa su salida de R y descubre lo que pasó: reportó el error estándar de la media (EE), no la desviación estándar (DE).</p>
-<p>Con los datos correctos:</p>
-<ul>
-<li><strong>Media:</strong> 11,2 g/dL</li>
-<li><strong>DE:</strong> 1,5 g/dL</li>
-<li><strong>EE:</strong> 1,5 / √225 = 0,1 g/dL</li>
-<li><strong>IC 95% de la media:</strong> 11,0 a 11,4 g/dL</li>
-</ul>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>El valor “± 0,1” indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</p></li>
-<li><p>Si 0,1 es el EE, la DE de la muestra es 0,1 × √225 = 1,5 g/dL.</p></li>
-<li><p>Para describir a los participantes en la Tabla 1, corresponde reportar la DE.</p></li>
-<li><p>Si la muestra se cuadruplicara, el EE se reduciría a la mitad, pero la DE se mantendría aproximadamente igual.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) El valor “± 0,1” indica que casi todos los niños tienen una hemoglobina entre 11,0 y 11,4 g/dL.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Ese rango es el IC 95% de la <strong>media</strong>, no el de los valores individuales. La variabilidad entre niños la da la <a href="../../prospecto/diccionario.html#desviacion-estandar" class="dic">desviación estándar</a>: si la hemoglobina tuviera una distribución aproximadamente normal, alrededor del 95% de los niños estaría entre 11,2 ± 1,96 × 1,5, es decir, entre 8,3 y 14,1 g/dL. Es un rango casi 15 veces más amplio que el que sugería la Tabla 1.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) Si 0,1 es el EE, la DE de la muestra es 0,1 × √225 = 1,5 g/dL.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> El <a href="../../prospecto/diccionario.html#error-estandar" class="dic">error estándar</a> de la media es la DE dividida entre la raíz del tamaño de muestra: EE = DE / √n.&nbsp;Despejando, DE = EE × √n = 0,1 × 15 = 1,5 g/dL. Este cálculo sirve también para recuperar la DE cuando un artículo solo reporta el EE, por ejemplo, al preparar un metaanálisis o calcular tu tamaño de muestra.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Para describir a los participantes en la Tabla 1, corresponde reportar la DE.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> La Tabla 1 describe la muestra, y para eso se usa la DE (o la <a href="../../prospecto/diccionario.html#mediana-y-ric" class="dic">mediana y el RIC</a> si la distribución es asimétrica). El EE mide la <a href="../../prospecto/diccionario.html#precision" class="dic">precisión</a> con que se estima la media y corresponde a la inferencia, normalmente expresada como un IC 95%. Reportar “media ± EE” en una tabla descriptiva hace que los datos parezcan más homogéneos de lo que son.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) Si la muestra se cuadruplicara, el EE se reduciría a la mitad, pero la DE se mantendría aproximadamente igual.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> La DE describe una característica de la población, la variabilidad de la hemoglobina entre niños, y no depende del tamaño de muestra: con 900 niños seguiría siendo cercana a 1,5 g/dL. El EE, en cambio, se divide entre √n: con 900 niños sería 1,5 / 30 = 0,05 g/dL. Más participantes no hacen más parecidos a los niños; solo estiman la media con más precisión.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>La DE describe a tus participantes; el EE describe tu estimación de la media. En la Tabla 1 va la DE.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong><a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">Intervalo de confianza</a>.</strong> Se construye con el EE y es la forma recomendada de expresar la precisión de una media.</li>
-<li><strong>Rango.</strong> No reemplaza a la DE: depende solo de los dos valores extremos y tiende a crecer con el tamaño de muestra.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Datos construidos con la media y la DE exactas del caso</span></span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2026</span>)</span>
-<span id="cb1-3">hb <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.numeric</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">225</span>))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.5</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">11.2</span></span>
-<span id="cb1-4"></span>
-<span id="cb1-5">de <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sd</span>(hb)</span>
-<span id="cb1-6">ee <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> de <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">length</span>(hb))</span>
-<span id="cb1-7"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">media =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(hb), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">DE =</span> de, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">EE =</span> ee), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>media    DE    EE 
- 11.2   1.5   0.1 </code></pre>
-</div>
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># IC 95% de la media</span></span>
-<span id="cb3-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">t.test</span>(hb)<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>conf.int, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 11.0 11.4
-attr(,"conf.level")
-[1] 0.95</code></pre>
-</div>
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># El EE con una muestra cuatro veces mayor (la DE no cambia)</span></span>
-<span id="cb5-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(de <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">225</span>), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.05</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>DE</code> La desviación estándar (1,5 g/dL) describe cuánto varía la hemoglobina de una persona a otra.</li>
-<li><code>EE</code> El error estándar (0,1 g/dL) describe la precisión de la media: es la DE dividida entre la raíz de n (1,5 ÷ 15).</li>
-<li><code>11.0 11.4</code> Es el IC 95% de la media: de 11,0 a 11,4 g/dL. Se construye con el EE, no con la DE.</li>
-<li><code>0.05</code> Con una muestra cuatro veces mayor, el EE se reduce a la mitad (0,05 g/dL). La DE no cambia, porque la variabilidad entre personas es la misma.</li>
-</ol>
-<p><strong>En una frase:</strong> la hemoglobina media fue de 11,2 g/dL (DE: 1,5); la DE describe a las personas, y el EE (0,1) y el IC 95% (11,0 a 11,4), la precisión de la media.</p>
-</div>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li><a href="../../prospecto/tabla-1/inicial.html">La Tabla 1 de tu tesis</a>, en Prospecto R: cómo describir a tus participantes.</li>
-<li><a href="../../disenos/transversal/index.html">El estudio transversal</a>, en Diseños de estudio.</li>
-<li><a href="../../herramientas/muestra/index.html#mod=med">Calcula el tamaño de muestra para comparar dos medias</a>: ahí la DE es un dato de entrada.</li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Altman DG, Bland JM. Standard deviations and standard errors. <em>BMJ</em>. 2005;331(7521):903.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>estadística descriptiva</category>
-  <category>estudios transversales</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/casos/de-vs-ee/</guid>
-  <pubDate>Mon, 16 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/de-vs-ee/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿Las madres recuerdan igual?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/sesgos-por-diseno/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 5</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Una tesista quiere saber si la infección urinaria en el primer trimestre del embarazo se asocia con malformaciones congénitas. Diseña un estudio de casos y controles en un hospital materno del Perú.</p>
-<p>Los casos son 150 madres de recién nacidos con alguna malformación congénita mayor. Los controles son 300 madres de recién nacidos sin malformaciones, atendidas en el mismo hospital y en el mismo periodo. A todas las entrevista durante el puerperio y les pregunta si tuvieron infección urinaria en el primer trimestre.</p>
-<p>Reportaron la infección 45 de las 150 madres de casos (30%) y 54 de las 300 de controles (18%): <strong>OR = 1,95</strong> (IC 95%: 1,24 a 3,08).</p>
-<p>Su asesor le pide revisar también la historia clínica prenatal de cada madre. Con ese registro, hecho antes del parto, la infección consta en 33 casos (22%) y 52 controles (17%): <strong>OR = 1,35</strong> (IC 95%: 0,83 a 2,19).</p>
-<div style="overflow-x:auto">
-
-<table class="mapa caption-top table">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Fuente del dato</th>
-<th data-quarto-table-cell-role="th">Casos expuestas</th>
-<th data-quarto-table-cell-role="th">Controles expuestas</th>
-<th data-quarto-table-cell-role="th">OR (IC 95%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Entrevista en el puerperio</th>
-<td>45/150 (30%)</td>
-<td>54/300 (18%)</td>
-<td>1,95 (1,24 a 3,08)</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Historia clínica prenatal</th>
-<td>33/150 (22%)</td>
-<td>52/300 (17%)</td>
-<td>1,35 (0,83 a 2,19)</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>Las madres de recién nacidos con malformación pueden recordar con más detalle lo ocurrido en el embarazo, y eso puede inflar el OR obtenido por entrevista.</p></li>
-<li><p>Usar la historia clínica prenatal, registrada antes de conocer el desenlace, reduce ese sesgo.</p></li>
-<li><p>Un estudio transversal en gestantes habría evitado el problema y, además, habría demostrado que la infección precede a la malformación.</p></li>
-<li><p>Como los controles salieron del mismo hospital que los casos, el estudio no puede tener sesgo de selección.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) Las madres de recién nacidos con malformación pueden recordar con más detalle lo ocurrido en el embarazo, y eso puede inflar el OR obtenido por entrevista.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> Es el <strong><a href="../../prospecto/diccionario.html#sesgo-de-recuerdo" class="dic">sesgo de recuerdo</a></strong>, un sesgo de información típico de los <a href="../../disenos/casos-y-controles/index.html">casos y controles</a>, porque la exposición se pregunta después del desenlace. Una madre que busca una explicación para la malformación de su hijo revisa su embarazo con más detalle que una madre con un recién nacido sano. Si los casos recuerdan mejor que los controles, la exposición se reporta más en los casos y el OR se aleja de 1. En este caso, la diferencia entre las fuentes del dato muestra una sobrerrepresentación de la exposición en los casos.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) Usar la historia clínica prenatal, registrada antes de conocer el desenlace, reduce ese sesgo.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> Cuando el dato de exposición se registró antes del desenlace y con el mismo procedimiento para casos y controles, el recuerdo de la madre ya no influye. Aquí el OR baja de 1,95 a 1,35 y su IC 95% pasa a incluir el 1. Eso no prueba que no haya asociación, pero sí que la asociación inicial estaba sobreestimada. La historia clínica tiene sus propios límites: subregistro y datos incompletos.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Un estudio transversal en gestantes habría evitado el problema y, además, habría demostrado que la infección precede a la malformación.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Un <a href="../../disenos/transversal/index.html">estudio transversal</a> mide exposición y desenlace en el mismo momento, así que no establece la secuencia temporal. Además, la mayoría de malformaciones solo se diagnostican al nacer. Para observar primero la infección y después el desenlace se necesita una <a href="../../disenos/cohortes/index.html">cohorte</a> de gestantes seguidas hasta el parto, con un desenlace raro que exigiría muchas participantes.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) Como los controles salieron del mismo hospital que los casos, el estudio no puede tener sesgo de selección.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Elegir controles del mismo hospital ayuda a que provengan de la misma población que los casos, pero no lo garantiza. Si el hospital es de referencia, los casos pueden llegar de toda la región mientras los controles son de su zona. Si los controles se atendieron por complicaciones relacionadas con la infección urinaria, la exposición también estaría sobrerrepresentada entre ellos. La pregunta clave es si los controles representan la exposición de la población de la que salieron los casos.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>En un estudio de casos y controles, mide la exposición igual en casos y controles, y si puedes, con datos registrados antes del desenlace.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong><a href="../../prospecto/diccionario.html#confusion" class="dic">Confusión</a>.</strong> No es un error de medición ni de selección: es una tercera variable que distorsiona la asociación. Se controla en el diseño o en el análisis; el sesgo de recuerdo, no.</li>
-<li><strong>Sesgo del entrevistador.</strong> Si quien pregunta sabe quién es caso, puede indagar con más insistencia. Se reduce con un cuestionario estandarizado y entrevistadores que no conozcan el grupo.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># OR con IC 95% (método de Woolf) a partir de la tabla 2 × 2</span></span>
-<span id="cb1-2">or_ic <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(a, b, c, d) {</span>
-<span id="cb1-3">  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># a: casos expuestas, b: controles expuestas,</span></span>
-<span id="cb1-4">  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># c: casos no expuestas, d: controles no expuestas</span></span>
-<span id="cb1-5">  or <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> (a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> d) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (b <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> c)</span>
-<span id="cb1-6">  se <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>a <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>b <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>c <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span>d)</span>
-<span id="cb1-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">OR =</span> or, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">li =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(or) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ls =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(or) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se)), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)</span>
-<span id="cb1-8">}</span>
-<span id="cb1-9"></span>
-<span id="cb1-10"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rbind</span>(</span>
-<span id="cb1-11">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">entrevista =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">or_ic</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">a =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">45</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">b =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">54</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">c =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">150</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">45</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">d =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">300</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">54</span>),</span>
-<span id="cb1-12">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">historia   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">or_ic</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">a =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">33</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">b =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">52</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">c =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">150</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">33</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">d =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">300</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">52</span>)</span>
-<span id="cb1-13">)</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>             OR   li   ls
-entrevista 1.95 1.24 3.08
-historia   1.35 0.83 2.19</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>li</code> Con <code>ls</code>, son los límites inferior y superior del IC 95% de cada OR.</li>
-<li><code>1.95</code> Es el OR con el dato de la entrevista: 1,95 (IC 95%: 1,24 a 3,08).</li>
-<li><code>1.35</code> Es el OR con la historia clínica prenatal: 1,35 (IC 95%: 0,83 a 2,19), que incluye el 1. La diferencia entre ambas fuentes sugiere sesgo de memoria: las madres de niños con malformaciones recuerdan o reportan más infecciones.</li>
-</ol>
-<p><strong>En una frase:</strong> el OR bajó de 1,95 con la entrevista a 1,35 con la historia clínica prenatal, un cambio compatible con sesgo de memoria.</p>
-</div>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li><a href="../../disenos/casos-y-controles/index.html">El estudio de casos y controles</a>, en Diseños de estudio: selección de controles y cálculo del OR.</li>
-<li><a href="../../herramientas/muestra/index.html#mod=dprop&amp;dis=cc">Calcula el tamaño de muestra de tus casos y controles</a> en el Consultorio estadístico.</li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Coughlin SS. Recall bias in epidemiologic studies. <em>J Clin Epidemiol</em>. 1990;43(1):87-91.</li>
-<li>Delgado-Rodríguez M, Llorca J. Bias. <em>J Epidemiol Community Health</em>. 2004;58(8):635-41.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>Diseños de estudio</category>
-  <category>Epidemiología</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/casos/sesgos-por-diseno/</guid>
-  <pubDate>Fri, 13 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/sesgos-por-diseno/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Correlación de Pearson y de Spearman</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/vademecum/correlacion/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../vademecum/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/vademecum.svg" class="img-fluid"><span><b>Vademécum estadístico</b><em>Ficha n.º 4</em></span></a></p>
-<div class="en-una-frase">
-<p>Mide qué tan fuerte es la relación entre dos variables numéricas medidas en las mismas personas: lineal con Pearson, monótona con Spearman. No mide concordancia ni causalidad.</p>
-</div>
-<section id="indicación" class="level2">
-<h2 class="anchored" data-anchor-id="indicación">Indicación</h2>
-<p>Describir la fuerza y la dirección de la relación entre dos variables numéricas u ordinales: la edad y la presión arterial, la hemoglobina y la altitud, o el puntaje de dos escalas aplicadas a las mismas personas.</p>
-</section>
-<section id="mecanismo-de-acción" class="level2">
-<h2 class="anchored" data-anchor-id="mecanismo-de-acción">Mecanismo de acción</h2>
-<p>El <a href="../../prospecto/diccionario.html#coeficiente-de-correlacion" class="dic">coeficiente de Pearson</a> (r) mide cuánto se ajustan los puntos a una línea recta. Va de −1 a 1: el signo indica la dirección, y el valor absoluto, la fuerza de la relación lineal. El de Spearman (rho) calcula lo mismo sobre los rangos, así que mide relaciones monótonas (que siempre suben o siempre bajan, aunque no en línea recta) y es menos sensible a los valores extremos.</p>
-<p>Ambas pruebas ponen a prueba la hipótesis nula de que la correlación en la población es cero.</p>
-</section>
-<section id="contraindicaciones" class="level2">
-<h2 class="anchored" data-anchor-id="contraindicaciones">Contraindicaciones</h2>
-<ul>
-<li><strong>Relación no lineal.</strong> Una relación en U puede dar r cercano a 0 aunque las variables estén muy relacionadas. Grafica siempre antes de calcular.</li>
-<li><strong>Valores extremos.</strong> Un solo punto alejado puede crear o esconder una correlación de Pearson. Spearman es más resistente.</li>
-<li><strong>Medidas repetidas.</strong> Si cada persona aporta varias mediciones, las observaciones no son independientes y el coeficiente habitual no es válido.</li>
-</ul>
-</section>
-<section id="posología" class="level2">
-<h2 class="anchored" data-anchor-id="posología">Posología</h2>
-<p>Necesitas el valor mínimo de r que sería importante detectar. Detectar correlaciones débiles exige muestras grandes.</p>
-<div class="usa-calc">
-<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
-<p>Calcúlalo en el Consultorio estadístico: <a href="../../herramientas/muestra/index.html#mod=cor">tamaño de muestra para una correlación</a>.</p>
-</div>
-</section>
-<section id="interacciones" class="level2">
-<h2 class="anchored" data-anchor-id="interacciones">Interacciones</h2>
-<ul>
-<li><strong>r y r².</strong> El cuadrado de r es la proporción de la variabilidad que comparten ambas variables: un r de 0,5 equivale a un 25% (ver el <a href="../../casos/falacia-ecologica/index.html">caso n.º 9</a>).</li>
-<li><strong>Transformaciones.</strong> Si una variable es muy asimétrica, el logaritmo puede volver lineal la relación y acercar Pearson a Spearman.</li>
-<li><strong>Tamaño de muestra.</strong> Con miles de participantes, una correlación muy débil puede ser significativa sin tener importancia práctica.</li>
-</ul>
-</section>
-<section id="reacciones-adversas-frecuentes-en-las-tesis" class="level2">
-<h2 class="anchored" data-anchor-id="reacciones-adversas-frecuentes-en-las-tesis">Reacciones adversas frecuentes en las tesis</h2>
-<ul>
-<li><strong>Usar la correlación para comparar dos métodos de medición.</strong> Dos instrumentos pueden correlacionar casi perfectamente y aun así dar valores muy distintos. Para concordancia se usan el coeficiente de correlación intraclase y el gráfico de Bland-Altman.</li>
-<li><strong>Leer r como pendiente.</strong> Un r de 0,8 no significa que una variable aumente 0,8 unidades por cada unidad de la otra; eso lo da la regresión lineal.</li>
-<li><strong>Clasificar la fuerza con una sola regla rígida.</strong> Los cortes de “débil”, “moderada” o “fuerte” varían entre autores; reporta el coeficiente con su IC 95% e interprétalo en su contexto (Schober et al., 2018).</li>
-<li><strong>Concluir causalidad.</strong> La correlación no indica qué variable influye en la otra.</li>
-</ul>
-</section>
-<section id="presentación-en-r" class="level2">
-<h2 class="anchored" data-anchor-id="presentación-en-r">Presentación en R</h2>
-<p>Con la base <code>pbc</code> estudiamos la relación entre la bilirrubina y la albúmina sérica.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-2">d <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> pbc[<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(pbc<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>trt), ]                    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># los 312 pacientes del ensayo</span></span>
-<span id="cb1-3"></span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">plot</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>bili, d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>albumin, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Bilirrubina (mg/dL)"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Albúmina (g/dL)"</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://anthonyromero.netlify.app/vademecum/correlacion/index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cor.test</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>bili, d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>albumin)                               <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Pearson</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Pearson's product-moment correlation
-
-data:  d$bili and d$albumin
-t = -6.2524, df = 310, p-value = 1.337e-09
-alternative hypothesis: true correlation is not equal to 0
-95 percent confidence interval:
- -0.4297095 -0.2322283
-sample estimates:
-       cor 
--0.3346379 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Pearson's product-moment correlation</code> Es la correlación de Pearson, la que usa <code>cor.test()</code> si no se indica otro método.</li>
-<li><code>t = -6.2524, df = 310</code> Son el estadístico y sus grados de libertad (n − 2 = 312 − 2). Sirven para obtener el valor p; no hace falta reportarlos.</li>
-<li><code>p-value = 1.337e-09</code> Está en notación científica: <code>e-09</code> significa “× 10⁻⁹”, o sea 0,000000001337. Se reporta como p &lt; 0,001. Indica que la correlación difiere de 0, no que sea fuerte.</li>
-<li><code>-0.4297095 -0.2322283</code> Es el IC 95% del coeficiente: de −0,43 a −0,23.</li>
-<li><code>-0.3346379</code> Es el coeficiente r = −0,33. El signo negativo indica que a mayor bilirrubina, menor albúmina; el valor, que la relación es débil a moderada. Con una bilirrubina tan asimétrica, Pearson no es el más adecuado.</li>
-</ol>
-<p><strong>En una frase:</strong> el coeficiente de Pearson fue de −0,33 (IC 95%: −0,43 a −0,23; p &lt; 0,001), pero la asimetría de la bilirrubina obliga a revisar Spearman o una transformación.</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cor.test</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>bili, d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>albumin, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"spearman"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">exact =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">FALSE</span>)  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Spearman</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Spearman's rank correlation rho
-
-data:  d$bili and d$albumin
-S = 6929942, p-value = 1.676e-11
-alternative hypothesis: true rho is not equal to 0
-sample estimates:
-      rho 
--0.369057 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>Spearman's rank correlation rho</code> Es la correlación de Spearman: usa los rangos (el orden) de los valores, no los valores. Por eso no le afectan la asimetría ni los valores extremos.</li>
-<li><code>S = 6929942</code> Es el estadístico de la prueba, basado en las diferencias de rangos. No se interpreta ni se reporta.</li>
-<li><code>p-value = 1.676e-11</code> p = 0,00000000001676: se reporta como p &lt; 0,001.</li>
-<li><code>-0.369057</code> Es rho = −0,37: relación negativa, débil a moderada. Esta salida no trae IC 95%, porque <code>cor.test()</code> no lo calcula para Spearman.</li>
-</ol>
-<p><strong>En una frase:</strong> la bilirrubina y la albúmina mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312).</p>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cor.test</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">log</span>(d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>bili), d<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>albumin)                          <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Pearson con log(bilirrubina)</span></span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Pearson's product-moment correlation
-
-data:  log(d$bili) and d$albumin
-t = -7.2855, df = 310, p-value = 2.67e-12
-alternative hypothesis: true correlation is not equal to 0
-95 percent confidence interval:
- -0.4732945 -0.2833405
-sample estimates:
-       cor 
--0.3823498 </code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>log(d$bili) and d$albumin</code> Confirma que esta vez se usó el logaritmo de la bilirrubina, que corrige buena parte de su asimetría.</li>
-<li><code>-0.4732945 -0.2833405</code> Es el IC 95% del coeficiente: de −0,47 a −0,28.</li>
-<li><code>-0.3823498</code> r = −0,38, muy cercano al rho de Spearman (−0,37): al quitar la asimetría, ambos métodos coinciden.</li>
-</ol>
-<p><strong>En una frase:</strong> con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
-</div>
-</section>
-<section id="cómo-reportarlo" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
-<div class="reporte">
-<blockquote class="blockquote">
-<p>La bilirrubina y la albúmina séricas mostraron una correlación negativa (rho de Spearman = −0,37; p &lt; 0,001; n = 312): a mayor bilirrubina, menor albúmina. Con la bilirrubina en escala logarítmica, el coeficiente de Pearson fue de −0,38 (IC 95%: −0,47 a −0,28).</p>
-</blockquote>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong>Regresión lineal.</strong> Para estimar cuánto cambia una variable por cada unidad de la otra y ajustar por confusores.</li>
-<li><strong>Coeficiente de correlación intraclase y Bland-Altman.</strong> Para evaluar la concordancia entre dos mediciones.</li>
-</ul>
-<p>Revisa también la receta corta de esta prueba en el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. <em>Anesth Analg</em>. 2018;126(5):1763-8.</li>
-<li>Kirkwood BR, Sterne JAC. <em>Essential Medical Statistics</em>. 2.ª ed.&nbsp;Oxford: Blackwell Science; 2003.</li>
-<li>Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. <em>Hepatology</em>. 1989;10(1):1-7.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Correlación, regresión o concordancia?</strong></p>
-<p>Te ayudo a elegir, ejecutar y reportar el análisis correcto para tu tesis.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Vademécum estadístico</category>
-  <category>Pruebas estadísticas</category>
-  <category>Tesis</category>
-  <guid>https://anthonyromero.netlify.app/vademecum/correlacion/</guid>
-  <pubDate>Wed, 11 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/vademecum/correlacion/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

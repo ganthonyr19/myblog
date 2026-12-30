@@ -1,8 +1,7 @@
 ---
 title: "El mapa del trabajo: de la descarga al reporte con la ENDES o la ENAHO"
 description: "Investigar con bases nacionales, n.º 2. Las siete paradas de una tesis o un artículo con la ENDES o la ENAHO, el error típico de cada una, cómo citar la base y qué presentar al comité de ética."
-date: 2027-01-12
-draft: true
+date: 2026-12-30
 lang: es
 image: portada.png
 resources:
