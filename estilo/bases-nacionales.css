@@ -33,3 +33,15 @@
   padding:.8rem 1rem;border-radius:8px;margin:1rem 0 1.2rem;overflow-wrap:anywhere;text-align:left !important}
 .cita-bn p{margin:0;text-align:left !important}
 .tabla-bn thead th{text-transform:none !important}
+/* párrafo modelo para copiar y adaptar */
+.modelo-bn{background:rgba(42,157,163,.06);border:1px dashed var(--bn-color);border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0 1.3rem}
+.modelo-bn p{margin:.3rem 0;text-align:left !important}
+.modelo-bn .rotulo{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bn-color)}
+/* ficha de cada receta */
+.ficha-rec table{font-size:.92rem;margin:.6rem 0 1rem}
+.ficha-rec thead{display:none}
+.ficha-rec td{text-align:left !important;vertical-align:top;padding:.45rem .7rem !important}
+.ficha-rec colgroup{display:none}
+.ficha-rec table{table-layout:auto;width:100%}
+.ficha-rec td:first-child{white-space:nowrap;color:var(--bn-color);width:9.5rem}
+@media (max-width:640px){.ficha-rec td{display:block;width:100% !important;padding:.2rem .4rem !important}.ficha-rec td:first-child{padding-top:.6rem !important}}

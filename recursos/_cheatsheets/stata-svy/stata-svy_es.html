@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>De Stata a R con encuestas complejas</title>
+<style>
+@font-face{font-family:"SS";src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:"SS";src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"SS";src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:"SS";src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"SS";src:url(node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"SC";src:url(node_modules/@fontsource/source-code-pro/files/source-code-pro-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"SC";src:url(node_modules/@fontsource/source-code-pro/files/source-code-pro-latin-600-normal.woff2);font-weight:600}
+:root{--navy:#14215a;--oro:#d18a00;--gris:#e9ecf4;--st:#5d6b89;--txt:#22262e}
+@page{size:11in 8.5in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"SS",sans-serif;color:var(--txt);font-size:8.3pt;line-height:1.25}
+.hoja{width:11in;height:8.5in;padding:.26in .36in .24in;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.hoja:last-child{page-break-after:auto}
+.esquina{position:absolute;right:0;top:0;width:3.6in;height:1.15in;background:linear-gradient(200deg,#e6e9f2 0,#e6e9f2 45%,transparent 45%)}
+header{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.12in}
+h1{font-weight:300;font-size:26pt;margin:0;letter-spacing:-.3px;color:#1d2433;line-height:1.05}
+h1 .cs{font-weight:700;color:var(--navy);font-size:22pt;letter-spacing:.5px;margin-left:6px}
+h1 .sep{color:#8a93a8;font-weight:300;margin:0 4px}
+.bajada{margin-top:5px;font-size:10pt;color:#4a5160;max-width:7.6in}
+.hex{width:.95in;height:1.05in;flex:none;margin-right:.05in}
+.cols{column-count:3;column-gap:.2in;column-fill:auto;flex:1;min-height:0;overflow:hidden}
+.par,.trampa,table.eq,.nota,ul.k,p,h3{break-inside:avoid}
+h2,h3{break-after:avoid}
+h2{break-inside:avoid}
+.cols>h2:not(:first-child){margin-top:12px}
+.cols.grid{column-count:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.2in}
+.col>h2:not(:first-child){margin-top:12px}
+.chico code{font-style:normal}
+.col{min-width:0}
+h2{display:flex;align-items:center;gap:8px;font-size:14.5pt;font-weight:700;color:#111a33;margin:0 0 6px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:11pt;flex:none}
+h2.sig{margin-top:12px}
+h3{font-size:7.6pt;letter-spacing:1.3px;text-transform:uppercase;color:#4a5160;margin:8px 0 4px;font-weight:700}
+h3.oro{color:var(--oro)}
+p{margin:0 0 5px}
+code,pre{font-family:"SC",monospace}
+code{font-size:7.9pt;color:#111a33}
+.par{margin:0 0 6px;border-radius:3px;overflow:hidden;border:1px solid #d9deea}
+.par>div{display:grid;grid-template-columns:27px 1fr}
+.par .tag{font-size:6.6pt;font-weight:700;letter-spacing:.4px;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:5px}
+.par .st .tag{background:var(--st)}
+.par .r .tag{background:var(--navy)}
+.par pre{margin:0;padding:3px 6px;font-size:7pt;line-height:1.3;white-space:pre;overflow:hidden}
+.par .st pre{background:#f3f4f7;color:#3a4150}
+.par .r pre{background:#fff;color:#111a33}
+.par .r pre b,.par .st pre b{font-weight:600}
+pre .c{color:#7b8496;font-style:normal}
+pre .res{color:#9a6200}
+table.eq{width:100%;border-collapse:collapse;font-size:7.9pt;margin:2px 0 6px}
+table.eq th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:3px 5px;font-size:7.4pt;letter-spacing:.3px}
+table.eq th.s{background:var(--st)}
+table.eq td{padding:3px 5px;border-bottom:1px solid #e1e5ee;vertical-align:top}
+table.eq td code{font-size:7.4pt}
+.trampa{border:1.5px solid var(--oro);background:#fff8ea;border-radius:6px;padding:6px 8px 6px 34px;position:relative;margin:7px 0}
+.trampa:before{content:"!";position:absolute;left:8px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--oro);color:#fff;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center}
+.trampa b.t{display:block;color:#111a33}
+.nota{background:var(--gris);padding:6px 8px;border-radius:3px;margin:6px 0}
+.nota b{color:#111a33}
+.chico{font-size:7.6pt;color:#5a6170;font-style:italic}
+ul.k{margin:2px 0 4px;padding-left:14px}
+ul.k li{margin-bottom:3px}
+ul.k li::marker{color:var(--oro)}
+footer{font-size:7.4pt;color:#555c6b;text-align:right;margin-top:6px}
+footer a{color:#555c6b}
+</style>
+</head>
+<body>
+
+<!-- ======================= PÁGINA 1 ======================= -->
+<section class="hoja">
+<div class="esquina"></div>
+<header>
+  <div>
+    <h1>De Stata a R con encuestas complejas<span class="sep">::</span><span class="cs">CHEAT SHEET</span></h1>
+    <div class="bajada">Lo que ya haces con <code>svyset</code> y <code>svy:</code> en Stata, hecho en R con <b>survey</b> y <b>data.table</b>. Ejemplos con la ENDES y la ENAHO 2025: anemia en niños de 6 a 35 meses y pobreza monetaria.</div>
+  </div>
+  <svg class="hex" viewBox="0 0 100 110" aria-hidden="true">
+    <polygon points="50,3 95,28 95,82 50,107 5,82 5,28" fill="#14215a" stroke="#c9cfdf" stroke-width="3"/>
+    <text x="50" y="47" text-anchor="middle" font-family="SC" font-size="15" fill="#c9cfdf">svy:</text>
+    <text x="50" y="66" text-anchor="middle" font-family="SS" font-size="15" fill="#d18a00">&#8595;</text>
+    <text x="50" y="88" text-anchor="middle" font-family="SS" font-weight="700" font-size="24" fill="#fff">R</text>
+  </svg>
+</header>
+
+<div class="cols grid">
+<div class="col">
+  <h2><span class="n">1</span>Lee y une las bases</h2>
+  <p>En R instala y carga los paquetes una vez por sesión. En Stata, <code>svy</code> ya viene incluido.</p>
+  <div class="par"><div class="r"><span class="tag">R</span><pre>paquetes &lt;- c("data.table", "survey")
+instalados &lt;- rownames(installed.packages())
+faltan &lt;- paquetes[!paquetes %in% instalados]
+if (length(faltan) &gt; 0) install.packages(faltan)
+library(data.table); library(survey)</pre></div></div>
+
+  <h3>Leer un módulo</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>import delimited "RECH6_2025.csv", ///
+  clear case(preserve)
+save rech6</pre></div>
+    <div class="r"><span class="tag">R</span><pre>ninos &lt;- fread("RECH6_2025.csv")</pre></div>
+  </div>
+  
+  <h3>Unir: <code>merge</code> en los dos</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>use rech6, clear
+rename HC0 HVIDX
+merge 1:1 HHID HVIDX using rech1, ///
+  keep(match) nogenerate
+merge m:1 HHID using rech0, ///
+  keep(match) nogenerate</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d &lt;- merge(ninos, miembros,
+           by.x = c("HHID", "HC0"),
+           by.y = c("HHID", "HVIDX"))
+d &lt;- merge(d, hogar, by = "HHID")   <span class="res"># 19 298</span></pre></div>
+  </div>
+  <table class="eq">
+    <tr><th class="s">Stata</th><th>R: merge(x, y, …)</th></tr>
+    <tr><td><code>keep(match)</code></td><td>por defecto</td></tr>
+    <tr><td><code>keep(master match)</code></td><td><code>all.x = TRUE</code></td></tr>
+    <tr><td><code>keep(master using match)</code></td><td><code>all = TRUE</code></td></tr>
+  </table>
+  <div class="trampa"><b class="t">R no revisa si la unión es 1:1 o m:1.</b>
+  Stata se detiene si la llave no identifica una sola fila; R une igual y puede multiplicar filas. Compruébalo antes:
+<div class="par" style="margin:4px 0 0"><div class="r"><span class="tag">R</span><pre>k &lt;- miembros[, .(HHID, HVIDX)]
+stopifnot(anyDuplicated(k) == 0)</pre></div></div></div>
+
+</div>
+<div class="col">
+  <h2><span class="n">2</span>Prepara las variables</h2>
+  <p><code>gen</code> y <code>replace</code> son <code>:=</code> dentro de <code>d[ ]</code>; la condición va antes de la coma.</p>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>gen peso = HV005/1000000
+gen anemia = HC57A&lt;=3 if HC57A&lt;9 // 9 = sin dato
+gen objetivo = HC1&gt;=6 &amp; HC1&lt;=35 &amp; ///
+  HV103==1 &amp; HC57A&lt;=4</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d[, peso := HV005 / 1e6]
+d[, anemia := fifelse(HC57A == 9, NA_real_,
+                      as.numeric(HC57A &lt;= 3))]
+d[, objetivo := HC1 &gt;= 6 &amp; HC1 &lt;= 35 &amp;
+                HV103 == 1 &amp; HC57A &lt;= 4]</pre></div>
+  </div>
+
+  <h3>Reemplazar códigos por perdidos</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>replace HC70 = . if HC70 &gt;= 9990</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d[HC70 &gt;= 9990, HC70 := NA]</pre></div>
+  </div>
+
+  <h3>Grupos, conteos y etiquetas</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>gen edad_g = 1 if HC1 &lt; 12
+replace edad_g = 2 if HC1 &gt;= 12 &amp; HC1 &lt; 24
+replace edad_g = 3 if HC1 &gt;= 24 &amp; HC1 &lt; .</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d[, edad_g := cut(HC1, c(0, 12, 24, 60),
+                  right = FALSE)]</pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>egen n_ninos = count(HVIDX), by(HHID)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d[, n_ninos := .N, by = HHID]</pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>label define area 1 "Urbana" 2 "Rural"
+label values HV025 area</pre></div>
+    <div class="r"><span class="tag">R</span><pre>d[, area := factor(HV025, levels = 1:2,
+  labels = c("Urbana", "Rural"))]</pre></div>
+  </div>
+
+  <div class="trampa"><b class="t">El perdido no se comporta igual.</b>
+  En Stata el perdido (<code>.</code>) es mayor que cualquier número: <code>gen alto = x &gt; 100</code> pone 1 a los perdidos. Agrega <code>if !missing(x)</code>. En R, <code>x &gt; 100</code> devuelve <code>NA</code> para esos casos y no hace falta nada más.</div>
+
+  <table class="eq">
+    <tr><th class="s">Stata</th><th>R (data.table)</th></tr>
+    <tr><td><code>keep if cond</code></td><td><code>d &lt;- d[cond]</code></td></tr>
+    <tr><td><code>rename a b</code></td><td><code>setnames(d, "a", "b")</code></td></tr>
+    <tr><td><code>tab x, missing</code></td><td><code>table(d$x, useNA = "always")</code></td></tr>
+  </table>
+
+</div>
+<div class="col">
+  <h2><span class="n">3</span>Declara el diseño</h2>
+  <p>En Stata el diseño queda guardado con los datos. En R es un objeto aparte que pasas a cada función.</p>
+  <h3>ENDES: hogares y personas</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svyset HV001 [pw=peso], strata(HV022) ///
+  singleunit(centered)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>options(survey.lonely.psu = "adjust")
+diseno &lt;- svydesign(ids = ~HV001,
+  strata = ~HV022, weights = ~peso,
+  data = d, nest = TRUE)</pre></div>
+  </div>
+  <h3>ENAHO: sumaria, pobreza en personas</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>import delimited "Sumaria-2025.csv", clear ///
+  case(preserve) delimiters(";")        ///
+  decimalseparator(,)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>llaves &lt;- c("CONGLOME", "VIVIENDA", "HOGAR")
+sumaria &lt;- fread("Sumaria-2025.csv", dec = ",",
+  colClasses = list(character = llaves))</pre></div>
+  </div>
+  <p class="chico">La ENAHO usa coma decimal y llaves con ceros a la izquierda (015009).</p>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>gen peso_personas = FACTOR07*MIEPERHO
+svyset CONGLOME [pw=peso_personas], ///
+  strata(ESTRATO) singleunit(centered)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>sumaria[, peso_personas := FACTOR07 * MIEPERHO]
+dis_enaho &lt;- svydesign(ids = ~CONGLOME,
+  strata = ~ESTRATO, weights = ~peso_personas,
+  data = sumaria, nest = TRUE)</pre></div>
+  </div>
+  <table class="eq">
+    <tr><th class="s">svyset</th><th>svydesign()</th></tr>
+    <tr><td>conglomerado (primero)</td><td><code>ids = ~HV001</code></td></tr>
+    <tr><td><code>[pw=peso]</code></td><td><code>weights = ~peso</code></td></tr>
+    <tr><td><code>strata(HV022)</code></td><td><code>strata = ~HV022</code></td></tr>
+    <tr><td><code>singleunit(centered)</code></td><td><code>survey.lonely.psu = "adjust"</code></td></tr>
+  </table>
+  <p class="chico">Las dos opciones centran el estrato con un solo conglomerado en la media general. <code>nest = TRUE</code> trata cada conglomerado dentro de su estrato aunque su número se repita en otro.</p>
+
+</div>
+</div>
+<footer><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY SA</a> Anthony Romero-Cerdán • anthonyromero.netlify.app • Datos: ENDES y ENAHO 2025 (INEI) • R 4.3.3, survey 4.5, data.table 1.14.10 • Actualizado: 2026-12</footer>
+</section>
+
+<!-- ======================= PÁGINA 2 ======================= -->
+<section class="hoja">
+<div class="cols" style="margin-top:.04in">
+  <h2><span class="n">4</span>subpop() es subset()</h2>
+  <p>Para un subgrupo, el diseño se declara con <b>toda</b> la muestra y el subgrupo se marca después.</p>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): mean anemia</pre></div>
+    <div class="r"><span class="tag">R</span><pre>s &lt;- subset(diseno, objetivo)
+svymean(~anemia, s)   <span class="res"># ≈ 0,349 (EE 0,0063)</span></pre></div>
+  </div>
+  <h3 class="oro">El mismo error en los dos</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy: mean anemia if objetivo     <span class="c">// no</span></pre></div>
+    <div class="r"><span class="tag">R</span><pre>svydesign(..., data = d[objetivo == TRUE])
+<span class="c"># no</span></pre></div>
+  </div>
+  <p>Los dos calculan el error estándar como si la muestra se hubiera diseñado solo para ese subgrupo. La estimación puntual no cambia; el error estándar, sí. Aquí bajó de 0,00633 a 0,00631, y en otros subgrupos la diferencia puede ser mayor.</p>
+  <h2><span class="n">5</span>Estima</h2>
+  <p>Cada comando <code>svy:</code> tiene su función <code>svy…()</code>. En los ejemplos, <code>s</code> es el diseño del subgrupo (sección 4).</p>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): mean anemia
+estat cv</pre></div>
+    <div class="r"><span class="tag">R</span><pre>x &lt;- svymean(~anemia, s)
+round(100 * c(coef(x), confint(x), cv(x)), 1)
+<span class="res"># ≈ 34,9  33,7  36,1  1,8</span></pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): mean anemia, ///
+  over(HV025)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>svyby(~anemia, ~HV025, s, svymean,
+      vartype = "ci")
+<span class="res"># urbana ≈ 0,315; rural ≈ 0,432</span></pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): proportion anemia</pre></div>
+    <div class="r"><span class="tag">R</span><pre>svyciprop(~anemia, s, method = "logit")</pre></div>
+  </div>
+  <p class="chico"><code>proportion</code> calcula el IC en escala logit; <code>svyciprop(method = "logit")</code> hace lo mismo. Con <code>svymean</code> el IC es simétrico (la diferencia aquí está en el cuarto decimal).</p>
+
+  <h3>Lo que Stata imprime en el encabezado</h3>
+  <table class="eq">
+    <tr><th class="s">Stata</th><th>R</th></tr>
+    <tr><td>Subpop. no. obs</td><td><code>sum(d$objetivo)</code> <span class="chico">9 306</span></td></tr>
+    <tr><td>Subpop. size</td><td><code>sum(weights(s))</code> <span class="chico">2 854,1</span></td></tr>
+    <tr><td>Design df</td><td><code>degf(s)</code></td></tr>
+  </table>
+  <p class="chico">Design df y <code>degf(s)</code> pueden no coincidir: R cuenta solo los conglomerados que tienen casos del subgrupo. Además, <code>confint()</code> de <code>svymean</code> usa la normal. Con miles de conglomerados, el IC cambia apenas en el cuarto o quinto decimal.</p>
+
+  <h3>ENAHO: pobreza monetaria</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>gen pobre = POBREZA &lt;= 2
+svy: mean pobre</pre></div>
+    <div class="r"><span class="tag">R</span><pre>sumaria[, pobre := as.numeric(POBREZA &lt;= 2)]
+svymean(~pobre, dis_enaho)   <span class="res"># ≈ 0,257</span></pre></div>
+  </div>
+
+  <h2><span class="n">6</span>Tablas cruzadas</h2>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): ///
+  tabulate HV025 anemia, row ci percent</pre></div>
+    <div class="r"><span class="tag">R</span><pre>prop.table(svytable(~HV025 + anemia, s), 1)
+svyby(~anemia, ~HV025, s, svymean,
+      vartype = "ci")
+svychisq(~HV025 + anemia, s)   <span class="res"># F ≈ 69,8</span></pre></div>
+  </div>
+  <p><code>svytable</code> da los porcentajes de fila; <code>svyby</code>, cada porcentaje con su IC. <code>svychisq</code> usa por defecto la corrección de Rao y Scott, la misma prueba F que Stata reporta como <i>Design-based</i>.</p>
+
+  <h2 class="sig"><span class="n">7</span>Modelos</h2>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): ///
+  logistic anemia i.HV025 HC1</pre></div>
+    <div class="r"><span class="tag">R</span><pre>m &lt;- svyglm(anemia ~ factor(HV025) + HC1,
+  design = s, family = quasibinomial())
+round(exp(cbind(OR = coef(m), confint(m))), 2)
+<span class="res"># rural: OR ≈ 1,70 (1,50 a 1,92)</span></pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>svy, subpop(objetivo): ///
+  poisson anemia i.HV025 HC1, irr</pre></div>
+    <div class="r"><span class="tag">R</span><pre>mp &lt;- svyglm(anemia ~ factor(HV025) + HC1,
+  design = s, family = quasipoisson())
+round(exp(cbind(RP = coef(mp), confint(mp))), 2)
+<span class="res"># rural: RP ≈ 1,38 (1,29 a 1,49)</span></pre></div>
+  </div>
+  <p>Con un desenlace frecuente, la razón de prevalencias de Poisson es más fácil de leer que el OR (Barros y Hirakata, 2003). En R, <code>quasi…()</code> evita el aviso por pesos no enteros; los coeficientes son los mismos.</p>
+  <table class="eq">
+    <tr><th class="s">Stata</th><th>R (fórmula)</th></tr>
+    <tr><td><code>i.HV025</code></td><td><code>factor(HV025)</code></td></tr>
+    <tr><td><code>ib2.HV025</code></td><td><code>relevel(factor(HV025), ref = "2")</code></td></tr>
+    <tr><td><code>, or</code> / <code>, irr</code></td><td><code>exp(coef(m))</code></td></tr>
+  </table>
+
+  <h2><span class="n">8</span>Resume y exporta</h2>
+  <h3>collapse</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>keep if objetivo
+collapse (mean) anemia [pw=peso], ///
+  by(HV024 HV025)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>res &lt;- d[objetivo == TRUE,
+  .(anemia = weighted.mean(anemia, peso,
+                           na.rm = TRUE)),
+  by = .(HV024, HV025)]</pre></div>
+  </div>
+  <div class="trampa"><b class="t">collapse no da errores estándar.</b>
+  Sirve para mapas o gráficos. Para reportar una prevalencia por región, usa <code>svyby(~anemia, ~HV024, s, svymean)</code>: misma estimación, con EE e IC.</div>
+
+  <h3>reshape</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>reshape wide anemia, i(HV024) j(HV025)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>ancha &lt;- dcast(res, HV024 ~ HV025,
+               value.var = "anemia")</pre></div>
+  </div>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>reshape long anemia, i(HV024) j(HV025)</pre></div>
+    <div class="r"><span class="tag">R</span><pre>larga &lt;- melt(ancha, id.vars = "HV024")</pre></div>
+  </div>
+
+  <h3>Exportar</h3>
+  <div class="par">
+    <div class="st"><span class="tag">Stata</span><pre>export delimited using "tabla.csv", ///
+  delimiter(";")</pre></div>
+    <div class="r"><span class="tag">R</span><pre>r &lt;- svyby(~anemia, ~HV024, s, svymean)
+fwrite(r, "tabla.csv", sep = ";", dec = ",")</pre></div>
+  </div>
+  <p class="chico">Con <code>sep = ";"</code> y <code>dec = ","</code> el archivo se abre bien en Excel configurado en español.</p>
+
+  <h3 class="oro">Consejos</h3>
+  <ul class="k">
+    <li><b>Un script, no la consola.</b> Lo que en Stata es un <i>do-file</i>, en R es un <code>.R</code> o un Quarto.</li>
+    <li><b>Copia el peso de la base que usas.</b> Hogar y personas: <code>HV005</code>. Cuestionario de Salud 2025: <code>Peso15_AMAS</code>. ENAHO en personas: <code>FACTOR07 × MIEPERHO</code>.</li>
+    <li><b>Compara con el INEI.</b> Antes de tu análisis, reproduce una cifra oficial: si coincide, tu diseño está bien declarado.</li>
+  </ul>
+  <div class="nota"><b>Más en la web:</b> el recetario de indicadores ENDES y ENAHO con el código completo, la serie <i>Investigar con bases nacionales</i> y la hoja traducida <i>Stata a R</i> (Nguyen) para regresión sin diseño muestral.</div>
+</div>
+<footer><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY SA</a> Anthony Romero-Cerdán • anthonyromero.netlify.app • Lumley (2004), J Stat Softw 9(8) • Barros y Hirakata (2003), BMC Med Res Methodol 3:21 • Actualizado: 2026-12</footer>
+</section>
+</body>
+</html>

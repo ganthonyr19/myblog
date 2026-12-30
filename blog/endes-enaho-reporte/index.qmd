@@ -1,0 +1,204 @@
+---
+title: "Cómo reportar un estudio con la ENDES o la ENAHO: métodos, resultados y limitaciones con frases modelo"
+description: "Investigar con bases nacionales, n.º 6. Qué pide STROBE para un estudio con una encuesta nacional, dónde va cada cosa y párrafos modelo para los métodos, los resultados y las limitaciones, con el ejemplo de la anemia en la ENDES 2025."
+date: 2026-12-30
+lang: es
+image: portada.png
+resources:
+  - donde-va.svg
+  - donde-va-movil.svg
+categories: [Bases secundarias, Investigación y publicación, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 6 de 6</em></span>](../../blog.qmd){.sello}
+
+El análisis puede estar impecable y la tesis igual recibir observaciones si los métodos no dicen cómo se usó la encuesta. El jurado y los revisores leen esa sección para responder una pregunta: ¿se respetó el diseño muestral? Si la respuesta no está escrita, asumen que no. En esta última entrega de la serie te dejo qué va en cada sección y párrafos modelo para adaptar.
+
+::: {.en-una-frase}
+Un buen reporte permite que otra persona descargue la misma base y llegue a tus mismos números.
+:::
+
+## Dónde va cada cosa
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="donde-va-movil.svg">
+<img src="donde-va.svg" alt="Dónde va cada cosa al reportar un estudio con la ENDES o la ENAHO. Métodos: fuente, año y módulos; diseño muestral; población y criterios; definición de cada variable; pesos, conglomerados y estratos; software y paquetes; comité de ética. Resultados: n sin ponderar; porcentajes ponderados con IC 95%; razones de prevalencia; datos faltantes; tablas que suman bien. Discusión: diseño transversal y asociación; variables autorreportadas; lo que la encuesta no midió; nivel geográfico válido; comparación con el INEI.">
+</picture>
+<figcaption>Qué va en cada sección de un estudio con la ENDES o la ENAHO.</figcaption>
+</figure>
+```
+
+La guía de referencia es **STROBE**, la lista de 22 ítems para estudios observacionales, en su versión para estudios transversales. Casi todos sus ítems se aplican igual que en cualquier estudio, pero hay uno pensado para las encuestas: el ítem 12(d) pide describir, cuando corresponda, los métodos de análisis que toman en cuenta la estrategia de muestreo. En un estudio con la ENDES o la ENAHO siempre corresponde. Tienes los 22 ítems en español en la [cheatsheet de STROBE](../../recursos.qmd).
+
+## Métodos
+
+Un párrafo de métodos completo tiene seis piezas: diseño y fuente, población, variables, diseño muestral, análisis y ética. Este es un modelo con el ejemplo de la anemia que reproducimos en la [n.º 4](../endes-enaho-pesos/index.qmd). Cambia lo que está entre corchetes:
+
+::: {.modelo-bn}
+[Diseño y fuente]{.rotulo}
+
+Estudio transversal analítico con datos secundarios de la Encuesta Demográfica y de Salud Familiar (ENDES) 2025, de acceso público, elaborada por el Instituto Nacional de Estadística e Informática (INEI). Se usaron las bases [RECH0 y RECH1 (Características del Hogar) y RECH6 (mediciones de los niños)].
+
+[Población y muestra]{.rotulo}
+
+La ENDES tiene un muestreo bietápico, probabilístico, estratificado e independiente por departamento y área de residencia, representativo a nivel nacional, por área urbana y rural, por región natural y por departamento. Se incluyó a [los niños de 6 a 35 meses que durmieron en el hogar la noche anterior y tenían medición de hemoglobina (n = 9 306)].
+
+[Variables]{.rotulo}
+
+[La anemia se definió según la nueva directriz de la OMS 2024, adoptada por la RM 251-2024-MINSA (variable HC57A), como anemia leve, moderada o grave.]
+
+[Análisis]{.rotulo}
+
+Todos los análisis consideraron el diseño muestral complejo: el factor de ponderación [del hogar (HV005/1 000 000)], los conglomerados [(HV001)] y los estratos [(HV022)]. Se estimaron prevalencias ponderadas con intervalos de confianza al 95% y [razones de prevalencia mediante regresión de Poisson para muestras complejas]. Se usó R [versión] con el paquete survey [versión].
+
+[Ética]{.rotulo}
+
+La base de datos es pública y anonimizada. El protocolo fue presentado al [comité de ética de la institución], que [decisión del comité].
+:::
+
+Tres detalles que suelen observar en los métodos:
+
+- **El año de la encuesta y los módulos.** "Se usó la ENDES" no basta: otra persona tiene que poder descargar exactamente lo mismo.
+- **La definición operacional con la variable.** Escribir el nombre de la variable (`HC57A`) parece demasiado técnico, pero es lo que permite reproducir tu cifra.
+- **El paquete y la versión.** Las funciones para encuestas complejas no son las mismas que las de un análisis común, y conviene que el lector lo vea.
+
+## Resultados
+
+La regla que más observaciones evita: **el n sin ponderar y los porcentajes ponderados**. El n dice cuántas personas analizaste; el porcentaje ponderado, cómo se distribuye la característica en la población. Un modelo:
+
+::: {.modelo-bn}
+[Resultados]{.rotulo}
+
+Se analizaron 9 306 niños de 6 a 35 meses. La prevalencia de anemia fue de 34,9% (IC 95%: 33,7 a 36,1); fue mayor en el área rural (43,2%) que en la urbana (31,5%).
+:::
+
+Y en las tablas:
+
+- **Una nota al pie** que diga: "n sin ponderar; porcentajes ponderados según el diseño muestral de la ENDES 2025".
+- **Los intervalos de confianza** de cada porcentaje o, al menos, de los principales.
+- **Las razones de prevalencia**, no los OR, si el desenlace es frecuente, como lo expliqué en la [n.º 1](../endes-enaho-antes-de-empezar/index.qmd).
+- **Los datos faltantes** de cada variable. Si excluiste a alguien, di cuántos y por qué.
+
+Si estás armando la Tabla 1, en el Prospecto R [La Tabla 1 de tu tesis](../../prospecto/tabla-1/plena.qmd) la construyo en R con el diseño muestral. Y si quieres que la redacción de los resultados salga sola desde R, en español y con coma decimal, prueba mi paquete [redactaR](https://ganthonyr19.github.io/redactaR/).
+
+## Discusión y limitaciones
+
+Las limitaciones de un estudio con la ENDES o la ENAHO son casi siempre las mismas. Lo que distingue una buena discusión es explicar **qué significan para tus resultados**, no solo enumerarlas:
+
+::: {.modelo-bn}
+[Limitaciones]{.rotulo}
+
+Por su diseño transversal, el estudio no permite establecer la temporalidad entre [la exposición] y [el desenlace], por lo que los resultados se interpretan como asociaciones. [Algunas variables, como la diabetes, son autorreportadas y podrían subestimar la prevalencia real.] La encuesta no recoge [variable relevante que no midió], que podría confundir la asociación. Los resultados son representativos a nivel nacional, por área y por departamento, pero no permiten estimaciones para provincias o distritos.
+:::
+
+Y una fortaleza que conviene decir: si tu prevalencia coincide con la publicada por el INEI, menciónalo. Es la mejor evidencia de que el análisis respetó el diseño.
+
+## Errores frecuentes
+
+- **No mencionar el diseño muestral** ni los pesos en los métodos.
+- **Reportar porcentajes sin ponderar** o mezclar n ponderado con n sin ponderar.
+- **Presentar OR** de una regresión logística como si fueran razones de prevalencia.
+- **Escribir "efecto" o "impacto"** en los resultados o la discusión de un estudio transversal.
+- **No decir qué criterio** se usó para un indicador que tiene más de una definición, como la anemia.
+- **Generalizar a niveles geográficos** para los que la encuesta no es representativa.
+
+## En la práctica: antes de enviar
+
+::: {.checklist-bn}
+1. Los métodos nombran la encuesta, el año, los módulos y el diseño muestral.
+2. Cada variable tiene su definición operacional, con el criterio y la variable de la base.
+3. Los métodos dicen qué peso, conglomerado y estrato usaste, y con qué software.
+4. Las tablas presentan n sin ponderar y porcentajes ponderados, con una nota al pie.
+5. La discusión interpreta asociaciones, no efectos, y explica cada limitación.
+6. Revisaste la lista de STROBE ítem por ítem, incluido el 12(d).
+:::
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Los métodos de una tesis dicen: "Se utilizó la base de datos de la ENDES y se analizó con chi cuadrado". ¿Qué falta?
+
+<details><summary>Ver respuesta</summary>
+El año y los módulos de la ENDES, la población incluida y, sobre todo, cómo se consideró el diseño muestral: peso, conglomerados y estratos. Además, la prueba debería ser su versión para muestras complejas (por ejemplo, la de Rao-Scott, que en R calcula `svychisq()`).
+</details>
+:::
+
+::: {.pregunta}
+En una tabla aparece "Anemia: 2 854 (34,9%)". ¿Qué corregirías?
+
+<details><summary>Ver respuesta</summary>
+El 2 854 es la suma de los pesos, no el número de niños. Lo que corresponde es el n sin ponderar (9 306 niños en total y cuántos de ellos con anemia) con el porcentaje ponderado, y una nota al pie que lo explique.
+</details>
+:::
+
+::: {.pregunta}
+Tu prevalencia de anemia es 43,4% y la del INEI para el mismo año, 34,9%. Un revisor dice que tu análisis está mal. ¿Qué responderías?
+
+<details><summary>Ver respuesta</summary>
+Que puede no ser un error: 43,4% es la cifra con el criterio de la RM 363-2022-MINSA (`HC57`) y 34,9%, con la nueva directriz de la OMS 2024 (`HC57A`). Las dos las publica el INEI. Lo que sí hay que hacer es decir en los métodos qué criterio se usó y por qué.
+</details>
+:::
+:::
+
+## La serie
+
+Aquí termina la serie. Si llegaste hasta acá, ya tienes el camino completo: la pregunta, los datos, las llaves, el diseño muestral, las variables y el reporte.
+
+```{=html}
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-pesos/index.html">
+<span class="n">n.º 4</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-variables/index.html">
+<span class="n">n.º 5</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 6 · estás aquí</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+```
+
+## Referencias
+
+Documentos consultados el 30 de diciembre de 2026.
+
+- von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP; STROBE Initiative. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. *Lancet*. 2007;370(9596):1453-7. doi:10.1016/S0140-6736(07)61602-X
+- Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Perú: series anuales de principales indicadores de la ENDES, 1986-2025. Lima: INEI; 2026. Cuadro 9.8. Disponible en: [gob.pe/institucion/inei](https://www.gob.pe/institucion/inei/informes-publicaciones/8284167-peru-series-anuales-de-principales-indicadores-de-la-endes-1986-2025)
+- Lumley T. Analysis of complex survey samples. *J Stat Softw*. 2004;9(8):1-19. doi:10.18637/jss.v009.i08

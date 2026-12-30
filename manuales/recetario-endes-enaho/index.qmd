@@ -1,0 +1,326 @@
+---
+title: "Recetario de indicadores de la ENDES y la ENAHO"
+subtitle: "El código en R para calcular los indicadores más usados y llegar a la misma cifra que publica el INEI"
+description: "Anemia infantil, desnutrición crónica, presión arterial alta y pobreza monetaria con la ENDES y la ENAHO 2025: definición oficial, variables, diseño muestral y código en R probado que reproduce las cifras del INEI."
+author: "Anthony Romero-Cerdán, MD"
+date: "2026-12-30"
+date-modified: "2026-12-30"
+date-modified-format: "D [de] MMMM [de] YYYY"
+page-layout: article
+toc: true
+toc-title: "Indicadores"
+format:
+  html:
+    body-classes: sin-lectura
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../estilo/bases-nacionales.html
+---
+
+Cuando calculas un indicador con la ENDES o la ENAHO, la primera prueba de que lo hiciste bien es que coincida con la cifra que publica el INEI. Este recetario te da, para cada indicador, la definición oficial, las variables, el diseño muestral y el código en R que llega a esa cifra. Copias el bloque, cambias la carpeta si hace falta y comparas tu resultado con la tabla.
+
+::: {.en-una-frase}
+Si tu código no reproduce la cifra del INEI, hay un error antes del análisis. Corrígelo primero y recién después calcula lo tuyo.
+:::
+
+## Tu resultado debe coincidir con esto
+
+::: {.tabla-bn}
+
+| Indicador | Encuesta | Cifra oficial 2025 | IC 95% | n sin ponderar |
+|---|---|---|---|---|
+| [Anemia en niños de 6 a 35 meses](#anemia) | ENDES | 34,9% | 33,7 a 36,1 | 9 306 |
+| [Desnutrición crónica en menores de 5 años](#desnutricion-cronica) | ENDES | 12,1% | 11,4 a 12,7 | 18 583 |
+| [Presión arterial alta en personas de 15 años o más](#presion-arterial-alta) | ENDES | 14,6% | 13,9 a 15,4 | 29 713 |
+| [Pobreza monetaria](#pobreza-monetaria) | ENAHO | 25,7% | 24,6 a 26,7 | 33 702 hogares |
+
+:::
+
+<p class="nota-fuente">Fuentes de las cifras oficiales en cada indicador. El intervalo de la pobreza es el que da el código, con el diseño de la ENAHO.</p>
+
+**Antes de usarlo:**
+
+- Necesitas las bases 2025 en CSV, cada una en su carpeta, como explica la [guía de descarga](../descargar-endes-enaho/index.qmd). El código busca cada archivo dentro de `ENDES/2025` o `ENAHO/2025` sin importar el código del zip, así que funciona aunque el INEI vuelva a publicar la base con otro número.
+- Cada bloque funciona solo: instala lo que falte, lee las bases, une los módulos y calcula. Los comentarios con "≈" son el resultado que deberías obtener.
+- Si quieres entender por qué cada bloque hace lo que hace, la serie [Investigar con bases nacionales](../../blog/endes-enaho-antes-de-empezar/index.qmd) lo explica paso a paso: las [llaves](../../blog/endes-enaho-llaves/index.qmd), los [pesos y el diseño](../../blog/endes-enaho-pesos/index.qmd) y las [trampas de las variables](../../blog/endes-enaho-variables/index.qmd).
+
+## Anemia en niños de 6 a 35 meses {#anemia}
+
+::: {.ficha-rec}
+
+| | |
+|---|---|
+| **Definición** | Hemoglobina por debajo del umbral para la edad, ajustada por altitud, según la nueva directriz de la OMS 2024 (RM 251-2024-MINSA): anemia leve, moderada o grave. |
+| **Población** | Niños de 6 a 35 meses que durmieron en el hogar la noche anterior y tienen medición de hemoglobina. |
+| **Bases y variables** | RECH6 (`HC1` edad en meses, `HC57A` nivel de anemia), RECH1 (`HV103` durmió anoche), RECH0 (diseño). |
+| **Diseño** | Peso `HV005` / 1 000 000, conglomerado `HV001`, estrato `HV022`. |
+| **Cifra oficial** | 34,9% (IC 95%: 33,7 a 36,1); urbana 31,5% y rural 43,2%. INEI, series anuales de la ENDES 1986-2025, cuadro 9.8. |
+
+:::
+
+
+```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("data.table", "survey")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+library(data.table)
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) {
+    stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+         ". Revisa la guía de descarga o cambia `ruta`.")
+  }
+  f[1]
+}
+
+hogar    <- fread(buscar("RECH0_2025.csv"),
+                  select = c("HHID", "HV001", "HV005", "HV022", "HV025"))
+miembros <- fread(buscar("RECH1_2025.csv"), select = c("HHID", "HVIDX", "HV103"))
+ninos    <- fread(buscar("RECH6_2025.csv"),
+                  select = c("HHID", "HC0", "HC1", "HC57A"))
+d <- merge(ninos, miembros, by.x = c("HHID", "HC0"), by.y = c("HHID", "HVIDX"))
+d <- merge(d, hogar, by = "HHID")
+
+d[, peso := HV005 / 1e6]
+# grave, moderada o leve
+d[, anemia := as.numeric(HC57A %in% 1:3)]
+# 6-35 meses, de facto, con medición
+d[, objetivo := HC1 >= 6 & HC1 <= 35 & HV103 == 1 & HC57A %in% 1:4]
+
+diseno <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso,
+                    data = d, nest = TRUE)
+x <- svymean(~anemia, subset(diseno, objetivo))
+# ≈ 34,9  33,7  36,1  1,8
+round(100 * c(coef(x), confint(x), cv(x)), 1)
+# urbana ≈ 0,315; rural ≈ 0,432
+svyby(~anemia, ~HV025, subset(diseno, objetivo), svymean)
+sum(d$objetivo)                                                # 9 306 niños
+```
+
+::: {.callout-tip appearance="simple"}
+## Si te sale 43,4%
+Usaste `HC57`, el criterio de la RM 363-2022-MINSA. No está mal: el INEI publica las dos cifras (cuadros 9.7 y 9.8). Di en tus métodos cuál usaste.
+:::
+
+## Desnutrición crónica en menores de 5 años {#desnutricion-cronica}
+
+::: {.ficha-rec}
+
+| | |
+|---|---|
+| **Definición** | Talla para la edad por debajo de −2 desviaciones estándar de la mediana del patrón de crecimiento de la OMS. |
+| **Población** | Niños menores de 5 años (0 a 59 meses) que durmieron en el hogar la noche anterior y tienen una medición válida. |
+| **Bases y variables** | RECH6 (`HC1` edad en meses, `HC70` puntaje Z de talla para la edad multiplicado por 100; los valores de 9990 o más son casos sin medición válida), RECH1 (`HV103`), RECH0 (diseño). |
+| **Diseño** | Peso `HV005` / 1 000 000, conglomerado `HV001`, estrato `HV022`. |
+| **Cifra oficial** | 12,1% (IC 95%: 11,4 a 12,7); urbana 7,9% y rural 21,7%. INEI, series anuales de la ENDES 1986-2025, cuadro 9.11. |
+
+:::
+
+
+```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("data.table", "survey")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+library(data.table)
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) {
+    stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+         ". Revisa la guía de descarga o cambia `ruta`.")
+  }
+  f[1]
+}
+
+hogar    <- fread(buscar("RECH0_2025.csv"),
+                  select = c("HHID", "HV001", "HV005", "HV022", "HV025"))
+miembros <- fread(buscar("RECH1_2025.csv"), select = c("HHID", "HVIDX", "HV103"))
+ninos    <- fread(buscar("RECH6_2025.csv"), select = c("HHID", "HC0", "HC1", "HC70"))
+d <- merge(ninos, miembros, by.x = c("HHID", "HC0"), by.y = c("HHID", "HVIDX"))
+d <- merge(d, hogar, by = "HHID")
+
+d[, peso := HV005 / 1e6]
+# talla/edad < -2 DE (patrón OMS, x 100)
+d[, dci := as.numeric(HC70 < -200)]
+# menores de 5 años, de facto, con medición válida (9990 o más = sin medición)
+d[, objetivo := HC1 <= 59 & HV103 == 1 & !is.na(HC70) & HC70 < 9990]
+
+diseno <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso,
+                    data = d, nest = TRUE)
+x <- svymean(~dci, subset(diseno, objetivo))
+# ≈ 12,1  11,4  12,7  2,8
+round(100 * c(coef(x), confint(x), cv(x)), 1)
+# urbana ≈ 0,079; rural ≈ 0,217
+svyby(~dci, ~HV025, subset(diseno, objetivo), svymean)
+sum(d$objetivo)                                                # 18 583 niños
+```
+
+## Presión arterial alta en personas de 15 años o más {#presion-arterial-alta}
+
+::: {.ficha-rec}
+
+| | |
+|---|---|
+| **Definición** | Promedio de dos mediciones con presión sistólica de 140 mmHg o más, o diastólica de 90 mmHg o más (clasificación de la RM 031-2015/MINSA). |
+| **Población** | Persona de 15 años o más seleccionada en el Cuestionario de Salud, con las dos mediciones completas, sin contar a las gestantes. |
+| **Bases y variables** | CSALUD01 (`QS903S`, `QS903D`, `QS905S`, `QS905D` mediciones; `QS906` resultado), RE223132 (`V213` embarazo actual), RECH0 (diseño). |
+| **Diseño** | Peso `Peso15_AMAS` / 1 000 000 (en la base 2024 se llamaba `PESO15_AMAS`), conglomerado `HV001` (igual a `QHCLUSTER`), estrato `HV022`. |
+| **Cifra oficial** | 14,6% (IC 95%: 13,9 a 15,4); hombres 18,6%. INEI, Perú: enfermedades no transmisibles y transmisibles 2025, cuadro 1.1. |
+
+:::
+
+
+```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("data.table", "survey")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+library(data.table)
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) {
+    stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+         ". Revisa la guía de descarga o cambia `ruta`.")
+  }
+  f[1]
+}
+
+hogar <- fread(buscar("RECH0_2025.csv"),
+               select = c("HHID", "HV001", "HV022", "HV025"))
+salud <- fread(buscar("CSALUD01_2025.csv"),
+               select = c("HHID", "QSNUMERO", "QSSEXO", "QS903S", "QS903D",
+                          "QS905S", "QS905D", "QS906", "Peso15_AMAS"))
+# V213: actualmente embarazada
+mujer <- fread(buscar("RE223132_2025.csv"), select = c("CASEID", "V213"))
+
+# La mujer se une a la persona seleccionada por hogar y número de línea
+mujer[, `:=`(HHID     = as.integer(trimws(substr(CASEID, 1, nchar(CASEID) - 3))),
+             QSNUMERO = as.integer(substr(CASEID, nchar(CASEID) - 1,
+                                          nchar(CASEID))))]
+d <- merge(salud, hogar, by = "HHID")
+d <- merge(d, mujer[, .(HHID, QSNUMERO, V213)],
+           by = c("HHID", "QSNUMERO"), all.x = TRUE)
+d <- d[!is.na(Peso15_AMAS)]
+# en 2024 se llamaba PESO15_AMAS
+d[, peso := Peso15_AMAS / 1e6]
+
+# Promedio de dos mediciones; 999 = sin medición
+d[, pas := (QS903S + QS905S) / 2][, pad := (QS903D + QS905D) / 2]
+d[QS906 != 1 | is.na(QS906) | QS903S >= 999 | QS905S >= 999 |
+    QS903D >= 999 | QS905D >= 999,
+  c("pas", "pad") := NA]
+d[, pa_alta := as.numeric(pas >= 140 | pad >= 90)]
+# con medición y no gestantes
+d[, objetivo := !is.na(pa_alta) & !(V213 %in% 1)]
+
+diseno <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso,
+                    data = d, nest = TRUE)
+x <- svymean(~pa_alta, subset(diseno, objetivo))
+# ≈ 14,6  13,9  15,4  2,6
+round(100 * c(coef(x), confint(x), cv(x)), 1)
+# hombre (1) ≈ 0,186
+svyby(~pa_alta, ~QSSEXO, subset(diseno, objetivo), svymean)
+# ≈ 29 717 personas
+sum(d$objetivo)
+```
+
+::: {.callout-note appearance="simple"}
+## Una diferencia de 4 personas
+El código llega a la misma prevalencia, el mismo intervalo y el mismo coeficiente de variación que el INEI, pero cuenta 29 717 personas y el cuadro dice 29 713. La diferencia no cambia ninguna cifra en el primer decimal. Si encuentro qué criterio adicional aplica el INEI, actualizo la receta.
+:::
+
+## Pobreza monetaria {#pobreza-monetaria}
+
+::: {.ficha-rec}
+
+| | |
+|---|---|
+| **Definición** | Personas cuyo gasto per cápita no cubre el costo de la canasta básica de consumo (pobreza) o de la canasta básica de alimentos (pobreza extrema). |
+| **Población** | Todas las personas miembros de los hogares de la sumaria. |
+| **Bases y variables** | Sumaria (`POBREZA`: 1 pobre extremo, 2 pobre no extremo, 3 no pobre; `MIEPERHO` miembros del hogar). |
+| **Diseño** | Peso `FACTOR07` × `MIEPERHO` (para pasar de hogares a personas), conglomerado `CONGLOME`, estrato `ESTRATO`. |
+| **Cifra oficial** | Pobreza 25,7%, pobreza extrema 4,7%; urbana 23,4% y rural 35,5%. INEI, nota de prensa del 5 de mayo de 2026. |
+
+:::
+
+
+```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("data.table", "survey")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+library(data.table)
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+# Carpeta donde guardaste la ENAHO 2025 (con barras /, también en Windows)
+ruta <- "ENAHO/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) {
+    stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+         ". Revisa la guía de descarga o cambia `ruta`.")
+  }
+  f[1]
+}
+
+# La sumaria usa ";" como separador y "," como decimal: dec = "," es obligatorio
+sumaria <- fread(buscar("Sumaria-2025.csv"), encoding = "Latin-1", dec = ",",
+                 select = c("CONGLOME", "ESTRATO", "POBREZA",
+                            "FACTOR07", "MIEPERHO"))
+# 1 extremo, 2 no extremo, 3 no pobre
+sumaria[, pobre   := as.numeric(POBREZA %in% 1:2)]
+sumaria[, extremo := as.numeric(POBREZA == 1)]
+# la pobreza se mide en personas
+sumaria[, peso_personas := FACTOR07 * MIEPERHO]
+# estratos 6 a 8: menos de 2 000 habitantes
+sumaria[, area := fifelse(ESTRATO <= 5, "Urbana", "Rural")]
+
+diseno <- svydesign(ids = ~CONGLOME, strata = ~ESTRATO, weights = ~peso_personas,
+                    data = sumaria, nest = TRUE)
+x <- svymean(~pobre + extremo, diseno)
+# pobre ≈ 25,7; extremo ≈ 4,7
+round(100 * cbind(coef(x), confint(x)), 1)
+# rural ≈ 0,355; urbana ≈ 0,234
+svyby(~pobre, ~area, diseno, svymean)
+# 33 702 hogares
+nrow(sumaria)
+```
+
+::: {.callout-tip appearance="simple"}
+## El detalle que más falla
+La sumaria usa coma decimal. Sin `dec = ","`, `FACTOR07` se lee como texto y el cálculo del peso se detiene con un error.
+:::
+
+## Próximos indicadores
+
+El recetario crece de a pocos: cada receta nueva entra solo cuando el código reproduce la cifra oficial. Los siguientes candidatos son la lactancia materna exclusiva, el parto institucional, el control prenatal, el uso de anticonceptivos, la violencia contra la mujer, el sobrepeso y la obesidad, la afiliación a un seguro de salud y el acceso a agua y saneamiento. Las versiones en Stata llegarán cuando estén probadas con Stata.
+
+## Referencias
+
+Datos y documentos consultados el 30 de diciembre de 2026.
+
+- Instituto Nacional de Estadística e Informática. Perú: series anuales de principales indicadores de la ENDES, 1986-2025. Lima: INEI; 2026. Cuadros 9.7, 9.8 y 9.11. Disponible en: [gob.pe/institucion/inei](https://www.gob.pe/institucion/inei/informes-publicaciones/8284167-peru-series-anuales-de-principales-indicadores-de-la-endes-1986-2025)
+- Instituto Nacional de Estadística e Informática. Perú: enfermedades no transmisibles y transmisibles, 2025. Lima: INEI; 2026. Cuadro 1.1. Disponible en: [proyectos.inei.gob.pe](https://proyectos.inei.gob.pe/endes/2025/SALUD/ENFERMEDADES_ENDES_2025.pdf)
+- Instituto Nacional de Estadística e Informática. INEI: pobreza monetaria alcanzó al 25,7% de la población en el Perú durante el año 2025 [nota de prensa]. Lima: INEI; 5 de mayo de 2026. Disponible en: [gob.pe/institucion/inei](https://www.gob.pe/institucion/inei/noticias/1387366-inei-pobreza-monetariaalcanzo-al-25-7-de-la-poblacion-en-el-peru-durante-el-ano-2025)
+- Instituto Nacional de Estadística e Informática. Fichas técnicas y diccionarios de variables de la ENDES 2025 y la ENAHO 2025. Lima: INEI. Incluidos en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Lumley T. Analysis of complex survey samples. *J Stat Softw*. 2004;9(8):1-19. doi:10.18637/jss.v009.i08

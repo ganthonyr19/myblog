@@ -1,0 +1,18 @@
+const path=require("path");
+const {chromium}=require("../../../prospecto/_plantilla/node_modules/playwright");
+(async()=>{const [inp,out]=process.argv.slice(2);
+const b=await chromium.launch({executablePath:"/usr/bin/google-chrome"});
+const p=await b.newPage({viewport:{width:1056,height:816}});
+await p.goto("file://"+path.resolve(inp)); await p.evaluate(()=>document.fonts.ready);
+await p.emulateMedia({media:"print"});
+const info=await p.evaluate(()=>[...document.querySelectorAll(".cols")].map(c=>{ if(c.classList.contains("grid")) return {grid:[...c.children].map(k=>Math.round(k.lastElementChild.getBoundingClientRect().bottom-c.getBoundingClientRect().top)), alto:Math.round(c.getBoundingClientRect().height)};
+  const r=c.getBoundingClientRect(); let maxR=0, ult=null;
+  c.querySelectorAll("h2,h3,p,.par,.trampa,table,.nota,ul").forEach(e=>{const q=e.getBoundingClientRect(); if(q.right>maxR)maxR=q.right; if(!ult||q.bottom>ult.b) ult={b:q.bottom}});
+  const cw=(r.width-2*0.2*96)/3;
+  const cols=[0,0,0,0];
+  c.querySelectorAll(":scope > *").forEach(e=>{const q=e.getBoundingClientRect(); const k=Math.floor((q.left-r.left+2)/(cw+0.2*96)); cols[Math.min(3,k)]=Math.max(cols[Math.min(3,k)],Math.round(q.bottom-r.top))});
+  return {alto:Math.round(r.height), cols, desborda: maxR>r.right+1};
+}));
+console.log(JSON.stringify(info));
+if(out) await p.pdf({path:out,width:"11in",height:"8.5in",printBackground:true});
+await b.close();})();
