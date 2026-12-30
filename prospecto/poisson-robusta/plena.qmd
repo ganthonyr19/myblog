@@ -1,0 +1,602 @@
+---
+title: "¿Cómo ajusto una razón de prevalencias?"
+subtitle: "Dosis plena: regresión de Poisson con varianza robusta y el diseño muestral de la ENDES"
+description: "Prospecto R n.º 4, dosis plena. Con la ENDES 2025: cómo estimar razones de prevalencias crudas y ajustadas con svyglm(), leer una exposición de cinco categorías y su gradiente, y por qué ni la logística ni el log-binomial son la mejor opción con un desenlace frecuente."
+author: "Anthony Romero-Cerdán, MD"
+date: "2027-01-20"
+categories: [Dosis plena, regresión de Poisson, razón de prevalencias, encuestas complejas, ENDES]
+image: receta_plena.png
+open-graph:
+  image: receta_plena_web.png
+twitter-card:
+  image: receta_plena_web.png
+image-alt: "Receta del Prospecto R n.º 4, dosis plena: en la ENDES 2025, la anemia en niños de 6 a 35 meses es menos frecuente a medida que sube el quintil de riqueza, también después de ajustar."
+lang: es
+resources:
+  - plena.R
+  - ficha_plena.pdf
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: configuracion
+#| include: false
+options(OutDec = ",")
+knitr::opts_chunk$set(comment = "#>", fig.align = "center", results = "hold")
+# cada resultado de R va en un bloque plegable "Mira el resultado"
+knitr::knit_hooks$set(output = local({
+  salida <- knitr::knit_hooks$get("output")
+  function(x, options) paste0(
+    '\n\n```{=html}\n<details class="salida" open><summary>Mira el resultado</summary>\n```\n\n',
+    salida(x, options),
+    '\n\n```{=html}\n</details>\n```\n\n')
+}))
+# formato de números para el texto: siempre con coma decimal
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = "\u00a0")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
+ic  <- function(x) sprintf("%s (IC 95%%: %s a %s)", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+ic2 <- function(x) sprintf("%s; IC 95%%: %s a %s", fmt(x[1]), fmt(x[2]), fmt(x[3]))
+```
+
+![](receta_plena.png){fig-alt="Receta del Prospecto R n.º 4, dosis plena, con la indicación, la posología, el hallazgo y la precaución" width="440" fig-align="center"}
+
+::: {.callout-note appearance="minimal"}
+**Prospecto R** es una serie de minitutoriales de análisis de datos de salud en R. Cada entrega responde una pregunta concreta con datos reales del Perú, explica la teoría mínima necesaria y muestra el código completo con sus resultados. Las cifras de este texto se calculan al compilar el documento: no se escriben a mano.
+:::
+
+::: {.callout-tip}
+## ¿Qué dosis te toca?
+
+Cada tema de Prospecto R viene en dos niveles. La **dosis inicial** tiene lo indispensable para hacer el análisis e interpretarlo bien. La **dosis plena** tiene todo, incluido lo complejo. Responde:
+
+1. ¿Sabes por qué el odds ratio exagera la asociación cuando el desenlace es frecuente?
+2. ¿Sabes para qué sirven los pesos, los conglomerados y los estratos de una encuesta?
+3. ¿Has ajustado una regresión con una exposición de más de dos categorías?
+
+Si respondiste "sí" a las tres, sigue con la [dosis plena](plena.qmd). Si alguna fue "no", empieza por la [dosis inicial](inicial.qmd).
+:::
+
+::: {.callout-important appearance="simple" icon=false}
+**Estás en la dosis plena.** Aquí va todo: la regresión de Poisson con el diseño muestral de la encuesta, la razón de prevalencias cruda y ajustada de cada quintil, la prueba de tendencia, qué pasa con el log-binomial y con la logística, y el control de calidad con una cifra oficial. Si es tu primer contacto con el tema, empieza por la [dosis inicial](inicial.qmd).
+:::
+
+| | |
+|---|---|
+| **Nivel** | Dosis plena (nivel avanzado) |
+| **Pregunta** | ¿Cómo estimo una razón de prevalencias ajustada cuando el desenlace es frecuente? |
+| **Datos** | ENDES 2025, Cuestionario del Hogar: medición de hemoglobina en niños (INEI) |
+| **Paquetes** | `data.table`, `survey`, `sandwich`, `lmtest` |
+| **Requisitos** | Haber ajustado una regresión en R y conocer los pesos, conglomerados y estratos de una encuesta |
+
+::: {.descargas}
+[Script .R de esta dosis](plena.R){download="prospecto-r-04-plena.R"}
+[Ficha de una página (PDF)](ficha_plena.pdf){download="prospecto-r-04-plena.pdf"}
+:::
+
+## Indicación
+
+Tienes un desenlace **binario** y **frecuente** (como regla práctica, más del 10%), un estudio transversal y quieres una medida de asociación ajustada que se lea como "veces más frecuente": la [razón de prevalencias](../diccionario.qmd#razon-de-prevalencias){.dic} (RP). La regresión logística da un [odds ratio](../diccionario.qmd#odds-ratio){.dic} que, con un desenlace frecuente, se aleja de la RP ([Prospecto R n.º 1](../or-vs-rp/plena.qmd)). La regresión de Poisson con varianza robusta da la RP directamente y, a diferencia del log-binomial, casi siempre converge.
+
+## Composición
+
+**El modelo.** La regresión de Poisson modela el logaritmo de la prevalencia:
+
+$$
+\log(p) = \beta_0 + \beta_1\,\text{exposición} + \beta_2\,\text{edad} + \dots
+$$
+
+$e^{\beta_1}$ es la RP de la exposición, con las demás variables del modelo fijas. Con una exposición de varias categorías, cada categoría tiene su RP frente a la de referencia.
+
+**Por qué "robusta".** La distribución de Poisson supone que la varianza es igual a la media. Con un desenlace 0/1 la varianza real es $p(1-p)$, menor que $p$: el error estándar del modelo de Poisson sale **demasiado grande** y los intervalos, demasiado anchos. La varianza robusta (o "sándwich") calcula el error estándar a partir de los datos y no de ese supuesto (Zou, 2004).
+
+**Y con una encuesta.** `svyglm()` calcula el error estándar a partir del diseño muestral (conglomerados y estratos), no del supuesto de Poisson. Por eso, con la ENDES, `svyglm(..., family = quasipoisson())` ya es una Poisson con varianza robusta: no hay que agregar nada. Lo compruebo en el Paso 8.
+
+| Modelo | Medida | Problema con un desenlace frecuente |
+|---|---|---|
+| Logística | OR | Exagera la asociación frente a la RP |
+| Log-binomial | RP | A menudo no converge |
+| Poisson con varianza robusta | RP | Ninguno en la estimación; las prevalencias que predice pueden pasar de 1 |
+
+## Posología
+
+La pregunta del ejemplo, con datos de la [ENDES](../diccionario.qmd#endes){.dic} 2025: **¿cuánto menos frecuente es la anemia en los niños de 6 a 35 meses a medida que sube el nivel de riqueza del hogar?**
+
+### Paso 1. Descarga los datos
+
+Los datos no vienen con el script: los descargas tú, gratis, del portal de microdatos del INEI, y los guardas en tu computadora. En el recuadro te explico cómo hacerlo y dónde ponerlos para que el código los encuentre. Si es tu primera vez, mira la [guía paso a paso, con capturas del portal](../../manuales/descargar-endes-enaho/index.qmd); ahí también hay una función para descargarlos desde R.
+
+::: {.callout-note collapse="true"}
+## Cómo descargar los datos y dónde guardarlos
+
+**1. Descárgalos.** En el portal de microdatos del INEI (<https://proyectos.inei.gob.pe/microdatos/>), elige *Consulta por encuestas*, luego ENDES y el año 2025, y descarga en formato CSV estos módulos:
+
+| Módulo | Archivo | Contenido |
+|---|---|---|
+| 1638 | `RECH6_2025.csv` | Niños menores de 5 años: edad, sexo, anemia y educación de la madre |
+| 1629 | `RECH0_2025.csv`, `RECH1_2025.csv` | Hogar (conglomerado, estrato, factor de expansión, área) y sus miembros (quién durmió en el hogar) |
+| 1630 | `RECH23_2025.csv` | Vivienda: índice de riqueza y región natural |
+
+**2. Descomprímelos.** Los archivos van en una carpeta `ENDES/2025/`, dentro de tu carpeta de trabajo. Cada módulo crea su propia subcarpeta, con un nombre como `1036-Modulo1638`. El número del inicio puede cambiar según cuándo descargues: el código busca cada archivo por su nombre, así que no importa.
+
+**3. Revisa dónde quedó la carpeta.** R busca `ENDES/2025` a partir de su **carpeta de trabajo**. Si usas un proyecto de RStudio, es la carpeta del proyecto; si no, escribe `getwd()` en la consola para ver cuál es. Ahí deben quedar juntos el script (o tu `.qmd`) y la carpeta `ENDES`:
+
+```
+mi-carpeta/
+├── prospecto-r-04-plena.R
+└── ENDES/
+    └── 2025/
+        ├── 1036-Modulo…/
+        └── …
+```
+
+Si prefieres guardar los datos en otro lugar, escribe en `ruta` la ruta completa, con barras normales (`/`) también en Windows. Por ejemplo: `ruta <- "C:/Users/tu_usuario/Documents/ENDES/2025"`.
+:::
+
+### Paso 2. Lee y une los módulos
+
+```{r}
+#| label: lectura
+library(data.table)
+
+ruta <- "ENDES/2025"   # carpeta con los módulos descomprimidos
+if (!dir.exists(ruta)) stop("No encuentro la carpeta '", ruta, "' dentro de ", getwd(), ". Revisa el Paso 1 o cambia `ruta`.")
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("No encuentro ", archivo, " dentro de '", ruta, "'. Revisa el Paso 1.")
+  f[1]
+}
+
+ninos    <- fread(buscar("RECH6_2025.csv"),
+                  select = c("HHID", "HC0", "HC1", "HC27", "HC57A", "HC61"))
+miembros <- fread(buscar("RECH1_2025.csv"), select = c("HHID", "HVIDX", "HV103"))
+hogar    <- fread(buscar("RECH0_2025.csv"),
+                  select = c("HHID", "HV001", "HV005", "HV022", "HV025"))
+vivienda <- fread(buscar("RECH23_2025.csv"), select = c("HHID", "HV270", "SHREGION"))
+
+# el niño se encuentra en el registro de miembros por hogar y número de línea
+d <- merge(ninos, miembros, by.x = c("HHID", "HC0"), by.y = c("HHID", "HVIDX"))
+d <- merge(d, hogar, by = "HHID")
+d <- merge(d, vivienda, by = "HHID")
+nrow(d)
+```
+
+::: {.leer}
+Es el número de niños menores de 5 años con su hogar y su vivienda: `r fmt(nrow(d), 0)`. Si te sale 0 o muy poco, revisa que leíste los archivos de 2025 y no los de otro año.
+:::
+
+`HC0` es el número de línea del niño en el hogar; en el registro de miembros se llama `HVIDX`. Las llaves de la ENDES están explicadas en [Investigar con bases nacionales n.º 3](../../blog/endes-enaho-llaves/index.qmd).
+
+### Paso 3. Construye las variables
+
+```{r}
+#| label: variables
+d[, peso := HV005 / 1e6]                         # el factor viene con 6 decimales implícitos
+
+# desenlace: anemia con los puntos de corte de la OMS de 2024 (RM 251-2024-MINSA),
+# calculada con la hemoglobina ajustada por altitud (HC56A)
+# HC57A: 1 grave, 2 moderada, 3 leve, 4 sin anemia, 9 sin medición
+d[, anemia := fcase(HC57A %in% 1:3, 1L, HC57A == 4, 0L, default = NA_integer_)]
+
+# exposición: quintil del índice de riqueza
+d[, riqueza := factor(HV270, 1:5, c("Q1 (más pobre)", "Q2", "Q3", "Q4", "Q5 (más rico)"))]
+
+# confusores
+d[, edad       := HC1]                           # edad en meses
+d[, sexo       := factor(HC27, 1:2, c("Niño", "Niña"))]
+d[, educ_madre := factor(fcase(HC61 %in% 0:1, "Primaria o menos", HC61 == 2, "Secundaria",
+                               HC61 == 3, "Superior", default = NA_character_),
+                         c("Primaria o menos", "Secundaria", "Superior"))]
+d[, area       := factor(HV025, 1:2, c("Urbana", "Rural"))]
+d[, region     := factor(SHREGION, 1:4, c("Lima Metropolitana", "Resto de la Costa",
+                                          "Sierra", "Selva"))]
+
+# niños de 6 a 35 meses que durmieron en el hogar la noche anterior (población del INEI)
+d[, objetivo := HC1 >= 6 & HC1 <= 35 & HV103 == 1]
+d[, analisis := objetivo & !is.na(anemia) & !is.na(educ_madre)]
+d[objetivo == TRUE, .N, by = .(con_anemia_medida = !is.na(anemia),
+                               con_educ_madre = !is.na(educ_madre))]
+```
+
+::: {.leer}
+Cada fila cuenta a los niños de 6 a 35 meses según tengan la anemia medida y la educación de la madre registrada. Entran al análisis los de la fila `TRUE TRUE`: `r fmt(d[analisis == TRUE, .N], 0)` niños.
+:::
+
+```{r}
+#| label: perdidos-texto
+#| include: false
+n_obj     <- d[objetivo == TRUE, .N]
+n_sin_hb  <- d[objetivo == TRUE & is.na(anemia), .N]
+n_hc61_9  <- d[objetivo == TRUE & !is.na(anemia) & HC61 == 9, .N]
+```
+
+De los `r fmt(n_obj, 0)` niños de 6 a 35 meses, `r fmt(n_sin_hb, 0)` no tienen medición de hemoglobina (`HC57A = 9`) y quedan fuera. Otros `r fmt(n_hc61_9, 0)` tienen `HC61 = 9`, un código que el diccionario de 2025 no describe (solo menciona el 8, "no sabe"): los trato como dato faltante. Es un ejemplo de por qué conviene tabular cada variable antes de recodificarla ([Investigar con bases nacionales n.º 5](../../blog/endes-enaho-variables/index.qmd)).
+
+Elegí los confusores con el mismo razonamiento del [Prospecto R n.º 3](../regresion-logistica/plena.qmd): la educación de la madre, el área y la región influyen en la riqueza del hogar y también, por otros caminos (alimentación, acceso a servicios de salud), en la anemia; la edad y el sexo del niño se asocian con la anemia y se distribuyen distinto entre quintiles. La hemoglobina ya viene ajustada por la altitud, así que la región no está para eso.
+
+### Paso 4. Declara el diseño muestral
+
+```{r}
+#| label: diseno
+library(survey)
+options(survey.lonely.psu = "adjust")
+
+diseno  <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso, data = d, nest = TRUE)
+dis_mod <- subset(diseno, analisis)
+```
+
+`HV001` es el conglomerado, `HV022` el estrato y `peso` el factor de expansión del hogar. El diseño se declara con **toda** la base y luego se usa `subset()`: si filtras antes, los errores estándar salen mal ([Investigar con bases nacionales n.º 4](../../blog/endes-enaho-pesos/index.qmd)).
+
+### Paso 5. Estima la prevalencia en cada quintil
+
+```{r}
+#| label: prevalencias
+prev <- svyby(~anemia, ~riqueza, dis_mod, svymean, vartype = "ci")
+prev
+```
+
+::: {.leer}
+- **`anemia`** es la prevalencia como proporción en cada quintil: `r fmt(prev$anemia[1], 4)` equivale a `r pct(prev$anemia[1])` en el quintil más pobre.
+- **`ci_l`** y **`ci_u`** son los límites de su intervalo de confianza del 95%, calculados con el diseño.
+:::
+
+```{r}
+#| label: prev-texto
+#| include: false
+p_q1  <- prev$anemia[1]; p_q5 <- prev$anemia[5]
+p_tot <- coef(svymean(~anemia, dis_mod))[[1]]
+n_mod <- nrow(dis_mod)
+```
+
+La anemia afecta al `r pct(p_tot)` de los niños analizados: es un desenlace **frecuente**, muy por encima del 10%. Baja de `r pct(p_q1)` en el quintil más pobre a `r pct(p_q5)` en el más rico (n = `r fmt(n_mod, 0)`).
+
+### Paso 6. Ajusta el modelo crudo y el ajustado
+
+```{r}
+#| label: modelos
+m_crudo <- svyglm(anemia ~ riqueza, design = dis_mod, family = quasipoisson())
+m_aj    <- svyglm(anemia ~ riqueza + edad + sexo + educ_madre + area + region,
+                  design = dis_mod, family = quasipoisson())
+
+filas <- grep("^riqueza", names(coef(m_crudo)), value = TRUE)
+rp <- function(m) exp(cbind(coef(m), confint(m)))[filas, ]
+tabla_rp <- cbind(rp(m_crudo), rp(m_aj))
+colnames(tabla_rp) <- c("RP cruda", "IC 2,5%", "IC 97,5%", "RP ajustada", "IC 2,5%", "IC 97,5%")
+rownames(tabla_rp) <- sub("riqueza", "", filas)
+round(tabla_rp, 2)
+```
+
+::: {.leer}
+- **Cada fila** compara un quintil con el más pobre (Q1), que es la categoría de referencia y por eso no aparece.
+- **`RP cruda`** solo usa la riqueza; **`RP ajustada`** agrega la edad, el sexo, la educación de la madre, el área y la región. A la derecha de cada una, su intervalo de confianza del 95%.
+- Una RP menor de 1 indica que la anemia es **menos** frecuente en ese quintil que en el más pobre.
+:::
+
+```{r}
+#| label: modelos-texto
+#| include: false
+rp_c5  <- tabla_rp["Q5 (más rico)", 1:3]
+rp_a5  <- tabla_rp["Q5 (más rico)", 4:6]
+rp_a2  <- tabla_rp["Q2", 4:6]
+```
+
+La RP cruda del quintil más rico es `r fmt(rp_c5[1])`: es el cociente de las dos prevalencias del Paso 5 (`r pct(p_q5)` ÷ `r pct(p_q1)`). Al ajustar sube a `r fmt(rp_a5[1])`: una parte de la diferencia entre quintiles se debía a la educación de la madre, al área y a la región. Aun así, en el quintil más rico la anemia es `r pct(1 - rp_a5[1], 0)` menos frecuente que en el más pobre, y el gradiente se mantiene en todos los quintiles: desde `r fmt(rp_a2[1])` en Q2 hasta `r fmt(rp_a5[1])` en Q5.
+
+### Paso 7. Prueba la tendencia
+
+Con una exposición ordenada, cinco RP responden si cada quintil difiere del más pobre. Si la pregunta es si la anemia baja **a medida que** sube la riqueza, se agrega el quintil como número (1 a 5):
+
+```{r}
+#| label: tendencia
+m_tend <- svyglm(anemia ~ as.numeric(riqueza) + edad + sexo + educ_madre + area + region,
+                 design = dis_mod, family = quasipoisson())
+rp_tend <- exp(c(coef(m_tend)[2], confint(m_tend)[2, ]))
+p_tend  <- summary(m_tend)$coefficients[2, 4]
+round(rp_tend, 3)
+format.pval(p_tend, digits = 2)
+```
+
+::: {.leer}
+La primera línea es la RP por cada quintil más, con su intervalo de confianza; la segunda, el valor p de la tendencia.
+:::
+
+Cada quintil más se asocia con una prevalencia de anemia `r pct(1 - rp_tend[1], 0)` menor (RP = `r ic2(rp_tend)`; p `r if (p_tend < 0.001) "< 0,001" else paste("=", fmt(p_tend, 3))`), con las demás variables fijas. Este modelo supone que el cambio es parecido entre quintiles vecinos; la tabla del Paso 6 muestra que es una aproximación razonable.
+
+### Paso 8. Comprueba que la varianza ya es robusta
+
+```{r}
+#| label: robusta
+library(sandwich)
+dm <- d[analisis == TRUE]
+# el mismo modelo con glm() y con svyglm() sin pesos ni conglomerados
+m_glm <- glm(anemia ~ riqueza + edad + sexo + educ_madre + area + region,
+             data = dm, family = poisson)
+dm[, peso_1 := 1]                                # todos pesan lo mismo
+dis_simple <- svydesign(ids = ~1, weights = ~peso_1, data = dm)
+m_svy <- svyglm(anemia ~ riqueza + edad + sexo + educ_madre + area + region,
+                design = dis_simple, family = quasipoisson())
+round(cbind(glm_ingenuo = sqrt(diag(vcov(m_glm))),
+            glm_robusto = sqrt(diag(vcovHC(m_glm, type = "HC0"))),
+            svyglm      = sqrt(diag(vcov(m_svy))))[filas, ], 4)
+```
+
+::: {.leer}
+Son los errores estándar de los cuatro coeficientes de la riqueza en tres versiones: el de `glm()` con el supuesto de Poisson (ingenuo), el de `glm()` con varianza robusta y el de `svyglm()` con un diseño sin pesos ni conglomerados.
+:::
+
+```{r}
+#| label: robusta-texto
+#| include: false
+se_ing <- sqrt(diag(vcov(m_glm)))[filas[4]]
+se_rob <- sqrt(diag(vcovHC(m_glm, type = "HC0")))[filas[4]]
+```
+
+Las columnas `glm_robusto` y `svyglm` coinciden: `svyglm()` ya da la varianza robusta. El error estándar ingenuo es mayor (`r fmt(se_ing, 3)` frente a `r fmt(se_rob, 3)` en el quintil más rico): sin la corrección, el intervalo sale más ancho de lo que debe. Con el diseño completo de la ENDES, `svyglm()` suma además el efecto de los conglomerados y los estratos.
+
+## Resultado
+
+| Medida | Estimación |
+|---|---|
+| Prevalencia de anemia, quintil más pobre | `r pct(p_q1)` |
+| Prevalencia de anemia, quintil más rico | `r pct(p_q5)` |
+| RP cruda, Q5 frente a Q1 | `r ic(rp_c5)` |
+| **RP ajustada, Q5 frente a Q1** | **`r ic(rp_a5)`** |
+| RP ajustada por cada quintil más (tendencia) | `r ic(rp_tend)` |
+
+Después de ajustar por la edad y el sexo del niño, la educación de la madre, el área y la región, la anemia en los niños de 6 a 35 meses del quintil más rico es `r fmt(rp_a5[1])` veces la del quintil más pobre: un `r pct(1 - rp_a5[1], 0)` menos frecuente.
+
+## Interacciones
+
+**Con la regresión logística.** Con el mismo modelo y el mismo diseño, la logística da un OR:
+
+```{r}
+#| label: logistica
+m_log <- svyglm(anemia ~ riqueza + edad + sexo + educ_madre + area + region,
+                design = dis_mod, family = quasibinomial())
+or_aj <- exp(coef(m_log))[filas]
+round(rbind(RP = tabla_rp[, "RP ajustada"], OR = or_aj), 2)
+```
+
+::: {.leer}
+Son las dos medidas ajustadas de cada quintil frente al más pobre: la RP de la Poisson y el OR de la logística.
+:::
+
+El OR del quintil más rico (`r fmt(or_aj[4])`) está más lejos de 1 que la RP (`r fmt(rp_a5[1])`). Escribir que "la anemia es `r fmt(or_aj[4])` veces" exageraría la asociación: con un desenlace del `r pct(p_tot, 0)`, el OR no se lee como una RP.
+
+**Con el log-binomial.** Es la otra forma de obtener una RP: una regresión binomial con enlace logarítmico. Con el diseño de la ENDES:
+
+```{r}
+#| label: log-binomial
+m_lb <- tryCatch(
+  svyglm(anemia ~ riqueza + edad + sexo + educ_madre + area + region,
+         design = dis_mod, family = quasibinomial(link = "log")),
+  error = function(e) conditionMessage(e))
+m_lb
+```
+
+::: {.leer}
+Si el modelo no converge, `tryCatch()` guarda el mensaje de error en lugar de detener el script; aquí verás ese mensaje.
+:::
+
+El log-binomial **no converge**: el algoritmo pide valores iniciales porque no encuentra coeficientes que mantengan todas las prevalencias predichas por debajo de 1. Se puede insistir con valores iniciales, pero la Poisson con varianza robusta da la misma medida sin esa pelea. En la [dosis inicial](inicial.qmd), sin el diseño, el log-binomial sí convergió y dio casi las mismas RP.
+
+**Con el diseño muestral.** Sin pesos, conglomerados ni estratos, el modelo describe la muestra y no la población:
+
+```{r}
+#| label: sin-diseno
+rp_glm5 <- exp(c(coef(m_glm)[filas[4]],
+                 lmtest::coefci(m_glm, vcov. = vcovHC(m_glm, type = "HC0"))[filas[4], ]))
+round(rbind(con_diseno = rp_a5, sin_diseno = rp_glm5), 2)
+```
+
+::: {.leer}
+La primera fila es la RP ajustada del quintil más rico con el diseño (la de este tutorial) y la segunda, el mismo modelo con `glm()` y varianza robusta, que es el de la dosis inicial.
+:::
+
+Con el diseño, la RP es `r fmt(rp_a5[1])` y su intervalo va de `r fmt(rp_a5[2])` a `r fmt(rp_a5[3])`; sin él, `r fmt(rp_glm5[1])`, de `r fmt(rp_glm5[2])` a `r fmt(rp_glm5[3])`. Cambian la estimación, porque los pesos corrigen la sobrerrepresentación de algunos grupos en la muestra, y el ancho del intervalo, porque los niños de un mismo conglomerado se parecen entre sí.
+
+**Con las prevalencias predichas.** La Poisson no obliga a que la prevalencia predicha quede por debajo de 1:
+
+```{r}
+#| label: predichas
+range(fitted(m_aj))
+```
+
+::: {.leer}
+Son la prevalencia predicha más baja y la más alta entre los niños analizados.
+:::
+
+Aquí todas quedan entre `r fmt(min(fitted(m_aj)), 2)` y `r fmt(max(fitted(m_aj)), 2)`, así que no hay problema. Si alguna pasara de 1, la RP seguiría siendo válida, pero no uses ese modelo para predecir prevalencias individuales.
+
+## Contraindicaciones y reacciones adversas
+
+- **Reportar el OR de una logística como si fuera una RP** cuando el desenlace pasa del 10%: aquí el OR del quintil más rico fue `r fmt(or_aj[4])` frente a una RP de `r fmt(rp_a5[1])`.
+- **Usar Poisson sin varianza robusta** fuera de una encuesta: los intervalos salen más anchos de lo que deben. Con `glm()`, agrega `sandwich::vcovHC()`; con `svyglm()`, ya está incluida.
+- **Insistir con el log-binomial** cuando no converge, o cambiar el modelo hasta que converja quitando confusores.
+- **Comentar las RP de los confusores como efectos.** La de la región o la de la educación de la madre no responden la pregunta: es la falacia de la Tabla 2 del [Prospecto R n.º 3](../regresion-logistica/plena.qmd).
+- **Leer cinco RP como cinco hallazgos.** Si la pregunta es el gradiente, repórtalo con la prueba de tendencia.
+- **Ignorar el diseño de la ENDES** o **filtrar la base antes de declararlo.** Usa `svyglm()` y `subset()` sobre el diseño.
+
+::: {.callout-warning}
+## Precaución propia de la ENDES
+
+**La anemia depende del criterio.** `HC57A` usa los puntos de corte de la OMS de 2024; `HC57` usa el criterio anterior y da una prevalencia más alta. Di en tus métodos cuál usaste ([recetario de indicadores](../../manuales/recetario-endes-enaho/index.qmd)).
+
+**El índice de riqueza es relativo.** `HV270` ordena los hogares de la muestra en quintiles según sus bienes y servicios; no es el ingreso ni la pobreza monetaria (esa se mide con la ENAHO). Escribe "quintil del índice de riqueza", no "pobreza".
+
+**El estudio es transversal.** La RP describe cuánto más frecuente es la anemia en cada quintil en el mismo momento; no dice que mejorar la riqueza de un hogar reduciría la anemia en esa proporción.
+:::
+
+## Cómo reportarlo
+
+::: {.reporte}
+> En los niños peruanos de 6 a 35 meses (ENDES 2025; n = `r fmt(n_mod, 0)`), la prevalencia de anemia fue `r pct(p_q1)` en el quintil más pobre del índice de riqueza y `r pct(p_q5)` en el más rico. En la regresión de Poisson con varianza robusta, ajustada por edad y sexo del niño, nivel educativo de la madre, área de residencia y región natural, la prevalencia de anemia en el quintil más rico fue menor que en el más pobre (RP = `r ic2(rp_a5)`), con un gradiente a lo largo de los quintiles (RP por quintil = `r ic2(rp_tend)`). Las estimaciones consideraron el diseño muestral complejo de la encuesta.
+:::
+
+En métodos, nombra el modelo ("regresión de Poisson con varianza robusta, con el diseño muestral de la encuesta"), el criterio de anemia y cómo elegiste los confusores. En una tabla, pon la RP cruda y la ajustada de cada quintil, con Q1 como referencia.
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+**1.** Tu jurado pregunta por qué no usaste regresión logística, "que es la estándar para desenlaces binarios". ¿Qué le respondes?
+
+<details><summary>Ver respuesta</summary>
+
+Que el estudio es transversal y la anemia afecta a más del 10% de los niños: el OR se aleja de la razón de prevalencias y exageraría la asociación (aquí, `r fmt(or_aj[4])` frente a `r fmt(rp_a5[1])`). La Poisson con varianza robusta estima la RP directamente (Barros y Hirakata, 2003).
+
+</details>
+:::
+
+::: {.pregunta}
+**2.** Corres `glm(anemia ~ riqueza, family = poisson)` y reportas el intervalo de `confint()`. ¿Qué falta?
+
+<details><summary>Ver respuesta</summary>
+
+La varianza robusta. Sin ella, el error estándar supone que la varianza es igual a la media, lo que no se cumple con un desenlace 0/1, y el intervalo sale más ancho. Usa `lmtest::coefci(m, vcov. = sandwich::vcovHC(m, type = "HC0"))`, o `svyglm()` si los datos son de una encuesta.
+
+</details>
+:::
+
+::: {.pregunta}
+**3.** El quintil Q2 tiene una RP ajustada de `r fmt(rp_a2[1])`. ¿Cómo la escribes?
+
+<details><summary>Ver respuesta</summary>
+
+"En los niños del segundo quintil, la prevalencia de anemia fue `r pct(1 - rp_a2[1], 0)` menor que en los del quintil más pobre (RP = `r ic2(rp_a2)`), con las demás variables del modelo fijas." No escribas "el riesgo": en un estudio transversal se compara una prevalencia.
+
+</details>
+:::
+:::
+
+## Control de calidad
+
+Antes de confiar en el flujo, conviene reproducir una cifra oficial. El INEI reporta que en 2025 el 34,9% de los niños de 6 a 35 meses tenía anemia con los puntos de corte de la OMS de 2024 (series anuales de la ENDES 1986-2025, cuadro 9.8).
+
+```{r}
+#| label: control
+dis_ctrl <- subset(diseno, objetivo & !is.na(anemia))
+svymean(~anemia, dis_ctrl)
+```
+
+::: {.leer}
+`mean` es la prevalencia de anemia en todos los niños de 6 a 35 meses con medición, como proporción; `SE`, su error estándar. Multiplica por 100 para compararla con el INEI.
+:::
+
+```{r}
+#| label: control-texto
+#| include: false
+ctrl <- coef(svymean(~anemia, dis_ctrl))[[1]]
+```
+
+Nuestro flujo obtiene `r pct(ctrl)`, la misma cifra del INEI. La prevalencia del análisis (`r pct(p_tot)`) es apenas distinta porque deja fuera a los niños sin educación de la madre registrada.
+
+::: {.cta}
+**¿Tu tesis tiene un desenlace frecuente y tu asesor te pide "una logística"?**
+
+Te ayudo a elegir el modelo, correrlo en R con el diseño de la encuesta y redactar los resultados para que el jurado no lo observe.
+
+[Escríbeme]({{< meta contacto >}})
+:::
+
+## Referencias
+
+1. Zou G. A modified Poisson regression approach to prospective studies with binary data. *Am J Epidemiol*. 2004;159(7):702-6. doi:10.1093/aje/kwh090
+2. Barros AJD, Hirakata VN. Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio. *BMC Med Res Methodol*. 2003;3:21. doi:10.1186/1471-2288-3-21
+3. McNutt LA, Wu C, Xue X, Hafner JP. Estimating the relative risk in cohort studies and clinical trials of common outcomes. *Am J Epidemiol*. 2003;157(10):940-3. doi:10.1093/aje/kwg074
+4. Spiegelman D, Hertzmark E. Easy SAS calculations for risk or prevalence ratios and differences. *Am J Epidemiol*. 2005;162(3):199-200. doi:10.1093/aje/kwi188
+5. Zeileis A. Econometric computing with HC and HAC covariance matrix estimators. *J Stat Softw*. 2004;11(10):1-17. doi:10.18637/jss.v011.i10
+6. Lumley T. Analysis of complex survey samples. *J Stat Softw*. 2004;9(8):1-19. doi:10.18637/jss.v009.i08
+7. World Health Organization. *Guideline on haemoglobin cutoffs to define anaemia in individuals and populations*. Geneva: WHO; 2024.
+8. Instituto Nacional de Estadística e Informática. *Perú: series anuales de principales indicadores de la ENDES, 1986-2025*. Lima: INEI; 2026. Cuadro 9.8.
+
+## Reproducibilidad
+
+```{r}
+#| label: sesion
+#| echo: false
+cat(R.version.string, "\n")
+for (p in c("data.table", "survey", "sandwich", "lmtest")) cat(p, as.character(packageVersion(p)), "\n")
+```
+
+```{r}
+#| label: receta-datos
+#| include: false
+# cifras que usa la imagen de la receta (se generan aquí para que coincidan con el texto)
+jsonlite::write_json(list(
+  nivel = "plena", n = "4", t1 = "¿Cómo ajusto una", t2 = "razón de prevalencias?",
+  ind = "Desenlace binario frecuente (más del 10%) en un estudio transversal.",
+  pos = "svyglm(..., family = quasipoisson())",
+  hal = "Anemia, quintil más rico frente al más pobre: RP cruda → ajustada",
+  big = sprintf("<b>%s</b> → <b>%s</b>", fmt(rp_c5[1]), fmt(rp_a5[1])),
+  hal2 = "ENDES 2025, con el diseño muestral",
+  pre = "Con un desenlace frecuente, el OR no es una RP.",
+  rp_c5 = fmt(rp_c5[1]), rp_a5 = fmt(rp_a5[1]), rp_a5_ic = ic(rp_a5), or_a5 = fmt(or_aj[4]),
+  rp_tend_ic = ic(rp_tend), rp_tend_ic2 = ic2(rp_tend), p_q1 = pct(p_q1), p_q5 = pct(p_q5), n_mod = fmt(n_mod, 0),
+  ficha = list(
+    usar = c("Desenlace binario frecuente (más del 10%) en un estudio transversal.",
+             "Quieres una razón de prevalencias ajustada, no un odds ratio.",
+             "Encuesta con diseño complejo (ENDES, ENAHO): svyglm() ya da la varianza robusta."),
+    codigo = paste(c(
+      'library(survey)',
+      'dis <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso,',
+      '                 data = d, nest = TRUE)',
+      'm <- svyglm(y ~ x + edad + sexo, design = subset(dis, analisis),',
+      '            family = quasipoisson())',
+      'exp(cbind(RP = coef(m), confint(m)))',
+      '# tendencia: x ordenada como número',
+      'svyglm(y ~ as.numeric(x) + edad + sexo, ..., family = quasipoisson())'), collapse = "\n"),
+    leer = c("exp(coef): RP de cada categoría frente a la de referencia, con las demás variables fijas.",
+             "RP menor de 1: el desenlace es menos frecuente en esa categoría.",
+             "Solo las RP de la exposición responden la pregunta; las de los confusores no se comentan."),
+    hallazgo = sprintf("Anemia en niños de 6 a 35 meses según el quintil de riqueza (ENDES 2025, con diseño, n = %s): %s en el quintil más pobre y %s en el más rico. RP ajustada Q5 frente a Q1: %s. RP por quintil: %s.",
+                       fmt(n_mod, 0), pct(p_q1), pct(p_q5), ic(rp_a5), ic(rp_tend)),
+    reporte = sprintf("En los niños de 6 a 35 meses (ENDES 2025), la prevalencia de anemia fue %s en el quintil más pobre y %s en el más rico. En la regresión de Poisson con varianza robusta y el diseño muestral, ajustada por edad, sexo, educación de la madre, área y región, la RP del quintil más rico fue %s.",
+                      pct(p_q1), pct(p_q5), ic(rp_a5)),
+    evitar = c("Reportar el OR como RP con un desenlace frecuente.",
+               "Usar Poisson sin varianza robusta fuera de una encuesta.",
+               "Quitar confusores para que el log-binomial converja.",
+               "Comentar las RP de los confusores como efectos.")
+  )
+), "receta_plena.json", auto_unbox = TRUE)
+```
+
+```{r}
+#| label: script-r
+#| include: false
+# script .R descargable: todo el código de la página, en orden, listo para correr
+escribir_script <- function(qmd, salida, titulo) {
+  x <- readLines(qmd, encoding = "UTF-8")
+  omitir <- c("configuracion", "receta-datos", "script-r", "sesion", "plena")
+  out <- c(paste("#", titulo),
+           "# Prospecto R · Anthony Romero Cerdán · anthonyromero.netlify.app/prospecto",
+           "# Datos: ENDES 2025 (INEI). Descárgalos como indica el Paso 1 del tutorial y descomprímelos en una",
+           "# carpeta ENDES/2025 dentro de tu carpeta de trabajo (la de tu proyecto de RStudio; mírala con getwd()).",
+           "# Si tus datos están en otro lugar, cambia `ruta` por la ruta completa, con barras /.",
+           "",
+           "# Paquetes (se instalan solo si faltan)",
+           "paquetes <- c(\"data.table\", \"survey\", \"sandwich\", \"lmtest\")",
+           "faltan <- paquetes[!paquetes %in% rownames(installed.packages())]",
+           "if (length(faltan) > 0) install.packages(faltan)",
+           "",
+           "options(OutDec = \",\")",
+           "fmt <- function(x, d = 2) formatC(x, format = \"f\", digits = d, decimal.mark = \",\", big.mark = \"\\u00a0\")",
+           "pct <- function(x, d = 1) paste0(fmt(100 * x, d), \"%\")",
+           "ic  <- function(x) sprintf(\"%s (IC 95%%: %s a %s)\", fmt(x[1]), fmt(x[2]), fmt(x[3]))",
+           "ic2 <- function(x) sprintf(\"%s; IC 95%%: %s a %s\", fmt(x[1]), fmt(x[2]), fmt(x[3]))")
+  inicios <- grep("^```\\{r", x)
+  for (i in inicios) {
+    fin <- i + which(x[(i + 1):length(x)] == "```")[1]
+    cuerpo <- x[(i + 1):(fin - 1)]
+    opciones <- grep("^#\\|", cuerpo, value = TRUE)
+    etiqueta <- sub("^#\\| label: *", "", grep("^#\\| label:", opciones, value = TRUE))
+    if (length(etiqueta) && etiqueta %in% omitir) next
+    nota <- if (any(grepl("include: false", opciones))) " (cifras auxiliares para el texto)" else ""
+    out <- c(out, "", paste0("# ---- ", etiqueta, nota, " ----"), cuerpo[!grepl("^#\\|", cuerpo)])
+  }
+  writeLines(enc2utf8(out), salida, useBytes = TRUE)
+}
+escribir_script(knitr::current_input(), "plena.R", "¿Cómo ajusto una razón de prevalencias? · Prospecto R n.º 4 · dosis plena")
+```
