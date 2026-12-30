@@ -1,0 +1,215 @@
+---
+title: "De la pregunta del cuestionario a tu variable: cuatro trampas antes de recodificar"
+description: "Investigar con bases nacionales, n.º 5. Cómo leer juntos el cuestionario y el diccionario de la ENDES y la ENAHO, qué hacer con los códigos especiales y cuatro trampas reales de las bases 2025 que cambian tus resultados sin avisar, con código de R."
+date: 2026-12-30
+lang: es
+image: portada.png
+resources:
+  - trampas.svg
+  - trampas-movil.svg
+categories: [Bases secundarias, R, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 5 de 6</em></span>](../../blog.qmd){.sello}
+
+Entre la pregunta que hizo la encuestadora y la variable que entra en tu modelo hay un paso que casi nadie revisa: la recodificación. Ahí aparecen códigos que no son valores, preguntas que no se hicieron a todos y números que pierden un cero. Ninguno da error en R. Todos cambian tus resultados.
+
+::: {.en-una-frase}
+Antes de recodificar una variable, mira todos sus valores, búscalos en el diccionario y decide qué hacer con cada uno, incluidos los que el diccionario no menciona.
+:::
+
+## Cuestionario y diccionario, siempre juntos
+
+Cada uno responde una pregunta distinta:
+
+- **El cuestionario** dice **cómo** se preguntó, **a quién** (los filtros o pases: "si tiene hijos menores de 5 años, pase a…") y qué opciones tenía la persona.
+- **El diccionario** dice **dónde** quedó la respuesta: en qué base, con qué nombre de variable y con qué códigos.
+
+Si solo lees el diccionario, no sabes a quién se le hizo la pregunta, y un valor vacío puede significar "no aplica", "no sabe" o "no se preguntó ese mes". Si solo lees el cuestionario, no sabes cómo se codificó. Por eso, para cada variable de tu tesis, ten abiertos los dos documentos **del mismo año** que vas a analizar.
+
+## Cuatro trampas reales
+
+Todas salieron de las bases de 2025 y todas pasan en silencio:
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="trampas-movil.svg">
+<img src="trampas.svg" alt="Cuatro trampas entre el cuestionario y tu variable: 1, un código que no está en el diccionario, como HC57A igual a 9 en 1 682 niños, que significa que no hay medición de hemoglobina; 2, un código especial con significado, como HC60 igual a 993, 994 o 995, que no es una línea sino una descripción de la madre; 3, el cero que desaparece, como el ubigeo 010101 leído como 10101, que suma Amazonas a Huánuco; 4, la pregunta que no se hizo todo el año, como P104B1 en la ENAHO 2025, recogida solo de setiembre a diciembre.">
+</picture>
+<figcaption>Cuatro trampas de las bases 2025 de la ENDES y la ENAHO.</figcaption>
+</figure>
+```
+
+**1. Un código que el diccionario no menciona.** Según el diccionario de RECH6, la anemia (`HC57A`) va de 1 a 4: grave, moderada, leve y sin anemia. Pero en los datos hay 1 682 niños con el valor 9. Son niños sin medición: su hemoglobina (`HC53`) es 999. Si recodificas "1 a 3 es anemia, lo demás no", esos niños cuentan como sanos, y la anemia en niños de 6 a 35 meses baja de 34,9% a 34,0%. El valor 9 es un dato faltante y debe quedar como `NA`.
+
+**2. Un código especial que sí significa algo.** `HC60`, el número de línea de la madre en el hogar, tiene además tres códigos que no son líneas: 993 (la madre no durmió en el hogar la noche anterior), 994 (su entrevista quedó incompleta) y 995 (la madre no vive en el hogar). En 2025 aparecen en 1 008 niños. Si intentas unir esos niños con su madre por `HC60`, buscarás a una persona en la línea 995. Estos códigos sí están en el diccionario: hay que leerlos.
+
+**3. El cero que desaparece.** El `UBIGEO` del hogar viene como texto de seis dígitos (`010101`, Chachapoyas), pero R lo lee como número y le quita el cero: `10101`. Si después tomas los dos primeros caracteres para obtener el departamento, Amazonas (`01`) se convierte en `10`, que es Huánuco. En 2025, tu "Huánuco" tendría 3 021 hogares, cuando en realidad tiene 1 512. La solución es leer el ubigeo como texto, completarlo con `sprintf("%06d", UBIGEO)` o, en la ENDES, usar directamente `HV024`, que ya trae el departamento. La ENAHO tiene el mismo problema con su `UBIGEO`.
+
+**4. La pregunta que no se hizo todo el año.** En la ENAHO 2025, el INEI retiró del cuestionario la pregunta 104B (si la vivienda tiene licencia de construcción) para acortar la entrevista, y la reincorporó en setiembre. En la base, `P104B1` está vacía en todos los hogares de enero a agosto. Una prevalencia anual calculada con esa variable solo representaría el último trimestre del año. Cuando una variable tiene muchos faltantes, revisa cómo se reparten por mes antes de usarla.
+
+## La definición oficial también es parte de la variable
+
+Una variable bien recodificada todavía puede dar una cifra distinta de la oficial si la definición no es la misma. Con los mismos niños de la ENDES 2025:
+
+::: {.tabla-bn}
+
+| Definición | Anemia en niños de 6 a 35 meses |
+|---|---|
+| Criterio de la RM 363-2022-MINSA (`HC57`) | 43,4% |
+| Nueva directriz de la OMS 2024, RM 251-2024-MINSA (`HC57A`) | 34,9% |
+
+:::
+
+<p class="nota-fuente">Fuente: INEI, series anuales de principales indicadores de la ENDES, 1986-2025, cuadros 9.7 y 9.8. Las dos cifras se reproducen con las bases 2025, con la población de la n.º 4.</p>
+
+Las dos son correctas: miden lo mismo con criterios distintos. Lo que no es correcto es comparar tu cifra con la del INEI sin decir qué criterio usaste, o mezclar años calculados con criterios diferentes. Lo mismo vale para la población: el INEI calcula este indicador solo con los niños que durmieron en el hogar la noche anterior (`HV103` = 1). Si tu tesis compara años o departamentos, escribe en los métodos la variable y el criterio exactos.
+
+## En R
+
+Este bloque muestra las trampas 1 y 3 con la ENDES 2025 y cómo evitarlas. Si es tu primera vez, mira cómo [descargar los datos y dónde guardarlos](../../manuales/descargar-endes-enaho/index.qmd). Los comentarios con "≈" te dicen qué resultado deberías obtener.
+
+```r
+# Paquetes (se instalan solo si faltan)
+if (!requireNamespace("data.table", quietly = TRUE)) install.packages("data.table")
+library(data.table)
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+                           ". Revisa la guía de descarga o cambia `ruta`.")
+  f[1]
+}
+
+# Trampa 1. Un código que el diccionario no menciona
+ninos <- fread(buscar("RECH6_2025.csv"), select = c("HC1", "HC53", "HC57A"))
+table(ninos$HC57A, useNA = "ifany")          # 1 a 4, y además 9 (≈ 1 682 niños)
+table(ninos[HC57A == 9]$HC53)                # hemoglobina = 999: no hay medición
+ninos[, anemia := fifelse(HC57A %in% 1:3, 1, fifelse(HC57A == 4, 0, NA_real_))]
+table(ninos$anemia, useNA = "ifany")         # el 9 queda como NA, no como "sin anemia"
+
+# Trampa 2. El ubigeo pierde su cero a la izquierda
+hogar <- fread(buscar("RECH0_2025.csv"), select = c("UBIGEO", "HV024"))
+head(hogar$UBIGEO)                           # 10101: era 010101 (Chachapoyas, Amazonas)
+hogar[, dep_mal  := substr(as.character(UBIGEO), 1, 2)]
+hogar[, dep_bien := substr(sprintf("%06d", UBIGEO), 1, 2)]
+hogar[dep_mal == "10", .N]                   # ≈ 3 021 hogares "de Huánuco"...
+hogar[dep_bien == "10", .N]                  # ≈ 1 512: la otra mitad era de Amazonas
+table(hogar$dep_bien == sprintf("%02d", hogar$HV024))  # HV024 ya trae el departamento: todo TRUE
+```
+
+## Una receta para cada variable
+
+1. **Mira todos sus valores** con `table(x, useNA = "ifany")`, no solo el resumen.
+2. **Busca cada valor en el diccionario** del año. Si uno no aparece, averigua qué es antes de decidir.
+3. **Lee la pregunta en el cuestionario**: a quién se le hizo y qué pase la antecede.
+4. **Decide qué es dato faltante** y conviértelo en `NA` de forma explícita.
+5. **Recodifica en una variable nueva**, sin tocar la original.
+6. **Comprueba con una tabla cruzada** de la variable original contra la nueva que cada código terminó donde debía.
+
+## Errores frecuentes
+
+- **Recodificar sin mirar la tabla de valores** y dejar códigos como 9, 98 o 999 dentro de "sí", "no" o un promedio.
+- **Leer los códigos de identificación como números**: ubigeo, conglomerado y vivienda pierden sus ceros.
+- **Usar una variable que no existe en todo el año**, o que cambió de pregunta respecto del año anterior.
+- **No aplicar el filtro de población del indicador**, por ejemplo, incluir niños que no durmieron en el hogar.
+- **Comparar con una cifra oficial calculada con otro criterio** sin decirlo.
+
+## En la práctica: antes de recodificar
+
+::: {.checklist-bn}
+1. Tengo el cuestionario y el diccionario del año abiertos para cada variable.
+2. Revisé la tabla de valores con `useNA` y sé qué significa cada código.
+3. Los códigos de "no sabe", "sin dato" o "no aplica" quedaron como `NA`.
+4. Los identificadores (ubigeo, conglomerado) se leen como texto o se completan con ceros.
+5. Revisé que la variable se recogió en todos los meses del año que analizo.
+6. Escribí la definición exacta (variable, criterio y población) que va en los métodos.
+:::
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Recodificas la anemia con `anemia <- as.numeric(HC57A %in% 1:3)` y tu prevalencia sale 34,0%, no 34,9%. ¿Qué pasó?
+
+<details><summary>Ver respuesta</summary>
+Los niños con `HC57A` = 9, que no tienen medición de hemoglobina, quedaron como "sin anemia" y entraron al denominador. Hay que dejarlos como `NA` o excluirlos de la población del indicador.
+</details>
+:::
+
+::: {.pregunta}
+Al calcular la anemia por departamento, Huánuco sale con el doble de niños que esperabas y Amazonas no aparece. ¿Qué revisarías?
+
+<details><summary>Ver respuesta</summary>
+Cómo obtuviste el departamento. Si el ubigeo se leyó como número, `010101` pasó a ser `10101` y sus dos primeros caracteres, `10`, corresponden a Huánuco. Completa el ubigeo con ceros (`sprintf("%06d", UBIGEO)`) o usa `HV024`.
+</details>
+:::
+
+::: {.pregunta}
+Una variable de la ENAHO 2025 tiene 22 551 valores vacíos y quieres imputarlos. ¿Qué harías antes?
+
+<details><summary>Ver respuesta</summary>
+Revisar cómo se reparten los vacíos, por ejemplo por mes, y leer la documentación del año. En el caso de `P104B1`, los vacíos son todos los hogares de enero a agosto, porque la pregunta se retiró del cuestionario y volvió en setiembre. No son datos perdidos al azar, y no tiene sentido imputarlos.
+</details>
+:::
+:::
+
+## La serie
+
+```{=html}
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-pesos/index.html">
+<span class="n">n.º 4</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 5 · estás aquí</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-reporte/index.html">
+<span class="n">n.º 6</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</a>
+</div>
+```
+
+## Referencias
+
+Documentos y datos consultados el 30 de diciembre de 2026.
+
+- Instituto Nacional de Estadística e Informática. Diccionarios de variables de la Encuesta Demográfica y de Salud Familiar, 2025 (RECH0 y RECH6). Lima: INEI. Incluidos en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Encuesta Nacional de Hogares. Nota explicativa sobre la exclusión y reincorporación de variables de vivienda en la ENAHO. Lima: INEI. Incluida en los archivos de descarga de la ENAHO 2025.
+- Instituto Nacional de Estadística e Informática. Perú: series anuales de principales indicadores de la ENDES, 1986-2025. Lima: INEI; 2026. Cuadros 9.7 y 9.8. Disponible en: [gob.pe/institucion/inei](https://www.gob.pe/institucion/inei/informes-publicaciones/8284167-peru-series-anuales-de-principales-indicadores-de-la-endes-1986-2025)

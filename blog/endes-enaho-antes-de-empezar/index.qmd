@@ -34,7 +34,7 @@ La ENDES y la ENAHO te dicen **cuántos** y **en quiénes**, con buena precisió
 
 Una base secundaria es un conjunto de datos que otro recogió con su propio objetivo y que tú usas para responder una pregunta tuya. La ventaja es evidente: tamaño, representatividad y costo. El precio también: no elegiste qué se preguntó, ni cómo, ni a quién. Tu pregunta tiene que adaptarse a lo que la encuesta midió, y no al revés.
 
-La ENDES (Encuesta Demográfica y de Salud Familiar) y la ENAHO (Encuesta Nacional de Hogares) son las dos grandes encuestas de hogares del INEI. Las dos entrevistan cada año a unas 36 000 viviendas de todo el país, con una muestra probabilística, estratificada y por conglomerados. Eso es lo que permite pasar de "las personas de mi muestra" a "la población del Perú", siempre que el análisis respete ese diseño (de eso trata la n.º 4 de esta serie).
+La ENDES (Encuesta Demográfica y de Salud Familiar) y la ENAHO (Encuesta Nacional de Hogares) son las dos grandes encuestas de hogares del INEI. Las dos entrevistan cada año a unas 36 000 viviendas de todo el país, con una muestra probabilística, estratificada y por conglomerados. Eso es lo que permite pasar de "las personas de mi muestra" a "la población del Perú", siempre que el análisis respete ese diseño (de eso trata la [n.º 4](../endes-enaho-pesos/index.qmd) de esta serie).
 
 ## Qué preguntas responde bien y cuáles no
 
@@ -188,21 +188,21 @@ No. Son muestras independientes y ningún hogar aparece en las dos, así que no 
 <strong>Las llaves</strong>
 <span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
 </a>
-<div class="serie-item pronto">
-<span class="n">n.º 4 · próximamente</span>
+<a class="serie-item" href="../endes-enaho-pesos/index.html">
+<span class="n">n.º 4</span>
 <strong>Pesos, conglomerados y estratos</strong>
 <span class="d">Por qué importan y qué pasa si los ignoras.</span>
-</div>
-<div class="serie-item pronto">
-<span class="n">n.º 5 · próximamente</span>
+</a>
+<a class="serie-item" href="../endes-enaho-variables/index.html">
+<span class="n">n.º 5</span>
 <strong>De la pregunta a tu variable</strong>
 <span class="d">Diccionario, códigos especiales y filtros de población.</span>
-</div>
-<div class="serie-item pronto">
-<span class="n">n.º 6 · próximamente</span>
+</a>
+<a class="serie-item" href="../endes-enaho-reporte/index.html">
+<span class="n">n.º 6</span>
 <strong>Cómo reportarlo</strong>
 <span class="d">STROBE más el diseño muestral, con frases modelo.</span>
-</div>
+</a>
 </div>
 ```
 

@@ -1,0 +1,243 @@
+---
+title: "Pesos, conglomerados y estratos sin miedo: por qué tu porcentaje no es el del INEI"
+description: "Investigar con bases nacionales, n.º 4. Qué hace cada pieza del diseño muestral de la ENDES y la ENAHO, qué peso usar según tu indicador y cómo reproducir en R la cifra oficial de anemia del INEI, paso a paso."
+date: 2026-12-30
+lang: es
+image: portada.png
+resources:
+  - pesos-muestra.svg
+  - pesos-muestra-movil.svg
+categories: [Bases secundarias, R, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 4 de 6</em></span>](../../blog.qmd){.sello}
+
+Calculas la anemia en niños de 6 a 35 meses con la ENDES 2025, te sale 35,9%, y el INEI dice 34,9%. No es un error de redondeo ni de definición: es el diseño muestral. En esta entrada te muestro qué hace cada pieza del diseño, con ejemplos reales, y al final reproducimos en R la cifra del INEI, con su intervalo de confianza, al decimal.
+
+::: {.en-una-frase}
+El peso hace que tu porcentaje describa al Perú y no a tu muestra; los conglomerados y estratos hacen que tu intervalo de confianza tenga el ancho correcto.
+:::
+
+## Por qué existe el peso
+
+La ENDES no elige a los hogares con la misma probabilidad. Para tener buena precisión en cada departamento y en el área rural, entrevista proporcionalmente más hogares rurales que los que hay en el país. Es una decisión correcta para estimar bien, pero deja una muestra que no se parece al Perú. El peso, o factor de expansión, corrige eso: cada hogar cuenta según cuántos hogares del país representa.
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="pesos-muestra-movil.svg">
+<img src="pesos-muestra.svg" alt="En la muestra de la ENDES 2025, el 35,2% de los hogares es rural; con el peso, que representa al Perú, el 21,1%. Por eso, el porcentaje de hogares que cocina con leña, bosta u otra biomasa es 23,9% sin peso y 16,1% con peso.">
+</picture>
+<figcaption>ENDES 2025, hogares con entrevista completa. Cálculos propios con RECH0 y RECH23.</figcaption>
+</figure>
+```
+
+En la ENDES 2025, el 35,2% de los hogares entrevistados es rural, pero con el peso el área rural representa el 21,1% de los hogares del país. Si un indicador es muy distinto entre áreas, como cocinar con leña, bosta u otra biomasa (58,8% de los hogares rurales y 4,7% de los urbanos), ignorar el peso cambia el resultado de 16,1% a 23,9%. Ocho puntos de diferencia que nadie del jurado debería dejarte pasar.
+
+## Qué hacen los conglomerados y los estratos
+
+El peso corrige el porcentaje. Los conglomerados y los estratos no lo cambian: cambian su **error estándar**, y con él el intervalo de confianza y los valores de p.
+
+- **Conglomerados.** La ENDES no visita hogares sueltos: elige conglomerados y dentro de cada uno entrevista varias viviendas vecinas. Los vecinos se parecen entre sí (mismo acceso a agua, mismo establecimiento de salud, misma altitud), así que diez hogares de un conglomerado aportan menos información que diez hogares dispersos. Ignorarlo produce intervalos de confianza **demasiado estrechos**.
+- **Estratos.** La muestra se selecciona por separado dentro de cada estrato (en la ENDES, por departamento y área). Eso hace la estimación más precisa, y declararlo lo aprovecha.
+
+Cuánto cambia el error estándar lo resume el **efecto de diseño**: cuántas veces más varianza tiene tu estimación por el diseño que si la muestra fuera aleatoria simple. Depende del indicador:
+
+::: {.tabla-bn}
+
+| Indicador (ENDES 2025) | Con el diseño completo | Efecto de diseño |
+|---|---|---|
+| Anemia en niños de 6 a 35 meses | 34,9% (IC 95%: 33,7 a 36,1) | 1,1 |
+| Hogares que cocinan con biomasa | 16,1% (IC 95%: 15,5 a 16,8) | 1,4 |
+| Hogares con baño conectado a la red pública | 75,5% (IC 95%: 74,5 a 76,6) | 2,2 |
+
+:::
+
+<p class="nota-fuente">Cálculos propios con la ENDES 2025 (RECH0, RECH1, RECH6 y RECH23). El efecto de diseño compara la varianza con conglomerados y estratos frente a la de un cálculo que solo usa el peso.</p>
+
+El baño conectado a la red pública tiene el mayor efecto de diseño porque es casi una característica del conglomerado: o el barrio tiene red de desagüe o no la tiene. Para tu tesis, la regla es simple: **declara siempre el diseño completo**, aunque en tu indicador cambie poco. No sabes de antemano cuánto va a cambiar.
+
+## Qué peso usar
+
+Cada población de la ENDES tiene su peso, y la ficha técnica dice cuál usar en cada indicador y cómo declararlo:
+
+::: {.tabla-bn}
+
+| Si tu indicador es de... | Peso | Conglomerado | Estrato |
+|---|---|---|---|
+| Hogares, y desnutrición o anemia en menores de 5 años | `HV005` / 1 000 000 | `HV001` | `HV022` |
+| Mujeres de 12 a 49 años | `V005` / 1 000 000 | `V001` | `V022` |
+| Persona de 15 años o más (Cuestionario de Salud) | `PESO15_AMAS` / 1 000 000 | `QHCLUSTER` | `HV022` |
+| Niños menores de 12 años (Cuestionario de Salud) | `Pesomen12` / 1 000 000 | `QHCLUSTER` | `HV022` |
+
+:::
+
+<p class="nota-fuente">Fuente: ficha técnica de la ENDES 2025 (INEI), sección de factores de ponderación.</p>
+
+Dos detalles de la tabla. El peso viene multiplicado por un millón, así que se divide antes de usarlo. Y para los cuestionarios de salud el estrato (`HV022`) está en RECH0: hay que traerlo con la llave del hogar, como vimos en la [n.º 3](../endes-enaho-llaves/index.qmd).
+
+En la ENAHO, el diccionario 2025 trae `FACTOR07` en los módulos y la sumaria, y `FACPOB07` en el módulo 200 (miembros del hogar), los dos con las proyecciones del censo de 2007. Antes de elegir, revisa qué peso usa el INEI para tu indicador en su informe técnico.
+
+## Reproducir la cifra del INEI
+
+La prueba de fuego de cualquier análisis con la ENDES es reproducir una cifra publicada. Para la anemia en niños de 6 a 35 meses según la nueva directriz de la OMS, el INEI reporta para 2025 un 34,9%, con un intervalo de confianza de 33,7 a 36,1, un coeficiente de variación de 1,8%, 9 306 casos sin ponderar y 2 854 casos ponderados. El código que sigue llega exactamente a esos números.
+
+Si es tu primera vez, mira cómo [descargar los datos y dónde guardarlos](../../manuales/descargar-endes-enaho/index.qmd). Si tu proyecto de RStudio está en la carpeta que contiene `ENDES/2025`, no cambies nada; si no, escribe en `ruta` la ruta completa. Los comentarios con "≈" te dicen qué resultado deberías obtener.
+
+```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("data.table", "survey")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+library(data.table)
+library(survey)
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+                           ". Revisa la guía de descarga o cambia `ruta`.")
+  f[1]
+}
+hogar    <- fread(buscar("RECH0_2025.csv"), select = c("HHID", "HV001", "HV005", "HV022", "HV025"))
+miembros <- fread(buscar("RECH1_2025.csv"), select = c("HHID", "HVIDX", "HV103"))
+ninos    <- fread(buscar("RECH6_2025.csv"), select = c("HHID", "HC0", "HC1", "HC57A"))
+
+# Unir con las llaves de la n.º 3: niño -> miembro del hogar -> hogar
+d <- merge(ninos, miembros, by.x = c("HHID", "HC0"), by.y = c("HHID", "HVIDX"))
+d <- merge(d, hogar, by = "HHID")
+
+# Variables: peso, anemia (criterio OMS 2024) y población del indicador
+d[, peso := HV005 / 1e6]
+d[, anemia := as.numeric(HC57A %in% 1:3)]                        # 1 grave, 2 moderada, 3 leve
+d[, objetivo := HC1 >= 6 & HC1 <= 35 & HV103 == 1 & HC57A %in% 1:4]  # 6 a 35 meses, durmió en el hogar, con medición
+
+# 1. Sin peso ni diseño: describe la muestra, no el país
+mean(d[objetivo == TRUE]$anemia)              # ≈ 0,359
+
+# 2. Con el diseño completo: se declara con TODOS los niños y después se filtra
+options(survey.lonely.psu = "adjust")
+diseno <- svydesign(ids = ~HV001, strata = ~HV022, weights = ~peso, data = d, nest = TRUE)
+ninos_6_35 <- subset(diseno, objetivo)
+prev <- svymean(~anemia, ninos_6_35)
+prev                                          # ≈ 0,349 (EE ≈ 0,0063)
+confint(prev)                                 # ≈ 0,337 a 0,361
+cv(prev)                                      # ≈ 0,018: coeficiente de variación de 1,8%
+svyby(~anemia, ~HV025, ninos_6_35, svymean)   # 1 urbano ≈ 0,315; 2 rural ≈ 0,432
+
+# 3. Lo que va en el reporte: n sin ponderar y porcentaje ponderado
+sum(d$objetivo)                               # 9 306 niños
+sum(d[objetivo == TRUE]$peso)                 # ≈ 2 854 "casos ponderados": suma de pesos, no personas
+```
+
+Tres cosas para fijarte en el código:
+
+- **El diseño se declara con todos los niños y después se filtra con `subset()`.** Si filtras los datos antes de declarar el diseño, la prevalencia sale igual, pero el error estándar puede salir mal, porque el paquete pierde de vista cómo se seleccionó la muestra completa.
+- **La población del indicador sigue la definición del INEI**: edad de 6 a 35 meses, niños que durmieron en el hogar la noche anterior (`HV103` = 1) y con medición de hemoglobina. El criterio de anemia es la variable `HC57A`, de la nueva directriz de la OMS. Con la variable anterior, `HC57`, sale 43,4%, la otra cifra que el INEI publicó para 2025. Cómo leer estas variables es el tema de la [n.º 5](../endes-enaho-variables/index.qmd).
+- **Los "casos ponderados" no son personas.** Los 2 854 que reporta el INEI son la suma de los pesos divididos entre un millón. En tu tesis, el número de participantes es el n sin ponderar: 9 306 niños.
+
+## Errores frecuentes
+
+- **No usar el peso**, o usar el de otra población (por ejemplo, `V005` para un indicador de niños de RECH6).
+- **Usar el peso sin declarar conglomerados ni estratos.** El porcentaje sale bien, pero el intervalo de confianza y los valores de p no.
+- **Filtrar la base antes de declarar el diseño**, en lugar de declararlo con todos y usar `subset()`.
+- **Olvidar dividir el peso entre un millón.** En proporciones no cambia nada, pero en totales y en algunas salidas sí.
+- **Reportar los casos ponderados como si fueran el n del estudio.**
+- **Hacer pruebas de chi cuadrado o regresiones comunes** sobre una muestra compleja, en lugar de sus versiones para encuestas (`svychisq()`, `svyglm()`).
+
+## En la práctica: antes de calcular
+
+::: {.checklist-bn}
+1. Identifica en la ficha técnica el peso, el conglomerado y el estrato de tu indicador.
+2. Lleva esas tres variables a tu base con las llaves correctas.
+3. Declara el diseño con todos los registros de esa base y filtra después con `subset()`.
+4. Reproduce una cifra publicada por el INEI antes de calcular las tuyas. Si no coincide, el error está antes del análisis.
+5. Reporta el n sin ponderar, los porcentajes ponderados y sus intervalos de confianza.
+6. Usa las funciones para encuestas en todas las pruebas y modelos, no solo en los porcentajes.
+:::
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Tu prevalencia sin peso es 35,9% y con el diseño completo 34,9%. Tu asesor te dice que la diferencia es pequeña y que puedes reportar la primera. ¿Qué le responderías?
+
+<details><summary>Ver respuesta</summary>
+Que la primera describe a los niños de la muestra, no a los del país, y que en otros indicadores la diferencia puede ser grande: cocinar con biomasa pasa de 23,9% a 16,1% al usar el peso. Además, la cifra con diseño es la que coincide con la del INEI, y eso respalda todo el análisis.
+</details>
+:::
+
+::: {.pregunta}
+Para estudiar hipertensión en adultos con el Cuestionario de Salud de la ENDES, alguien declara el diseño con `HV005`. ¿Qué está mal?
+
+<details><summary>Ver respuesta</summary>
+El peso. `HV005` es el factor del hogar; para la persona de 15 años o más seleccionada, la ficha técnica indica `PESO15_AMAS`, con `QHCLUSTER` como conglomerado y `HV022` como estrato.
+</details>
+:::
+
+::: {.pregunta}
+En tu tabla de resultados pones "n = 2 854" para los niños de 6 a 35 meses, porque así aparece en el cuadro del INEI. ¿Es correcto?
+
+<details><summary>Ver respuesta</summary>
+No. 2 854 es la suma de los pesos (casos ponderados), no el número de niños evaluados. El n de tu estudio es el número sin ponderar, 9 306, y los porcentajes se presentan ponderados.
+</details>
+:::
+:::
+
+## La serie
+
+```{=html}
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 4 · estás aquí</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-variables/index.html">
+<span class="n">n.º 5</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-reporte/index.html">
+<span class="n">n.º 6</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</a>
+</div>
+```
+
+## Referencias
+
+Documentos y datos consultados el 30 de diciembre de 2026.
+
+- Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Perú: series anuales de principales indicadores de la ENDES, 1986-2025. Lima: INEI; 2026. Cuadros 9.7 y 9.8. Disponible en: [gob.pe/institucion/inei](https://www.gob.pe/institucion/inei/informes-publicaciones/8284167-peru-series-anuales-de-principales-indicadores-de-la-endes-1986-2025)
+- Lumley T. Analysis of complex survey samples. *J Stat Softw*. 2004;9(8):1-19. doi:10.18637/jss.v009.i08

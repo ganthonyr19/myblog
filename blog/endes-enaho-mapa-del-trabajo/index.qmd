@@ -44,17 +44,17 @@ Primero se lee la documentación, después se tocan los datos, y el diseño mues
 
 **1. Pregunta y unidad de análisis.** Escribe tu pregunta en términos de prevalencia o asociación y decide quién es tu unidad: el hogar, una persona, una mujer de 12 a 49 años, un niño o la persona de 15 años o más seleccionada. *Error típico:* una pregunta causal o una unidad que la encuesta no tiene. Lo desarrollé en la [n.º 1](../endes-enaho-antes-de-empezar/index.qmd).
 
-**2. Cuestionario y diccionario del año.** Antes de descargar las bases, abre el cuestionario y el diccionario de variables del año que vas a usar. El cuestionario te dice cómo se hizo cada pregunta y a quién; el diccionario, en qué variable y en qué base quedó cada respuesta. *Error típico:* asumir que una variable existe porque estaba en otro año, o leer solo el nombre de la variable sin la pregunta que la originó. Lo veremos en detalle en la n.º 5.
+**2. Cuestionario y diccionario del año.** Antes de descargar las bases, abre el cuestionario y el diccionario de variables del año que vas a usar. El cuestionario te dice cómo se hizo cada pregunta y a quién; el diccionario, en qué variable y en qué base quedó cada respuesta. *Error típico:* asumir que una variable existe porque estaba en otro año, o leer solo el nombre de la variable sin la pregunta que la originó. Lo veremos en detalle en la [n.º 5](../endes-enaho-variables/index.qmd).
 
 **3. Descarga y carpeta de trabajo.** Descarga solo los módulos que necesitas y guárdalos en una carpeta ordenada por encuesta y año. *Error típico:* mezclar archivos de años distintos o perder la ficha técnica que viene en cada zip. Está todo, con capturas del portal, en la [guía de descarga](../../manuales/descargar-endes-enaho/index.qmd).
 
 **4. Unir módulos con sus llaves.** Casi ninguna pregunta se responde con una sola base. Hay que unirlas con las variables que identifican a cada hogar y a cada persona. *Error típico:* unir con una llave incompleta y multiplicar filas sin darte cuenta. Es el tema de la [n.º 3](../endes-enaho-llaves/index.qmd).
 
-**5. Construir tus variables.** Recodificar, crear categorías y aplicar los filtros de población que define el INEI. *Error típico:* dejar los códigos de "no sabe" o "sin dato" como si fueran valores reales, o calcular un indicador con una definición distinta de la oficial. Lo veremos en la n.º 5.
+**5. Construir tus variables.** Recodificar, crear categorías y aplicar los filtros de población que define el INEI. *Error típico:* dejar los códigos de "no sabe" o "sin dato" como si fueran valores reales, o calcular un indicador con una definición distinta de la oficial. Lo veremos en la [n.º 5](../endes-enaho-variables/index.qmd).
 
-**6. Diseño muestral y análisis.** Declarar los conglomerados, los estratos y el peso que corresponde, y recién después estimar prevalencias, razones de prevalencia o modelos. *Error típico:* analizar la base como si fuera una muestra aleatoria simple. El porqué va en la n.º 4; el código, en los Prospecto R, por ejemplo [¿OR o razón de prevalencias?](../../prospecto/or-vs-rp/inicial.qmd).
+**6. Diseño muestral y análisis.** Declarar los conglomerados, los estratos y el peso que corresponde, y recién después estimar prevalencias, razones de prevalencia o modelos. *Error típico:* analizar la base como si fuera una muestra aleatoria simple. El porqué va en la [n.º 4](../endes-enaho-pesos/index.qmd); el código, en los Prospecto R, por ejemplo [¿OR o razón de prevalencias?](../../prospecto/or-vs-rp/inicial.qmd).
 
-**7. Reporte.** Describir la fuente, el diseño y los pesos en los métodos, y presentar los resultados con sus intervalos de confianza. *Error típico:* no decir que se usaron los pesos ni reportar el número de casos sin ponderar. Lo veremos en la n.º 6.
+**7. Reporte.** Describir la fuente, el diseño y los pesos en los métodos, y presentar los resultados con sus intervalos de confianza. *Error típico:* no decir que se usaron los pesos ni reportar el número de casos sin ponderar. Lo veremos en la [n.º 6](../endes-enaho-reporte/index.qmd).
 
 ## Cómo citar la base
 
@@ -152,21 +152,21 @@ No. Las coordenadas de los conglomerados vienen en la base, pero publicarlas jun
 <strong>Las llaves</strong>
 <span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
 </a>
-<div class="serie-item pronto">
-<span class="n">n.º 4 · próximamente</span>
+<a class="serie-item" href="../endes-enaho-pesos/index.html">
+<span class="n">n.º 4</span>
 <strong>Pesos, conglomerados y estratos</strong>
 <span class="d">Por qué importan y qué pasa si los ignoras.</span>
-</div>
-<div class="serie-item pronto">
-<span class="n">n.º 5 · próximamente</span>
+</a>
+<a class="serie-item" href="../endes-enaho-variables/index.html">
+<span class="n">n.º 5</span>
 <strong>De la pregunta a tu variable</strong>
 <span class="d">Diccionario, códigos especiales y filtros de población.</span>
-</div>
-<div class="serie-item pronto">
-<span class="n">n.º 6 · próximamente</span>
+</a>
+<a class="serie-item" href="../endes-enaho-reporte/index.html">
+<span class="n">n.º 6</span>
 <strong>Cómo reportarlo</strong>
 <span class="d">STROBE más el diseño muestral, con frases modelo.</span>
-</div>
+</a>
 </div>
 ```
 
