@@ -1,8 +1,7 @@
 ---
 title: "Las llaves: cómo unir los módulos de la ENDES o la ENAHO sin perder ni duplicar personas"
 description: "Investigar con bases nacionales, n.º 3. Qué es una llave, cuáles son las de cada base de la ENDES y la ENAHO 2025, cómo comprobar una unión en tres preguntas y los dos errores que multiplican filas sin avisar, con código de R probado con los datos reales."
-date: 2027-01-13
-draft: true
+date: 2026-12-30
 lang: es
 image: portada.png
 resources:

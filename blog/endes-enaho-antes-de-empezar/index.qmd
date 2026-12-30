@@ -1,8 +1,7 @@
 ---
 title: "Antes de empezar: qué puede y qué no puede responder la ENDES o la ENAHO"
 description: "Investigar con bases nacionales, n.º 1. Qué es una base secundaria, qué preguntas responde bien una encuesta transversal como la ENDES o la ENAHO y cuáles no, cuál elegir según tu tema y por qué la unidad de análisis decide todo lo demás."
-date: 2027-01-11
-draft: true
+date: 2026-12-30
 lang: es
 image: portada.png
 resources:
