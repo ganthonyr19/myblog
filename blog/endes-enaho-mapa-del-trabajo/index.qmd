@@ -74,7 +74,7 @@ Tres detalles que suelen observar:
 
 Que la base sea pública no quiere decir que no necesite comité de ética. Las pautas éticas internacionales del CIOMS indican que todo protocolo que use datos ya recolectados debe presentarse a un comité de ética en investigación. Quien decide si tu estudio se exonera o pasa por una revisión abreviada es el comité, no tú. Por eso, antes de dar algo por hecho, pregunta en el comité de tu universidad o institución qué piden para bases secundarias.
 
-Lo que sí puedes afirmar en tu protocolo, porque lo comprobé revisando las variables de las bases de 2025:
+Lo que sí puedes afirmar en tu protocolo, y comprobar tú mismo en la lista de variables de cada base:
 
 - Las bases son de **acceso público** y no contienen nombres, documentos de identidad ni direcciones de las personas.
 - Sí incluyen datos de ubicación: el ubigeo, el número de conglomerado, el nombre del centro poblado y sus coordenadas geográficas (las del conglomerado o del centro poblado, no las de cada vivienda). Por eso también hay que comprometerse a cuidarlos.
@@ -172,7 +172,7 @@ No. Las coordenadas de los conglomerados vienen en la base, pero publicarlas jun
 
 ## Referencias
 
-Documentos revisados el 30 de diciembre de 2026.
+Documentos consultados el 30 de diciembre de 2026.
 
 - Council for International Organizations of Medical Sciences (CIOMS). International ethical guidelines for health-related research involving humans. 4.ª ed. Ginebra: CIOMS; 2016. Pauta 12: recolección, almacenamiento y uso de datos en investigaciones relacionadas con la salud.
 - Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers [Internet]. 2.ª ed. Wendling D, editor. Bethesda (MD): National Library of Medicine (US); 2007-. Capítulo 24, Databases/Retrieval Systems/Datasets on the Internet. Disponible en: [ncbi.nlm.nih.gov/books/NBK7273](https://www.ncbi.nlm.nih.gov/books/NBK7273/)

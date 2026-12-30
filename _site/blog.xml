@@ -226,7 +226,7 @@ No.&nbsp;Son muestras independientes y ningún hogar aparece en las dos, así qu
 </section>
 <section id="referencias" class="level2">
 <h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<p>Fichas técnicas revisadas el 30 de diciembre de 2026.</p>
+<p>Fichas técnicas consultadas el 30 de diciembre de 2026.</p>
 <ul>
 <li>Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
 <li>Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Nacional de Hogares 2025. Lima: INEI. Incluida en los archivos de descarga de la ENAHO 2025: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
@@ -277,7 +277,7 @@ No.&nbsp;Son muestras independientes y ningún hogar aparece en las dos, así qu
 <source media="(max-width: 640px)" srcset="llaves-endes-movil.svg">
 <img src="https://anthonyromero.netlify.app/blog/endes-enaho-llaves/llaves-endes.svg" alt="Mapa de llaves de la ENDES 2025. RECH0, el hogar, se identifica con HHID. RECH1, los miembros del hogar, con HHID y HVIDX. Las demás bases se unen a RECH1 por HHID y un número de línea: REC0111 con V003, RECH6 con HC0, CSALUD01 con QSNUMERO y CSALUD08 con QS801. REC21, nacimientos, se une a REC0111 por CASEID, y al hogar por B16 cuando el hijo vive en el hogar." class="figure-img">
 </picture>
-<figcaption>Las llaves de la ENDES 2025, verificadas con los diccionarios y con los datos.</figcaption>
+<figcaption>Las llaves de la ENDES 2025.</figcaption>
 </figure>
 <div class="tabla-bn">
 <table class="caption-top table">
@@ -351,7 +351,7 @@ No.&nbsp;Son muestras independientes y ningún hogar aparece en las dos, así qu
 </table>
 </div>
 <p class="nota-fuente">
-Fuente: diccionarios de variables de la ENDES 2025 (INEI). Comprobé con los datos de 2025 que cada llave identifica una sola fila y que todas las uniones de la última columna encuentran su pareja en RECH1.
+Fuente: diccionarios de variables de la ENDES 2025 (INEI). Con los datos de 2025, cada llave identifica una sola fila y todas las uniones de la última columna encuentran su pareja en RECH1.
 </p>
 <p>Tres detalles que conviene saber antes de unir:</p>
 <ul>
@@ -408,7 +408,7 @@ Fuente: diccionarios de variables de la ENDES 2025 (INEI). Comprobé con los dat
 </table>
 </div>
 <p class="nota-fuente">
-Fuente: diccionario de variables de la ENAHO 2025 (INEI). Llaves y conteos verificados con los datos de 2025.
+Fuente: diccionario de variables de la ENAHO 2025 (INEI). Las filas corresponden a las bases de 2025.
 </p>
 <p>Cuatro detalles:</p>
 <ul>
@@ -429,7 +429,7 @@ Fuente: diccionario de variables de la ENAHO 2025 (INEI). Llaves y conteos verif
 </section>
 <section id="en-r-con-la-endes" class="level2">
 <h2 class="anchored" data-anchor-id="en-r-con-la-endes">En R, con la ENDES</h2>
-<p>Este bloque usa la ENDES 2025. Si es tu primera vez, mira cómo <a href="../../manuales/descargar-endes-enaho/index.html">descargar los datos y dónde guardarlos</a>. Si tu proyecto de RStudio está en la carpeta que contiene <code>ENDES/2025</code>, no cambies nada; si no, escribe en <code>ruta</code> la ruta completa. Los comentarios con “≈” son los resultados que obtuve con los datos de 2025.</p>
+<p>Este bloque usa la ENDES 2025. Si es tu primera vez, mira cómo <a href="../../manuales/descargar-endes-enaho/index.html">descargar los datos y dónde guardarlos</a>. Si tu proyecto de RStudio está en la carpeta que contiene <code>ENDES/2025</code>, no cambies nada; si no, escribe en <code>ruta</code> la ruta completa. Los comentarios con “≈” te dicen qué resultado deberías obtener con los datos de 2025.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Paquetes (se instalan solo si faltan)</span></span>
@@ -977,7 +977,7 @@ Si la llave incluye <code>HOGAR</code>. Sin esa variable, las personas de vivien
 </section>
 <section id="referencias" class="level2">
 <h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<p>Documentos y datos revisados el 30 de diciembre de 2026.</p>
+<p>Documentos y datos consultados el 30 de diciembre de 2026.</p>
 <ul>
 <li>Instituto Nacional de Estadística e Informática. Diccionarios de variables de la Encuesta Demográfica y de Salud Familiar, 2025 (RECH0, RECH1, REC0111, REC21, RECH6, CSALUD01 y CSALUD08). Lima: INEI. Incluidos en los archivos de descarga: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
 <li>Instituto Nacional de Estadística e Informática. Diccionario de variables de la Encuesta Nacional de Hogares 2025. Lima: INEI. Incluido en los archivos de descarga: <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a></li>
@@ -1044,7 +1044,7 @@ Si la llave incluye <code>HOGAR</code>. Sin esa variable, las personas de vivien
 <section id="el-comité-de-ética" class="level2">
 <h2 class="anchored" data-anchor-id="el-comité-de-ética">El comité de ética</h2>
 <p>Que la base sea pública no quiere decir que no necesite comité de ética. Las pautas éticas internacionales del CIOMS indican que todo protocolo que use datos ya recolectados debe presentarse a un comité de ética en investigación. Quien decide si tu estudio se exonera o pasa por una revisión abreviada es el comité, no tú. Por eso, antes de dar algo por hecho, pregunta en el comité de tu universidad o institución qué piden para bases secundarias.</p>
-<p>Lo que sí puedes afirmar en tu protocolo, porque lo comprobé revisando las variables de las bases de 2025:</p>
+<p>Lo que sí puedes afirmar en tu protocolo, y comprobar tú mismo en la lista de variables de cada base:</p>
 <ul>
 <li>Las bases son de <strong>acceso público</strong> y no contienen nombres, documentos de identidad ni direcciones de las personas.</li>
 <li>Sí incluyen datos de ubicación: el ubigeo, el número de conglomerado, el nombre del centro poblado y sus coordenadas geográficas (las del conglomerado o del centro poblado, no las de cada vivienda). Por eso también hay que comprometerse a cuidarlos.</li>
@@ -1149,7 +1149,7 @@ No.&nbsp;Las coordenadas de los conglomerados vienen en la base, pero publicarla
 </section>
 <section id="referencias" class="level2">
 <h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<p>Documentos revisados el 30 de diciembre de 2026.</p>
+<p>Documentos consultados el 30 de diciembre de 2026.</p>
 <ul>
 <li>Council for International Organizations of Medical Sciences (CIOMS). International ethical guidelines for health-related research involving humans. 4.ª ed.&nbsp;Ginebra: CIOMS; 2016. Pauta 12: recolección, almacenamiento y uso de datos en investigaciones relacionadas con la salud.</li>
 <li>Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers [Internet]. 2.ª ed.&nbsp;Wendling D, editor. Bethesda (MD): National Library of Medicine (US); 2007-. Capítulo 24, Databases/Retrieval Systems/Datasets on the Internet. Disponible en: <a href="https://www.ncbi.nlm.nih.gov/books/NBK7273/">ncbi.nlm.nih.gov/books/NBK7273</a></li>
