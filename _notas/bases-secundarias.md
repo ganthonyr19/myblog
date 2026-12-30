@@ -43,3 +43,8 @@ Si alguna pasa de 10 minutos al redactarla, se divide en dos.
 - Orden de trabajo: serie n.º 1 y 2 (no necesitan datos) → recetario con los primeros cuatro indicadores (necesita los datos y el informe del INEI) → cheatsheet de encuestas complejas → entradas de traducción.
 
 Regla: todo dato sobre las encuestas (llaves, códigos, definiciones, ética) se verifica en la documentación oficial del INEI antes de publicar.
+
+## 5. Estado (30/12/2026)
+- n.º 1 a 3 aprobadas por Anthony y subidas como borradores (`draft: true`); fechas por definir. Para publicar: quitar `draft`, poner la fecha real y renderizar las tres.
+- Identidad de la serie: sello "Blog · Investigar con bases nacionales · n.º X de 6", color turquesa (`--bn-color`), un dibujo a mano por entrada con versión vertical para celular (`<picture>`), tablas `.tabla-bn` que en celular pasan a tarjetas (etiquetas desde la cabecera, `estilo/bases-nacionales.html`), checklist numerado, recorrido de la serie al final. Estilos en `estilo/bases-nacionales.css`; utilidades de dibujo en `estilo/_dibujos/rough-comun.js`.
+- Datos de referencia: fichas técnicas y bases 2025 (ENDES código 1036 en la carpeta de Anthony; el portal ofrece hoy 1038; ENAHO 2025 anual 1031). Cuestionarios, pesos y representatividad iguales a 2024. Llaves y conteos verificados con los datos (ver n.º 3).

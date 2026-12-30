@@ -1,0 +1,216 @@
+---
+title: "Antes de empezar: qué puede y qué no puede responder la ENDES o la ENAHO"
+description: "Investigar con bases nacionales, n.º 1. Qué es una base secundaria, qué preguntas responde bien una encuesta transversal como la ENDES o la ENAHO y cuáles no, cuál elegir según tu tema y por qué la unidad de análisis decide todo lo demás."
+date: 2027-01-11
+draft: true
+lang: es
+image: portada.png
+resources:
+  - poblaciones-endes.svg
+  - poblaciones-endes-movil.svg
+categories: [Bases secundarias, Investigación y publicación, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 1 de 6</em></span>](../../blog.qmd){.sello}
+
+Una tesis con la ENDES o la ENAHO tiene algo muy atractivo: miles de personas de todo el país, entrevistadas y medidas por el INEI con un diseño muestral serio, y sin un solo día de trabajo de campo de tu parte. Por eso cada año aparecen tantas. Y por eso también se repiten las mismas observaciones del jurado y de los revisores: una pregunta causal que la encuesta no puede contestar, una variable que el cuestionario no recogió ese año, un análisis por provincia que la muestra no sostiene. Casi todas se deciden antes de abrir R o Stata, al elegir la pregunta.
+
+::: {.en-una-frase}
+La ENDES y la ENAHO te dicen **cuántos** y **en quiénes**, con buena precisión. No te dicen **por qué** ni **qué pasó primero**.
+:::
+
+## Una base secundaria, en dos líneas
+
+Una base secundaria es un conjunto de datos que otro recogió con su propio objetivo y que tú usas para responder una pregunta tuya. La ventaja es evidente: tamaño, representatividad y costo. El precio también: no elegiste qué se preguntó, ni cómo, ni a quién. Tu pregunta tiene que adaptarse a lo que la encuesta midió, y no al revés.
+
+La ENDES (Encuesta Demográfica y de Salud Familiar) y la ENAHO (Encuesta Nacional de Hogares) son las dos grandes encuestas de hogares del INEI. Las dos entrevistan cada año a unas 36 000 viviendas de todo el país, con una muestra probabilística, estratificada y por conglomerados. Eso es lo que permite pasar de "las personas de mi muestra" a "la población del Perú", siempre que el análisis respete ese diseño (de eso trata la n.º 4 de esta serie).
+
+## Qué preguntas responde bien y cuáles no
+
+Las dos son encuestas **transversales**: cada persona se entrevista una sola vez, y la exposición y el desenlace se miden en el mismo momento. De ahí sale casi todo lo que pueden y no pueden hacer.
+
+::: {.pros-contras}
+<div>
+
+**Responde bien**
+
+- **Prevalencias** nacionales, por área urbana y rural, por región natural y por departamento: anemia, desnutrición crónica, hipertensión, pobreza, afiliación a un seguro.
+- **Asociaciones** entre características medidas al mismo tiempo, expresadas como razones de prevalencia (RP).
+- **Desigualdades**: quintil de riqueza, área de residencia, lengua materna, nivel educativo.
+- **Tendencias** entre años, comparando encuestas sucesivas con el mismo indicador y la misma definición.
+
+</div>
+<div>
+
+**No responde (o responde mal)**
+
+- **Causalidad**: una asociación transversal no prueba que la exposición cause el desenlace.
+- **Temporalidad**: si la exposición vino antes del desenlace o al revés.
+- **Incidencia**: no sigue a las mismas personas en el tiempo, así que no cuenta casos nuevos.
+- **Áreas pequeñas**: la muestra no está diseñada para provincias ni distritos.
+- **Lo que no se preguntó**: ninguna técnica estadística crea una variable que el cuestionario no recogió.
+
+</div>
+:::
+
+Tres de estas ideas merecen una línea más.
+
+**La temporalidad.** Si encuentras que las personas con obesidad tienen más diabetes, la encuesta no te dice si la obesidad llegó primero. La persona con diabetes pudo haber cambiado su dieta, su peso o su actividad después del diagnóstico. Por eso en el título, los objetivos y la discusión se escribe "asociación" y no "efecto" ni "impacto". En el [estudio transversal](../../disenos/transversal/index.qmd) lo expliqué con más detalle.
+
+**La medida.** Con un desenlace frecuente, como la anemia infantil, el OR de la regresión logística se aleja de la RP y exagera la asociación. Barros e Hirakata compararon alternativas que estiman la RP directamente, como la regresión de Poisson con varianza robusta y la log-binomial. En la ENDES y la ENAHO se usan sus versiones para encuestas complejas. Lo mostré con datos de la ENDES en el [Prospecto R n.º 1](../../prospecto/or-vs-rp/inicial.qmd).
+
+**El seguimiento.** La ENDES repite conglomerados de un año a otro, pero en cada conglomerado visita viviendas distintas, así que no vuelve a entrevistar a las mismas personas. La ENAHO sí tiene una submuestra panel de viviendas que se encuestan cada año, pero analizarla requiere un diseño propio que no voy a cubrir en esta serie. Para una tesis o un artículo típico, trata ambas encuestas como lo que son: fotografías de un año.
+
+## ¿ENDES o ENAHO? Depende de tu tema
+
+La regla práctica: la ENDES es una encuesta de **salud**, con mediciones; la ENAHO es una encuesta de **condiciones de vida**, con ingresos y gastos.
+
+::: {.tabla-bn}
+
+| | ENDES | ENAHO |
+|---|---|---|
+| **Para qué existe** | Dinámica demográfica, salud materna e infantil, enfermedades no transmisibles y transmisibles, acceso a diagnóstico y tratamiento | Pobreza, bienestar y condiciones de vida de los hogares; alcance de los programas sociales |
+| **Temas típicos de tesis** | Anemia, desnutrición crónica, lactancia, control prenatal, parto institucional, vacunas, anticoncepción, violencia contra la mujer, hipertensión, diabetes, obesidad, tamizaje de cáncer, salud mental, salud bucal y ocular | Pobreza monetaria, gasto de bolsillo en salud, afiliación a un seguro, uso de servicios de salud, enfermedad crónica autorreportada, discapacidad, educación, empleo e ingresos |
+| **Mide en la persona** | Sí: peso, talla, hemoglobina y presión arterial | No: lo que reporta el informante |
+| **Muestra 2025** | 36 750 viviendas entrevistadas en 3 253 conglomerados | 36 594 viviendas en 5 359 conglomerados |
+| **Representativa cada año para** | Nacional, urbano y rural, Costa, Sierra y Selva, los 24 departamentos y el Callao | Nacional, urbano y rural, los 24 departamentos, Costa, Sierra y Selva (urbana y rural), Lima Metropolitana y Callao |
+
+:::
+
+<p class="nota-fuente">Fuente: fichas técnicas de la ENDES 2025 y de la ENAHO 2025 (INEI), las más recientes a la fecha, que vienen dentro de cada zip que descargas. Los cuestionarios, los pesos y los niveles de representatividad son los mismos que en 2024.</p>
+
+Algunos temas caben en las dos, como la afiliación a un seguro de salud o el acceso a agua. Ahí decide qué más necesitas: si tu pregunta cruza el seguro con la anemia o la presión arterial, es la ENDES; si lo cruza con el gasto o la pobreza, es la ENAHO.
+
+Y un error que conviene descartar desde ya: **no se puede unir la ENDES con la ENAHO persona por persona**. Son muestras independientes; ninguna vivienda está en las dos. Lo que sí puedes hacer es comparar indicadores agregados, por ejemplo por departamento, sabiendo que ese ya es un estudio ecológico, con sus propias limitaciones.
+
+## La unidad de análisis decide todo lo demás
+
+Antes de descargar nada, pregúntate: **¿quién es mi unidad de análisis?** ¿El hogar, una persona del hogar, una mujer, un niño? La respuesta decide qué cuestionario usar, qué bases descargar, cómo unirlas y qué peso aplicar.
+
+En la ENDES esto es más delicado, porque dentro de cada hogar hay varias poblaciones, cada una con su cuestionario y su factor de ponderación:
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="poblaciones-endes-movil.svg">
+<img src="poblaciones-endes.svg" alt="Diagrama dibujado a mano. Un recuadro grande representa el hogar y todos sus miembros, con el Cuestionario del Hogar y el peso HV005. Dentro hay tres recuadros: mujeres de 12 a 49 años (Cuestionario Individual, peso V005), que también informan sobre sus hijos menores de 5 años; una persona de 15 años o más por hogar (Cuestionario de Salud, peso PESO15_AMAS); y niños menores de 12 años (Cuestionario de Salud, peso Pesomen12).">
+</picture>
+<figcaption>Quién responde qué en la ENDES 2025, según su ficha técnica.</figcaption>
+</figure>
+```
+
+Dos consecuencias prácticas:
+
+- **La persona del Cuestionario de Salud es una sola por hogar**, seleccionada. Si tu tesis es sobre hipertensión en adultos, tu población es esa persona seleccionada, con su peso, y no todos los adultos del hogar.
+- **El peso depende del indicador, no solo de la persona.** La ficha técnica de la ENDES indica, por ejemplo, que la desnutrición y la anemia en menores de 5 años se estiman con el factor del hogar (HV005), aunque los datos vengan de los niños. Por eso la ficha técnica se lee antes de calcular, no después.
+
+En la ENAHO la estructura es más simple: hay módulos del hogar (vivienda, gastos, la sumaria con la pobreza) y módulos de las personas (características de los miembros, educación, salud, empleo e ingresos). Igual tienes que decidir si tu unidad es el hogar o la persona, porque cambia el módulo base y el peso.
+
+Cómo unir esos módulos sin perder ni duplicar personas es el tema de la [n.º 3](../endes-enaho-llaves/index.qmd).
+
+## Errores frecuentes
+
+- **Escribir un objetivo causal**: "determinar el efecto de", "el impacto de". Con un diseño transversal se escribe "la asociación entre".
+- **Elegir la pregunta antes de revisar el cuestionario.** Las preguntas cambian entre años; verifica en el cuestionario y el diccionario del año que vas a usar que tu variable existe y cómo se preguntó.
+- **Pedirle a la encuesta un nivel geográfico que no tiene**: provincias, distritos o un establecimiento de salud.
+- **Usar a todos los adultos del hogar** para un tema del Cuestionario de Salud, que se aplica a una sola persona por hogar.
+- **Reportar OR como si fueran RP** con un desenlace frecuente.
+- **Intentar unir la ENDES con la ENAHO** a nivel de personas u hogares.
+
+## En la práctica: antes de descargar
+
+::: {.checklist-bn}
+1. Escribe tu pregunta en una línea, con la palabra **asociación** o **prevalencia**, no efecto.
+2. Elige la encuesta según tu tema y, si cabe en las dos, según con qué otra variable la vas a cruzar.
+3. Define tu unidad de análisis: hogar, persona, mujer de 12 a 49 años, niño, persona seleccionada de 15 años o más.
+4. Abre el cuestionario del año que vas a usar y confirma que **todas** tus variables existen, con la pregunta exacta.
+5. Confirma que tu nivel geográfico es uno de los dominios de inferencia de la ficha técnica.
+6. Si vas a comparar subgrupos pequeños (un departamento, un grupo de edad estrecho), revisa cuántos casos tendrías antes de comprometerte con la pregunta.
+:::
+
+Si tu pregunta pasa esos seis filtros, recién vale la pena [descargar los datos](../../manuales/descargar-endes-enaho/index.qmd).
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Tu objetivo dice: "Determinar el efecto de la obesidad sobre la hipertensión arterial en adultos, ENDES 2025". ¿Qué le observarías?
+
+<details><summary>Ver respuesta</summary>
+Que el diseño es transversal: el peso y la presión arterial se miden en la misma visita, así que la encuesta puede mostrar una asociación, no un efecto, ni saber qué apareció primero. El objetivo debería decir "determinar la asociación entre". Y si la hipertensión es frecuente en tu población, el análisis debería reportar razones de prevalencia en vez de OR.
+</details>
+:::
+
+::: {.pregunta}
+Quieres estudiar la prevalencia de hipertensión en los distritos de tu provincia con la ENDES. ¿Es viable?
+
+<details><summary>Ver respuesta</summary>
+No como estimación representativa. Según su ficha técnica, la ENDES es representativa cada año a nivel nacional, urbano y rural, por región natural y por departamento, no por provincia ni por distrito. Puedes estimar la prevalencia en tu departamento, o replantear la pregunta.
+</details>
+:::
+
+::: {.pregunta}
+Para relacionar el gasto de bolsillo en salud con la anemia infantil, alguien propone unir la ENAHO y la ENDES por hogar. ¿Funciona?
+
+<details><summary>Ver respuesta</summary>
+No. Son muestras independientes y ningún hogar aparece en las dos, así que no hay a quién unir. Una opción es un análisis ecológico con indicadores por departamento de cada encuesta, sabiendo que sus conclusiones son sobre departamentos, no sobre personas.
+</details>
+:::
+:::
+
+## La serie
+
+```{=html}
+<div class="serie-grid">
+<div class="serie-item actual">
+<span class="n">n.º 1 · estás aquí</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+```
+
+## Referencias
+
+Fichas técnicas revisadas el 30 de diciembre de 2026.
+
+- Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Nacional de Hogares 2025. Lima: INEI. Incluida en los archivos de descarga de la ENAHO 2025: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Barros AJD, Hirakata VN. Alternatives for logistic regression in cross-sectional studies: an empirical comparison of models that directly estimate the prevalence ratio. *BMC Med Res Methodol*. 2003;3:21. doi:10.1186/1471-2288-3-21

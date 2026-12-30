@@ -1,0 +1,284 @@
+---
+title: "Las llaves: cómo unir los módulos de la ENDES o la ENAHO sin perder ni duplicar personas"
+description: "Investigar con bases nacionales, n.º 3. Qué es una llave, cuáles son las de cada base de la ENDES y la ENAHO 2025, cómo comprobar una unión en tres preguntas y los dos errores que multiplican filas sin avisar, con código de R probado con los datos reales."
+date: 2027-01-13
+draft: true
+lang: es
+image: portada.png
+resources:
+  - llaves-endes.svg
+  - llaves-endes-movil.svg
+categories: [Bases secundarias, R, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 3 de 6</em></span>](../../blog.qmd){.sello}
+
+Casi ninguna pregunta de tesis se responde con una sola base de la ENDES o la ENAHO. La anemia del niño está en un archivo; la educación de la madre, en otro; el área de residencia, en un tercero. Para juntarlos hay que unirlos, y la unión es el paso donde más datos se pierden o se duplican sin que R ni Stata digan nada.
+
+::: {.en-una-frase}
+Antes de unir dos bases, comprueba que la llave identifica una sola fila, cuenta las filas antes y después, y explica las que no encontraron pareja.
+:::
+
+## Qué es una llave
+
+Una **llave** es la variable, o la combinación de variables, que identifica a **una sola fila** de una base. Cada base tiene un nivel: una fila por hogar, por persona, por mujer, por nacimiento. Y su llave depende de ese nivel:
+
+- En una base de **hogares**, la llave identifica al hogar.
+- En una base de **personas**, hace falta el hogar **más** el número de la persona dentro del hogar.
+
+Si unes dos bases con una llave incompleta, cada fila de una se empareja con varias de la otra, y el resultado tiene más filas de las que debería. Si la llave está bien pero una base no tiene a todos, pierdes casos. Las dos cosas pasan en silencio.
+
+## Las llaves de la ENDES
+
+En la ENDES casi todo se une a **RECH1**, la base de los miembros del hogar, con dos piezas: el identificador del hogar (`HHID`) y el número de línea de la persona dentro del hogar (`HVIDX`). Lo que cambia de una base a otra es el nombre que recibe ese número de línea.
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="llaves-endes-movil.svg">
+<img src="llaves-endes.svg" alt="Mapa de llaves de la ENDES 2025. RECH0, el hogar, se identifica con HHID. RECH1, los miembros del hogar, con HHID y HVIDX. Las demás bases se unen a RECH1 por HHID y un número de línea: REC0111 con V003, RECH6 con HC0, CSALUD01 con QSNUMERO y CSALUD08 con QS801. REC21, nacimientos, se une a REC0111 por CASEID, y al hogar por B16 cuando el hijo vive en el hogar.">
+</picture>
+<figcaption>Las llaves de la ENDES 2025, verificadas con los diccionarios y con los datos.</figcaption>
+</figure>
+```
+
+::: {.tabla-bn}
+
+| Base | Una fila por | Filas en 2025 | Llave | Se une a RECH1 con |
+|---|---|---|---|---|
+| RECH0 | hogar | 37 331 | `HHID` | `HHID` |
+| RECH1 | miembro del hogar | 131 929 | `HHID` + `HVIDX` | (es la base de llegada) |
+| REC0111 | mujer de 12 a 49 años | 36 260 | `CASEID` | `HHID` + `V003` = `HVIDX` |
+| REC21 | hijo nacido de cada mujer | 57 196 | `CASEID` + `BIDX` | `HHID` + `B16` = `HVIDX`, si vive en el hogar |
+| RECH6 | niño menor de 6 años | 19 298 | `HHID` + `HC0` | `HHID` + `HC0` = `HVIDX` |
+| CSALUD01 | persona de 15 años o más seleccionada | 33 569 | `HHID` | `HHID` + `QSNUMERO` = `HVIDX` |
+| CSALUD08 | niño menor de 12 años | 39 922 | `HHID` + `QS801` | `HHID` + `QS801` = `HVIDX` |
+
+:::
+
+<p class="nota-fuente">Fuente: diccionarios de variables de la ENDES 2025 (INEI). Comprobé con los datos de 2025 que cada llave identifica una sola fila y que todas las uniones de la última columna encuentran su pareja en RECH1.</p>
+
+Tres detalles que conviene saber antes de unir:
+
+- **RECH0 tiene más hogares que RECH1.** RECH0 incluye a los hogares donde la entrevista no se completó: en 2025, 37 331 hogares, de los cuales 33 569 tienen la entrevista completa (`HV015` = 1). Solo estos tienen miembros en RECH1. Si empiezas por RECH0, filtra `HV015 == 1`.
+- **`CASEID` es el `HHID` más la línea de la mujer, con espacios en medio.** Compararlo como texto es frágil, porque los espacios cambian según cómo leas el archivo. Para unir a la mujer con su hogar, usa `HHID` y `V003`.
+- **`B16` vale 0 cuando el hijo no vive en el hogar.** En 2025, 8 431 hijos vivos tienen `B16` = 0, y los hijos fallecidos no tienen valor. Esos niños no tienen fila propia en RECH1 ni en RECH6.
+
+## Las llaves de la ENAHO
+
+En la ENAHO las llaves son más regulares. El hogar se identifica con tres variables, y la persona con una cuarta:
+
+::: {.tabla-bn}
+
+| Base | Una fila por | Filas en 2025 | Llave |
+|---|---|---|---|
+| Sumaria | hogar con entrevista completa o incompleta | 33 702 | `CONGLOME` + `VIVIENDA` + `HOGAR` |
+| Módulo 100 (vivienda y hogar) | hogar visitado, con cualquier resultado | 44 599 | `CONGLOME` + `VIVIENDA` + `HOGAR` |
+| Módulo 200 (miembros del hogar) | persona | 115 145 | `CONGLOME` + `VIVIENDA` + `HOGAR` + `CODPERSO` |
+| Módulo 400 (salud) | persona | 107 802 | `CONGLOME` + `VIVIENDA` + `HOGAR` + `CODPERSO` |
+
+:::
+
+<p class="nota-fuente">Fuente: diccionario de variables de la ENAHO 2025 (INEI). Llaves y conteos verificados con los datos de 2025.</p>
+
+Cuatro detalles:
+
+- **El módulo 100 tiene hogares que no respondieron.** Incluye rechazos, ausencias y viviendas desocupadas (`RESULT` 3 a 7). La sumaria solo tiene a los hogares con entrevista completa o incompleta (`RESULT` 1 o 2).
+- **No olvides `HOGAR`.** En una vivienda puede vivir más de un hogar. `CONGLOME` + `VIVIENDA` identifica la vivienda, no el hogar.
+- **No todos los módulos tienen a las mismas personas.** Las 7 343 personas del módulo 200 que no están en el 400 no son miembros del hogar o no tienen ese dato registrado. Decide tu población antes de unir, no después.
+- **Lee las llaves igual en todos los módulos.** En los archivos, `CONGLOME` viene con ceros a la izquierda (`015009`). Si en un módulo lo lees como número y en otro como texto, la unión no encuentra a nadie. Y si unes varios años, agrega `AÑO` a la llave, porque los conglomerados se repiten de un año a otro.
+
+## Las tres preguntas antes de unir
+
+Antes de seguir con el análisis, cualquier unión debe pasar estas tres preguntas:
+
+1. **¿La llave identifica una sola fila en cada base?** Si hay duplicados, la llave está incompleta.
+2. **¿Cuántas filas había antes y cuántas hay después?** Si unes personas con su hogar, el número de personas no debe cambiar.
+3. **¿Cuántas filas no encontraron pareja, y por qué?** Algunas son esperables, como los hijos que no viven en el hogar o los hogares sin entrevista completa. Otras delatan un error.
+
+## En R, con la ENDES
+
+Este bloque usa la ENDES 2025. Si es tu primera vez, mira cómo [descargar los datos y dónde guardarlos](../../manuales/descargar-endes-enaho/index.qmd). Si tu proyecto de RStudio está en la carpeta que contiene `ENDES/2025`, no cambies nada; si no, escribe en `ruta` la ruta completa. Los comentarios con "≈" son los resultados que obtuve con los datos de 2025.
+
+```r
+# Paquetes (se instalan solo si faltan)
+if (!requireNamespace("data.table", quietly = TRUE)) install.packages("data.table")
+library(data.table)
+
+# Carpeta donde guardaste la ENDES 2025 (con barras /, también en Windows)
+ruta <- "ENDES/2025"
+
+# Busca cada archivo dentro de la carpeta, sin importar el código del zip (1036, 1038...)
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+                           ". Revisa la guía de descarga o cambia `ruta`.")
+  f[1]
+}
+miembros <- fread(buscar("RECH1_2025.csv"), encoding = "UTF-8",
+                  select = c("HHID", "HVIDX", "HV104", "HV105"))
+mujeres  <- fread(buscar("REC0111_2025.csv"), encoding = "UTF-8",
+                  select = c("CASEID", "HHID", "V003", "V012"))
+
+# 1. ¿La llave identifica una sola fila? 0 = sí
+anyDuplicated(miembros, by = c("HHID", "HVIDX"))
+anyDuplicated(mujeres, by = "CASEID")
+
+# 2. Unir: a cada mujer, sus datos como miembro del hogar (la línea V003 es su HVIDX)
+unida <- merge(mujeres, miembros, all.x = TRUE,
+               by.x = c("HHID", "V003"), by.y = c("HHID", "HVIDX"))
+nrow(mujeres)           # ≈ 36 260 mujeres
+nrow(unida)             # debe ser el mismo número
+sum(is.na(unida$HV104)) # mujeres que no encontraron su fila en RECH1: 0
+
+# 3. El error: unir solo por HHID. data.table lo frena con un error porque la unión
+#    multiplica las filas; con allow.cartesian = TRUE lo forzamos para ver el problema
+mal <- merge(mujeres, miembros, by = "HHID", allow.cartesian = TRUE)
+nrow(mal)               # ≈ 175 464: cada mujer repetida por cada miembro de su hogar
+```
+
+Fíjate en la última unión. Sin `allow.cartesian = TRUE`, `data.table` se niega a hacerla y avisa que el resultado tendría más filas que las dos bases juntas. Es una protección útil, porque otras funciones, como `merge()` con un `data.frame` común o `left_join()` en las versiones antiguas de dplyr, la hacen sin avisar.
+
+## En R, con la ENAHO
+
+Este bloque une a cada persona del módulo 200 con la pobreza de su hogar, que está en la sumaria. Es una unión de muchos a uno: muchas personas, un hogar.
+
+```r
+# Paquetes (se instalan solo si faltan)
+if (!requireNamespace("data.table", quietly = TRUE)) install.packages("data.table")
+library(data.table)
+
+# Carpeta donde guardaste la ENAHO 2025 (con barras /, también en Windows)
+ruta <- "ENAHO/2025"
+
+buscar <- function(archivo) {
+  f <- list.files(ruta, pattern = archivo, recursive = TRUE, full.names = TRUE)
+  if (length(f) == 0) stop("No encuentro ", archivo, " en ", normalizePath(ruta, mustWork = FALSE),
+                           ". Revisa la guía de descarga o cambia `ruta`.")
+  f[1]
+}
+llave_hogar <- c("CONGLOME", "VIVIENDA", "HOGAR")
+personas <- fread(buscar("Enaho01-2025-200.csv"), encoding = "Latin-1",
+                  select = c(llave_hogar, "CODPERSO", "P207", "P208A"))
+sumaria  <- fread(buscar("Sumaria-2025.csv"), encoding = "Latin-1",
+                  select = c(llave_hogar, "POBREZA"))
+
+# 1. ¿Las llaves identifican una sola fila? 0 = sí
+anyDuplicated(personas, by = c(llave_hogar, "CODPERSO"))
+anyDuplicated(sumaria, by = llave_hogar)
+
+# 2. Unir: a cada persona, la pobreza de su hogar (muchas personas, un hogar)
+unida <- merge(personas, sumaria, by = llave_hogar, all.x = TRUE)
+nrow(personas)            # ≈ 115 145 personas
+nrow(unida)               # debe ser el mismo número
+sum(is.na(unida$POBREZA)) # personas cuyo hogar no está en la sumaria
+
+# 3. El error: olvidar HOGAR (en una vivienda puede haber más de un hogar)
+mal <- merge(personas, sumaria, by = c("CONGLOME", "VIVIENDA"))
+nrow(mal)                 # ≈ 118 108: personas duplicadas en viviendas con varios hogares
+```
+
+## Errores frecuentes
+
+- **Unir con una llave incompleta**: solo `HHID` para personas de la ENDES, o solo `CONGLOME` + `VIVIENDA` en la ENAHO.
+- **No contar las filas antes y después** y descubrir el problema recién cuando las prevalencias salen raras.
+- **Empezar por RECH0 sin filtrar** los hogares sin entrevista completa.
+- **Tratar `B16` = 0 como un número de línea** y buscar a ese niño en el hogar.
+- **Leer las llaves con tipos distintos** en cada módulo, número en uno y texto en otro.
+- **Unir varios años sin `AÑO`** en la llave.
+
+## En la práctica: antes de unir
+
+::: {.checklist-bn}
+1. Anota en qué nivel está cada base que vas a usar: hogar, persona, mujer, nacimiento, niño.
+2. Busca la llave de cada una en el diccionario del año.
+3. Comprueba que la llave no tiene duplicados (`anyDuplicated()` debe dar 0).
+4. Une partiendo de la base que define tu población y anota cuántas filas tiene.
+5. Después de unir, compara el número de filas y cuenta las que quedaron sin pareja.
+6. Escribe en tu cuaderno de análisis por qué esas filas no tienen pareja. Te lo preguntarán.
+:::
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Unes REC0111 (36 260 mujeres) con RECH1 usando solo `HHID` y obtienes 175 464 filas. ¿Qué pasó?
+
+<details><summary>Ver respuesta</summary>
+La llave está incompleta. `HHID` identifica al hogar, no a la persona, así que cada mujer se emparejó con todos los miembros de su hogar. La unión correcta usa `HHID` y la línea de la mujer: `V003` en REC0111 igual a `HVIDX` en RECH1. Así el resultado tiene las mismas 36 260 filas.
+</details>
+:::
+
+::: {.pregunta}
+Quieres analizar la anemia de los niños menores de 5 años según características de la madre. Unes REC21 con RECH6 por `HHID` y `B16` = `HC0`, y muchos hijos de REC21 no encuentran pareja. ¿Es un error?
+
+<details><summary>Ver respuesta</summary>
+No necesariamente. REC21 tiene a todos los hijos nacidos de cada mujer, de cualquier edad, vivos o fallecidos. RECH6 solo tiene a los niños menores de 6 años del hogar. Además, los hijos que no viven con la madre tienen `B16` = 0. Lo que debes hacer es definir tu población (hijos vivos, menores de 5 años, que viven en el hogar) y comprobar que esos sí se unen.
+</details>
+:::
+
+::: {.pregunta}
+En la ENAHO unes el módulo 200 con la sumaria y el resultado tiene más filas que personas. ¿Qué revisarías primero?
+
+<details><summary>Ver respuesta</summary>
+Si la llave incluye `HOGAR`. Sin esa variable, las personas de viviendas con más de un hogar se emparejan con todos los hogares de su vivienda. Con `CONGLOME`, `VIVIENDA` y `HOGAR`, cada persona tiene un solo hogar y el número de filas no cambia.
+</details>
+:::
+:::
+
+## La serie
+
+```{=html}
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<a class="serie-item" href="../endes-enaho-mapa-del-trabajo/index.html">
+<span class="n">n.º 2</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 3 · estás aquí</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+```
+
+## Referencias
+
+Documentos y datos revisados el 30 de diciembre de 2026.
+
+- Instituto Nacional de Estadística e Informática. Diccionarios de variables de la Encuesta Demográfica y de Salud Familiar, 2025 (RECH0, RECH1, REC0111, REC21, RECH6, CSALUD01 y CSALUD08). Lima: INEI. Incluidos en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Diccionario de variables de la Encuesta Nacional de Hogares 2025. Lima: INEI. Incluido en los archivos de descarga: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Barrett T, Dowle M, Srinivasan A, et al. data.table: Extension of `data.frame`. Paquete de R. Disponible en: [CRAN.R-project.org/package=data.table](https://CRAN.R-project.org/package=data.table)

@@ -1,0 +1,181 @@
+---
+title: "El mapa del trabajo: de la descarga al reporte con la ENDES o la ENAHO"
+description: "Investigar con bases nacionales, n.º 2. Las siete paradas de una tesis o un artículo con la ENDES o la ENAHO, el error típico de cada una, cómo citar la base y qué presentar al comité de ética."
+date: 2027-01-12
+draft: true
+lang: es
+image: portada.png
+resources:
+  - mapa-del-trabajo.svg
+  - mapa-del-trabajo-movil.svg
+categories: [Bases secundarias, Investigación y publicación, Tesis]
+title-block-banner: true
+toc: true
+toc-title: "En esta entrada"
+format:
+  html:
+    css:
+      - ../../prospecto/estilo/prospecto.css
+      - ../../estilo/editorial.css
+      - ../../estilo/bases-nacionales.css
+    include-after-body:
+      - ../../prospecto/estilo/prospecto.html
+      - ../../estilo/bases-nacionales.html
+---
+
+[![](../../images/marcas/blog.svg)<span><b>Blog</b><em>Investigar con bases nacionales · n.º 2 de 6</em></span>](../../blog.qmd){.sello}
+
+En la [n.º 1](../endes-enaho-antes-de-empezar/index.qmd) vimos qué puede y qué no puede responder la ENDES o la ENAHO. Si tu pregunta pasó ese filtro, lo que sigue es un camino con siete paradas. Ninguna es difícil por sí sola; los problemas aparecen cuando una se salta o se hace fuera de orden, por ejemplo, cuando se construyen variables antes de saber cómo unir los módulos.
+
+::: {.en-una-frase}
+Primero se lee la documentación, después se tocan los datos, y el diseño muestral se respeta hasta la última tabla.
+:::
+
+## Las siete paradas
+
+```{=html}
+<figure class="figura-bn">
+<picture>
+<source media="(max-width: 640px)" srcset="mapa-del-trabajo-movil.svg">
+<img src="mapa-del-trabajo.svg" alt="Mapa del trabajo con la ENDES o la ENAHO en siete paradas: pregunta y unidad de análisis; cuestionario y diccionario del año; descarga y carpeta de trabajo; unir módulos con sus llaves; construir tus variables; diseño muestral y análisis; reporte con STROBE. Cada parada indica la entrada de la serie que la explica.">
+</picture>
+<figcaption>Las siete paradas y la entrada de la serie que explica cada una.</figcaption>
+</figure>
+```
+
+**1. Pregunta y unidad de análisis.** Escribe tu pregunta en términos de prevalencia o asociación y decide quién es tu unidad: el hogar, una persona, una mujer de 12 a 49 años, un niño o la persona de 15 años o más seleccionada. *Error típico:* una pregunta causal o una unidad que la encuesta no tiene. Lo desarrollé en la [n.º 1](../endes-enaho-antes-de-empezar/index.qmd).
+
+**2. Cuestionario y diccionario del año.** Antes de descargar las bases, abre el cuestionario y el diccionario de variables del año que vas a usar. El cuestionario te dice cómo se hizo cada pregunta y a quién; el diccionario, en qué variable y en qué base quedó cada respuesta. *Error típico:* asumir que una variable existe porque estaba en otro año, o leer solo el nombre de la variable sin la pregunta que la originó. Lo veremos en detalle en la n.º 5.
+
+**3. Descarga y carpeta de trabajo.** Descarga solo los módulos que necesitas y guárdalos en una carpeta ordenada por encuesta y año. *Error típico:* mezclar archivos de años distintos o perder la ficha técnica que viene en cada zip. Está todo, con capturas del portal, en la [guía de descarga](../../manuales/descargar-endes-enaho/index.qmd).
+
+**4. Unir módulos con sus llaves.** Casi ninguna pregunta se responde con una sola base. Hay que unirlas con las variables que identifican a cada hogar y a cada persona. *Error típico:* unir con una llave incompleta y multiplicar filas sin darte cuenta. Es el tema de la [n.º 3](../endes-enaho-llaves/index.qmd).
+
+**5. Construir tus variables.** Recodificar, crear categorías y aplicar los filtros de población que define el INEI. *Error típico:* dejar los códigos de "no sabe" o "sin dato" como si fueran valores reales, o calcular un indicador con una definición distinta de la oficial. Lo veremos en la n.º 5.
+
+**6. Diseño muestral y análisis.** Declarar los conglomerados, los estratos y el peso que corresponde, y recién después estimar prevalencias, razones de prevalencia o modelos. *Error típico:* analizar la base como si fuera una muestra aleatoria simple. El porqué va en la n.º 4; el código, en los Prospecto R, por ejemplo [¿OR o razón de prevalencias?](../../prospecto/or-vs-rp/inicial.qmd).
+
+**7. Reporte.** Describir la fuente, el diseño y los pesos en los métodos, y presentar los resultados con sus intervalos de confianza. *Error típico:* no decir que se usaron los pesos ni reportar el número de casos sin ponderar. Lo veremos en la n.º 6.
+
+## Cómo citar la base
+
+La base de datos es una fuente y se cita como tal, aparte de las fichas técnicas o los informes del INEI que también uses. El estilo de la National Library of Medicine (el que usa Vancouver) trata una base de datos en internet casi como un libro: autor institucional, título, la marca [Internet], lugar, editor, fecha de publicación, fecha de consulta y dirección. Para la ENDES 2025 quedaría así:
+
+::: {.cita-bn}
+Instituto Nacional de Estadística e Informática. Encuesta Demográfica y de Salud Familiar (ENDES) 2025 [Internet]. Lima: INEI; 2026 [citado 30 dic 2026]. Disponible en: https://proyectos.inei.gob.pe/microdatos/
+:::
+
+Tres detalles que suelen observar:
+
+- **El año de la encuesta y el año de publicación no son el mismo.** La ENDES 2025 se terminó de recoger en febrero de 2026, según su ficha técnica, así que su base se publicó en 2026.
+- **Revisa el estilo de tu universidad o de la revista.** Si piden APA u otro, cambia el orden de los elementos, no los elementos.
+- **En los métodos, nombra los módulos que usaste**, por ejemplo "Características del Hogar (RECH0 y RECH1) y Cuestionario de Salud (CSALUD01)". Así otra persona puede repetir tu análisis.
+
+## El comité de ética
+
+Que la base sea pública no quiere decir que no necesite comité de ética. Las pautas éticas internacionales del CIOMS indican que todo protocolo que use datos ya recolectados debe presentarse a un comité de ética en investigación. Quien decide si tu estudio se exonera o pasa por una revisión abreviada es el comité, no tú. Por eso, antes de dar algo por hecho, pregunta en el comité de tu universidad o institución qué piden para bases secundarias.
+
+Lo que sí puedes afirmar en tu protocolo, porque lo comprobé revisando las variables de las bases de 2025:
+
+- Las bases son de **acceso público** y no contienen nombres, documentos de identidad ni direcciones de las personas.
+- Sí incluyen datos de ubicación: el ubigeo, el número de conglomerado, el nombre del centro poblado y sus coordenadas geográficas (las del conglomerado o del centro poblado, no las de cada vivienda). Por eso también hay que comprometerse a cuidarlos.
+
+Una sección de ética para un estudio con la ENDES o la ENAHO suele incluir:
+
+1. La fuente: base pública del INEI, anonimizada, descargada del portal de microdatos.
+2. Que no se intentará identificar a ninguna persona ni hogar.
+3. Que no se publicarán mapas con las coordenadas de los conglomerados ni tablas con celdas tan pequeñas que permitan reconocer a alguien.
+4. Que el protocolo se presentó al comité de ética, con la decisión que tomó.
+
+## Errores frecuentes
+
+- **Descargar todo y después pensar la pregunta.** Termina en un análisis sin hipótesis, que salta de variable en variable.
+- **No guardar la ficha técnica ni el cuestionario del año.** Son tu sustento cuando el jurado pregunte cómo se midió algo.
+- **Citar solo el informe del INEI** y no la base de datos que analizaste.
+- **Escribir "no requiere comité de ética por ser una base pública"** sin que el comité lo haya decidido.
+- **Cambiar el orden**: construir variables antes de unir, o analizar antes de declarar el diseño muestral.
+
+## En la práctica: antes de pasar a los datos
+
+::: {.checklist-bn}
+1. Tengo la pregunta y la unidad de análisis por escrito.
+2. Tengo el cuestionario, el diccionario y la ficha técnica **del mismo año** que voy a analizar.
+3. Anoté qué módulos necesito y con qué llaves se unen.
+4. Sé qué peso, conglomerado y estrato corresponden a mi indicador.
+5. Tengo la cita de la base en el estilo que me piden.
+6. Presenté el protocolo al comité de ética, o sé cuándo y cómo hacerlo.
+:::
+
+## Autoevaluación
+
+::: {.autoeval}
+::: {.pregunta}
+Un tesista escribe en su proyecto: "Por tratarse de una base pública, el estudio no requiere evaluación de un comité de ética". ¿Qué le observarías?
+
+<details><summary>Ver respuesta</summary>
+Que esa decisión no le corresponde. Las pautas del CIOMS indican que los protocolos que usan datos ya recolectados se presentan a un comité de ética, y es el comité el que decide si lo exonera o lo revisa de forma abreviada. Debería presentar el protocolo y reportar la decisión del comité.
+</details>
+:::
+
+::: {.pregunta}
+Tu tesis usa la ENDES 2025 y en las referencias solo aparece el informe principal del INEI. ¿Qué falta?
+
+<details><summary>Ver respuesta</summary>
+La cita de la base de datos que analizaste, con su año de publicación y la dirección del portal de microdatos. El informe es otra fuente: sirve para comparar tus cifras, pero no reemplaza a la base.
+</details>
+:::
+
+::: {.pregunta}
+Quieres incluir en tu artículo un mapa con la ubicación exacta de los conglomerados donde la prevalencia de anemia fue más alta. ¿Es una buena idea?
+
+<details><summary>Ver respuesta</summary>
+No. Las coordenadas de los conglomerados vienen en la base, pero publicarlas junto con resultados de salud facilita reconocer a comunidades pequeñas. Es mejor presentar los resultados por departamento o por área de residencia, que además son los niveles para los que la encuesta es representativa.
+</details>
+:::
+:::
+
+## La serie
+
+```{=html}
+<div class="serie-grid">
+<a class="serie-item" href="../endes-enaho-antes-de-empezar/index.html">
+<span class="n">n.º 1</span>
+<strong>Antes de empezar</strong>
+<span class="d">Qué puede y qué no puede responder la ENDES o la ENAHO.</span>
+</a>
+<div class="serie-item actual">
+<span class="n">n.º 2 · estás aquí</span>
+<strong>El mapa del trabajo</strong>
+<span class="d">De la descarga al reporte, cómo citar la base y qué pedirle al comité de ética.</span>
+</div>
+<a class="serie-item" href="../endes-enaho-llaves/index.html">
+<span class="n">n.º 3</span>
+<strong>Las llaves</strong>
+<span class="d">Cómo unir los módulos sin perder ni duplicar personas.</span>
+</a>
+<div class="serie-item pronto">
+<span class="n">n.º 4 · próximamente</span>
+<strong>Pesos, conglomerados y estratos</strong>
+<span class="d">Por qué importan y qué pasa si los ignoras.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 5 · próximamente</span>
+<strong>De la pregunta a tu variable</strong>
+<span class="d">Diccionario, códigos especiales y filtros de población.</span>
+</div>
+<div class="serie-item pronto">
+<span class="n">n.º 6 · próximamente</span>
+<strong>Cómo reportarlo</strong>
+<span class="d">STROBE más el diseño muestral, con frases modelo.</span>
+</div>
+</div>
+```
+
+## Referencias
+
+Documentos revisados el 30 de diciembre de 2026.
+
+- Council for International Organizations of Medical Sciences (CIOMS). International ethical guidelines for health-related research involving humans. 4.ª ed. Ginebra: CIOMS; 2016. Pauta 12: recolección, almacenamiento y uso de datos en investigaciones relacionadas con la salud.
+- Patrias K. Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers [Internet]. 2.ª ed. Wendling D, editor. Bethesda (MD): National Library of Medicine (US); 2007-. Capítulo 24, Databases/Retrieval Systems/Datasets on the Internet. Disponible en: [ncbi.nlm.nih.gov/books/NBK7273](https://www.ncbi.nlm.nih.gov/books/NBK7273/)
+- Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
+- Instituto Nacional de Estadística e Informática. Diccionarios de variables de la ENDES 2025 (módulo RECH0) y de la ENAHO 2025 (módulo 100). Lima: INEI. Incluidos en los archivos de descarga.
