@@ -621,12 +621,38 @@ window.Quarto = {
 </div>
 <p><span class="math display">OR = \frac{a/c}{b/d} = \frac{a \times d}{b \times c} = \frac{80 \times 150}{50 \times 120} = 2{,}0</span></p>
 <p>Con estos datos ilustrativos, la odds de haber estado expuesto es el doble en los casos que en los controles. Cuando la enfermedad es rara en la población, el OR se aproxima al riesgo relativo. Para ajustar por <a href="../../prospecto/diccionario.html#confusion" class="dic">confusores</a> se usa <a href="../../prospecto/diccionario.html#regresion-logistica" class="dic">regresión logística</a>; si los controles fueron emparejados, regresión logística condicional.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OR crudo y ajustado</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">glm</span>(caso <span class="sc">~</span> exposicion <span class="sc">+</span> edad <span class="sc">+</span> sexo, <span class="at">family =</span> binomial, <span class="at">data =</span> datos)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>gtsummary<span class="sc">::</span><span class="fu">tbl_regression</span>(m, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Con emparejamiento (un conjunto por caso y sus controles)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>survival<span class="sc">::</span><span class="fu">clogit</span>(caso <span class="sc">~</span> exposicion <span class="sc">+</span> <span class="fu">strata</span>(conjunto), <span class="at">data =</span> datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes: todo lo que usa este bloque ya viene con R (stats y survival)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Datos ilustrativos: reproducen la tabla 2 × 2 de esta entrada</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (80 de 200 casos y 50 de 200 controles estuvieron expuestos)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">caso       =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">150</span>)),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">exposicion =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">50</span>, <span class="dv">120</span>, <span class="dv">150</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>edad <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="fu">nrow</span>(datos), <span class="at">mean =</span> <span class="dv">55</span>, <span class="at">sd =</span> <span class="dv">10</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>sexo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"mujer"</span>, <span class="st">"hombre"</span>), <span class="fu">nrow</span>(datos), <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># OR crudo: debe dar 2,0, como en la tabla</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">glm</span>(caso <span class="sc">~</span> exposicion, <span class="at">family =</span> binomial, <span class="at">data =</span> datos)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(m0))[<span class="st">"exposicion"</span>]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># OR ajustado por edad y sexo, con su IC 95%</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">glm</span>(caso <span class="sc">~</span> exposicion <span class="sc">+</span> edad <span class="sc">+</span> sexo, <span class="at">family =</span> binomial, <span class="at">data =</span> datos)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">OR =</span> <span class="fu">coef</span>(m), <span class="fu">confint.default</span>(m))), <span class="dv">2</span>)   <span class="co"># OR de exposición ≈ 2,0 (IC 95%: 1,3 a 3,1)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Con emparejamiento: cada caso con 2 controles de su misma edad (otro conjunto de datos)</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>n_casos <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>emparejados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">conjunto =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n_casos, <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">caso     =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">times =</span> n_casos)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>emparejados<span class="sc">$</span>exposicion <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">nrow</span>(emparejados), <span class="dv">1</span>, <span class="fu">ifelse</span>(emparejados<span class="sc">$</span>caso <span class="sc">==</span> <span class="dv">1</span>, <span class="fl">0.45</span>, <span class="fl">0.30</span>))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">clogit</span>(caso <span class="sc">~</span> exposicion <span class="sc">+</span> <span class="fu">strata</span>(conjunto), <span class="at">data =</span> emparejados)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(mc)<span class="sc">$</span>conf.int, <span class="dv">2</span>)   <span class="co"># OR emparejado con IC 95%</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="fortalezas-y-límites" class="level2">
 <h2 class="anchored" data-anchor-id="fortalezas-y-límites">Fortalezas y límites</h2>
@@ -783,7 +809,8 @@ Para reducir el sesgo de recuerdo: los casos tienden a recordar o reportar sus e
 
     // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
     //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
-    var meta = document.querySelector(".quarto-title-meta");
+    // las páginas de consulta (p. ej., manuales) no muestran tiempo de lectura: body-classes: sin-lectura
+    var meta = document.body.classList.contains("sin-lectura") ? null : document.querySelector(".quarto-title-meta");
     var poner = function (min) {
       if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
       var d = document.createElement("div");

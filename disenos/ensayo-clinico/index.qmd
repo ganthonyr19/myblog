@@ -90,20 +90,38 @@ $$RR = \frac{0{,}15}{0{,}20} = 0{,}75 \qquad RAR = 0{,}20 - 0{,}15 = 0{,}05 \qqu
 
 Con estos datos ilustrativos, el [riesgo relativo](../../prospecto/diccionario.qmd#riesgo-relativo){.dic} es 0,75 (el riesgo baja un 25% en términos relativos), la [reducción absoluta del riesgo](../../prospecto/diccionario.qmd#reduccion-absoluta-del-riesgo){.dic} es de 5 puntos porcentuales y el [número necesario a tratar](../../prospecto/diccionario.qmd#numero-necesario-a-tratar){.dic} es 20: hay que tratar a 20 pacientes, durante el periodo del estudio, para evitar un evento. Reporta siempre la medida absoluta junto a la relativa; lo explica el caso [¿A cuántos hay que tratar para que uno se beneficie?](../../casos/nnt-y-nnh/index.qmd). Si el desenlace es el tiempo hasta un evento, se usan curvas de [Kaplan-Meier](../../prospecto/diccionario.qmd#metodo-de-kaplan-meier){.dic} y la [regresión de Cox](../../prospecto/diccionario.qmd#regresion-de-cox){.dic}, que da el [hazard ratio](../../prospecto/diccionario.qmd#hazard-ratio){.dic}. Si es numérico (hemoglobina, presión arterial), se comparan las medias al final, de preferencia ajustando por el valor basal.
 
-```r
-# Diferencia de riesgos (RAR) con su IC 95%
-prop.test(x = c(75, 100), n = c(500, 500))
+Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.
 
-# RR con modelo log-binomial (grupo: control como referencia)
+```r
+# Paquetes: todo lo que usa este bloque ya viene con R (stats y survival)
+library(survival)
+
+# Datos ilustrativos: reproducen la tabla 2 × 2 de esta entrada
+# (75 de 500 con el evento en el grupo intervención y 100 de 500 en el control)
+set.seed(2026)
+datos <- data.frame(
+  grupo  = rep(c("intervencion", "control"), each = 500),
+  evento = c(rep(c(1, 0), times = c(75, 425)), rep(c(1, 0), times = c(100, 400)))
+)
+datos$grupo <- factor(datos$grupo, levels = c("control", "intervencion"))  # control = referencia
+datos$basal <- round(rnorm(1000, mean = 10.5, sd = 1.2), 1)                # p. ej., hemoglobina basal
+datos$final <- round(datos$basal + ifelse(datos$grupo == "intervencion", 0.8, 0.3) +
+                     rnorm(1000, 0, 0.8), 1)
+datos$tiempo <- ifelse(datos$evento == 1, runif(1000, 0.1, 1), 1)          # seguimiento de 1 año
+
+# Diferencia de riesgos (RAR) con su IC 95%: 20% - 15% = 5 puntos
+prop.test(x = c(100, 75), n = c(500, 500))
+
+# RR con modelo log-binomial: debe dar 0,75, como en la tabla
 m <- glm(evento ~ grupo, family = binomial(link = "log"), data = datos)
-exp(cbind(RR = coef(m), confint.default(m)))
+round(exp(cbind(RR = coef(m), confint.default(m))), 2)   # RR = 0,75 (IC 95%: 0,57 a 0,98)
 
 # Desenlace numérico: valor final ajustado por el valor basal
 lm(final ~ grupo + basal, data = datos)
 
-# Tiempo hasta el evento
-library(survival)
-coxph(Surv(tiempo, evento) ~ grupo, data = datos)
+# Tiempo hasta el evento: hazard ratio con IC 95%
+cox <- coxph(Surv(tiempo, evento) ~ grupo, data = datos)
+round(summary(cox)$conf.int, 2)
 ```
 
 El RR también puede estimarse con un [modelo log-binomial](../../prospecto/diccionario.qmd#modelo-log-binomial){.dic} o con Poisson y varianza robusta, como en las [cohortes](../cohortes/index.qmd). ¿Dudas sobre qué prueba corresponde a tu objetivo? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd).
