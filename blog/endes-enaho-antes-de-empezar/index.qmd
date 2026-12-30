@@ -208,7 +208,7 @@ No. Son muestras independientes y ningún hogar aparece en las dos, así que no 
 
 ## Referencias
 
-Fichas técnicas revisadas el 30 de diciembre de 2026.
+Fichas técnicas consultadas el 30 de diciembre de 2026.
 
 - Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Demográfica y de Salud Familiar, 2025. Lima: INEI. Incluida en los archivos de descarga de la ENDES 2025: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
 - Instituto Nacional de Estadística e Informática. Ficha técnica. Encuesta Nacional de Hogares 2025. Lima: INEI. Incluida en los archivos de descarga de la ENAHO 2025: [proyectos.inei.gob.pe/microdatos](https://proyectos.inei.gob.pe/microdatos/)
