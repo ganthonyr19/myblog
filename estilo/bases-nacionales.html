@@ -1,0 +1,9 @@
+<script>
+// En celular, cada fila de las tablas de la serie se muestra como tarjeta: cada celda lleva el nombre de su columna.
+document.querySelectorAll(".tabla-bn table").forEach(function (t) {
+  var cab = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+  t.querySelectorAll("tbody tr").forEach(function (tr) {
+    Array.prototype.forEach.call(tr.children, function (td, i) { if (cab[i]) td.setAttribute("data-label", cab[i]); });
+  });
+});
+</script>
