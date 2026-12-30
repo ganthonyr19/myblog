@@ -42,8 +42,8 @@ Estado: `pendiente` → `PR #N` (borrador abierto) → `publicada`. La tarea del
 | 2026-12-30 | Diseños, n.º 5 | Estudios de pruebas diagnósticas | publicada |
 | 2027-01-06 | Vademécum, ficha n.º 7 | McNemar | pendiente |
 | 2027-01-13 | Diseños, n.º 6 | El estudio ecológico | pendiente |
-| 2027-01-20 | Prospecto R, n.º 4 | Poisson robusta paso a paso (ENDES). Respaldo: Blog "Cómo redactar la sección de resultados" | pendiente |
-| 2027-01-27 | Vademécum, ficha n.º 8 | Regresión de Poisson con varianza robusta | pendiente |
+| 2027-01-20 | Prospecto R, n.º 4 | "¿Cómo ajusto una razón de prevalencias?" (`prospecto/poisson-robusta/`): Poisson con varianza robusta, ENDES 2025, anemia en niños de 6 a 35 meses según quintil de riqueza (aprobado por Anthony el 30/12/2026). Escrito y en borrador (draft) desde el 30/12/2026. Al publicarse: agregar enlaces de vuelta en el Prospecto R n.º 1 (`or-vs-rp`) y n.º 3 (`regresion-logistica`) | listo (borrador) |
+| 2027-01-27 | Vademécum, ficha n.º 8 | Regresión de Poisson con varianza robusta. Debe enlazar el Prospecto R n.º 4 (20/01, `prospecto/poisson-robusta/`) y ese enlazarlo de vuelta; no repetir su ejemplo (ficha de cuándo usarla, supuestos y cómo reportarla) | pendiente |
 | 2027-02-03 | Diseños, n.º 7 | Reporte y serie de casos | pendiente |
 | 2027-02-10 | Vademécum, ficha n.º 9 | Regresión lineal simple y múltiple: supuestos, diagnóstico de residuos e interpretación de coeficientes (temario B12; Pagano 17 y 18, Rosner 11) | pendiente |
 | 2027-02-17 | Prospecto R, n.º 5 | Medidas de asociación e impacto con una misma tabla 2×2 de la ENDES: RR/RP, OR, RA, RA% (= FER, fracción atribuible en expuestos), RAP y FAP (temario A10). Enlaza el caso `nnt-y-nnh` y la guía de la tabla 2×2 (04/01) | pendiente |
