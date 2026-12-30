@@ -214,6 +214,15 @@ Nombre elegido por Anthony (15 oct 2026): **Consultorio estadístico**. Menú su
 - Cambiado en menú, pie, inicio, Sobre mí, tarjeta de cierre, plantilla de portadas, PDF del mapa y todas las portadas ya generadas.
 - Al regenerar las portadas se corrigió `tarjeta.html`: la bajada se calculaba antes de que cargara la fuente del título, y en títulos de dos líneas quedaba encimada (pasaba en los casos 2, 9 y 11). Ahora carga las fuentes primero y `tarjeta.js` espera a que la página esté lista.
 
+## Código reproducible en todo el sitio (regla de Anthony, 30 dic 2026, para todo lo que se publique)
+Todo bloque de R que el lector pueda copiar (incluidos los ```r de Diseños, Casos, Vademécum y Blog, no solo los `eval: false` de Prospecto R) debe funcionar al pegarlo en RStudio, en una sesión nueva:
+- Instala lo que falte con `paquetes <- c(...)`, `faltan <- paquetes[!paquetes %in% rownames(installed.packages())]` e `if (length(faltan) > 0) install.packages(faltan)`. Si solo usa R base y `survival`, lo dice en un comentario.
+- Crea o carga todos los objetos que usa. Si no hay datos reales, crea datos ilustrativos con `set.seed()` que reproduzcan las cifras de la entrada (por ejemplo, la tabla 2 × 2), y nada de `data = datos` sin definir `datos`.
+- Comentarios con «≈» con el resultado esperado, para que el lector compruebe que le salió bien.
+- Preferir R base y paquetes livianos; `gtsummary` u otros pesados solo si la entrada los necesita de verdad.
+- Prueba obligatoria antes de publicar: correr el bloque en una sesión limpia (sin paquetes extra) y otra vez copiándolo desde la página renderizada.
+Origen: Diseños n.º 5 (pruebas diagnósticas, 30/12/2026) no instalaba `epiR` y usaba `datos` sin crearlo; el mismo problema estaba en Diseños n.º 1 a 4. Corregidos los cinco.
+
 ## Provecho real antes que volumen (regla de Anthony, 21 dic 2026, para todo lo que se publique)
 
 Origen: el caso n.º 17 (`confusion`) se publicó con la explicación "de libro" de la discrepancia entre el Nurses' Health Study y el WHI (confusión por usuario sano) y sin la evidencia que la corrigió (reanálisis de Hernán 2008: usuarios prevalentes, tiempo desde la menopausia, duración del seguimiento). Además daba por sabido qué es un confusor y no bajaba a la práctica. Se reescribió el mismo día.

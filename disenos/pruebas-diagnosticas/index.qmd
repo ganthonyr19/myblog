@@ -104,19 +104,37 @@ La sensibilidad y la especificidad son propiedades de la prueba en un espectro d
 
 En el tamizaje, 4 de cada 5 positivos serían falsos positivos. Por eso el VPP de tu muestra no se puede trasladar a otra población con distinta prevalencia. Las **razones de verosimilitud** no dependen de la prevalencia y permiten pasar de la probabilidad antes de la prueba a la probabilidad después de ella (Grimes y Schulz, 2005): aquí, RV+ = 0,90/0,20 = 4,5 y RV− = 0,10/0,80 = 0,125.
 
+Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.
+
 ```r
+# Paquetes (se instalan solo si faltan)
+paquetes <- c("epiR", "pROC")
+faltan <- paquetes[!paquetes %in% rownames(installed.packages())]
+if (length(faltan) > 0) install.packages(faltan)
+
 # Tabla: filas = prueba (+/-), columnas = patrón de referencia (+/-)
 tab <- as.table(matrix(c(90, 10, 60, 240), nrow = 2,
          dimnames = list(prueba = c("+", "-"), referencia = c("+", "-"))))
+tab
 
 # Sensibilidad, especificidad, valores predictivos y RV con su IC 95%
+# (debe dar sensibilidad 0,900, especificidad 0,800, RV+ 4,5 y RV- 0,125)
 epiR::epi.tests(tab, method = "exact", digits = 3, conf.level = 0.95)
 
 # IC 95% exacto de la sensibilidad, sin paquetes
 binom.test(90, 100)$conf.int
 
 # Prueba con resultado numérico: curva ROC y AUC con su IC 95%
-pROC::roc(referencia ~ valor, data = datos, ci = TRUE)
+# Datos ilustrativos: 100 enfermos y 300 sanos; la prueba da valores más altos en los enfermos
+set.seed(2026)
+datos <- data.frame(
+  referencia = rep(c(1, 0), times = c(100, 300)),
+  valor      = c(rnorm(100, mean = 12, sd = 2), rnorm(300, mean = 9, sd = 2))
+)
+curva <- pROC::roc(referencia ~ valor, data = datos, ci = TRUE)
+curva   # AUC ≈ 0,83 (IC 95%: 0,79 a 0,88)
+plot(curva, print.auc = TRUE)
+pROC::coords(curva, "best", ret = c("threshold", "sensitivity", "specificity"))
 ```
 
 ¿Comparas dos pruebas en los mismos pacientes? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).

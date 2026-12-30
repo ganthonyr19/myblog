@@ -616,9 +616,30 @@ window.Quarto = {
 <p><img src="../../images/marcas/prospecto.svg" class="img-fluid"></p>
 <p>El análisis completo, paso a paso en R y con datos reales de la ENDES, está en el <strong>Prospecto R n.º 1</strong>: <a href="../../prospecto/or-vs-rp/inicial.html">¿OR o razón de prevalencias?</a></p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># RP cruda y ajustada con Poisson y varianza robusta</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">glm</span>(desenlace <span class="sc">~</span> exposicion <span class="sc">+</span> edad <span class="sc">+</span> sexo, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> datos)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">coeftest</span>(m, <span class="at">vcov =</span> sandwich<span class="sc">::</span><span class="fu">vcovHC</span>(m, <span class="at">type =</span> <span class="st">"HC0"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Paquetes (se instalan solo si faltan)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>paquetes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sandwich"</span>, <span class="st">"lmtest"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>faltan <span class="ot">&lt;-</span> paquetes[<span class="sc">!</span>paquetes <span class="sc">%in%</span> <span class="fu">rownames</span>(<span class="fu">installed.packages</span>())]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(faltan) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">install.packages</span>(faltan)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Datos ilustrativos: reproducen la tabla 2 × 2 de esta entrada</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (90 de 300 expuestos y 105 de 700 no expuestos tienen el desenlace)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">exposicion =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">210</span>, <span class="dv">105</span>, <span class="dv">595</span>)),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">desenlace  =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">210</span>, <span class="dv">105</span>, <span class="dv">595</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>edad <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="fu">nrow</span>(datos), <span class="at">mean =</span> <span class="dv">40</span>, <span class="at">sd =</span> <span class="dv">12</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>sexo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"mujer"</span>, <span class="st">"hombre"</span>), <span class="fu">nrow</span>(datos), <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># RP cruda: debe dar 2,0, como en la tabla</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">glm</span>(desenlace <span class="sc">~</span> exposicion, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> datos)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(m0))[<span class="st">"exposicion"</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># RP ajustada por edad y sexo, con varianza robusta e IC 95%</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">glm</span>(desenlace <span class="sc">~</span> exposicion <span class="sc">+</span> edad <span class="sc">+</span> sexo, <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> datos)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ic <span class="ot">&lt;-</span> lmtest<span class="sc">::</span><span class="fu">coefci</span>(m, <span class="at">vcov =</span> sandwich<span class="sc">::</span><span class="fu">vcovHC</span>(m, <span class="at">type =</span> <span class="st">"HC0"</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">exp</span>(<span class="fu">cbind</span>(<span class="at">RP =</span> <span class="fu">coef</span>(m), ic)), <span class="dv">2</span>)   <span class="co"># RP de exposición ≈ 2,0 (IC 95%: 1,6 a 2,6)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Si tus datos vienen de una encuesta con conglomerados y estratos, como la ENDES o la ENAHO, el análisis debe declarar el <a href="../../prospecto/diccionario.html#diseno-muestral-complejo" class="dic">diseño muestral complejo</a>; lo explica la dosis plena del mismo Prospecto R.</p>
 </section>
 <section id="fortalezas-y-límites" class="level2">
@@ -776,7 +797,8 @@ Porque mide ambos a la vez y no establece qué ocurrió primero; además, el dia
 
     // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
     //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
-    var meta = document.querySelector(".quarto-title-meta");
+    // las páginas de consulta (p. ej., manuales) no muestran tiempo de lectura: body-classes: sin-lectura
+    var meta = document.body.classList.contains("sin-lectura") ? null : document.querySelector(".quarto-title-meta");
     var poner = function (min) {
       if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
       var d = document.createElement("div");

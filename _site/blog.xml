@@ -157,10 +157,47 @@
 <p class="cap">Datos ilustrativos, con sensibilidad de 90% y especificidad de 80%.</p>
 </div>
 <p>En el tamizaje, 4 de cada 5 positivos serían falsos positivos. Por eso el VPP de tu muestra no se puede trasladar a otra población con distinta prevalencia. Las <strong>razones de verosimilitud</strong> no dependen de la prevalencia y permiten pasar de la probabilidad antes de la prueba a la probabilidad después de ella (Grimes y Schulz, 2005): aquí, RV+ = 0,90/0,20 = 4,5 y RV− = 0,10/0,80 = 0,125.</p>
+<p>Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
+font-style: inherit;"># Paquetes (se instalan solo si faltan)</span></span>
+<span id="cb1-2">paquetes <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"epiR"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"pROC"</span>)</span>
+<span id="cb1-3">faltan <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> paquetes[<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!</span>paquetes <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rownames</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">installed.packages</span>())]</span>
+<span id="cb1-4"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(faltan) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(faltan)</span>
+<span id="cb1-5"></span>
+<span id="cb1-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
 font-style: inherit;"># Tabla: filas = prueba (+/-), columnas = patrón de referencia (+/-)</span></span>
-<span id="cb1-2">tab <span class="ot" style="color: #003B4F;
+<span id="cb1-7">tab <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -181,7 +218,7 @@ background-color: null;
 font-style: inherit;">nrow =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>,</span>
-<span id="cb1-3">         <span class="at" style="color: #657422;
+<span id="cb1-8">         <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">dimnames =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -202,11 +239,15 @@ background-color: null;
 font-style: inherit;">"+"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"-"</span>))))</span>
-<span id="cb1-4"></span>
-<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+<span id="cb1-9">tab</span>
+<span id="cb1-10"></span>
+<span id="cb1-11"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Sensibilidad, especificidad, valores predictivos y RV con su IC 95%</span></span>
-<span id="cb1-6">epiR<span class="sc" style="color: #5E5E5E;
+<span id="cb1-12"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># (debe dar sensibilidad 0,900, especificidad 0,800, RV+ 4,5 y RV- 0,125)</span></span>
+<span id="cb1-13">epiR<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -223,11 +264,11 @@ background-color: null;
 font-style: inherit;">conf.level =</span> <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0.95</span>)</span>
-<span id="cb1-7"></span>
-<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+<span id="cb1-14"></span>
+<span id="cb1-15"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># IC 95% exacto de la sensibilidad, sin paquetes</span></span>
-<span id="cb1-9"><span class="fu" style="color: #4758AB;
+<span id="cb1-16"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">binom.test</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
@@ -236,11 +277,75 @@ background-color: null;
 font-style: inherit;">100</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">$</span>conf.int</span>
-<span id="cb1-10"></span>
-<span id="cb1-11"><span class="co" style="color: #5E5E5E;
+<span id="cb1-17"></span>
+<span id="cb1-18"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Prueba con resultado numérico: curva ROC y AUC con su IC 95%</span></span>
-<span id="cb1-12">pROC<span class="sc" style="color: #5E5E5E;
+<span id="cb1-19"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Datos ilustrativos: 100 enfermos y 300 sanos; la prueba da valores más altos en los enfermos</span></span>
+<span id="cb1-20"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2026</span>)</span>
+<span id="cb1-21">datos <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb1-22">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">referencia =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">times =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">300</span>)),</span>
+<span id="cb1-23">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">valor      =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">300</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span>
+<span id="cb1-24">)</span>
+<span id="cb1-25">curva <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> pROC<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -252,7 +357,34 @@ font-style: inherit;">data =</span> datos, <span class="at" style="color: #65742
 background-color: null;
 font-style: inherit;">ci =</span> <span class="cn" style="color: #8f5902;
 background-color: null;
-font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-26">curva   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># AUC ≈ 0,83 (IC 95%: 0,79 a 0,88)</span></span>
+<span id="cb1-27"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot</span>(curva, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">print.auc =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-28">pROC<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coords</span>(curva, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"best"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ret =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"threshold"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"sensitivity"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"specificity"</span>))</span></code></pre></div></div>
 <p>¿Comparas dos pruebas en los mismos pacientes? Pásalo por el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
 </section>
 </section>
@@ -2514,10 +2646,191 @@ attr(,"conf.level")
 </div>
 <p><img src="https://latex.codecogs.com/png.latex?RR%20=%20%5Cfrac%7B0%7B,%7D15%7D%7B0%7B,%7D20%7D%20=%200%7B,%7D75%20%5Cqquad%20RAR%20=%200%7B,%7D20%20-%200%7B,%7D15%20=%200%7B,%7D05%20%5Cqquad%20NNT%20=%20%5Cfrac%7B1%7D%7B0%7B,%7D05%7D%20=%2020"></p>
 <p>Con estos datos ilustrativos, el <a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">riesgo relativo</a> es 0,75 (el riesgo baja un 25% en términos relativos), la <a href="../../prospecto/diccionario.html#reduccion-absoluta-del-riesgo" class="dic">reducción absoluta del riesgo</a> es de 5 puntos porcentuales y el <a href="../../prospecto/diccionario.html#numero-necesario-a-tratar" class="dic">número necesario a tratar</a> es 20: hay que tratar a 20 pacientes, durante el periodo del estudio, para evitar un evento. Reporta siempre la medida absoluta junto a la relativa; lo explica el caso <a href="../../casos/nnt-y-nnh/index.html">¿A cuántos hay que tratar para que uno se beneficie?</a>. Si el desenlace es el tiempo hasta un evento, se usan curvas de <a href="../../prospecto/diccionario.html#metodo-de-kaplan-meier" class="dic">Kaplan-Meier</a> y la <a href="../../prospecto/diccionario.html#regresion-de-cox" class="dic">regresión de Cox</a>, que da el <a href="../../prospecto/diccionario.html#hazard-ratio" class="dic">hazard ratio</a>. Si es numérico (hemoglobina, presión arterial), se comparan las medias al final, de preferencia ajustando por el valor basal.</p>
+<p>Copia el bloque completo en RStudio y córrelo: instala los paquetes que te falten, crea datos ilustrativos que reproducen la tabla de esta entrada y hace el análisis. Los comentarios con «≈» te dicen qué resultado deberías obtener.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Diferencia de riesgos (RAR) con su IC 95%</span></span>
+font-style: inherit;"># Paquetes: todo lo que usa este bloque ya viene con R (stats y survival)</span></span>
 <span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(survival)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Datos ilustrativos: reproducen la tabla 2 × 2 de esta entrada</span></span>
+<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># (75 de 500 con el evento en el grupo intervención y 100 de 500 en el control)</span></span>
+<span id="cb1-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2026</span>)</span>
+<span id="cb1-7">datos <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb1-8">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">grupo  =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"intervencion"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"control"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">500</span>),</span>
+<span id="cb1-9">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">evento =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">times =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">75</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">425</span>)), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">times =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">400</span>)))</span>
+<span id="cb1-10">)</span>
+<span id="cb1-11">datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>grupo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>grupo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"control"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"intervencion"</span>))  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># control = referencia</span></span>
+<span id="cb1-12">datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>basal <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mean =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sd =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)                <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># p. ej., hemoglobina basal</span></span>
+<span id="cb1-13">datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>final <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>basal <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>grupo <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"intervencion"</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-14">                     <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb1-15">datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>tiempo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(datos<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>evento <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">runif</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># seguimiento de 1 año</span></span>
+<span id="cb1-16"></span>
+<span id="cb1-17"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Diferencia de riesgos (RAR) con su IC 95%: 20% - 15% = 5 puntos</span></span>
+<span id="cb1-18"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">prop.test</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -2525,9 +2838,9 @@ font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">75</span>, <span class="dv" style="color: #AD0000;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">100</span>), <span class="at" style="color: #657422;
+font-style: inherit;">75</span>), <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2536,11 +2849,11 @@ background-color: null;
 font-style: inherit;">500</span>, <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">500</span>))</span>
-<span id="cb1-3"></span>
-<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+<span id="cb1-19"></span>
+<span id="cb1-20"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># RR con modelo log-binomial (grupo: control como referencia)</span></span>
-<span id="cb1-5">m <span class="ot" style="color: #003B4F;
+font-style: inherit;"># RR con modelo log-binomial: debe dar 0,75, como en la tabla</span></span>
+<span id="cb1-21">m <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2557,7 +2870,9 @@ background-color: null;
 font-style: inherit;">"log"</span>), <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> datos)</span>
-<span id="cb1-6"><span class="fu" style="color: #4758AB;
+<span id="cb1-22"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">exp</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2567,12 +2882,16 @@ font-style: inherit;">RR =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">coef</span>(m), <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">confint.default</span>(m)))</span>
-<span id="cb1-7"></span>
-<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+font-style: inherit;">confint.default</span>(m))), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># RR = 0,75 (IC 95%: 0,57 a 0,98)</span></span>
+<span id="cb1-23"></span>
+<span id="cb1-24"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># Desenlace numérico: valor final ajustado por el valor basal</span></span>
-<span id="cb1-9"><span class="fu" style="color: #4758AB;
+<span id="cb1-25"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">lm</span>(final <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -2581,14 +2900,13 @@ background-color: null;
 font-style: inherit;">+</span> basal, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data =</span> datos)</span>
-<span id="cb1-10"></span>
-<span id="cb1-11"><span class="co" style="color: #5E5E5E;
+<span id="cb1-26"></span>
+<span id="cb1-27"><span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># Tiempo hasta el evento</span></span>
-<span id="cb1-12"><span class="fu" style="color: #4758AB;
+font-style: inherit;"># Tiempo hasta el evento: hazard ratio con IC 95%</span></span>
+<span id="cb1-28">cox <span class="ot" style="color: #003B4F;
 background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-13"><span class="fu" style="color: #4758AB;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">coxph</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2596,7 +2914,16 @@ font-style: inherit;">Surv</span>(tiempo, evento) <span class="sc" style="color:
 background-color: null;
 font-style: inherit;">~</span> grupo, <span class="at" style="color: #657422;
 background-color: null;
-font-style: inherit;">data =</span> datos)</span></code></pre></div></div>
+font-style: inherit;">data =</span> datos)</span>
+<span id="cb1-29"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(cox)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span></code></pre></div></div>
 <p>El RR también puede estimarse con un <a href="../../prospecto/diccionario.html#modelo-log-binomial" class="dic">modelo log-binomial</a> o con Poisson y varianza robusta, como en las <a href="../../disenos/cohortes/index.html">cohortes</a>. ¿Dudas sobre qué prueba corresponde a tu objetivo? Pásalo por el <a href="../../blog/que-prueba-estadistica/index.html">Triaje estadístico</a>.</p>
 </section>
 <section id="fortalezas-y-límites" class="level2">
