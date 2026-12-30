@@ -796,7 +796,7 @@ Cálculos propios con la ENDES 2025 (RECH0, RECH1, RECH6 y RECH23). El efecto de
 </tr>
 <tr class="odd">
 <td>Persona de 15 años o más (Cuestionario de Salud)</td>
-<td><code>PESO15_AMAS</code> / 1&nbsp;000&nbsp;000</td>
+<td><code>Peso15_AMAS</code> / 1&nbsp;000&nbsp;000</td>
 <td><code>QHCLUSTER</code></td>
 <td><code>HV022</code></td>
 </tr>
@@ -812,12 +812,12 @@ Cálculos propios con la ENDES 2025 (RECH0, RECH1, RECH6 y RECH23). El efecto de
 <p class="nota-fuente">
 Fuente: ficha técnica de la ENDES 2025 (INEI), sección de factores de ponderación.
 </p>
-<p>Dos detalles de la tabla. El peso viene multiplicado por un millón, así que se divide antes de usarlo. Y para los cuestionarios de salud el estrato (<code>HV022</code>) está en RECH0: hay que traerlo con la llave del hogar, como vimos en la <a href="../../blog/endes-enaho-llaves/index.html">n.º 3</a>.</p>
+<p>Tres detalles de la tabla. El peso viene multiplicado por un millón, así que se divide antes de usarlo. El nombre puede cambiar de un año a otro: en la base 2025 es <code>Peso15_AMAS</code>, aunque la ficha técnica y la base 2024 dicen <code>PESO15_AMAS</code>, y R distingue mayúsculas. Y para los cuestionarios de salud el estrato (<code>HV022</code>) está en RECH0: hay que traerlo con la llave del hogar, como vimos en la <a href="../../blog/endes-enaho-llaves/index.html">n.º 3</a>.</p>
 <p>En la ENAHO, el diccionario 2025 trae <code>FACTOR07</code> en los módulos y la sumaria, y <code>FACPOB07</code> en el módulo 200 (miembros del hogar), los dos con las proyecciones del censo de 2007. Antes de elegir, revisa qué peso usa el INEI para tu indicador en su informe técnico.</p>
 </section>
 <section id="reproducir-la-cifra-del-inei" class="level2">
 <h2 class="anchored" data-anchor-id="reproducir-la-cifra-del-inei">Reproducir la cifra del INEI</h2>
-<p>La prueba de fuego de cualquier análisis con la ENDES es reproducir una cifra publicada. Para la anemia en niños de 6 a 35 meses según la nueva directriz de la OMS, el INEI reporta para 2025 un 34,9%, con un intervalo de confianza de 33,7 a 36,1, un coeficiente de variación de 1,8%, 9&nbsp;306 casos sin ponderar y 2&nbsp;854 casos ponderados. El código que sigue llega exactamente a esos números.</p>
+<p>La prueba de fuego de cualquier análisis con la ENDES es reproducir una cifra publicada. En el <a href="../../manuales/recetario-endes-enaho/index.html">recetario de indicadores</a> tienes el código para otros indicadores con su cifra oficial. Para la anemia en niños de 6 a 35 meses según la nueva directriz de la OMS, el INEI reporta para 2025 un 34,9%, con un intervalo de confianza de 33,7 a 36,1, un coeficiente de variación de 1,8%, 9&nbsp;306 casos sin ponderar y 2&nbsp;854 casos ponderados. El código que sigue llega exactamente a esos números.</p>
 <p>Si es tu primera vez, mira cómo <a href="../../manuales/descargar-endes-enaho/index.html">descargar los datos y dónde guardarlos</a>. Si tu proyecto de RStudio está en la carpeta que contiene <code>ENDES/2025</code>, no cambies nada; si no, escribe en <code>ruta</code> la ruta completa. Los comentarios con “≈” te dicen qué resultado deberías obtener.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;

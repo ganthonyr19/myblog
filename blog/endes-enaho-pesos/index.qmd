@@ -79,20 +79,20 @@ Cada población de la ENDES tiene su peso, y la ficha técnica dice cuál usar e
 |---|---|---|---|
 | Hogares, y desnutrición o anemia en menores de 5 años | `HV005` / 1 000 000 | `HV001` | `HV022` |
 | Mujeres de 12 a 49 años | `V005` / 1 000 000 | `V001` | `V022` |
-| Persona de 15 años o más (Cuestionario de Salud) | `PESO15_AMAS` / 1 000 000 | `QHCLUSTER` | `HV022` |
+| Persona de 15 años o más (Cuestionario de Salud) | `Peso15_AMAS` / 1 000 000 | `QHCLUSTER` | `HV022` |
 | Niños menores de 12 años (Cuestionario de Salud) | `Pesomen12` / 1 000 000 | `QHCLUSTER` | `HV022` |
 
 :::
 
 <p class="nota-fuente">Fuente: ficha técnica de la ENDES 2025 (INEI), sección de factores de ponderación.</p>
 
-Dos detalles de la tabla. El peso viene multiplicado por un millón, así que se divide antes de usarlo. Y para los cuestionarios de salud el estrato (`HV022`) está en RECH0: hay que traerlo con la llave del hogar, como vimos en la [n.º 3](../endes-enaho-llaves/index.qmd).
+Tres detalles de la tabla. El peso viene multiplicado por un millón, así que se divide antes de usarlo. El nombre puede cambiar de un año a otro: en la base 2025 es `Peso15_AMAS`, aunque la ficha técnica y la base 2024 dicen `PESO15_AMAS`, y R distingue mayúsculas. Y para los cuestionarios de salud el estrato (`HV022`) está en RECH0: hay que traerlo con la llave del hogar, como vimos en la [n.º 3](../endes-enaho-llaves/index.qmd).
 
 En la ENAHO, el diccionario 2025 trae `FACTOR07` en los módulos y la sumaria, y `FACPOB07` en el módulo 200 (miembros del hogar), los dos con las proyecciones del censo de 2007. Antes de elegir, revisa qué peso usa el INEI para tu indicador en su informe técnico.
 
 ## Reproducir la cifra del INEI
 
-La prueba de fuego de cualquier análisis con la ENDES es reproducir una cifra publicada. Para la anemia en niños de 6 a 35 meses según la nueva directriz de la OMS, el INEI reporta para 2025 un 34,9%, con un intervalo de confianza de 33,7 a 36,1, un coeficiente de variación de 1,8%, 9 306 casos sin ponderar y 2 854 casos ponderados. El código que sigue llega exactamente a esos números.
+La prueba de fuego de cualquier análisis con la ENDES es reproducir una cifra publicada. En el [recetario de indicadores](../../manuales/recetario-endes-enaho/index.qmd) tienes el código para otros indicadores con su cifra oficial. Para la anemia en niños de 6 a 35 meses según la nueva directriz de la OMS, el INEI reporta para 2025 un 34,9%, con un intervalo de confianza de 33,7 a 36,1, un coeficiente de variación de 1,8%, 9 306 casos sin ponderar y 2 854 casos ponderados. El código que sigue llega exactamente a esos números.
 
 Si es tu primera vez, mira cómo [descargar los datos y dónde guardarlos](../../manuales/descargar-endes-enaho/index.qmd). Si tu proyecto de RStudio está en la carpeta que contiene `ENDES/2025`, no cambies nada; si no, escribe en `ruta` la ruta completa. Los comentarios con "≈" te dicen qué resultado deberías obtener.
 
