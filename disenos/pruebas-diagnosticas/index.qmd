@@ -2,7 +2,6 @@
 title: "Estudios de pruebas diagnósticas"
 description: "El estudio de precisión diagnóstica explicado con diagramas y ejemplos: patrón de referencia, sensibilidad, especificidad, valores predictivos y prevalencia, sesgos de espectro y de verificación, análisis en R, tamaño de muestra y STARD."
 date: 2026-12-30
-draft: true
 image: portada.png
 categories: [Diseños de estudio, Epidemiología, Tesis, El ABC de Bioepi]
 ---

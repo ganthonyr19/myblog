@@ -10,7 +10,367 @@
 <atom:link href="https://anthonyromero.netlify.app/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Entradas para entender y hacer mejor la investigación en salud: diseños de estudio, elección de pruebas estadísticas y novedades del ecosistema R.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 28 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Estudios de pruebas diagnósticas</title>
+  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
+  <link>https://anthonyromero.netlify.app/disenos/pruebas-diagnosticas/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><a href="../../disenos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/disenos.svg" class="img-fluid"><span><b>Diseños de estudio</b><em>Diseño n.º 5</em></span></a></p>
+<div class="en-una-frase">
+<p>Un estudio de pruebas diagnósticas aplica la prueba nueva y un <strong>patrón de referencia</strong> a las mismas personas, y cuenta en cuántas coinciden.</p>
+</div>
+<p>Su pregunta no es si una exposición causa una enfermedad, sino si una prueba <strong>acierta</strong>: si detecta a quienes tienen la enfermedad y deja tranquilos a quienes no la tienen. La sensibilidad y la especificidad son como el prospecto de la prueba: dicen cómo funciona en general. Pero lo que el paciente quiere saber, “si salí positivo, ¿estoy enfermo?”, depende también de a quién se le aplica.</p>
+<section id="cómo-se-ve" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-ve">Cómo se ve</h2>
+<div class="diagrama">
+<svg viewbox="0 0 760 280" aria-label="Esquema del estudio de precisión diagnóstica">
+  <defs><marker id="fd" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B80"></path></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="80" width="170" height="80" rx="14" fill="#0B1F3A"></rect>
+    <text x="105" y="110" text-anchor="middle" fill="#fff" font-weight="700">Pacientes con</text>
+    <text x="105" y="128" text-anchor="middle" fill="#fff" font-weight="700">sospecha clínica</text>
+    <text x="105" y="148" text-anchor="middle" fill="#A9B8CC" font-size="12">consecutivos</text>
+    <path d="M190 105 L250 65" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"></path>
+    <path d="M190 135 L250 175" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"></path>
+    <rect x="255" y="35" width="200" height="56" rx="12" fill="#E5636F"></rect>
+    <text x="355" y="60" text-anchor="middle" fill="#fff" font-weight="700">Prueba índice</text>
+    <text x="355" y="78" text-anchor="middle" fill="#fff" font-size="12">la que se evalúa</text>
+    <rect x="255" y="150" width="200" height="56" rx="12" fill="#2A9DA3"></rect>
+    <text x="355" y="175" text-anchor="middle" fill="#fff" font-weight="700">Patrón de referencia</text>
+    <text x="355" y="193" text-anchor="middle" fill="#fff" font-size="12">el mejor método disponible</text>
+    <line x1="355" y1="95" x2="355" y2="146" class="dg-l" stroke-width="2" stroke-dasharray="5 5"></line>
+    <text x="365" y="118" class="dg-s" font-size="12">cada lectura sin conocer</text>
+    <text x="365" y="134" class="dg-s" font-size="12">el otro resultado</text>
+    <path d="M460 63 L560 105" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"></path>
+    <path d="M460 178 L560 140" stroke="#5B6B80" stroke-width="2.5" marker-end="url(#fd)"></path>
+    <rect x="565" y="70" width="175" height="100" rx="14" fill="none" stroke="#E5636F" stroke-width="2"></rect>
+    <text x="652" y="100" text-anchor="middle" class="dg-t" font-weight="700">Tabla 2 × 2</text>
+    <text x="652" y="124" text-anchor="middle" class="dg-s" font-size="12">sensibilidad, especificidad,</text>
+    <text x="652" y="142" text-anchor="middle" class="dg-s" font-size="12">valores predictivos</text>
+    <line x1="20" y1="240" x2="740" y2="240" class="dg-l" stroke-width="1.5"></line>
+    <line x1="355" y1="228" x2="355" y2="252" stroke="#E5636F" stroke-width="3"></line>
+    <text x="355" y="272" text-anchor="middle" fill="#E5636F" font-weight="700">Ambas pruebas, en el mismo momento clínico</text>
+  </g>
+</svg>
+<p class="cap">Todos reciben las dos pruebas. Por su estructura temporal, el estudio de precisión diagnóstica clásico es un estudio transversal.</p>
+</div>
+</section>
+<section id="cuándo-elegirlo" class="level2">
+<h2 class="anchored" data-anchor-id="cuándo-elegirlo">Cuándo elegirlo</h2>
+<ul>
+<li>Quieres saber <strong>cuánto acierta una prueba</strong> frente al método aceptado: una prueba rápida frente al cultivo, una escala de tamizaje frente a la entrevista del especialista, una ecografía frente a la anatomía patológica.</li>
+<li>Quieres <strong>comparar dos pruebas</strong> aplicadas a las mismas personas y con el mismo patrón de referencia.</li>
+<li>Quieres elegir un <strong>punto de corte</strong> para una prueba con resultado numérico; eso se ve en el caso clínico <a href="../../casos/curva-roc/index.html">¿Qué punto de corte elijo para el PSA?</a>, con la <a href="../../prospecto/diccionario.html#curva-roc" class="dic">curva ROC</a>.</li>
+</ul>
+<p>La pieza que sostiene todo es el <strong>patrón de referencia</strong>: el mejor método disponible para saber quién tiene la enfermedad. Si es imperfecto, la prueba nueva se mide contra una regla torcida. Dilo en tu tesis y justifica por qué es el mejor disponible.</p>
+</section>
+<section id="dos-formas-de-reclutar" class="level2">
+<h2 class="anchored" data-anchor-id="dos-formas-de-reclutar">Dos formas de reclutar</h2>
+<ul>
+<li><strong>Una sola puerta (transversal):</strong> se incluye a pacientes consecutivos con la sospecha clínica, tal como llegan a la consulta, y a todos se les hacen ambas pruebas. Es el diseño de elección: la mezcla de casos leves, graves y dudosos se parece a la de la práctica real.</li>
+<li><strong>Dos puertas (“caso-control diagnóstico”):</strong> se reclutan por separado enfermos ya confirmados y personas sanas. Es más rápido, pero suele comparar enfermos evidentes con sanos evidentes, y la prueba parece mejor de lo que es (sesgo de espectro). Además, la proporción de enfermos la fija el investigador, así que <strong>no permite calcular valores predictivos</strong> (como en el <a href="../../disenos/casos-y-controles/index.html">estudio de casos y controles</a>).</li>
+</ul>
+</section>
+<section id="cómo-se-analiza" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-analiza">Cómo se analiza</h2>
+<p>Se cruza el resultado de la prueba con el del patrón de referencia en una <a href="../../prospecto/diccionario.html#tabla-2x2" class="dic">tabla 2 × 2</a>. Aquí la prueba va en las filas y la enfermedad, según el patrón de referencia, en las columnas. Datos ilustrativos de 400 pacientes consecutivos con sospecha clínica:</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Con enfermedad</th>
+<th data-quarto-table-cell-role="th">Sin enfermedad</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Prueba positiva</th>
+<td><strong>a</strong> = 90</td>
+<td><strong>b</strong> = 60</td>
+<td>150</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Prueba negativa</th>
+<td><strong>c</strong> = 10</td>
+<td><strong>d</strong> = 240</td>
+<td>250</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>100</td>
+<td>300</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p>La <a href="../../prospecto/diccionario.html#sensibilidad" class="dic">sensibilidad</a> se calcula entre los enfermos (columna izquierda) y la <a href="../../prospecto/diccionario.html#especificidad" class="dic">especificidad</a> entre los sanos (columna derecha):</p>
+<p><img src="https://latex.codecogs.com/png.latex?Se%20=%20%5Cfrac%7Ba%7D%7Ba+c%7D%20=%20%5Cfrac%7B90%7D%7B100%7D%20=%200%7B,%7D90%20%5Cqquad%20Sp%20=%20%5Cfrac%7Bd%7D%7Bb+d%7D%20=%20%5Cfrac%7B240%7D%7B300%7D%20=%200%7B,%7D80"></p>
+<p>Los <strong>valores predictivos</strong> se leen por filas y responden a la pregunta del paciente: el valor predictivo positivo (VPP) es 90/150 = 60% y el negativo (VPN), 240/250 = 96%. Reporta cada estimación con su <a href="../../prospecto/diccionario.html#intervalo-de-confianza" class="dic">intervalo de confianza</a>: con el método exacto, la sensibilidad es de 90% (IC 95%: 82,4 a 95,1) y la especificidad, de 80% (IC 95%: 75,0 a 84,4).</p>
+<section id="la-prevalencia-cambia-los-valores-predictivos" class="level3">
+<h3 class="anchored" data-anchor-id="la-prevalencia-cambia-los-valores-predictivos">La prevalencia cambia los valores predictivos</h3>
+<p>La sensibilidad y la especificidad son propiedades de la prueba en un espectro de pacientes dado; los valores predictivos dependen además de la <a href="../../prospecto/diccionario.html#prevalencia" class="dic">prevalencia</a>. Con la misma prueba, por cada 1000 personas:</p>
+<div style="overflow-x:auto">
+
+<table class="mapa caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Dónde se usa</th>
+<th data-quarto-table-cell-role="th">Prevalencia</th>
+<th data-quarto-table-cell-role="th">Verdaderos +</th>
+<th data-quarto-table-cell-role="th">Falsos +</th>
+<th data-quarto-table-cell-role="th">VPP</th>
+<th data-quarto-table-cell-role="th">VPN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Consulta con sospecha clínica</th>
+<td>25%</td>
+<td>225</td>
+<td>150</td>
+<td>60,0%</td>
+<td>96,0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tamizaje en la comunidad</th>
+<td>5%</td>
+<td>45</td>
+<td>190</td>
+<td>19,1%</td>
+<td>99,3%</td>
+</tr>
+</tbody>
+</table>
+
+<p class="cap">Datos ilustrativos, con sensibilidad de 90% y especificidad de 80%.</p>
+</div>
+<p>En el tamizaje, 4 de cada 5 positivos serían falsos positivos. Por eso el VPP de tu muestra no se puede trasladar a otra población con distinta prevalencia. Las <strong>razones de verosimilitud</strong> no dependen de la prevalencia y permiten pasar de la probabilidad antes de la prueba a la probabilidad después de ella (Grimes y Schulz, 2005): aquí, RV+ = 0,90/0,20 = 4,5 y RV− = 0,10/0,80 = 0,125.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Tabla: filas = prueba (+/-), columnas = patrón de referencia (+/-)</span></span>
+<span id="cb1-2">tab <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.table</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">matrix</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">90</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">240</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nrow =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>,</span>
+<span id="cb1-3">         <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">dimnames =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prueba =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"+"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">referencia =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"+"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-"</span>))))</span>
+<span id="cb1-4"></span>
+<span id="cb1-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Sensibilidad, especificidad, valores predictivos y RV con su IC 95%</span></span>
+<span id="cb1-6">epiR<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">epi.tests</span>(tab, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"exact"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">digits =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">conf.level =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>)</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># IC 95% exacto de la sensibilidad, sin paquetes</span></span>
+<span id="cb1-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">binom.test</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">90</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int</span>
+<span id="cb1-10"></span>
+<span id="cb1-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Prueba con resultado numérico: curva ROC y AUC con su IC 95%</span></span>
+<span id="cb1-12">pROC<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">roc</span>(referencia <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> valor, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> datos, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ci =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+<p>¿Comparas dos pruebas en los mismos pacientes? Pásalo por el <a href="../../blog/que-prueba-estadistica/index.html#haz-tu-triaje">Triaje estadístico</a>.</p>
+</section>
+</section>
+<section id="fortalezas-y-límites" class="level2">
+<h2 class="anchored" data-anchor-id="fortalezas-y-límites">Fortalezas y límites</h2>
+<div class="pros-contras">
+<div>
+<p><strong>Fortalezas</strong></p>
+<ul>
+<li>Responde una pregunta directa y útil para la práctica clínica.</li>
+<li>Con reclutamiento consecutivo, refleja a los pacientes reales.</li>
+<li>Se puede hacer en un solo momento, sin seguimiento.</li>
+<li>Permite comparar varias pruebas en las mismas personas.</li>
+</ul>
+</div>
+<div>
+<p><strong>Límites</strong></p>
+<ul>
+<li>Depende de la calidad del patrón de referencia.</li>
+<li>El patrón de referencia puede ser invasivo o costoso para aplicarlo a todos.</li>
+<li>Los valores predictivos solo valen para poblaciones con prevalencia parecida.</li>
+<li>Medir la precisión no demuestra que usar la prueba mejore la salud del paciente.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="los-sesgos-que-más-se-observan" class="level2">
+<h2 class="anchored" data-anchor-id="los-sesgos-que-más-se-observan">Los sesgos que más se observan</h2>
+<ul>
+<li><strong>Sesgo de espectro.</strong> Incluir enfermos graves y sanos evidentes, como en el diseño de dos puertas, infla la precisión. En una revisión de 184 estudios, los que reclutaron enfermos y un grupo control separado sobrestimaron el rendimiento de la prueba: su odds ratio diagnóstica fue, en promedio, unas 3 veces mayor (Lijmer et al., 1999). El problema se conoce desde hace décadas (Ransohoff y Feinstein, 1978), y QUADAS-2 lo evalúa en el dominio de selección de pacientes.</li>
+<li><strong>Sesgo de verificación parcial.</strong> Solo a una parte de los pacientes, casi siempre a los positivos, se les aplica el patrón de referencia. Los falsos negativos quedan sin descubrir: la sensibilidad sale inflada y la especificidad, subestimada.</li>
+<li><strong>Sesgo de verificación diferencial.</strong> A los positivos se les confirma con un patrón (la biopsia) y a los negativos con otro (el seguimiento clínico). En la misma revisión, usar patrones distintos también sobrestimó el rendimiento (Lijmer et al., 1999).</li>
+<li><strong>Sesgo de incorporación.</strong> La prueba índice forma parte del patrón de referencia: si el diagnóstico final se apoya en la misma prueba que se evalúa, la coincidencia está garantizada de antemano.</li>
+<li><strong>Lectura no ciega.</strong> Quien interpreta la prueba conociendo el resultado del patrón de referencia, o al revés, tiende a hacerlos coincidir. Lo ideal es que cada lectura se haga sin conocer la otra, sobre todo si es subjetiva (una imagen, una escala).</li>
+</ul>
+</section>
+<section id="errores-frecuentes-en-las-tesis" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes-en-las-tesis">Errores frecuentes en las tesis</h2>
+<ol type="1">
+<li><strong>Reclutar enfermos confirmados y sanos voluntarios</strong> y presentar la sensibilidad y la especificidad como si fueran las de la práctica clínica.</li>
+<li><strong>Calcular valores predictivos en un diseño de dos puertas,</strong> donde la proporción de enfermos la decidió el investigador.</li>
+<li><strong>Aplicar el patrón de referencia solo a los positivos</strong> o usar uno distinto según el resultado de la prueba.</li>
+<li><strong>Reportar la sensibilidad y la especificidad sin intervalo de confianza,</strong> o excluir sin decirlo los resultados indeterminados.</li>
+<li><strong>Elegir el punto de corte en la misma muestra</strong> y reportar su rendimiento como definitivo: el resultado suele ser optimista y conviene confirmarlo en otra muestra.</li>
+</ol>
+</section>
+<section id="tu-tamaño-de-muestra" class="level2">
+<h2 class="anchored" data-anchor-id="tu-tamaño-de-muestra">Tu tamaño de muestra</h2>
+<p>Necesitas la sensibilidad y la especificidad esperadas, la precisión con la que quieres estimarlas y la prevalencia de la enfermedad en tu población: la sensibilidad solo se estima en los enfermos, así que, si la enfermedad es poco frecuente, tendrás que reclutar a muchas personas para tener suficientes enfermos (Buderer, 1996).</p>
+<div class="usa-calc">
+<p><img src="https://anthonyromero.netlify.app/images/marcas/muestra.svg" class="img-fluid"></p>
+<p>Calcúlalo en el Consultorio estadístico, ya configurado para este diseño: <a href="../../herramientas/muestra/index.html#mod=dx">tamaño de muestra para sensibilidad y especificidad</a>.</p>
+</div>
+</section>
+<section id="cómo-reportarlo" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-reportarlo">Cómo reportarlo</h2>
+<p>Sigue la guía <strong>STARD 2015</strong> para estudios de precisión diagnóstica (Bossuyt et al., 2015), con sus 30 ítems: describe cómo se reclutó a los participantes, la prueba índice y el patrón de referencia, si las lecturas fueron ciegas, e incluye un diagrama de flujo con cuántos recibieron cada prueba y cuántos resultados fueron indeterminados. Para evaluar el riesgo de sesgo de los estudios que citas en tu marco teórico, o en una revisión sistemática, se usa <strong>QUADAS-2</strong>, con cuatro dominios: selección de pacientes, prueba índice, patrón de referencia, y flujo y tiempos (Whiting et al., 2011).</p>
+</section>
+<section id="autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="autoevaluación">Autoevaluación</h2>
+<div class="autoeval">
+<div class="pregunta">
+<p>Para evaluar una prueba rápida, incluyes 100 pacientes con la enfermedad confirmada en un hospital de referencia y 100 donantes de sangre sanos. La sensibilidad sale de 98%. ¿Qué problema tiene?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+Es un diseño de dos puertas con sesgo de espectro: compara enfermos evidentes con sanos evidentes, y la prueba parece mejor de lo que será en pacientes con sospecha clínica. Además, no permite calcular valores predictivos, porque la proporción de enfermos (50%) la fijaste tú.
+</details>
+</div>
+<div class="pregunta">
+<p>La prueba de la tabla anterior (sensibilidad 90%, especificidad 80%) se usará para tamizaje en una comunidad donde la prevalencia es de 5%. ¿Su VPP seguirá siendo 60%?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+No.&nbsp;Con una prevalencia de 5%, el VPP baja a 19,1%: de cada 235 positivos, solo 45 tendrían la enfermedad. La sensibilidad y la especificidad no cambiaron; cambió la población.
+</details>
+</div>
+<div class="pregunta">
+<p>En tu estudio, solo a quienes tuvieron la ecografía positiva se les hizo la biopsia. ¿Qué sesgo hay y hacia dónde empuja?</p>
+<details>
+<summary>
+Ver respuesta
+</summary>
+Sesgo de verificación parcial. Los negativos que en realidad tenían la enfermedad nunca se identifican como falsos negativos, así que la sensibilidad se sobrestima y la especificidad se subestima.
+</details>
+</div>
+</div>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Bossuyt PM, Reitsma JB, Bruns DE, Gatsonis CA, Glasziou PP, Irwig L, et al.&nbsp;STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. <em>BMJ</em>. 2015;351:h5527.</li>
+<li>Whiting PF, Rutjes AWS, Westwood ME, Mallett S, Deeks JJ, Reitsma JB, et al.&nbsp;QUADAS-2: a revised tool for the quality assessment of diagnostic accuracy studies. <em>Ann Intern Med</em>. 2011;155(8):529-36.</li>
+<li>Lijmer JG, Mol BW, Heisterkamp S, Bonsel GJ, Prins MH, van der Meulen JH, et al.&nbsp;Empirical evidence of design-related bias in studies of diagnostic tests. <em>JAMA</em>. 1999;282(11):1061-6.</li>
+<li>Ransohoff DF, Feinstein AR. Problems of spectrum and bias in evaluating the efficacy of diagnostic tests. <em>N Engl J Med</em>. 1978;299(17):926-30.</li>
+<li>Grimes DA, Schulz KF. Refining clinical diagnosis with likelihood ratios. <em>Lancet</em>. 2005;365(9469):1500-5.</li>
+<li>Buderer NM. Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. <em>Acad Emerg Med</em>. 1996;3(9):895-900.</li>
+</ul>
+<div class="cta">
+<p><strong>¿Tu tesis evalúa una prueba diagnóstica?</strong></p>
+<p>Te ayudo a definir el patrón de referencia, calcular la muestra y analizar la precisión de la prueba.</p>
+<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20tu%20entrada%20sobre%20estudios%20de%20pruebas%20diagn%C3%B3sticas%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>Diseños de estudio</category>
+  <category>Epidemiología</category>
+  <category>Tesis</category>
+  <category>El ABC de Bioepi</category>
+  <guid>https://anthonyromero.netlify.app/disenos/pruebas-diagnosticas/</guid>
+  <pubDate>Wed, 30 Dec 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://anthonyromero.netlify.app/disenos/pruebas-diagnosticas/portada.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>¿Quién responde a un anuncio en Facebook?</title>
   <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
@@ -5344,315 +5704,6 @@ sample estimates:
   <guid>https://anthonyromero.netlify.app/vademecum/correlacion/</guid>
   <pubDate>Wed, 11 Nov 2026 05:00:00 GMT</pubDate>
   <media:content url="https://anthonyromero.netlify.app/vademecum/correlacion/portada.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>¿A cuántos hay que tratar para que uno se beneficie?</title>
-  <dc:creator>Anthony Romero-Cerdán, MD</dc:creator>
-  <link>https://anthonyromero.netlify.app/casos/nnt-y-nnh/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p><a href="../../casos/index.html" class="sello"><img src="https://anthonyromero.netlify.app/images/marcas/casos.svg" class="img-fluid"><span><b>Caso clínico estadístico</b><em>Caso n.º 4</em></span></a></p>
-<section id="el-caso" class="level2">
-<h2 class="anchored" data-anchor-id="el-caso">El caso</h2>
-<p><em>Caso ilustrativo, con datos simulados.</em></p>
-<p>Un ensayo con asignación aleatoria evalúa un fármaco profiláctico para prevenir la trombosis venosa en adultos hospitalizados por enfermedades médicas agudas. Participan 2000 pacientes: 1000 reciben el fármaco durante la hospitalización y 1000 reciben placebo.</p>
-<p>Durante la hospitalización, presentaron trombosis venosa sintomática 30 pacientes del grupo tratado (3%) y 60 del grupo placebo (6%). Hubo sangrado mayor en 25 pacientes tratados (2,5%) y en 10 con placebo (1,0%).</p>
-<p>Con estos datos, el equipo reporta:</p>
-<ul>
-<li><strong>Reducción relativa del riesgo (RRR) de trombosis:</strong> 50%.</li>
-<li><strong><a href="../../prospecto/diccionario.html#reduccion-absoluta-del-riesgo" class="dic">Reducción absoluta del riesgo</a> (RAR):</strong> 3,0 puntos porcentuales (IC 95%: 1,2 a 4,8).</li>
-<li><strong><a href="../../prospecto/diccionario.html#numero-necesario-a-tratar" class="dic">Número necesario a tratar</a> (NNT):</strong> 34 (IC 95%: 21 a 85).</li>
-<li><strong>Aumento absoluto del riesgo de sangrado:</strong> 1,5 puntos porcentuales (IC 95%: 0,4 a 2,6).</li>
-<li><strong>Número necesario para dañar (NNH):</strong> 67.</li>
-</ul>
-<p>La nota de prensa del hospital titula: “Nuevo fármaco evita la trombosis en la mitad de los pacientes”.</p>
-</section>
-<section id="cuáles-de-estas-afirmaciones-son-verdaderas" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-de-estas-afirmaciones-son-verdaderas">¿Cuáles de estas afirmaciones son verdaderas?</h2>
-<ol type="a">
-<li><p>El titular es correcto: el fármaco evita la trombosis en la mitad de los pacientes tratados.</p></li>
-<li><p>Hay que tratar a unos 34 pacientes durante su hospitalización para evitar una trombosis que de otro modo habría ocurrido.</p></li>
-<li><p>Como el NNH (67) es mayor que el NNT (34), el fármaco siempre conviene.</p></li>
-<li><p>En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.</p></li>
-</ol>
-</section>
-<section id="pase-de-visita" class="level2">
-<h2 class="anchored" data-anchor-id="pase-de-visita">Pase de visita</h2>
-<div class="autoeval">
-<div class="pregunta">
-<p><strong>a) El titular es correcto: el fármaco evita la trombosis en la mitad de los pacientes tratados.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> La reducción relativa del 50% se aplica al riesgo, no a los pacientes. Sin el fármaco, 94 de cada 100 pacientes no habrían tenido trombosis de todos modos. Con el fármaco, el riesgo baja de 6% a 3%: se evitan 3 trombosis por cada 100 tratados, no 50. Las cifras relativas suenan más impactantes que las absolutas, y por eso conviene reportar ambas.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>b) Hay que tratar a unos 34 pacientes durante su hospitalización para evitar una trombosis que de otro modo habría ocurrido.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Verdadera.</strong> El NNT es el inverso de la reducción absoluta del riesgo: 1 / 0,03 = 33,3, que se redondea hacia arriba a 34. Siempre se acompaña del periodo de tratamiento o seguimiento, aquí la hospitalización. Su IC 95% (21 a 85) se obtiene invirtiendo los límites del IC de la RAR, y muestra que el beneficio real podría ser bastante menor que el estimado.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>c) Como el NNH (67) es mayor que el NNT (34), el fármaco siempre conviene.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Comparar el NNT y el NNH es útil: por cada 67 tratados hay un sangrado mayor adicional, y en ese mismo grupo se evitan unas 2 trombosis (67 / 34). Pero los números no dicen cuánto pesa cada desenlace: una trombosis no equivale a un sangrado mayor. La decisión depende de la gravedad de ambos, del riesgo de cada paciente y de sus preferencias, no solo de comparar dos cifras.
-</details>
-</div>
-<div class="pregunta">
-<p><strong>d) En pacientes de bajo riesgo, con una trombosis del 0,6% sin profilaxis y la misma reducción relativa del 50%, el NNT seguiría siendo 34.</strong></p>
-<details>
-<summary>
-Ver respuesta
-</summary>
-<strong>Falsa.</strong> Con el mismo efecto relativo, el beneficio absoluto depende del riesgo basal. El riesgo bajaría de 0,6% a 0,3%, una RAR de 0,003, y el NNT sería 1 / 0,003 = 334. Habría que tratar a diez veces más pacientes para evitar una trombosis, mientras que el riesgo de sangrado probablemente no cambiaría. Por eso un mismo fármaco puede convenir en pacientes de alto riesgo y no en los de bajo riesgo.
-</details>
-</div>
-</div>
-</section>
-<section id="rp" class="level2">
-<h2 class="anchored" data-anchor-id="rp">Rp/</h2>
-<div class="en-una-frase">
-<p>El efecto relativo vende, pero el absoluto decide: reporta la RAR y el NNT, con su IC y su periodo de seguimiento.</p>
-</div>
-</section>
-<section id="diagnóstico-diferencial" class="level2">
-<h2 class="anchored" data-anchor-id="diagnóstico-diferencial">Diagnóstico diferencial</h2>
-<ul>
-<li><strong><a href="../../prospecto/diccionario.html#riesgo-relativo" class="dic">Riesgo relativo</a> y RRR.</strong> El RR es 0,03 / 0,06 = 0,50 y la RRR es 1 − RR = 50%. Ambos ignoran el riesgo basal.</li>
-<li><strong>NNT de un <a href="../../prospecto/diccionario.html#odds-ratio" class="dic">odds ratio</a>.</strong> El NNT se calcula con diferencias de riesgos. Si solo tienes un OR, necesitas además el riesgo basal para estimarlo.</li>
-<li><strong>NNT no significativo.</strong> Si el IC de la RAR incluye el 0, el IC del NNT pasa por el infinito y va de un NNT a un NNH. Se reporta así, sin recortar el intervalo.</li>
-</ul>
-</section>
-<section id="en-r" class="level2">
-<h2 class="anchored" data-anchor-id="en-r">En R</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">n <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1000</span>                                 <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># pacientes por grupo</span></span>
-<span id="cb1-2">riesgo_trat    <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n                  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># trombosis con el fármaco</span></span>
-<span id="cb1-3">riesgo_placebo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n                  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># trombosis con placebo</span></span>
-<span id="cb1-4"></span>
-<span id="cb1-5">rar    <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> riesgo_placebo <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> riesgo_trat</span>
-<span id="cb1-6">se_rar <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(riesgo_trat <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> riesgo_trat) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-7">               riesgo_placebo <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> riesgo_placebo) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n)</span>
-<span id="cb1-8">ic_rar <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> rar <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.96</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> se_rar</span>
-<span id="cb1-9"></span>
-<span id="cb1-10"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">RRR =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> riesgo_trat <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> riesgo_placebo,</span>
-<span id="cb1-11">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">RAR =</span> rar, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">li =</span> ic_rar[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>], <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ls =</span> ic_rar[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>])</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>       RRR        RAR         li         ls 
-0.50000000 0.03000000 0.01187662 0.04812338 </code></pre>
-</div>
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># NNT con IC 95% (se invierten los límites de la RAR)</span></span>
-<span id="cb3-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">NNT =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ceiling</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> rar), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">li =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ceiling</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> ic_rar[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>]), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ls =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ceiling</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> ic_rar[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>]))</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>NNT  li  ls 
- 34  21  85 </code></pre>
-</div>
-<details class="code-fold">
-<summary>Ver código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># NNH del sangrado mayor</span></span>
-<span id="cb5-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ceiling</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">25</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> n))</span></code></pre></div></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 67</code></pre>
-</div>
-</div>
-<div class="lee-salida">
-<ol type="1">
-<li><code>0.50000000</code> Es la reducción relativa del riesgo (RRR): 50%. El fármaco reduce a la mitad el riesgo de trombosis (de 6% a 3%).</li>
-<li><code>0.03000000</code> Es la reducción absoluta del riesgo (RAR): 0,03, es decir, 3 puntos porcentuales. <code>li</code> y <code>ls</code> son su IC 95%: de 0,012 a 0,048.</li>
-<li><code>34</code> Es el NNT: hay que tratar a 34 pacientes para evitar una trombosis (1 ÷ 0,03 = 33,3, que se redondea hacia arriba).</li>
-<li><code>85</code> Con el <code>21</code> forma el IC 95% del NNT: de 21 a 85. Se obtiene invirtiendo los límites de la RAR, por eso el límite inferior del NNT sale del superior de la RAR.</li>
-<li><code>67</code> Es el NNH del sangrado mayor: por cada 67 pacientes tratados se produce un sangrado mayor más (2,5% − 1,0% = 1,5 puntos).</li>
-</ol>
-<p><strong>En una frase:</strong> tratar a 34 pacientes evita una trombosis (IC 95%: 21 a 85), y por cada 67 tratados se produce un sangrado mayor.</p>
-</div>
-</section>
-<section id="para-profundizar" class="level2">
-<h2 class="anchored" data-anchor-id="para-profundizar">Para profundizar</h2>
-<ul>
-<li><a href="../../disenos/cohortes/index.html">El estudio de cohortes</a>, en Diseños de estudio: riesgo, incidencia y riesgo relativo.</li>
-<li>Caso n.º 1: <a href="../../casos/rr-vs-or/index.html">¿El odds ratio es un riesgo relativo?</a></li>
-</ul>
-</section>
-<section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
-<ol type="1">
-<li>Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. <em>N Engl J Med</em>. 1988;318(26):1728-33.</li>
-<li>Altman DG. Confidence intervals for the number needed to treat. <em>BMJ</em>. 1998;317(7168):1309-12.</li>
-</ol>
-<div class="cta">
-<p><strong>¿Te tocó un caso así en tu tesis?</strong></p>
-<p>Te ayudo a elegir e interpretar el análisis correcto.</p>
-<p><a href="https://api.whatsapp.com/send?phone=51955446754&amp;text=Hola%2C%20le%C3%AD%20un%20caso%20cl%C3%ADnico%20estad%C3%ADstico%20en%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis">Escríbeme por WhatsApp</a></p>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>Caso clínico estadístico</category>
-  <category>medidas de asociación</category>
-  <category>Epidemiología</category>
-  <category>Tesis</category>
-  <category>El ABC de Bioepi</category>
-  <guid>https://anthonyromero.netlify.app/casos/nnt-y-nnh/</guid>
-  <pubDate>Mon, 09 Nov 2026 05:00:00 GMT</pubDate>
-  <media:content url="https://anthonyromero.netlify.app/casos/nnt-y-nnh/portada.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
