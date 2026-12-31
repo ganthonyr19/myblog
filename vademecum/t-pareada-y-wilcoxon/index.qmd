@@ -200,7 +200,7 @@ Las dos pruebas llevan a la misma conclusión. Con solo 10 pares y una diferenci
 
 - **Prueba t de Welch y U de Mann-Whitney.** Para dos grupos de personas distintas (ver las fichas [n.º 2](../t-de-welch/index.qmd) y [n.º 3](../u-de-mann-whitney/index.qmd)). La pregunta que distingue: ¿cada valor de un grupo tiene una pareja en el otro?
 - **ANOVA de medidas repetidas y prueba de Friedman.** Para tres o más mediciones en las mismas personas. Con grupos independientes, el [ANOVA y Kruskal-Wallis](../anova-y-kruskal-wallis/index.qmd).
-- **Prueba de McNemar.** Para un desenlace categórico (sí o no) medido dos veces en las mismas personas.
+- **[Prueba de McNemar](../mcnemar/index.qmd).** Para un desenlace categórico (sí o no) medido dos veces en las mismas personas.
 - **Regresión lineal del valor final ajustada por el valor inicial.** Si comparas el cambio entre dos grupos (intervención y control), no basta una t pareada en cada grupo: compara los grupos directamente.
 
 En el [caso n.º 14](../../casos/ensayo-cruzado/index.qmd) puedes ver un ensayo cruzado real analizado de forma pareada. Revisa también la receta corta de estas pruebas en el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).

@@ -156,7 +156,7 @@ round(summary(mc)$conf.int, 2)   # OR emparejado con IC 95%
 1. **Llamar "casos y controles" a un transversal.** Si tomaste a todos los pacientes de un periodo y después los separaste según tuvieran o no el desenlace, el diseño es transversal y la proporción de casos sí refleja la población.
 2. **Calcular la prevalencia o el riesgo relativo.** En casos y controles solo es válido el OR.
 3. **Elegir los controles por conveniencia,** de otro servicio o de otra población, sin justificar que representan a la población de origen de los casos.
-4. **Emparejar y analizar como si no hubiera emparejamiento.**
+4. **Emparejar y analizar como si no hubiera emparejamiento.** Con un control por caso y una exposición sí o no, la prueba es la de [McNemar](../../vademecum/mcnemar/index.qmd); para ajustar por otras variables, la regresión logística condicional.
 5. **Confundir los supuestos del tamaño de muestra:** se necesita la frecuencia de la exposición en los controles, no la prevalencia de la enfermedad.
 
 ## Tu tamaño de muestra

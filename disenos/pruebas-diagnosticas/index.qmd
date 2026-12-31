@@ -137,7 +137,7 @@ plot(curva, print.auc = TRUE)
 pROC::coords(curva, "best", ret = c("threshold", "sensitivity", "specificity"))
 ```
 
-¿Comparas dos pruebas en los mismos pacientes? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).
+¿Comparas dos pruebas en los mismos pacientes? Pásalo por el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje) y revisa la ficha de la [prueba de McNemar](../../vademecum/mcnemar/index.qmd), que compara la positividad de dos pruebas en los mismos pacientes.
 
 ## Fortalezas y límites
 
