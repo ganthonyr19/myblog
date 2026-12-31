@@ -24,7 +24,7 @@ La prueba exacta de Fisher no usa esa aproximación: calcula directamente la pro
 
 ## Contraindicaciones
 
-- **Observaciones pareadas.** Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la prueba de McNemar.
+- **Observaciones pareadas.** Si son las mismas personas medidas dos veces, o pares emparejados, corresponde la [prueba de McNemar](../mcnemar/index.qmd).
 - **Frecuencias esperadas pequeñas.** El chi cuadrado es adecuado si ninguna frecuencia esperada es menor que 1 y no más del 20% es menor que 5 (Cochran, 1954). Si no se cumple, usa la prueba exacta de Fisher o agrupa categorías con sentido clínico.
 - **Variables ordinales con una tendencia de interés.** Si quieres saber si el riesgo aumenta a lo largo de categorías ordenadas, una prueba de tendencia responde mejor que el chi cuadrado general.
 
@@ -138,7 +138,7 @@ fisher.test(tabla2)
 
 ## Diagnóstico diferencial
 
-- **Prueba de McNemar.** Para un desenlace categórico medido dos veces en las mismas personas.
+- **[Prueba de McNemar](../mcnemar/index.qmd).** Para un desenlace categórico medido dos veces en las mismas personas.
 - **[Regresión logística](../../prospecto/diccionario.qmd#regresion-logistica){.dic} o de [Poisson](../../prospecto/diccionario.qmd#regresion-de-poisson){.dic}.** Para estimar la asociación ajustando por confusores.
 - **[Prueba de chi cuadrado](../../prospecto/diccionario.qmd#prueba-de-chi-cuadrado){.dic} de Rao-Scott.** Para tablas de encuestas con diseño complejo.
 

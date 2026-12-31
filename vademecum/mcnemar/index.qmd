@@ -1,0 +1,218 @@
+---
+title: "Prueba de McNemar"
+description: "Vademécum estadístico: indicación, contraindicaciones, posología, interacciones y reacciones adversas de la prueba de McNemar para un desenlace sí o no medido dos veces en las mismas personas, con su código en R."
+date: 2027-01-06
+draft: true
+image: portada.png
+categories: [Vademécum estadístico, Pruebas estadísticas, Tesis]
+---
+
+[![](../../images/marcas/vademecum.svg)<span><b>Vademécum estadístico</b><em>Ficha n.º 7</em></span>](../index.qmd){.sello}
+
+::: {.en-una-frase}
+Compara una proporción medida **dos veces en las mismas personas** (o en pares emparejados). Solo usa la información de quienes **cambiaron** de una medición a otra: los pares discordantes. Los que no cambiaron no dicen nada sobre el cambio.
+:::
+
+## Indicación
+
+Evaluar si la proporción de un desenlace sí o no cambió entre dos mediciones pareadas: el porcentaje de madres que reconocen los signos de alarma antes y después de una sesión educativa, la proporción de pacientes con ascitis al ingreso y al año, o la positividad de dos pruebas diagnósticas aplicadas a los mismos pacientes. También sirve para un estudio de casos y controles emparejado 1:1, cuando se compara la exposición de cada caso con la de su control.
+
+Es la versión para variables categóricas de la [prueba t pareada](../t-pareada-y-wilcoxon/index.qmd): la pregunta que la distingue del [chi cuadrado](../chi-cuadrado/index.qmd) es si cada observación de una medición tiene su pareja en la otra.
+
+## Mecanismo de acción
+
+La tabla no cuenta personas por grupo, sino **pares**: cada persona cae en una celda según su resultado en las dos mediciones.
+
+<div style="overflow-x:auto">
+<table class="mapa">
+<thead><tr><th></th><th>Segunda medición: no</th><th>Segunda medición: sí</th></tr></thead>
+<tbody>
+<tr><td><strong>Primera medición: no</strong></td><td>a (siguen sin el desenlace)</td><td><strong>b</strong> (lo adquirieron)</td></tr>
+<tr><td><strong>Primera medición: sí</strong></td><td><strong>c</strong> (lo perdieron)</td><td>d (siguen con el desenlace)</td></tr>
+</tbody>
+</table>
+</div>
+
+La proporción en la primera medición es (c + d) / n, y en la segunda, (b + d) / n. Al restarlas, d se cancela: la diferencia es (b − c) / n. Las celdas a y d, los **pares concordantes**, no intervienen en la comparación.
+
+Si la proporción no cambiara, quienes cambian lo harían con la misma probabilidad en un sentido que en el otro: cada par discordante sería como lanzar una moneda. La prueba de McNemar (1947) contrasta esa hipótesis con el estadístico (b − c)² / (b + c), que sigue aproximadamente una distribución chi cuadrado con 1 grado de libertad. Con pocos pares discordantes, el [valor p](../../prospecto/diccionario.qmd#valor-p){.dic} puede calcularse directamente de la distribución binomial.
+
+## Contraindicaciones
+
+- **Grupos de personas distintas.** Si cada persona se mide una sola vez, corresponden el chi cuadrado o la prueba exacta de Fisher ([ficha n.º 1](../chi-cuadrado/index.qmd)).
+- **Tres o más mediciones.** Corresponde la Q de Cochran, no varias pruebas de McNemar.
+- **Más de dos categorías** (por ejemplo, leve, moderada y severa). Con una tabla más grande, `mcnemar.test()` evalúa si la tabla es simétrica (prueba de Bowker), que no es lo mismo que comparar la distribución de la primera medición con la de la segunda. Si esa es tu pregunta, pide ayuda antes de elegir la prueba.
+- **Pocos pares discordantes con la aproximación chi cuadrado.** Cuando b + c es pequeño, la versión asintótica puede superar con frecuencia el nivel de significancia, y la corregida se vuelve demasiado conservadora. La opción más segura es la versión mid-p (ver Interacciones).
+
+## Posología
+
+La [potencia](../../prospecto/diccionario.qmd#potencia-estadistica){.dic} no la decide el número de personas, sino el número de **pares discordantes** y qué tan desigual es su reparto entre b y c. Una tesis con 200 participantes puede tener solo 15 pares discordantes. Para calcular el tamaño de muestra necesitas, por eso, una idea de qué proporción de personas cambiará de una medición a otra, de un estudio previo o de un piloto.
+
+Si no tienes ese dato, Connor (1987) mostró que, en muchos casos, el tamaño calculado para dos grupos independientes es una aproximación conservadora (por exceso) para el diseño pareado:
+
+::: {.usa-calc}
+![](../../images/marcas/muestra.svg)
+
+Calcúlalo en el Consultorio estadístico: [tamaño de muestra para comparar dos proporciones](../../herramientas/muestra/index.qmd#mod=dprop&dis=tr).
+:::
+
+## Interacciones
+
+- **Corrección de continuidad.** `mcnemar.test()` aplica por defecto la [corrección de continuidad](../../prospecto/diccionario.qmd#correccion-de-continuidad){.dic}. Fagerland et al. (2013) compararon las versiones de la prueba y no recomiendan ni la versión con corrección ni la exacta condicional (la binomial), porque son demasiado conservadoras; recomiendan la versión mid-p, o la asintótica sin corrección si se acepta que a veces supere ligeramente el nivel de significancia. Decláralo en métodos.
+- **[Pérdidas](../../prospecto/diccionario.qmd#perdidas){.dic}.** Solo entran al análisis quienes tienen las dos mediciones. Si los que faltan son distintos (por ejemplo, los más graves), el resultado describe solo a quienes completaron el seguimiento. En el ejemplo de abajo pasa exactamente eso.
+- **Antes y después sin grupo control.** Como en la t pareada, la prueba dice si la proporción cambió, no por qué: puede deberse a la evolución natural, al [efecto placebo](../../prospecto/diccionario.qmd#efecto-placebo){.dic} o a la [regresión a la media](../../prospecto/diccionario.qmd#regresion-a-la-media){.dic}.
+- **Otras variables.** McNemar no ajusta por nada. En un estudio de casos y controles emparejado, el análisis con ajuste es la regresión logística condicional (ver [casos y controles](../../disenos/casos-y-controles/index.qmd)); con medidas repetidas, los modelos para datos correlacionados (GEE o modelos mixtos).
+
+## Reacciones adversas frecuentes en las tesis
+
+- **Aplicar el chi cuadrado o Fisher a la tabla pareada.** Responden otra pregunta: si quienes tenían el desenlace en la primera medición tienden a tenerlo en la segunda. Casi siempre es así, y el valor p sale muy pequeño aunque la proporción no haya cambiado. En el ejemplo de abajo, Fisher da p < 0,001 y McNemar, p = 0,18.
+- **Tratar el antes y el después como dos grupos independientes.** Comparar los dos porcentajes como si fueran de personas distintas cuenta dos veces a cada participante e ignora el emparejamiento.
+- **Reportar solo los dos porcentajes y el valor p.** El lector necesita saber cuántos cambiaron en cada sentido (b y c): es la información que usa la prueba.
+- **Concluir que "no hubo cambio" con pocos pares discordantes.** Un p grande con 13 pares discordantes indica poca información, no ausencia de efecto.
+
+## Presentación en R
+
+Usamos la base `pbcseq`, que viene con el paquete `survival`: las visitas de seguimiento de los 312 pacientes del ensayo de la Clínica Mayo en cirrosis biliar primaria, los mismos de la base `pbc` que usan las demás fichas (Murtaugh et al., 1994). El protocolo preveía visitas a los 6 meses, al año y luego cada año. Comparamos la presencia de ascitis al inicio y en el control del primer año (la visita más cercana al día 365, entre los días 300 y 430).
+
+```{r}
+#| echo: true
+library(survival)                              # solo R base y survival, que viene con R
+inicio <- pbcseq[pbcseq$day == 0, c("id", "ascites")]
+anio   <- pbcseq[pbcseq$day >= 300 & pbcseq$day <= 430, c("id", "day", "ascites")]
+anio   <- anio[order(anio$id, abs(anio$day - 365)), ]   # la visita más cercana al día 365
+anio   <- anio[!duplicated(anio$id), ]
+d <- merge(inicio, anio, by = "id", suffixes = c("_inicio", "_anio"))  # pares completos
+
+tabla <- table(Inicio   = factor(d$ascites_inicio, 0:1, c("No", "Sí")),
+               `Al año` = factor(d$ascites_anio,   0:1, c("No", "Sí")))
+addmargins(tabla)                              # ≈ 229 pares; 9 y 4 discordantes
+```
+
+::: {.lee-salida}
+1. `Al año` Las filas son la ascitis al inicio, y las columnas, al año. Cada paciente aparece una sola vez, en la celda que corresponde a su par de resultados.
+2. `210   9` 210 pacientes no tenían ascitis en ninguna de las dos visitas (a). Los 9 de al lado no la tenían al inicio y sí al año: son los pares discordantes b.
+3. `4   6` 4 pacientes tenían ascitis al inicio y ya no al año (pares discordantes c); 6 la tenían en ambas visitas (d).
+4. `229` Son los pares completos: 229 de los 312 pacientes tuvieron el control del primer año.
+
+**En una frase:** de 229 pacientes con ambas visitas, 216 no cambiaron; 9 presentaron ascitis por primera vez y en 4 desapareció.
+:::
+
+```{r}
+#| echo: true
+round(100 * c(inicio = mean(d$ascites_inicio), al_anio = mean(d$ascites_anio)), 1)
+```
+
+::: {.lee-salida}
+1. `4.4` El 4,4% tenía ascitis al inicio: (4 + 6) / 229.
+2. `6.6` Al año, el 6,6%: (9 + 6) / 229. La diferencia, 2,2 puntos, es (9 − 4) / 229: los 6 que la tenían en ambas visitas se cancelan.
+
+**En una frase:** la frecuencia de ascitis pasó de 4,4% al inicio a 6,6% al año en los mismos 229 pacientes.
+:::
+
+```{r}
+#| echo: true
+mcnemar.test(tabla, correct = FALSE)           # asintótica, sin corrección
+```
+
+::: {.lee-salida}
+1. `McNemar's chi-squared = 1.9231` Es (9 − 4)² / (9 + 4) = 25 / 13. Solo usa los 13 pares discordantes.
+2. `df = 1` Un grado de libertad, como en toda tabla de 2 × 2.
+3. `p-value = 0.1655` p = 0,17: si la frecuencia de ascitis no hubiera cambiado, un reparto de 9 frente a 4 o más desigual no sería raro.
+
+**En una frase:** no hubo evidencia de que la frecuencia de ascitis cambiara entre el inicio y el año (p = 0,17; prueba de McNemar sin corrección de continuidad).
+:::
+
+```{r}
+#| echo: true
+mcnemar.test(tabla)                            # lo que hace R por defecto
+```
+
+::: {.lee-salida}
+1. `with continuity correction` Sin `correct = FALSE`, R aplica la corrección de continuidad. Fagerland et al. (2013) no la recomiendan.
+2. `McNemar's chi-squared = 1.2308` Es (|9 − 4| − 1)² / 13 = 16 / 13: la corrección resta 1 a la diferencia antes de elevarla al cuadrado.
+3. `p-value = 0.2673` p = 0,27, más alto que sin corrección (0,17). La conclusión es la misma, pero con pocos pares discordantes la versión que elijas cambia el valor p.
+
+**En una frase:** la corrección de continuidad vuelve más conservadora la prueba; si la usas, decláralo.
+:::
+
+```{r}
+#| echo: true
+aparece    <- tabla["No", "Sí"]                # b: pares discordantes que la adquirieron
+desaparece <- tabla["Sí", "No"]                # c: pares discordantes que la perdieron
+n_disc <- aparece + desaparece
+menor  <- min(aparece, desaparece)
+round(c(exacta = binom.test(aparece, n_disc)$p.value,
+        mid_p  = 2 * pbinom(menor, n_disc, 0.5) - dbinom(menor, n_disc, 0.5)), 3)
+```
+
+::: {.lee-salida}
+1. `exacta  mid_p` Son dos versiones que usan directamente la distribución binomial: si no hubiera cambio, cada uno de los 13 pares discordantes tendría una probabilidad de 0,5 de caer en b.
+2. `0.267` La versión exacta condicional (`binom.test()`) da p = 0,27. Es conservadora: Fagerland et al. (2013) no la recomiendan.
+3. `0.180` La versión mid-p da p = 0,18. Resta la mitad de la probabilidad del resultado observado y es la que recomiendan para cualquier tamaño de muestra.
+
+**En una frase:** con la prueba de McNemar mid-p, la diferencia tampoco fue significativa (p = 0,18).
+:::
+
+```{r}
+#| echo: true
+# ¿Quiénes quedaron fuera de los pares completos?
+base  <- pbcseq[pbcseq$day == 0, ]
+fuera <- base[!base$id %in% d$id, ]
+c(fuera = nrow(fuera), con_ascitis = sum(fuera$ascites),
+  murieron = sum(fuera$status == 2 & fuera$futime < 430))
+```
+
+::: {.lee-salida}
+1. `fuera` 83 pacientes no tuvieron el control del primer año y no entran en la tabla.
+2. `con_ascitis` 14 de ellos tenían ascitis al inicio: el 16,9% (14 / 83), frente al 4,4% de los que sí entraron.
+3. `murieron` 23 murieron antes del día 430, sin llegar a ese control.
+
+**En una frase:** los pacientes que quedaron fuera estaban más graves al inicio, así que el resultado describe a quienes sobrevivieron y volvieron al control del año.
+:::
+
+```{r}
+#| echo: true
+# El error frecuente: tratar la tabla pareada como si fueran grupos independientes
+fisher.test(tabla)
+```
+
+::: {.lee-salida}
+1. `p-value = 4.866e-06` p < 0,001. Parece un resultado "significativo", pero no se refiere al cambio en la frecuencia de ascitis.
+2. `33.26967` Es el [odds ratio](../../prospecto/diccionario.qmd#odds-ratio){.dic}: los que tenían ascitis al inicio tuvieron una odds de tenerla al año unas 33 veces mayor. Mide cuánto se parecen las dos mediciones, es decir, que la ascitis tiende a persistir, algo esperable en la misma persona.
+
+**En una frase:** Fisher responde si el inicio predice el año (sí, mucho); McNemar responde si la frecuencia cambió (no hubo evidencia). La pregunta de un antes y después es la segunda.
+:::
+
+## Cómo reportarlo
+
+::: {.reporte}
+> De los 312 pacientes, 229 tuvieron el control del primer año. La frecuencia de ascitis fue de 4,4% al inicio y de 6,6% al año: 9 pacientes la presentaron por primera vez y en 4 desapareció (p = 0,18; prueba de McNemar mid-p). Los 83 pacientes sin control al año tenían ascitis con más frecuencia al inicio (16,9%), y 23 de ellos murieron antes de esa visita.
+:::
+
+Si quieres acompañar el valor p con una medida del cambio y su [intervalo de confianza](../../prospecto/diccionario.qmd#intervalo-de-confianza){.dic}, no uses las fórmulas para grupos independientes: Fagerland et al. (2014) revisan y recomiendan los métodos para proporciones pareadas.
+
+## Diagnóstico diferencial
+
+- **Chi cuadrado y prueba exacta de Fisher.** Para una variable categórica en grupos de personas distintas ([ficha n.º 1](../chi-cuadrado/index.qmd)).
+- **Prueba t pareada y Wilcoxon.** Para una variable numérica medida dos veces en las mismas personas ([ficha n.º 6](../t-pareada-y-wilcoxon/index.qmd)).
+- **Q de Cochran.** Para un desenlace sí o no medido tres o más veces.
+- **[Regresión logística](../../prospecto/diccionario.qmd#regresion-logistica){.dic} condicional.** Para pares emparejados cuando necesitas ajustar por otras variables o tienes más de un control por caso.
+- **Kappa de Cohen.** Si la pregunta es cuánto **concuerdan** dos mediciones o dos observadores, no si cambió la proporción. Dos pruebas pueden tener la misma proporción de positivos (McNemar sin diferencia) y aun así discrepar en muchos pacientes. Tendrá su propia ficha en el Vademécum.
+
+¿Comparas dos pruebas diagnósticas en los mismos pacientes? Revisa [Estudios de pruebas diagnósticas](../../disenos/pruebas-diagnosticas/index.qmd). Y la receta corta de esta prueba está en el [Triaje estadístico](../../blog/que-prueba-estadistica/index.qmd#haz-tu-triaje).
+
+## Referencias
+
+1. McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*. 1947;12(2):153-7. doi:10.1007/BF02295996
+2. Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional. *BMC Med Res Methodol*. 2013;13:91. doi:10.1186/1471-2288-13-91
+3. Fagerland MW, Lydersen S, Laake P. Recommended tests and confidence intervals for paired binomial proportions. *Stat Med*. 2014;33(16):2850-75. doi:10.1002/sim.6148
+4. Connor RJ. Sample size for testing differences in proportions for the paired-sample design. *Biometrics*. 1987;43(1):207-11.
+5. Murtaugh PA, Dickson ER, Van Dam GM, Malinchoc M, Grambsch PM, Langworthy AL, et al. Primary biliary cirrhosis: prediction of short-term survival based on repeated patient visits. *Hepatology*. 1994;20(1 Pt 1):126-34. doi:10.1016/0270-9139(94)90144-9
+
+::: {.cta}
+**¿Mediste a las mismas personas dos veces?**
+
+Te ayudo a elegir, ejecutar y reportar la prueba pareada correcta para tu tesis.
+
+[Escríbeme por WhatsApp](https://api.whatsapp.com/send?phone=51955446754&text=Hola%2C%20le%C3%AD%20el%20vadem%C3%A9cum%20estad%C3%ADstico%20de%20tu%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20asesor%C3%ADa%20para%20mi%20tesis)
+:::

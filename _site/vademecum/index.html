@@ -449,7 +449,7 @@ ul.task-list li input[type="checkbox"] {
     <span class="d">Dos variables numéricas en las mismas personas.</span></a>
   <a class="serie-item" href="anova-y-kruskal-wallis/index.html"><span class="n">Ficha n.º 5</span><strong>ANOVA y Kruskal-Wallis</strong><span class="d">Una variable numérica en tres o más grupos.</span></a>
   <a class="serie-item" href="t-pareada-y-wilcoxon/index.html"><span class="n">Ficha n.º 6</span><strong>Prueba t pareada y Wilcoxon</strong><span class="d">Las mismas personas medidas dos veces.</span></a>
-  <div class="serie-item pronto"><span class="n">Próximamente</span><strong>McNemar</strong><span class="d">Un desenlace categórico medido dos veces.</span></div>
+  <div class="serie-item pronto" data-slug="mcnemar"><span class="n">Ficha n.º 7 · 6 ene.</span><strong>Prueba de McNemar</strong><span class="d">Un desenlace sí o no medido dos veces en las mismas personas.</span></div>
   <div class="serie-item pronto"><span class="n">Próximamente</span><strong>Regresión de Poisson con varianza robusta</strong><span class="d">La razón de prevalencias ajustada.</span></div>
 </div>
 <p>Los ejemplos de las fichas usan la base <code>pbc</code>, que se instala con R: los datos reales de 312 pacientes de un ensayo de la Clínica Mayo en cirrosis biliar primaria (Dickson et al., 1989). Así puedes reproducir cada cifra en tu computadora.</p>
@@ -513,7 +513,8 @@ ul.task-list li input[type="checkbox"] {
 
     // 1. tiempo de lectura: el mismo valor que muestran los listados (lo calcula Quarto
     //    y queda en temas.html); si la página no está ahí, se estima con 200 palabras/min.
-    var meta = document.querySelector(".quarto-title-meta");
+    // las páginas de consulta (p. ej., manuales) no muestran tiempo de lectura: body-classes: sin-lectura
+    var meta = document.body.classList.contains("sin-lectura") ? null : document.querySelector(".quarto-title-meta");
     var poner = function (min) {
       if (!meta || document.querySelector(".tiempo-lectura") || !(min > 0)) return;
       var d = document.createElement("div");
